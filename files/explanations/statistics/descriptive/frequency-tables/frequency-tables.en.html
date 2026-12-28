@@ -1,20 +1,34 @@
 <h2>📊 Frequency Tables: Turning Chaos into Clarity</h2>
 
-<p>In the summer of 1854, cholera was killing Londoners by the hundreds. The dominant medical theory — <em>miasma</em>, the belief that disease spread through foul air — offered no guidance on how to stop it. Then a physician named <strong>John Snow</strong> did something revolutionary: he counted. He recorded every cholera death in the Soho district and tabulated their distribution by address, creating what was essentially a <strong>frequency table of deaths by location</strong>. The result was stunning — an overwhelming cluster of cases around a single water pump on Broad Street. Snow's tabulation led to the pump handle being removed, the epidemic subsided, and the germ theory of disease received one of its earliest empirical confirmations. A simple count, organized into a table, changed the course of medicine (Johnson, 2006; Freedman et al., 2007).</p>
+<p>Picture a soil laboratory at an agronomy institute the week after a field survey of the cereal belt of the Hauts Plateaux. Several hundred soil samples arrive, each with a pH, a calcium carbonate content, an electrical conductivity. Printed as one long column, the numbers say almost nothing: is the area mostly calcareous? Are saline soils rare or common? Which pH range dominates? The answer comes from a very simple operation — <strong>counting how many samples fall in each class</strong> and arranging the counts in a table. That table, the <strong>frequency distribution</strong>, is the first thing a soil scientist, an agronomist or an ecologist builds before computing any mean or drawing any graph.</p>
 
 <p>This story illustrates a truth that statisticians have understood for centuries: <strong>raw data, in its unorganized form, tells you almost nothing</strong>. It is noise without signal, a forest without a map. Whether you are staring at 200 exam scores, a year of daily rainfall measurements, 500 plant heights from experimental plots, or the blood pressure readings of 1,000 patients in a clinical trial — the challenge is identical. The <strong>frequency distribution table</strong> is the statistician's most powerful first tool for transforming this chaos into meaning. It is the bridge between the raw, messy world of data collection and the structured, insightful world of data analysis (Moore et al., 2021; Gravetter &amp; Wallnau, 2017).</p>
 
-<p>Florence Nightingale understood this bridge perhaps better than anyone of her era. During the Crimean War (1853–1856), she tabulated the causes of death among British soldiers into frequency distributions, revealing that <strong>deaths from preventable diseases outnumbered battlefield deaths by ten to one</strong>. Her tables and the innovative polar-area diagrams she built from them persuaded the British War Office to reform military sanitation — saving thousands of lives. Nightingale did not discover new diseases or invent new medicines; she organized existing data into frequency tables and let the patterns speak (Cohen, 1984; Braveman, 1998).</p>
+<p>Florence Nightingale understood this bridge perhaps better than anyone of her era. During the Crimean War (1853–1856), she tabulated the causes of death among British soldiers into frequency distributions, revealing that <strong>deaths from preventable diseases far outnumbered deaths from battle wounds</strong>. Her tables and the polar-area diagrams she built from them helped persuade the British authorities to reform military sanitation. Nightingale did not discover new diseases or invent new medicines; she organized existing data into frequency tables and let the patterns speak (Cohen, 1984).</p>
 
-<blockquote>💡 <strong>The fundamental insight:</strong> A frequency table does not change the data — it <em>reorganizes</em> it. By counting how often each value or range of values appears, we reveal the <em>shape</em>, <em>center</em>, and <em>spread</em> of the data. As the legendary statistician John Tukey wrote in his pioneering work on exploratory data analysis: the first step is always to <strong>look at the data</strong> (Tukey, 1977). The frequency table is how we take that first, crucial look. Without it, even the most sophisticated statistical model is built on sand.</blockquote>
+<blockquote>💡 <strong>The fundamental insight:</strong> A frequency table does not change the data — it <em>reorganizes</em> it. By counting how often each value or range of values appears, we reveal the <em>shape</em>, <em>center</em>, and <em>spread</em> of the data. John Tukey's exploratory data analysis rests on the same idea: the first step is always to <strong>look at the data</strong> (Tukey, 1977). The frequency table is how we take that first look.</blockquote>
+
+<div class="lesson-objectives">
+<h3>🎯 Learning objectives</h3>
+<p>At the end of this lesson, you will be able to:</p>
+<ul>
+<li>Define population, individual (statistical unit), variable, modality, absolute frequency nᵢ, relative frequency fᵢ and cumulative frequency Nᵢ.</li>
+<li>Build an ungrouped frequency table for a qualitative or discrete variable.</li>
+<li>Choose a number of classes (Sturges, √n) and a class width, and build a grouped table with [a, b[ classes.</li>
+<li>Calculate class centres, relative and cumulative frequencies and check them (Σnᵢ = N, Σfᵢ = 1).</li>
+<li>Interpret a frequency table: modal class, proportion below a threshold, approximate shape.</li>
+</ul>
+</div>
 
 <hr>
 
 <h2>📋 Part I — What Is a Frequency Table?</h2>
 
-<p>A <strong>frequency distribution table</strong> (or simply <em>frequency table</em>) is an organized tabulation that shows how many times each value — or each range of values — occurs in a dataset. It takes the raw, scattered observations and compresses them into a compact summary that reveals patterns invisible in the original data. At its core, a frequency table answers the simplest and most important question in all of descriptive statistics: <strong>how often does each outcome occur?</strong> (Wackerly et al., 2014).</p>
+<p>A <strong>frequency distribution table</strong> (or simply <em>frequency table</em>) is an organized tabulation that shows how many times each value — or each range of values — occurs in a dataset. It takes the raw, scattered observations and compresses them into a compact summary that reveals patterns invisible in the original data. At its core, a frequency table answers the simplest and most important question in all of descriptive statistics: <strong>how often does each outcome occur?</strong> (Wackerly et al., 2008).</p>
 
-<p>The concept is ancient. The earliest known frequency tabulations appear in <strong>Babylonian astronomical records</strong> (circa 400 BCE), where scribes counted the frequency of planetary positions across celestial sectors. In the seventeenth century, <strong>John Graunt</strong> published his <em>Natural and Political Observations upon the Bills of Mortality</em> (1662), tabulating death frequencies by cause in London — widely regarded as the birth of both demography and descriptive statistics (Stigler, 1986). By the nineteenth century, frequency tables had become the universal language of quantitative science, from Quetelet's <em>l'homme moyen</em> (average man) studies to Galton's anthropometric surveys at the 1884 International Health Exhibition in London, where he tabulated the heights, weights, and reaction times of over 9,000 visitors (Stigler, 1986; Freedman et al., 2007).</p>
+<p>In the vocabulary used in French-language courses, the set of objects studied is the <strong>population</strong>, each object is an <strong>individual</strong> (statistical unit — a soil sample, a plot, a tree), the property measured is the <strong>variable</strong> (<em>caractère</em>), and the possible values or categories of a qualitative variable are its <strong>modalities</strong>. The count nᵢ is called the <em>effectif</em> and the proportion fᵢ the <em>fréquence</em>.</p>
+
+<p>Counting is old, but systematic tabulation is mostly modern. In the seventeenth century, <strong>John Graunt</strong> published his <em>Natural and Political Observations upon the Bills of Mortality</em> (1662), tabulating death frequencies by cause in London — widely regarded as the birth of both demography and descriptive statistics (Stigler, 1986). By the nineteenth century, frequency tables had become the universal language of quantitative science, from Quetelet's <em>l'homme moyen</em> (average man) studies to Galton's anthropometric surveys at the 1884 International Health Exhibition in London, where he tabulated the heights, weights, and reaction times of over 9,000 visitors (Stigler, 1986; Freedman et al., 2007).</p>
 
 <p>Every frequency table is built from the same fundamental components:</p>
 
@@ -44,7 +58,7 @@
 
 <p>An <strong>ungrouped frequency table</strong> lists every distinct value individually and counts how often each one appears. This approach works best when the variable has a <em>small number of distinct values</em> — typically fewer than 15–20 unique values. It is ideal for discrete variables with limited range and for all qualitative (categorical) variables.</p>
 
-<p><strong>Example — Household size in a demographic survey (n = 30 households in São Paulo, Brazil):</strong></p>
+<p><strong>Example — Number of children per household in a rural survey (n = 30 households, hypothetical data):</strong></p>
 
 <p>Raw data: 2, 3, 1, 4, 2, 2, 3, 1, 0, 2, 3, 5, 1, 2, 3, 2, 4, 1, 2, 3, 0, 1, 2, 3, 4, 2, 1, 3, 2, 1</p>
 
@@ -63,21 +77,21 @@
   </tbody>
 </table>
 
-<blockquote>🔍 <strong>What the table reveals instantly:</strong> The most common household has 2 children (mode = 2, frequency = 10). One-third of families have exactly 2 children. Nearly 87% of families have 3 or fewer children. Only one family has 5 children — a potential outlier deserving investigation. None of these patterns are visible in the raw data string above. The table has transformed 30 opaque numbers into a clear demographic portrait.</blockquote>
+<blockquote>🔍 <strong>What the table reveals instantly:</strong> The most common household has 2 children (mode = 2, frequency = 10). One-third of families have exactly 2 children. Nearly 87% of families have 3 or fewer children, and only one family has 5 children (the largest value, not an anomaly). None of these patterns are visible in the raw data string above. The table has transformed 30 opaque numbers into a clear demographic portrait.</blockquote>
 
 <h3>2️⃣ Grouped Frequency Tables (Class Intervals)</h3>
 
 <p>When a variable takes on many distinct values — as continuous variables typically do — listing every value individually would produce a table with dozens or hundreds of rows, defeating the entire purpose of summarization. In such cases, we group values into <strong>class intervals</strong> (also called <em>bins</em> or <em>classes</em>) and count how many observations fall into each interval. This trade-off between detail and clarity is at the heart of grouped frequency tables (Triola, 2018).</p>
 
-<p>The choice of how many classes to use and how wide to make them is not trivial — it profoundly affects what patterns you see, or miss, in the data. As David Freedman cautioned: « The way you group the data determines what story the data appears to tell » (Freedman et al., 2007). This is where frequency tables become both an <strong>art</strong> and a <strong>science</strong>.</p>
+<p>The choice of how many classes to use and how wide to make them is not trivial — it profoundly affects what patterns you see, or miss, in the data: the same observations grouped in two different ways can give histograms of noticeably different shapes (Freedman et al., 2007). This is where frequency tables become both an <strong>art</strong> and a <strong>science</strong>.</p>
 
 <hr>
 
 <h2>🧮 Part III — How to Build a Grouped Frequency Table: Step by Step</h2>
 
-<p>Constructing a grouped frequency table follows a systematic process. Each step involves a decision, and each decision shapes the final result. Let us walk through this with a concrete example (Wackerly et al., 2014; Moore et al., 2021).</p>
+<p>Constructing a grouped frequency table follows a systematic process. Each step involves a decision, and each decision shapes the final result. Let us walk through this with a concrete example (Wackerly et al., 2008; Moore et al., 2021).</p>
 
-<p><strong>Scenario:</strong> A soil scientist measures the pH of 40 soil samples collected from agricultural fields across the Beauce region of central France — one of Europe's most productive agricultural zones. The raw measurements are:</p>
+<p><strong>Scenario:</strong> A soil scientist measures the pH (in water) of 40 soil samples collected from cultivated fields (hypothetical data). The population is the set of fields surveyed, the individual is one soil sample, and the variable "pH" is quantitative continuous. The raw measurements are:</p>
 
 <p>6.2, 7.1, 5.8, 6.9, 7.5, 6.4, 5.5, 7.8, 6.1, 6.7, 7.3, 5.9, 6.5, 7.0, 6.8, 5.6, 7.2, 6.3, 7.6, 6.0, 5.7, 7.4, 6.6, 7.1, 5.4, 6.8, 7.7, 6.2, 6.9, 5.8, 7.3, 6.5, 6.1, 7.0, 5.9, 6.4, 7.5, 6.7, 5.6, 7.2</p>
 
@@ -96,16 +110,16 @@
     <tr><th>Method</th><th>Formula</th><th>Best For</th><th>Result (n = 40)</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Sturges' Rule</strong> (1926)</td><td>k = 1 + 3.322 × log₁₀(n)</td><td>Small to moderate samples; approximately normal data</td><td>k = 1 + 3.322 × 1.602 ≈ <strong>6.3 → 7</strong></td></tr>
-    <tr><td><strong>Square Root Rule</strong></td><td>k = √n</td><td>Quick estimation; widely used in introductory courses</td><td>k = √40 ≈ <strong>6.3 → 7</strong></td></tr>
-    <tr><td><strong>Rice's Rule</strong></td><td>k = 2 × n^(1/3)</td><td>Moderate to large samples</td><td>k = 2 × 40^(1/3) ≈ <strong>6.8 → 7</strong></td></tr>
+    <tr><td><strong>Sturges' Rule</strong> (1926)</td><td>k = 1 + 3.322 × log₁₀(n)</td><td>Small to moderate samples; approximately normal data</td><td>k = 1 + 3.322 × 1.602 ≈ <strong>6.32 → 7</strong> (rounded up)</td></tr>
+    <tr><td><strong>Square Root Rule</strong></td><td>k = √n</td><td>Quick estimation; widely used in introductory courses</td><td>k = √40 ≈ <strong>6.32 → 7</strong> (rounded up)</td></tr>
+    <tr><td><strong>Rice's Rule</strong></td><td>k = 2 × n^(1/3)</td><td>Moderate to large samples</td><td>k = 2 × 40^(1/3) ≈ <strong>6.84 → 7</strong></td></tr>
     <tr><td><strong>Freedman-Diaconis Rule</strong></td><td>h = 2 × IQR × n^(−1/3)</td><td>Robust to outliers and skewness; preferred for large datasets</td><td>Depends on IQR calculation</td></tr>
   </tbody>
 </table>
 
 <blockquote>📚 <strong>Historical note:</strong> Herbert A. Sturges published his famous rule in a brief one-page paper in the <em>Journal of the American Statistical Association</em> in 1926. His formula derives from a beautifully elegant idea: approximating a normal distribution using a binomial distribution, then determining how many bins the binomial requires. Despite its simplicity, Sturges' rule remains one of the most widely used guidelines nearly a century later (Sturges, 1926). However, David Scott (1979) demonstrated in <em>Biometrika</em> that Sturges' rule tends to produce overly smooth histograms for large samples (n > 200), systematically underestimating the optimal number of bins. This led to the development of Scott's own optimal-bandwidth rule and the influential Freedman-Diaconis rule (1981), which uses the interquartile range (IQR) instead of the standard deviation, making it robust to outliers — a critical advantage for real-world data that rarely behaves perfectly normally.</blockquote>
 
-<p>For our soil pH data, all three common rules converge on approximately <strong>k = 7 classes</strong> — a reassuring convergence suggesting this is a reasonable choice.</p>
+<p>For our soil pH data, the three rules give 6.32, 6.32 and 6.84. Ordinary rounding would give 6, 6 and 7; here we use the common convention of <strong>rounding up</strong> (the next whole number), which gives <strong>k = 7 classes</strong>. State the convention you use: with k = 6 the table would simply be a little coarser.</p>
 
 <h3>Step 3: Calculate the Class Width (h)</h3>
 
@@ -113,7 +127,7 @@
 
 <p><strong>h = Range / k = 2.4 / 7 ≈ 0.34 → round up to 0.4</strong></p>
 
-<p>We choose h = 0.4 because it is a « clean » number that makes the intervals easy to read and interpret. This is a judgment call — the class width should be a number that makes practical sense for the variable being measured. For pH, increments of 0.4 are scientifically meaningful; for exam scores, you might prefer widths of 5 or 10 points.</p>
+<p>We choose h = 0.4 because it is a « clean » number that makes the intervals easy to read and interpret. This is a judgment call — the class width should be a number that makes practical sense for the variable being measured. For pH, increments of 0.4 are easy to read; for exam scores, you might prefer widths of 5 or 10 points. Note the price of rounding h up: the 7 classes now cover k × h = 7 × 0.4 = 2.8 pH units, whereas the data span only 2.4 units. The extra 0.4 unit will appear at the end of the table as an almost empty class (see the comment after Step 5).</p>
 
 <h3>Step 4: Set the Class Boundaries</h3>
 
@@ -126,18 +140,20 @@
     <tr><th>Class Interval [Lᵢ, Lᵢ₊₁[</th><th>Class Center (cᵢ)</th><th>Freq. (nᵢ)</th><th>Rel. Freq. (fᵢ)</th><th>Percentage</th><th>Cum. Freq. (Nᵢ)</th><th>Cum. Rel. Freq. (Fᵢ)</th></tr>
   </thead>
   <tbody>
-    <tr><td>[5.4, 5.8[</td><td>5.6</td><td>4</td><td>0.100</td><td>10.0%</td><td>4</td><td>0.100</td></tr>
-    <tr><td>[5.8, 6.2[</td><td>6.0</td><td>6</td><td>0.150</td><td>15.0%</td><td>10</td><td>0.250</td></tr>
-    <tr><td>[6.2, 6.6[</td><td>6.4</td><td>6</td><td>0.150</td><td>15.0%</td><td>16</td><td>0.400</td></tr>
-    <tr><td>[6.6, 7.0[</td><td>6.8</td><td>7</td><td>0.175</td><td>17.5%</td><td>23</td><td>0.575</td></tr>
-    <tr><td>[7.0, 7.4[</td><td>7.2</td><td>8</td><td>0.200</td><td>20.0%</td><td>31</td><td>0.775</td></tr>
-    <tr><td>[7.4, 7.8[</td><td>7.6</td><td>5</td><td>0.125</td><td>12.5%</td><td>36</td><td>0.900</td></tr>
-    <tr><td>[7.8, 8.2[</td><td>8.0</td><td>4</td><td>0.100</td><td>10.0%</td><td>40</td><td>1.000</td></tr>
+    <tr><td>[5.4, 5.8[</td><td>5.6</td><td>5</td><td>0.125</td><td>12.5%</td><td>5</td><td>0.125</td></tr>
+    <tr><td>[5.8, 6.2[</td><td>6.0</td><td>7</td><td>0.175</td><td>17.5%</td><td>12</td><td>0.300</td></tr>
+    <tr><td>[6.2, 6.6[</td><td>6.4</td><td>7</td><td>0.175</td><td>17.5%</td><td>19</td><td>0.475</td></tr>
+    <tr><td>[6.6, 7.0[</td><td>6.8</td><td>7</td><td>0.175</td><td>17.5%</td><td>26</td><td>0.650</td></tr>
+    <tr><td>[7.0, 7.4[</td><td>7.2</td><td>8</td><td>0.200</td><td>20.0%</td><td>34</td><td>0.850</td></tr>
+    <tr><td>[7.4, 7.8[</td><td>7.6</td><td>5</td><td>0.125</td><td>12.5%</td><td>39</td><td>0.975</td></tr>
+    <tr><td>[7.8, 8.2[</td><td>8.0</td><td>1</td><td>0.025</td><td>2.5%</td><td>40</td><td>1.000</td></tr>
     <tr><td colspan="2"><strong>Total</strong></td><td><strong>40</strong></td><td><strong>1.000</strong></td><td><strong>100%</strong></td><td>—</td><td>—</td></tr>
   </tbody>
 </table>
 
-<blockquote>🧪 <strong>What does the table reveal?</strong> The soil pH values cluster most heavily in the slightly acidic to neutral range (6.6–7.4), with the modal class being [7.0, 7.4[. About 58% of samples have pH below 7.0 (cumulative frequency at the end of the [6.6, 7.0[ class = 23/40). The distribution is roughly symmetric, with slight positive skew. This tells the soil scientist that most fields in the region are near-neutral — excellent information for crop selection and fertilizer planning. A researcher in Brazil's cerrado, India's Deccan Plateau, or Australia's Murray-Darling Basin would follow the exact same procedure with their own soil samples.</blockquote>
+<p><strong>Check:</strong> 5 + 7 + 7 + 7 + 8 + 5 + 1 = 40 = N and 0.125 + 0.175 × 3 + 0.200 + 0.125 + 0.025 = 1.000. Counting tip: the value 5.8 goes into [5.8, 6.2[, not into [5.4, 5.8[ — the upper bound is excluded.</p>
+
+<blockquote>🧪 <strong>What does the table reveal?</strong> The values are spread fairly evenly from pH 5.4 to 7.4, with the modal class [7.0, 7.4[ (8 samples, 20%). <strong>65% of samples have pH below 7.0</strong> (cumulative frequency at the end of the [6.6, 7.0[ class = 26/40). The distribution is <strong>approximately symmetric</strong>: the raw-data mean (6.60) and median (6.65) are almost equal. The last class [7.8, 8.2[ contains a single value, the maximum 7.8: it exists only because k × h (2.8) exceeds the range (2.4). This breaks the "no empty classes" principle of Part VI in spirit. Two remedies: use h = 0.35 starting at 5.4 (classes up to 7.85, counts 5, 5, 7, 5, 8, 5, 5 — no near-empty class), or keep h = 0.4 and accept k = 7 while stating that the last class is almost empty. The procedure is the same for any set of soil samples.</blockquote>
 
 <hr>
 
@@ -151,9 +167,9 @@
 
 <h3>📏 Relative Frequency (fᵢ) — The Proportion</h3>
 
-<p>The relative frequency transforms the raw count into a proportion of the total: <strong>fᵢ = nᵢ / N</strong>. This standardization makes it possible to compare distributions across datasets of different sizes — a crucial advantage in scientific research. If 20% of soil samples in France's Beauce are acidic and 35% in Japan's Kanto Plain are acidic, we can make meaningful comparisons regardless of whether 40 or 400 samples were collected in each region. Relative frequency is the universal language of comparison across different sample sizes and different studies.</p>
+<p>The relative frequency transforms the raw count into a proportion of the total: <strong>fᵢ = nᵢ / N</strong>. This standardization makes it possible to compare distributions across datasets of different sizes — a crucial advantage in scientific research. If 20% of soil samples are acidic in one region and 35% in another, we can make meaningful comparisons regardless of whether 40 or 400 samples were collected in each region. Relative frequency is the universal language of comparison across different sample sizes and different studies.</p>
 
-<blockquote>📈 <strong>Connection to probability:</strong> Relative frequencies are the empirical (observed) estimates of probability. If you randomly selected one soil sample from our dataset, the relative frequency of each class approximates the probability of obtaining a pH value in that range. As sample size increases, relative frequencies converge to the true population probabilities — this is the essence of the <strong>Law of Large Numbers</strong>, one of the foundational theorems of probability theory, formalized by Jacob Bernoulli in his posthumous <em>Ars Conjectandi</em> (1713) and rigorously proven by Émile Borel (1909) and Andrey Kolmogorov (1933). In modern terms: for any event A, as n → ∞, the relative frequency fᵢ → P(A) almost surely (Wackerly et al., 2014).</blockquote>
+<blockquote>📈 <strong>Connection to probability:</strong> Relative frequencies are the empirical (observed) estimates of probability. If you randomly selected one soil sample from our dataset, the relative frequency of each class approximates the probability of obtaining a pH value in that range. As sample size increases, relative frequencies converge to the true population probabilities — this is the essence of the <strong>Law of Large Numbers</strong>, one of the foundational theorems of probability theory, first proved by Jacob Bernoulli in his posthumous <em>Ars Conjectandi</em> (1713) in its "weak" form; Émile Borel (1909) proved the "strong" law for repeated Bernoulli trials, and Andrey Kolmogorov later extended it. In modern terms: for any event A, as n → ∞, the relative frequency of A converges to P(A) (Wackerly et al., 2008).</blockquote>
 
 <h3>📈 Cumulative Frequency (Nᵢ) — The Running Total</h3>
 
@@ -185,7 +201,7 @@
 
 <p><strong>cᵢ = (Lower limit + Upper limit) / 2</strong></p>
 
-<p>While it may seem like a minor technical detail, the class center plays a vital role in all subsequent computations. When we compute the <strong>mean</strong>, <strong>variance</strong>, and <strong>standard deviation</strong> from grouped data, we assume each observation in a class takes the value of the class center. This introduces a small approximation error — called <em>grouping error</em> or <em>Sheppard's correction</em> — but it enables computation when only the grouped table (not the raw data) is available. William F. Sheppard quantified this error in 1898, showing that the variance computed from grouped data systematically overestimates the true variance by approximately h²/12, where h is the class width (Spiegel et al., 2013).</p>
+<p>While it may seem like a minor technical detail, the class center plays a vital role in all subsequent computations. When we compute the <strong>mean</strong>, <strong>variance</strong>, and <strong>standard deviation</strong> from grouped data, we assume each observation in a class takes the value of the class center. This introduces a small approximation error — the <em>grouping error</em> — but it enables computation when only the grouped table (not the raw data) is available. William F. Sheppard (1898) showed that, for a smooth distribution whose frequencies tail off to zero at both ends, the variance computed from grouped data tends to exceed the true variance by about h²/12, where h is the class width; subtracting h²/12 is called <strong>Sheppard's correction</strong> (Sheppard, 1898; Spiegel et al., 2013). It should not be applied to J-shaped or truncated distributions.</p>
 
 <p>Historically, this approximation was indispensable — when Karl Pearson, Ronald Fisher, and their contemporaries worked with datasets of thousands of observations in the early twentieth century, all computations were performed by hand using grouped frequency tables. Even today, when data is published only in grouped form (as in many government statistical reports, WHO health summaries, and census publications), the class center remains the only tool for estimating descriptive statistics.</p>
 
@@ -205,7 +221,7 @@
     <tr><td><strong>Equal Width</strong></td><td>All classes should have the same width (when possible)</td><td>Unequal widths distort visual comparisons in histograms and require density corrections</td></tr>
     <tr><td><strong>5–20 Classes</strong></td><td>Use between 5 and 20 classes for most datasets</td><td>Fewer = over-simplification; more = under-summarization (noise passes as signal)</td></tr>
     <tr><td><strong>Clean Boundaries</strong></td><td>Choose boundaries that are easy to read (multiples of 5, 10, etc.)</td><td>Improves interpretability, reduces human error, aids communication</td></tr>
-    <tr><td><strong>No Empty Classes</strong></td><td>Avoid classes with zero frequency (if possible)</td><td>Empty classes suggest the interval structure is inappropriate for the data</td></tr>
+    <tr><td><strong>No Empty Classes</strong></td><td>Avoid classes with zero frequency (if possible)</td><td>Empty or almost empty classes suggest the interval structure is inappropriate for the data (see the last class of the pH example in Part III)</td></tr>
   </tbody>
 </table>
 
@@ -252,12 +268,12 @@
   </thead>
   <tbody>
     <tr><td><strong>🏥 Medicine / Epidemiology</strong></td><td>Blood pressure readings of 5,000 patients in a clinical trial (Tokyo, São Paulo, London)</td><td>Distribution of hypertension risk; percentage above WHO thresholds (140/90 mmHg); comparison across study sites</td></tr>
-    <tr><td><strong>🌾 Agriculture</strong></td><td>Grain yield (t/ha) of 200 experimental plots in the Punjab, India</td><td>Which yield ranges are most common; identification of high-performing varieties; variability assessment</td></tr>
+    <tr><td><strong>🌾 Agriculture</strong></td><td>Durum-wheat yield (q/ha) of experimental plots on the Hauts Plateaux (Sétif)</td><td>Which yield ranges are most common; identification of high-performing varieties; variability assessment</td></tr>
     <tr><td><strong>🌿 Ecology</strong></td><td>Species counts across 100 sampling quadrats in the Amazon Basin</td><td>Biodiversity patterns; rare vs. common species distribution; conservation priorities</td></tr>
     <tr><td><strong>💰 Economics</strong></td><td>Monthly income distribution of 10,000 households in OECD countries</td><td>Income inequality; percentage below national poverty lines; Gini coefficient estimation</td></tr>
     <tr><td><strong>🏭 Quality Control</strong></td><td>Product weights from a Toyota assembly line in Nagoya</td><td>Whether products meet specifications; defect rates; Six Sigma process capability</td></tr>
     <tr><td><strong>🧬 Genomics</strong></td><td>Gene expression levels across 500 tissue samples (TCGA Cancer Genome Atlas)</td><td>Which genes are up/down-regulated; identification of expression thresholds for diagnosis</td></tr>
-    <tr><td><strong>🌊 Hydrology</strong></td><td>Annual peak discharge of the Nile at Aswan (130 years of records)</td><td>Flood frequency analysis; estimating return periods for infrastructure design</td></tr>
+    <tr><td><strong>🌊 Hydrology</strong></td><td>Annual peak discharge of an Algerian wadi (e.g. the Chelif) over several decades of records</td><td>Flood frequency analysis; estimating return periods for infrastructure design</td></tr>
     <tr><td><strong>📊 Census / Demographics</strong></td><td>Age distribution of a national population (UN World Population Prospects)</td><td>Population pyramid shape; dependency ratios; aging trends for policy planning</td></tr>
   </tbody>
 </table>
@@ -266,7 +282,7 @@
 
 <h2>🧪 Part IX — Complete Worked Example: From Raw Data to Full Analysis</h2>
 
-<p>A medical researcher at a teaching hospital in Nairobi, Kenya, measures the hemoglobin concentration (g/dL) of 50 adult male patients as part of an anemia screening program. The raw data are:</p>
+<p>A medical researcher at a teaching hospital measures the hemoglobin concentration (g/dL) of 50 adult male patients as part of an anemia screening program (hypothetical data). The raw data are:</p>
 
 <p>12.1, 14.8, 16.3, 13.5, 18.1, 15.7, 14.2, 16.0, 13.0, 15.6, 17.3, 12.7, 15.1, 16.8, 13.6, 14.4, 17.0, 14.9, 11.3, 15.5, 18.5, 14.2, 16.0, 17.9, 13.7, 10.8, 15.3, 15.6, 18.2, 14.0, 15.1, 16.7, 13.5, 14.4, 18.4, 14.8, 12.0, 16.8, 13.6, 16.0, 17.5, 14.2, 15.5, 11.3, 15.3, 17.1, 13.7, 15.1, 15.6, 16.9</p>
 
@@ -286,15 +302,44 @@
     <tr><td>[10.6, 11.8[</td><td>11.2</td><td>3</td><td>0.060</td><td>6.0%</td><td>3</td><td>0.060</td></tr>
     <tr><td>[11.8, 13.0[</td><td>12.4</td><td>3</td><td>0.060</td><td>6.0%</td><td>6</td><td>0.120</td></tr>
     <tr><td>[13.0, 14.2[</td><td>13.6</td><td>8</td><td>0.160</td><td>16.0%</td><td>14</td><td>0.280</td></tr>
-    <tr><td>[14.2, 15.4[</td><td>14.8</td><td>10</td><td>0.200</td><td>20.0%</td><td>24</td><td>0.480</td></tr>
-    <tr><td>[15.4, 16.6[</td><td>16.0</td><td>10</td><td>0.200</td><td>20.0%</td><td>34</td><td>0.680</td></tr>
-    <tr><td>[16.6, 17.8[</td><td>17.2</td><td>9</td><td>0.180</td><td>18.0%</td><td>43</td><td>0.860</td></tr>
-    <tr><td>[17.8, 19.0[</td><td>18.4</td><td>7</td><td>0.140</td><td>14.0%</td><td>50</td><td>1.000</td></tr>
+    <tr><td>[14.2, 15.4[</td><td>14.8</td><td>13</td><td>0.260</td><td>26.0%</td><td>27</td><td>0.540</td></tr>
+    <tr><td>[15.4, 16.6[</td><td>16.0</td><td>10</td><td>0.200</td><td>20.0%</td><td>37</td><td>0.740</td></tr>
+    <tr><td>[16.6, 17.8[</td><td>17.2</td><td>8</td><td>0.160</td><td>16.0%</td><td>45</td><td>0.900</td></tr>
+    <tr><td>[17.8, 19.0[</td><td>18.4</td><td>5</td><td>0.100</td><td>10.0%</td><td>50</td><td>1.000</td></tr>
     <tr><td colspan="2"><strong>Total</strong></td><td><strong>50</strong></td><td><strong>1.000</strong></td><td><strong>100%</strong></td><td>—</td><td>—</td></tr>
   </tbody>
 </table>
 
-<blockquote>🔬 <strong>Clinical interpretation:</strong> WHO defines anemia in adult males as hemoglobin below 13.0 g/dL. From the cumulative frequency column, we read that 6 patients (12%) have hemoglobin below 13.0 — these are the anemia cases requiring clinical follow-up. The modal classes are [14.2, 15.4[ and [15.4, 16.6[, each with 10 observations, indicating that most patients fall within the normal range (13.0–17.5 g/dL). The distribution is slightly negatively skewed, with a tail extending toward lower values. This frequency table has transformed 50 raw numbers into a clinically actionable screening summary — identifying patients at risk, confirming the majority are healthy, and revealing the overall hemoglobin distribution for this population.</blockquote>
+<blockquote>🔬 <strong>Clinical interpretation:</strong> WHO defines anemia in adult males as hemoglobin below 13.0 g/dL. From the cumulative frequency column, we read that 6 patients (12%) have hemoglobin below 13.0 — these are the anemia cases requiring clinical follow-up. There is <strong>one modal class</strong>, [14.2, 15.4[, with 13 observations (26%); 44 patients (88%) are at or above the 13.0 g/dL threshold. The distribution is slightly negatively skewed (mean 15.11, median 15.2), with a tail extending toward lower values. This frequency table has transformed 50 raw numbers into a clinically actionable screening summary — identifying patients at risk, confirming the majority are healthy, and revealing the overall hemoglobin distribution for this population.</blockquote>
+
+<hr>
+
+<h2>🇩🇿 Algerian Context</h2>
+
+<p><strong>Applied example — durum-wheat yields of 30 rain-fed plots in the Sétif high plains (hypothetical data).</strong> The Hauts Plateaux around Sétif are part of Algeria's cereal belt, where durum wheat is grown mostly without irrigation, so yields vary strongly from plot to plot and from year to year. An agronomist records the grain yield (q/ha) of 30 farmers' plots in one season. Population: the plots of the study area; individual: one plot; variable: yield, quantitative continuous.</p>
+
+<p>Raw data (q/ha): 18.5, 22.0, 14.2, 26.8, 19.6, 11.4, 23.5, 17.2, 29.1, 20.4, 15.8, 24.6, 21.3, 12.9, 18.0, 27.5, 16.4, 22.8, 19.1, 25.2, 13.6, 20.9, 30.4, 17.8, 23.1, 15.0, 21.7, 9.8, 24.0, 19.9</p>
+
+<p><strong>Step 1:</strong> range = 30.4 − 9.8 = 20.6 q/ha. <strong>Step 2:</strong> Sturges: k = 1 + 3.322 × log₁₀(30) = 1 + 3.322 × 1.477 ≈ 5.91 → <strong>k = 6</strong>. <strong>Step 3:</strong> h = 20.6 / 6 ≈ 3.43 → rounded up to <strong>h = 4 q/ha</strong>. <strong>Step 4:</strong> first class starts at 8 (a round value below the minimum 9.8); the 6 classes cover 8 to 32 q/ha.</p>
+
+<table>
+  <thead>
+    <tr><th>Class [a, b[ (q/ha)</th><th>Centre cᵢ</th><th>nᵢ</th><th>fᵢ</th><th>Nᵢ ↑</th><th>Fᵢ ↑</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>[8, 12[</td><td>10</td><td>2</td><td>0.067</td><td>2</td><td>0.067</td></tr>
+    <tr><td>[12, 16[</td><td>14</td><td>5</td><td>0.167</td><td>7</td><td>0.233</td></tr>
+    <tr><td>[16, 20[</td><td>18</td><td>8</td><td>0.267</td><td>15</td><td>0.500</td></tr>
+    <tr><td>[20, 24[</td><td>22</td><td>8</td><td>0.267</td><td>23</td><td>0.767</td></tr>
+    <tr><td>[24, 28[</td><td>26</td><td>5</td><td>0.167</td><td>28</td><td>0.933</td></tr>
+    <tr><td>[28, 32[</td><td>30</td><td>2</td><td>0.067</td><td>30</td><td>1.000</td></tr>
+    <tr><td colspan="2"><strong>Total</strong></td><td><strong>30</strong></td><td><strong>1.000</strong></td><td>—</td><td>—</td></tr>
+  </tbody>
+</table>
+
+<blockquote>🌾 <strong>Reading the table:</strong> Σnᵢ = 30 and Σfᵢ = 1 (the rounded fᵢ add up to 1.002; with the exact fractions 2/30, 5/30, 8/30, 8/30, 5/30, 2/30 the sum is exactly 1). The two central classes [16, 20[ and [20, 24[ share the highest frequency (8 plots each), and the table is symmetric (2, 5, 8, 8, 5, 2): exactly half the plots (Nᵢ = 15) yield less than 20 q/ha, which is also an estimate of the median. Seven plots (23.3%) yield less than 16 q/ha — these are the plots an extension service would visit first (late sowing, weed pressure, shallow calcareous soil, or a dry spring). The raw-data mean is 20.08 q/ha and the median 20.15 q/ha.</blockquote>
+
+<p>The same procedure applies to many Algerian data sets used in agronomy and soil-science practical work: soil pH and CaCO₃ content of the calcareous soils of the Tell and the steppe, electrical conductivity of saline soils and irrigation water in the Saharan oases, monthly rainfall at stations along the north–south gradient from the Tell to the Sahara, or the number of trees per hectare in the Barrage Vert plantations.</p>
 
 <hr>
 
@@ -345,27 +390,34 @@
 
 <p>The frequency table is often dismissed as a « basic » tool — something to learn in the first week of a statistics course and then move past. This is a profound mistake. Every advanced statistical technique — from the chi-squared test (which compares observed frequencies against expected frequencies) to regression analysis (which models how frequency distributions shift with predictor variables) — ultimately rests on the foundation of understanding how values distribute across categories and intervals.</p>
 
-<p>John Snow tabulated cholera deaths by address and found the Broad Street pump. Florence Nightingale tabulated soldier deaths by cause and reformed military medicine. John Graunt tabulated London deaths by cause and invented demography. In the twentieth century, the frequency table became the foundation of quality control (Walter Shewhart at Bell Labs), clinical trials (Austin Bradford Hill's landmark 1950 study linking smoking to lung cancer, which hinged on comparing frequency distributions of smoking habits between cancer patients and controls), and genomics (the entire field of gene expression analysis begins with counting how frequently each gene appears in tissue samples) (Stigler, 1986; Moore et al., 2021).</p>
+<p>Florence Nightingale tabulated soldier deaths by cause and helped reform military medicine. John Graunt tabulated London deaths by cause and laid the foundations of demography. In the twentieth century, the frequency table became a foundation of quality control (Walter Shewhart at Bell Labs), of case–control studies (Richard Doll and Austin Bradford Hill's 1950 study linking smoking to lung cancer compared the frequency distributions of smoking habits between patients and controls), and of genomics (expression analysis starts by counting sequencing reads per gene) (Stigler, 1986; Moore et al., 2021).</p>
 
-<p>The frequency table is not just a tool for organizing data. It is a <strong>way of seeing</strong> — a disciplined method for discovering what the data is trying to tell you. Master this tool, and you have mastered the foundation upon which all of statistics is built.</p>
+<p>The frequency table is not just a tool for organizing data. It is a <strong>way of seeing</strong> — a disciplined method for discovering what the data say, and the starting point for the means, variances and graphs of the next lessons.</p>
 
 <hr>
+
+<h2>✏️ Self-check</h2>
+<details class="self-check"><summary>1. In a survey of 120 soil samples, 30 are classed "strongly calcareous". Give nᵢ and fᵢ for this modality, and say what the individual and the variable are.</summary><p>nᵢ = 30 (the count, <em>effectif</em>) and fᵢ = 30/120 = 0.25, i.e. 25% (<em>fréquence</em>). The individual is one soil sample; the variable is the calcareous class, a qualitative ordinal variable whose modalities are the classes (non-calcareous, slightly, moderately, strongly calcareous…).</p></details>
+<details class="self-check"><summary>2. In the pH table of Part III, in which class does a sample with pH = 6.2 go, and why?</summary><p>In [6.2, 6.6[. With [a, b[ classes the lower bound is included and the upper bound excluded, so 6.2 does not belong to [5.8, 6.2[. This convention guarantees that every value falls in exactly one class.</p></details>
+<details class="self-check"><summary>3. Calculation — build the frequency table of these 20 CaCO₃ contents (%) with classes [0, 10[, [10, 20[, [20, 30[, [30, 40[: 3, 12, 25, 8, 31, 18, 22, 5, 14, 27, 35, 9, 16, 21, 2, 28, 11, 19, 24, 38 (hypothetical data). What percentage of samples contain at least 20% CaCO₃?</summary><p>nᵢ = 5, 6, 6, 3 (Σ = 20); fᵢ = 0.25, 0.30, 0.30, 0.15; Nᵢ = 5, 11, 17, 20; Fᵢ = 0.25, 0.55, 0.85, 1.00. At least 20% CaCO₃: 6 + 3 = 9 samples, i.e. 9/20 = 45% (equivalently 1 − F₂ = 1 − 0.55).</p></details>
+<details class="self-check"><summary>4. Why is the last pH class [7.8, 8.2[ almost empty, and how could the table be improved?</summary><p>Because h was rounded up from 0.34 to 0.4, so 7 classes cover 2.8 pH units while the data span only 2.4 units; only the maximum (7.8) falls in the last class. Remedies: a width of 0.35 starting at 5.4 (classes up to 7.85, no near-empty class), or fewer classes; in all cases the classes must still contain the maximum.</p></details>
+<details class="self-check"><summary>5. Survey A has 40 samples with 10 acidic ones; survey B has 400 samples with 60 acidic ones. Which region has the larger share of acidic soils?</summary><p>Compare relative frequencies, not counts: A: 10/40 = 25%; B: 60/400 = 15%. Region A has the larger share, although B has more acidic samples in absolute terms.</p></details>
+<details class="self-check"><summary>6. From the Sétif wheat table, read the number and percentage of plots yielding at least 24 q/ha.</summary><p>5 + 2 = 7 plots, i.e. 7/30 ≈ 23.3% (equivalently N − N₄ = 30 − 23 = 7, using the ascending cumulative frequency).</p></details>
 
 <h2>📚 References</h2>
 
 <p>Agresti, A., &amp; Franklin, C. (2018). <em>Statistics: The art and science of learning from data</em> (4th ed.). Pearson.</p>
-<p>Braveman, P. (1998). Florence Nightingale and evidence-based medicine. <em>American Journal of Public Health</em>, <em>88</em>(6), 968. https://doi.org/10.2105/AJPH.88.6.968</p>
 <p>Cohen, I. B. (1984). Florence Nightingale. <em>Scientific American</em>, <em>250</em>(3), 128–137.</p>
 <p>Freedman, D., &amp; Diaconis, P. (1981). On the histogram as a density estimator: L₂ theory. <em>Zeitschrift für Wahrscheinlichkeitstheorie und verwandte Gebiete</em>, <em>57</em>(4), 453–476. https://doi.org/10.1007/BF01025868</p>
 <p>Freedman, D., Pisani, R., &amp; Purves, R. (2007). <em>Statistics</em> (4th ed.). W. W. Norton.</p>
 <p>Gravetter, F. J., &amp; Wallnau, L. B. (2017). <em>Statistics for the behavioral sciences</em> (10th ed.). Cengage Learning.</p>
-<p>Johnson, S. (2006). <em>The ghost map: The story of London's most terrifying epidemic — and how it changed science, cities, and the modern world</em>. Riverhead Books.</p>
 <p>Moore, D. S., McCabe, G. P., &amp; Craig, B. A. (2021). <em>Introduction to the practice of statistics</em> (10th ed.). W. H. Freeman.</p>
 <p>Scott, D. W. (1979). On optimal and data-based histograms. <em>Biometrika</em>, <em>66</em>(3), 605–610. https://doi.org/10.1093/biomet/66.3.605</p>
+<p>Sheppard, W. F. (1898). On the calculation of the most probable values of frequency-constants, for data arranged according to equidistant divisions of a scale. <em>Proceedings of the London Mathematical Society</em>, <em>29</em>, 353–380.</p>
 <p>Spiegel, M. R., Schiller, J. J., &amp; Srinivasan, R. A. (2013). <em>Schaum's outline of probability and statistics</em> (4th ed.). McGraw-Hill.</p>
 <p>Stigler, S. M. (1986). <em>The history of statistics: The measurement of uncertainty before 1900</em>. Harvard University Press.</p>
 <p>Sturges, H. A. (1926). The choice of a class interval. <em>Journal of the American Statistical Association</em>, <em>21</em>(153), 65–66. https://doi.org/10.1080/01621459.1926.10502161</p>
 <p>Triola, M. F. (2018). <em>Elementary statistics</em> (13th ed.). Pearson.</p>
 <p>Tufte, E. R. (2001). <em>The visual display of quantitative information</em> (2nd ed.). Graphics Press.</p>
 <p>Tukey, J. W. (1977). <em>Exploratory data analysis</em>. Addison-Wesley.</p>
-<p>Wackerly, D. D., Mendenhall, W., &amp; Scheaffer, R. L. (2014). <em>Mathematical statistics with applications</em> (7th ed.). Cengage Learning.</p>
+<p>Wackerly, D. D., Mendenhall, W., &amp; Scheaffer, R. L. (2008). <em>Mathematical statistics with applications</em> (7th ed.). Cengage Learning.</p>

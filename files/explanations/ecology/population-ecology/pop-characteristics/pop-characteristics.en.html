@@ -1,16 +1,28 @@
 <h2>📊 Population Characteristics: The Vital Statistics of Life</h2>
 
-<p>In the spring of 1798, a thirty-two-year-old English clergyman named Thomas Robert Malthus published an anonymous pamphlet that would detonate across two centuries of intellectual history. In <em>An Essay on the Principle of Population</em>, Malthus proposed a terrifying asymmetry: human numbers grow geometrically — 1, 2, 4, 8, 16 — while food supply grows only arithmetically — 1, 2, 3, 4, 5. The gap between these two curves, Malthus argued, could only be closed by "positive checks": famine, disease, and war. Four decades later, a young naturalist reading this essay aboard HMS Beagle realized that what Malthus described for humans applied to <em>all</em> living things — and that realization gave Charles Darwin the mechanism he had been searching for. "It at once struck me," Darwin wrote in his autobiography, "that under these circumstances favourable variations would tend to be preserved, and unfavourable ones to be destroyed. The result of this would be the formation of new species." Natural selection was born from population thinking, and population thinking began with measuring the vital statistics of life (Malthus, 1798; Darwin, 1859).</p>
+<p>In the spring of 1798, a thirty-two-year-old English clergyman named Thomas Robert Malthus published an anonymous essay that would influence two centuries of thought. In <em>An Essay on the Principle of Population</em>, Malthus proposed a stark asymmetry: human numbers grow geometrically — 1, 2, 4, 8, 16 — while food supply grows only arithmetically — 1, 2, 3, 4, 5. The gap between these two curves, Malthus argued, could only be closed by "positive checks": famine, disease, and war. In September 1838, back in London two years after the Beagle voyage had ended, Charles Darwin read Malthus and realized that what Malthus described for humans applied to <em>all</em> living things — and that realization gave him the mechanism he had been searching for. "It at once struck me," Darwin wrote in his autobiography, "that under these circumstances favourable variations would tend to be preserved, and unfavourable ones to be destroyed. The result of this would be the formation of new species." Natural selection was born from population thinking, and population thinking began with measuring the vital statistics of life (Malthus, 1798; Darwin, 1958).</p>
 
 <p>A <strong>population</strong>, in ecological terms, is a group of individuals of the <em>same species</em> living in the <em>same area</em> at the <em>same time</em>, potentially interbreeding and sharing a common gene pool (Begon et al., 2006). Populations are the fundamental units of both ecology and evolution: species evolve through genetic changes in populations, ecosystems are built from interacting populations, food webs are woven from population-level feeding relationships, and conservation succeeds or fails at the population level. Every outbreak of disease, every fishery collapse, every extinction crisis is ultimately a story about population characteristics changing — numbers rising or falling, ages shifting, sex ratios skewing, births and deaths tilting out of balance.</p>
 
 <blockquote>💡 <strong>Why it matters:</strong> You cannot manage what you cannot measure. Every conservation decision — whether to protect habitat for Amur tigers in Russia, set fishing quotas for Atlantic cod, control desert locusts across the Sahel, or vaccinate wild dogs against rabies in Tanzania — depends on accurate knowledge of eight fundamental population parameters. Get them wrong, and fisheries collapse (as Atlantic cod did in 1992: Hutchings, 2000), endangered species vanish (as the Yangtze river dolphin did in 2006: Turvey et al., 2007), and epidemics spiral out of control. Population ecology is the diagnostic toolkit of the biological world (Caughley, 1994).</blockquote>
 
+<div class="lesson-objectives">
+<h3>🎯 Learning objectives</h3>
+<p>At the end of this lesson, you will be able to:</p>
+<ul>
+<li>Define the eight basic population parameters (size, density, dispersion, natality, mortality, age structure, sex ratio, movement).</li>
+<li>Calculate a population size from mark–recapture data with the Lincoln–Petersen and Chapman estimators.</li>
+<li>Classify a spatial distribution as random, uniform or clumped using the variance-to-mean ratio and a χ² test.</li>
+<li>Calculate the effective population size N<sub>e</sub> for an unequal sex ratio and for a fluctuating population.</li>
+<li>Explain how age pyramids and sex ratios predict a population's future trajectory.</li>
+</ul>
+</div>
+
 <hr>
 
 <h2>1️⃣ Population Size (N): Counting the Uncountable</h2>
 
-<p>The most fundamental demographic parameter is simply <strong>how many individuals</strong> the population contains, designated by the letter <strong>N</strong>. It appears deceptively simple — just count them. But consider: how do you count every herring in the North Sea, every monarch butterfly crossing Mexico, every bacterium in a gram of soil? In practice, measuring N is one of the most challenging and creative enterprises in all of ecology, and the methods ecologists have developed are marvels of statistical ingenuity (Krebs, 2009).</p>
+<p>The most fundamental demographic parameter is simply <strong>how many individuals</strong> the population contains, designated by the letter <strong>N</strong>. It appears deceptively simple — just count them. But consider: how do you count every herring in the North Sea, every monarch butterfly crossing Mexico, every bacterium in a gram of soil? In practice, measuring N is one of the most challenging tasks in ecology, and ecologists have developed a range of statistical methods to do it (Krebs, 2009).</p>
 
 <h3>Estimation Methods</h3>
 
@@ -19,20 +31,34 @@
     <tr><th>Method</th><th>Principle</th><th>Best For</th><th>Limitations</th><th>Classic Example</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Total census</strong></td><td>Count every individual exhaustively</td><td>Small, confined, or conspicuous populations</td><td>Impossible for most wild populations; extremely labor-intensive; only feasible at small scales</td><td>Whooping cranes in North America — entire wild population counted twice annually (N ≈ 800 in 2023); all mountain gorillas in the Virunga Volcanoes individually identified from nose prints</td></tr>
-    <tr><td><strong>Quadrat sampling</strong></td><td>Count individuals in randomly placed plots of known area, then extrapolate: N̂ = (mean count per quadrat) × (total area / quadrat area)</td><td>Sessile or slow-moving organisms — plants, corals, barnacles, soil invertebrates</td><td>Assumes density is reasonably extrapolable; requires sufficient replication and random placement; poor for mobile organisms</td><td>Coral reef monitoring on the Great Barrier Reef — permanent 1 m² quadrats tracked since the 1980s to document 50% coral cover decline (De'ath et al., 2012)</td></tr>
-    <tr><td><strong>Mark-recapture (Lincoln-Petersen)</strong></td><td>Capture M individuals, mark them, release. Later, recapture a sample of C individuals. If R are already marked: <strong>N̂ = (M × C) / R</strong></td><td>Mobile animals — fish, mammals, insects, amphibians</td><td>Four critical assumptions: (1) marks do not affect survival or behavior, (2) marked and unmarked individuals are equally catchable, (3) marks are not lost, (4) population is closed during the study (no births, deaths, or migration between samples)</td><td>Frederick Charles Lincoln developed the method in 1930 for waterfowl banding; modern applications include photo-identification of humpback whales by tail flukes — each fluke pattern unique (Katona & Whitehead, 1981)</td></tr>
+    <tr><td><strong>Total census</strong></td><td>Count every individual exhaustively</td><td>Small, confined, or conspicuous populations</td><td>Impossible for most wild populations; extremely labor-intensive; only feasible at small scales</td><td>Mountain gorillas in the Virunga Volcanoes, individually identified from nose prints. The wintering whooping-crane flock in Texas, long counted exhaustively, has been estimated by aerial sampling surveys since 2011 — even "censuses" are often estimates</td></tr>
+    <tr><td><strong>Quadrat sampling</strong></td><td>Count individuals in randomly placed plots of known area, then extrapolate: N̂ = (mean count per quadrat) × (total area / quadrat area)</td><td>Sessile or slow-moving organisms — plants, corals, barnacles, soil invertebrates</td><td>Assumes density is reasonably extrapolable; requires sufficient replication and random placement; poor for mobile organisms</td><td>Intertidal and grassland monitoring with permanent quadrats; on the Great Barrier Reef, the long-term monitoring that documented a 50% decline in coral cover between 1985 and 2012 relied mainly on manta-tow surveys (an observer towed behind a boat), a broad-scale alternative to quadrats (De'ath et al., 2012)</td></tr>
+    <tr><td><strong>Mark-recapture (Lincoln-Petersen)</strong></td><td>Capture M individuals, mark them, release. Later, recapture a sample of C individuals. If R are already marked: <strong>N̂ = (M × C) / R</strong></td><td>Mobile animals — fish, mammals, insects, amphibians</td><td>Four critical assumptions: (1) marks do not affect survival or behavior, (2) marked and unmarked individuals are equally catchable, (3) marks are not lost, (4) population is closed during the study (no births, deaths, or migration between samples)</td><td>First used by Petersen (1896) for plaice in Denmark and by Lincoln (1930) for banded waterfowl in North America; modern applications include photo-identification of humpback whales by tail flukes — each fluke pattern unique (Katona & Whitehead, 1981)</td></tr>
     <tr><td><strong>Distance sampling / transects</strong></td><td>Count individuals along a line or from a point, model detection probability as a function of distance to correct for imperfect detection</td><td>Birds (point counts), marine mammals (ship-based line transects), large terrestrial mammals</td><td>Detection probability varies with distance, habitat density, weather, observer skill; requires robust statistical modeling (program DISTANCE)</td><td>Antarctic minke whale abundance estimated by International Whaling Commission using ship-based line transects across the Southern Ocean (Buckland et al., 2001)</td></tr>
     <tr><td><strong>Indirect indices</strong></td><td>Count signs — tracks, droppings, nests, calls, browse damage, eDNA — as proxy for abundance</td><td>Rare, elusive, or nocturnal species; large carnivores; species that leave distinctive signs</td><td>Relationship between sign density and true population size must be calibrated independently; environmental conditions affect sign persistence</td><td>Snow leopard populations across Central Asia estimated from scat surveys and scrape marks; environmental DNA (eDNA) from river water now used to detect Japanese giant salamander presence without seeing a single animal (Thomsen & Willerslev, 2015)</td></tr>
-    <tr><td><strong>Camera traps / remote sensing</strong></td><td>Automated photographic capture identifies individuals by unique markings; satellite imagery detects large aggregations; drones cover inaccessible terrain</td><td>Individually identifiable species (tigers, leopards, whale sharks); large herds or colonies visible from above</td><td>Equipment cost and theft in remote areas; individual identification requires distinctive markings; satellite resolution limits; AI-assisted identification increasingly critical</td><td>India's National Tiger Census uses >26,000 camera traps to produce spatially explicit capture-recapture estimates — the 2022 census estimated 3,682 wild tigers (Jhala et al., 2020); emperor penguin colonies counted from space using Landsat satellite imagery of guano stains on Antarctic ice (Fretwell et al., 2012)</td></tr>
+    <tr><td><strong>Camera traps / remote sensing</strong></td><td>Automated photographic capture identifies individuals by unique markings; satellite imagery detects large aggregations; drones cover inaccessible terrain</td><td>Individually identifiable species (tigers, leopards, whale sharks); large herds or colonies visible from above</td><td>Equipment cost and theft in remote areas; individual identification requires distinctive markings; satellite resolution limits; AI-assisted identification increasingly critical</td><td>India's national tiger survey uses camera traps for spatially explicit capture–recapture — the 2018 cycle used about 26,800 camera-trap stations and estimated 2,967 wild tigers (Jhala et al., 2020); emperor penguin colonies were first located from space with Landsat images of guano stains (Fretwell &amp; Trathan, 2009), then counted with very-high-resolution satellite imagery (Fretwell et al., 2012)</td></tr>
   </tbody>
 </table>
+
+<h3>🧮 Worked Example: Lincoln–Petersen and Chapman Estimates</h3>
+
+<p><em>(Hypothetical data.)</em> In a cereal field of the Sétif High Plains, ecologists live-trap Shaw's jirds (<em>Meriones shawi</em>), a rodent pest of cereals. On the first night they capture and ear-tag <strong>M = 120</strong> animals and release them. A week later they capture <strong>C = 150</strong> animals, of which <strong>R = 30</strong> carry a tag.</p>
+
+<p class="formula"><strong>Lincoln–Petersen:</strong> N̂ = (M × C) / R = (120 × 150) / 30 = <strong>600</strong> jirds</p>
+
+<p>The logic: the proportion of marked animals in the second sample (30/150 = 0.20) should equal the proportion of marked animals in the whole population (120/N). The simple estimator is biased upwards when R is small, so ecologists usually prefer <strong>Chapman's (1951) correction</strong>:</p>
+
+<p class="formula"><strong>Chapman:</strong> N̂ = [(M + 1)(C + 1) / (R + 1)] − 1 = (121 × 151) / 31 − 1 = 589.4 − 1 ≈ <strong>588</strong> jirds</p>
+
+<p class="formula">Var(N̂) = (M + 1)(C + 1)(M − R)(C − R) / [(R + 1)²(R + 2)] = (121 × 151 × 90 × 120) / (31² × 32) ≈ 6,417 → SE ≈ 80</p>
+
+<p>An approximate 95% confidence interval is 588 ± 1.96 × 80, i.e. <strong>about 431 to 745 jirds</strong>. The width of this interval (±27%) shows why a point estimate should never be reported alone. Increasing R — by marking or recapturing more animals — is the most effective way to narrow it. The estimate is valid only if the four assumptions in the table hold: for example, if tagged jirds become "trap-shy", R falls and N̂ is overestimated.</p>
 
 <h3>The Population Balance Equation</h3>
 
 <p>Regardless of how N is measured, population size changes according to a deceptively simple equation that governs every population on Earth:</p>
 
-<p><strong>N<sub>t+1</sub> = N<sub>t</sub> + B − D + I − E</strong></p>
+<p class="formula"><strong>N<sub>t+1</sub> = N<sub>t</sub> + B − D + I − E</strong></p>
 
 <p>Where: N<sub>t</sub> = population at time t, B = births, D = deaths, I = immigration (arrivals from outside), E = emigration (departures). This equation is the master equation of population ecology — every growth model, every life table, every conservation assessment ultimately reduces to manipulating its terms.</p>
 
@@ -40,7 +66,15 @@
 
 <h3>Effective Population Size (N<sub>e</sub>)</h3>
 
-<p>Not all individuals contribute equally to the next generation. The <strong>effective population size</strong> (N<sub>e</sub>), introduced by Sewall Wright (1931), is the size of an idealized population that would experience the same rate of genetic drift as the actual population. N<sub>e</sub> is <em>always</em> smaller than census N — often dramatically so — because of unequal sex ratios, variance in reproductive success, and fluctuating population size. For many species, N<sub>e</sub> is only 10–20% of census N (Frankham, 1995). A population of 1,000 elephants may have an N<sub>e</sub> of only 100–200, meaning it experiences genetic drift at the rate of a population one-fifth its apparent size. This distinction is critical for conservation genetics.</p>
+<p>Not all individuals contribute equally to the next generation. The <strong>effective population size</strong> (N<sub>e</sub>), introduced by Sewall Wright (1931), is the size of an idealized population that would experience the same rate of genetic drift as the actual population. N<sub>e</sub> is <em>usually</em> smaller than census N — often much smaller — because of unequal sex ratios, variance in reproductive success, and fluctuating population size. (It can exceed N in the rare case where the variance in family size is lower than in an idealized random-mating population.) For many wildlife species, N<sub>e</sub> is only about 10–20% of census N (Frankham, 1995). A population of 1,000 elephants may have an N<sub>e</sub> of only 100–200, meaning it experiences genetic drift at the rate of a population one-tenth to one-fifth its apparent size. This distinction is critical for conservation genetics.</p>
+
+<p>Two formulas cover the most common causes of the gap (Wright, 1931):</p>
+
+<p class="formula"><strong>Unequal sex ratio:</strong> N<sub>e</sub> = 4 N<sub>m</sub> N<sub>f</sub> / (N<sub>m</sub> + N<sub>f</sub>)</p>
+
+<p class="formula"><strong>Fluctuating size over t generations (harmonic mean):</strong> 1/N<sub>e</sub> = (1/t) × (1/N<sub>1</sub> + 1/N<sub>2</sub> + … + 1/N<sub>t</sub>)</p>
+
+<p>Example: a population that numbers 1,000, 100, 1,000 and 1,000 breeders in four successive generations has an arithmetic mean of 775 but N<sub>e</sub> = 4 / (1/1000 + 1/100 + 1/1000 + 1/1000) ≈ <strong>308</strong>. A single bottleneck generation dominates the harmonic mean, which is why one crash leaves a lasting genetic mark. The sex-ratio formula is applied in Section 7.</p>
 
 <hr>
 
@@ -55,8 +89,8 @@
     <tr><th>Type</th><th>Definition</th><th>Formula</th><th>Example</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Crude density</strong></td><td>Total individuals divided by total geographic area, including unsuitable habitat</td><td>D<sub>crude</sub> = N / A<sub>total</sub></td><td>500 tigers across 70,000 km² of a tiger reserve in India — crude density = 0.007 tigers/km². This includes rivers, roads, human settlements, and barren land where no tiger lives.</td></tr>
-    <tr><td><strong>Ecological (specific) density</strong></td><td>Total individuals divided by area of actually suitable, occupied habitat</td><td>D<sub>eco</sub> = N / A<sub>habitat</sub></td><td>Those same 500 tigers occupy only 15,000 km² of actual forest habitat — ecological density = 0.033 tigers/km², nearly five times higher and far more biologically meaningful.</td></tr>
+    <tr><td><strong>Crude density</strong></td><td>Total individuals divided by total geographic area, including unsuitable habitat</td><td>D<sub>crude</sub> = N / A<sub>total</sub></td><td>50 tigers across a 7,000 km² landscape in India — crude density = 50/7,000 = 0.0071 tigers/km². This includes rivers, roads, human settlements, and barren land where no tiger lives.</td></tr>
+    <tr><td><strong>Ecological (specific) density</strong></td><td>Total individuals divided by area of actually suitable, occupied habitat</td><td>D<sub>eco</sub> = N / A<sub>habitat</sub></td><td>Those same 50 tigers occupy only 1,500 km² of actual forest habitat — ecological density = 50/1,500 = 0.033 tigers/km², about 4.7 times higher and far more biologically meaningful.</td></tr>
   </tbody>
 </table>
 
@@ -64,24 +98,21 @@
 
 <h3>Density and Body Size: Damuth's Law</h3>
 
-<p>One of the most striking patterns in ecology: <strong>population density scales inversely with body mass</strong>, following a power law with an exponent of approximately −0.75. This relationship, known as Damuth's Law (Damuth, 1981), holds across an astonishing range of organisms:</p>
+<p>One of the most striking patterns in ecology: <strong>population density scales inversely with body mass</strong>, following a power law with an exponent of approximately −0.75. This relationship, known as Damuth's Law, was first established for mammalian herbivores (Damuth, 1981). The rough orders of magnitude below, all in the same unit, illustrate it for mammals:</p>
 
 <table>
   <thead>
-    <tr><th>Organism</th><th>Typical Body Mass</th><th>Typical Density</th></tr>
+    <tr><th>Mammal</th><th>Typical Body Mass</th><th>Typical Density (order of magnitude, individuals/km²)</th></tr>
   </thead>
   <tbody>
-    <tr><td>Soil bacteria</td><td>10⁻¹² g</td><td>10⁹ per gram of soil</td></tr>
-    <tr><td>Soil nematodes</td><td>10⁻⁶ g</td><td>10⁶ per m²</td></tr>
-    <tr><td>Insects (grasshoppers)</td><td>1 g</td><td>10⁴ per hectare</td></tr>
-    <tr><td>Mice</td><td>20 g</td><td>10² per hectare</td></tr>
-    <tr><td>Deer</td><td>100 kg</td><td>10⁰ per km²</td></tr>
-    <tr><td>African elephants</td><td>5,000 kg</td><td>10⁻¹ per km² (0.5–2 per km²)</td></tr>
-    <tr><td>Blue whales</td><td>100,000 kg</td><td>10⁻³ per km² of ocean</td></tr>
+    <tr><td>Mice</td><td>20 g</td><td>10³–10⁴</td></tr>
+    <tr><td>Rabbits and hares</td><td>2 kg</td><td>10¹–10²</td></tr>
+    <tr><td>Deer</td><td>100 kg</td><td>10⁰–10¹</td></tr>
+    <tr><td>African elephants</td><td>4,000 kg</td><td>10⁻¹–10⁰</td></tr>
   </tbody>
 </table>
 
-<p>The biological logic is straightforward: larger organisms require more energy per individual. Since energy supply per unit area is finite, fewer large individuals can be supported. This metabolic constraint produces a remarkably consistent pattern that spans over 20 orders of magnitude in body mass — from bacteria to blue whales — and has profound implications for conservation: large-bodied species naturally exist at low densities, making them inherently more vulnerable to extinction (Damuth, 1981; White et al., 2007).</p>
+<p>On a log–log plot, these mid-range values fall on a line of slope close to −0.75: a 200,000-fold increase in body mass from mouse to elephant corresponds to a roughly 10,000-fold fall in density. The biological logic is straightforward: larger organisms require more energy per individual. Since energy supply per unit area is finite, fewer large individuals can be supported. Similar negative size–density relationships are found in birds, fish, invertebrates and plants, although the exponent varies between groups and studies (White et al., 2007). The pattern has profound implications for conservation: large-bodied species naturally exist at low densities, making them inherently more vulnerable to extinction (Damuth, 1981; White et al., 2007).</p>
 
 <hr>
 
@@ -95,7 +126,7 @@
   </thead>
   <tbody>
     <tr><td><strong>🎲 Random</strong></td><td>Each individual's position is independent of all others; no attraction or repulsion between individuals</td><td>Homogeneous environment with no significant social interactions; wind-dispersed seeds falling on uniform substrate</td><td>Variance/Mean Ratio (VMR) ≈ 1.0 (Poisson distribution)</td><td>Trees in some homogeneous tropical rainforest canopies; flour beetles in a uniformly mixed medium under laboratory conditions; dandelion seeds on a uniform lawn</td></tr>
-    <tr><td><strong>📏 Uniform (regular)</strong></td><td>Individuals are evenly spaced, each maintaining a minimum distance from neighbors</td><td>Intense intraspecific competition for limited resources; territorial behavior with active defense; allelopathy — chemical inhibition of nearby individuals by plants</td><td>VMR < 1.0 (under-dispersed)</td><td>Creosote bushes (<em>Larrea tridentata</em>) in the Mojave Desert — root competition for scarce water produces near-perfect spacing (King & Woodell, 1973); nesting penguins on Antarctic beaches, each pair maintaining exactly one pecking distance from neighbors; territorial male dragonflies along streams</td></tr>
+    <tr><td><strong>📏 Uniform (regular)</strong></td><td>Individuals are evenly spaced, each maintaining a minimum distance from neighbors</td><td>Intense intraspecific competition for limited resources; territorial behavior with active defense; allelopathy — chemical inhibition of nearby individuals by plants</td><td>VMR &lt; 1.0 (under-dispersed)</td><td>Creosote bushes (<em>Larrea tridentata</em>) in the Mojave Desert — root competition for scarce water produces regular spacing (King &amp; Woodell, 1973; Fonteyn &amp; Mahall, 1981); the older allelopathy explanation is weakly supported; nesting penguins and seabirds in dense colonies, each pair keeping about one pecking distance from its neighbors; territorial male dragonflies along streams</td></tr>
     <tr><td><strong>🏘️ Clumped (aggregated)</strong></td><td>Individuals concentrated in patches separated by unoccupied space</td><td>Patchy resource distribution (water holes, fruit trees, nutrient-rich soil patches); social behavior (herding, flocking, schooling); limited dispersal from parents; microhabitat requirements</td><td>VMR > 1.0 (negative binomial distribution)</td><td>Wildebeest herds in the Serengeti (>1.5 million individuals in massive aggregations); schooling sardines off the coast of South Africa forming bait balls; mushrooms fruiting in clusters around decaying logs; fig trees clumped along rivers in tropical forests</td></tr>
   </tbody>
 </table>
@@ -106,9 +137,22 @@
 
 <p>The simplest quantitative test for dispersion uses quadrat sampling. Count individuals in multiple randomly placed quadrats, calculate the mean (x̄) and variance (s²), then compute:</p>
 
-<p><strong>VMR = s² / x̄</strong></p>
+<p class="formula"><strong>VMR = s² / x̄</strong></p>
 
-<p>If VMR ≈ 1.0 → random (Poisson). If VMR < 1.0 → uniform. If VMR > 1.0 → clumped. A <strong>chi-square goodness-of-fit test</strong> determines whether the departure from a Poisson (random) distribution is statistically significant: χ² = (n − 1) × VMR, with n − 1 degrees of freedom, where n is the number of quadrats. More sophisticated indices exist — Morisita's index of dispersion (I<sub>δ</sub>) is considered more robust because it is relatively independent of sample size and population density, making it preferable for comparing dispersion across different studies and species (Morisita, 1959).</p>
+<p>If VMR ≈ 1.0 → random (Poisson). If VMR &lt; 1.0 → uniform. If VMR > 1.0 → clumped. A <strong>chi-square goodness-of-fit test</strong> determines whether the departure from a Poisson (random) distribution is statistically significant: χ² = (n − 1) × VMR, with n − 1 degrees of freedom, where n is the number of quadrats. More sophisticated indices exist — Morisita's index of dispersion (I<sub>δ</sub>) is considered more robust because it is relatively independent of sample size and population density, making it preferable for comparing dispersion across different studies and species (Morisita, 1959).</p>
+
+<h3>🧮 Worked Example: Testing Dispersion with VMR and χ²</h3>
+
+<p><em>(Hypothetical data.)</em> Ten 1 m² quadrats are placed at random in a steppe rangeland and the seedlings of a perennial grass are counted: <strong>0, 3, 1, 0, 7, 2, 0, 5, 1, 1</strong>.</p>
+
+<ul>
+<li>Mean: x̄ = 20 / 10 = <strong>2.0</strong> seedlings per quadrat</li>
+<li>Variance: s² = Σ(x − x̄)² / (n − 1) = 50 / 9 = <strong>5.56</strong></li>
+<li>VMR = 5.56 / 2.0 = <strong>2.78</strong> (well above 1 → suggests clumping)</li>
+<li>χ² = (n − 1) × VMR = 9 × 2.78 = <strong>25.0</strong>, with 9 degrees of freedom</li>
+</ul>
+
+<p>For a two-tailed test at α = 0.05 with 9 df, a random (Poisson) pattern gives χ² between <strong>2.70</strong> and <strong>19.02</strong>. Our value, 25.0, exceeds the upper limit (P ≈ 0.003), so we reject randomness: the seedlings are significantly <strong>clumped</strong> — consistent with seeds falling near parent plants and establishing in moister micro-sites. A χ² below 2.70 would instead have indicated a significantly uniform pattern.</p>
 
 <h3>Scale Dependence</h3>
 
@@ -127,20 +171,22 @@
     <tr><th>Type</th><th>Definition</th><th>When Observed</th><th>Example</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Maximum (physiological) natality</strong></td><td>The theoretical maximum reproductive output under ideal conditions — unlimited resources, no disease, no predation, no competition</td><td>Only approached in laboratory conditions; represents the species' <em>biotic potential</em> (r<sub>max</sub>)</td><td>A single female house mouse can theoretically produce 150+ offspring per year if she breeds continuously with unlimited food; a female ocean sunfish (<em>Mola mola</em>) can release 300 million eggs in a single spawning event</td></tr>
-    <tr><td><strong>Realized (ecological) natality</strong></td><td>The actual reproductive output under real environmental constraints — the natality that occurs in nature</td><td>Always in wild populations; invariably lower than maximum natality due to resource limitation, predation risk, disease, competition for mates, and physiological stress</td><td>Wild house mice typically produce 30–60 offspring per year; ocean sunfish egg survival to adulthood is vanishingly small, perhaps 1 in millions</td></tr>
+    <tr><td><strong>Maximum (physiological) natality</strong></td><td>The theoretical maximum reproductive output under ideal conditions — unlimited resources, no disease, no predation, no competition</td><td>Only approached in laboratory conditions; represents the species' <em>biotic potential</em> (r<sub>max</sub>)</td><td>A single female house mouse breeding continuously with unlimited food can produce in the order of 60–100 offspring per year; a female ocean sunfish (<em>Mola mola</em>) can release 300 million eggs in a single spawning event</td></tr>
+    <tr><td><strong>Realized (ecological) natality</strong></td><td>The actual reproductive output under real environmental constraints — the natality that occurs in nature</td><td>Always in wild populations; invariably lower than maximum natality due to resource limitation, predation risk, disease, competition for mates, and physiological stress</td><td>Wild house mice produce far fewer, because breeding is seasonal, litters are lost and females die young; ocean sunfish egg survival to adulthood is vanishingly small, perhaps 1 in millions</td></tr>
   </tbody>
 </table>
 
-<p>Per capita birth rate is expressed as: <strong>b = B / N</strong>, where B is total births and N is population size. It can also be expressed as crude birth rate (births per 1,000 individuals per year) for easier comparison across populations.</p>
+<p class="formula">Per capita birth rate: <strong>b = B / N</strong></p>
+
+<p>where B is total births and N is population size. It can also be expressed as crude birth rate (births per 1,000 individuals per year) for easier comparison across populations.</p>
 
 <h3>Factors Shaping Natality</h3>
 
-<p><strong>Age at first reproduction</strong> has enormous demographic consequences. A species that begins breeding at age one (mice, rabbits, many insects) can generate explosive population growth, while one that delays reproduction until age 12–15 (elephants, albatrosses, great apes) grows far more slowly and is more vulnerable to population decline. <strong>Clutch or litter size</strong> varies across orders of magnitude: an Atlantic cod female releases 2–10 million eggs per spawning; a kiwi lays a single enormous egg representing 25% of its body mass. <strong>Reproductive frequency</strong> defines a fundamental life-history divide: <strong>semelparity</strong> — reproducing once then dying (Pacific salmon migrating upstream to spawn and die; century plants blooming once after decades; many annual insects) versus <strong>iteroparity</strong> — reproducing multiple times across a lifespan (most mammals, birds, perennial plants, long-lived fish). <strong>Parental care</strong> generates the most consequential trade-off in reproductive biology: species investing heavily in parental care produce fewer offspring but achieve higher per-offspring survival — the classic r-K continuum that structures life history theory (Stearns, 1992).</p>
+<p><strong>Age at first reproduction</strong> has enormous demographic consequences. A species that begins breeding at age one (mice, rabbits, many insects) can generate explosive population growth, while one that delays reproduction until age 12–15 (elephants, albatrosses, great apes) grows far more slowly and is more vulnerable to population decline. <strong>Clutch or litter size</strong> varies across orders of magnitude: an Atlantic cod female releases 2–10 million eggs per spawning; a kiwi lays a single very large egg representing about 15–20% of the female's body mass. <strong>Reproductive frequency</strong> defines a fundamental life-history divide: <strong>semelparity</strong> — reproducing once then dying (Pacific salmon migrating upstream to spawn and die; century plants blooming once after decades; many annual insects) versus <strong>iteroparity</strong> — reproducing multiple times across a lifespan (most mammals, birds, perennial plants, long-lived fish). <strong>Parental care</strong> generates the most consequential trade-off in reproductive biology: species investing heavily in parental care produce fewer offspring but achieve higher per-offspring survival — the classic r-K continuum that structures life history theory (Stearns, 1992).</p>
 
 <h3>Reproductive Value: Fisher's Insight</h3>
 
-<p>Not every individual contributes equally to future population growth. Ronald Fisher (1930) introduced the concept of <strong>reproductive value</strong> (v<sub>x</sub>) — the expected number of future offspring an individual of age x will produce over the remainder of its life, weighted by the population growth rate. Reproductive value typically peaks just before or at the onset of first reproduction. This insight has direct conservation applications: protecting age classes with the highest reproductive value yields the greatest demographic return. For loggerhead sea turtles, Crouse et al. (1987) used reproductive value analysis to show that protecting large juveniles and subadults — not eggs or hatchlings — was the most effective conservation strategy, a finding that led directly to the development of Turtle Excluder Devices (TEDs) in shrimp trawling nets.</p>
+<p>Not every individual contributes equally to future population growth. Ronald Fisher (1930) introduced the concept of <strong>reproductive value</strong> (v<sub>x</sub>) — the expected number of future offspring an individual of age x will produce over the remainder of its life, weighted by the population growth rate. Reproductive value typically peaks just before or at the onset of first reproduction. This insight has direct conservation applications: protecting age classes with the highest reproductive value yields the greatest demographic return. A related tool, sensitivity analysis of a stage-based matrix model, was used by Crouse et al. (1987) for loggerhead sea turtles: it showed that the survival of large juveniles and subadults — not of eggs or hatchlings — has the greatest effect on population growth. Turtle Excluder Devices (TEDs) for shrimp trawls had already been developed by the US National Marine Fisheries Service in 1978–1981; this analysis strengthened the case for making them mandatory under the US regulations of 1987–1989.</p>
 
 <hr>
 
@@ -158,7 +204,9 @@
   </tbody>
 </table>
 
-<p>Per capita death rate: <strong>d = D / N</strong>. The critical ecological insight is that mortality is <strong>profoundly age-specific</strong>: in some species, the vast majority of deaths occur in the earliest life stages (a single female Atlantic cod produces millions of eggs, but fewer than one in a million survives to adulthood); in others, mortality concentrates in old age (humans, elephants, whales). This age-specificity generates the three fundamental survivorship curves that Edward Deevey (1947) formalized from life table data in a landmark paper.</p>
+<p class="formula">Per capita death rate: <strong>d = D / N</strong></p>
+
+<p>The critical ecological insight is that mortality is <strong>profoundly age-specific</strong>: in some species, the vast majority of deaths occur in the earliest life stages (a single female Atlantic cod produces millions of eggs, but fewer than one in a million survives to adulthood); in others, mortality concentrates in old age (humans, elephants, whales). This age-specificity generates three idealized survivorship curves, proposed by Pearl and Miner (1935) and applied to natural populations by Edward Deevey (1947), who compiled the first life tables for wild animals.</p>
 
 <h3>Survivorship Curves</h3>
 
@@ -167,17 +215,17 @@
     <tr><th>Type</th><th>Mortality Pattern</th><th>Survivorship on Log Scale</th><th>Representative Organisms</th><th>Life History Strategy</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Type I (convex)</strong></td><td>Low mortality in youth and middle age; deaths concentrated in old age as physiological systems fail</td><td>Concave-upward initially, steep decline in later ages</td><td>Humans, large mammals (elephants, whales), great apes, Dall mountain sheep (Murie, 1944)</td><td>Few offspring, extensive parental care, long developmental period, high per-offspring investment (K-selected end of continuum)</td></tr>
+    <tr><td><strong>Type I (convex)</strong></td><td>Low mortality in youth and middle age; deaths concentrated in old age as physiological systems fail</td><td>High and nearly flat, then a steep fall at old age (convex)</td><td>Humans, large mammals (elephants, whales), great apes, Dall mountain sheep (Murie, 1944)</td><td>Few offspring, extensive parental care, long developmental period, high per-offspring investment (K-selected end of continuum)</td></tr>
     <tr><td><strong>Type II (diagonal)</strong></td><td>Constant mortality rate at every age — probability of dying is the same whether young, middle-aged, or old</td><td>Straight line on a semi-logarithmic plot</td><td>Many songbirds (American robin), some lizards, freshwater hydra, some small rodents</td><td>Intermediate strategy; mortality driven by unpredictable events (predation, accidents) that strike all ages equally</td></tr>
     <tr><td><strong>Type III (concave)</strong></td><td>Catastrophically high mortality in earliest life stages; the few survivors that pass the juvenile bottleneck live relatively long</td><td>Steep initial decline followed by flat plateau for survivors</td><td>Oysters, most marine fish, sea turtles (1 in 1,000 hatchlings reaches adulthood), oak trees (thousands of acorns per adult), most insects</td><td>Enormous numbers of offspring, minimal or no parental care, tiny per-offspring investment (r-selected end of continuum)</td></tr>
   </tbody>
 </table>
 
-<p>Most real populations fall somewhere between these idealized types or shift between types at different life stages. Deevey's framework remains one of the most powerful conceptual tools in population ecology precisely because it compresses complex age-specific mortality schedules into a single, visually intuitive curve that immediately reveals a species' life history strategy.</p>
+<p>Most real populations fall somewhere between these idealized types or shift between types at different life stages. This framework remains one of the most powerful conceptual tools in population ecology precisely because it compresses complex age-specific mortality schedules into a single, visually intuitive curve that immediately reveals a species' life history strategy.</p>
 
 <h3>Causes of Mortality: The Five Horsemen</h3>
 
-<p>Mortality in wild populations is driven by five broad categories: (1) <strong>predation</strong> — the most directly visible, from lions bringing down wildebeest to parasitoid wasps consuming caterpillars from within; (2) <strong>disease and parasitism</strong> — often the largest source of mortality in dense populations, from chytrid fungus devastating global amphibian populations to rinderpest eliminating 90% of East African ungulates in the 1890s; (3) <strong>competition</strong> — for food, space, mates, or nesting sites, operating through starvation, stress, and exclusion; (4) <strong>abiotic extremes</strong> — drought, frost, storms, volcanic eruptions, wildfires — density-independent killers that strike regardless of population state; and (5) <strong>senescence</strong> — the intrinsic deterioration of biological function with age, the only mortality source that is truly endogenous.</p>
+<p>Mortality in wild populations is driven by five broad categories: (1) <strong>predation</strong> — the most directly visible, from lions bringing down wildebeest to parasitoid wasps consuming caterpillars from within; (2) <strong>disease and parasitism</strong> — often the largest source of mortality in dense populations, from chytrid fungus devastating amphibian populations worldwide to the rinderpest panzootic that killed most of the cattle and many wild ungulates of East Africa in the 1890s; (3) <strong>competition</strong> — for food, space, mates, or nesting sites, operating through starvation, stress, and exclusion; (4) <strong>abiotic extremes</strong> — drought, frost, storms, volcanic eruptions, wildfires — density-independent killers that strike regardless of population state; and (5) <strong>senescence</strong> — the intrinsic deterioration of biological function with age, the only mortality source that is truly endogenous.</p>
 
 <hr>
 
@@ -207,7 +255,7 @@
   <tbody>
     <tr><td><strong>🔺 Expansive (broad base)</strong></td><td>Large proportion of pre-reproductive individuals relative to older classes</td><td><strong>Rapidly growing population</strong> — high birth rates, many young individuals will soon enter reproductive age, population will continue growing even if birth rates decrease (demographic momentum)</td><td>Nigeria (median age 18), Uganda, Chad; invasive species populations during initial colonization; rabbit populations after favorable seasons in Australia</td></tr>
     <tr><td><strong>🔷 Stationary (columnar)</strong></td><td>Roughly equal proportions across pre-reproductive and reproductive classes; narrow post-reproductive tier</td><td><strong>Stable population</strong> — births approximately equal deaths; near Zero Population Growth (ZPG)</td><td>United States, France, Brazil (transitioning); well-managed wildlife populations at carrying capacity</td></tr>
-    <tr><td><strong>🔻 Constrictive (narrow base)</strong></td><td>Fewer pre-reproductive individuals than reproductive; top-heavy</td><td><strong>Declining population</strong> — birth rate below replacement level; population aging; eventual decline even if conditions improve due to insufficient young</td><td>Japan (median age 49), Italy, South Korea (total fertility rate 0.72 in 2023); many critically endangered species with poor recruitment — northern white rhinoceros (only 2 females remaining, both post-reproductive)</td></tr>
+    <tr><td><strong>🔻 Constrictive (narrow base)</strong></td><td>Fewer pre-reproductive individuals than reproductive; top-heavy</td><td><strong>Declining population</strong> — birth rate below replacement level; population aging; eventual decline even if conditions improve due to insufficient young</td><td>Japan (median age 49), Italy, South Korea (total fertility rate 0.72 in 2023); many critically endangered species with poor recruitment — northern white rhinoceros (only 2 females remaining, neither able to carry a pregnancy)</td></tr>
   </tbody>
 </table>
 
@@ -232,9 +280,11 @@
   <tbody>
     <tr><td><strong>Primary sex ratio</strong></td><td>At conception/fertilization</td><td>Often approximately 1:1 in species with chromosomal sex determination (XX/XY or ZW/ZZ systems)</td><td>Meiotic segregation produces equal numbers of X- and Y-bearing gametes; slight deviations may occur from meiotic drive or differential sperm competition</td></tr>
     <tr><td><strong>Secondary sex ratio</strong></td><td>At birth or hatching</td><td>May deviate from 1:1 due to sex-differential embryonic or fetal mortality</td><td>In humans, secondary sex ratio is approximately 105 males : 100 females at birth; males experience slightly higher prenatal mortality, narrowing the gap</td></tr>
-    <tr><td><strong>Tertiary (operational) sex ratio</strong></td><td>Among sexually mature adults in a population at any given time</td><td>Can deviate strongly from 1:1 due to sex-differential survival, behavior, and human activities</td><td>Male-biased mortality from combat in polygynous species (elephant seals, red deer); female-biased mortality from egg production costs; trophy hunting selectively removing males (African lions: Whitman et al., 2004)</td></tr>
+    <tr><td><strong>Tertiary (adult) sex ratio</strong></td><td>Among sexually mature adults in a population at any given time</td><td>Can deviate strongly from 1:1 due to sex-differential survival, behavior, and human activities</td><td>Male-biased mortality from combat in polygynous species (elephant seals, red deer); female-biased mortality from egg production costs; trophy hunting selectively removing males (African lions: Whitman et al., 2004)</td></tr>
   </tbody>
 </table>
+
+<p>The adult sex ratio should not be confused with the <strong>operational sex ratio</strong> — the ratio of sexually active males to receptive females at a given moment — which can be strongly biased even when the adult sex ratio is 1:1, for example when females are receptive for only a few days per season.</p>
 
 <h3>Fisher's Principle: Why 1:1 is Expected</h3>
 
@@ -242,13 +292,18 @@
 
 <h3>Exceptions: When 1:1 Breaks Down</h3>
 
-<p><strong>Environmental sex determination (ESD):</strong> In many reptiles — sea turtles, crocodilians, some lizards — sex is determined by incubation temperature rather than chromosomes. In sea turtles, warmer temperatures produce females and cooler temperatures produce males. Climate change is now producing catastrophically skewed sex ratios: in some populations of green sea turtles on Australia's northern Great Barrier Reef, warming sands now produce over 99% females (Jensen et al., 2018). If this trend continues, these populations face functional extinction from lack of males within decades.</p>
+<p><strong>Environmental sex determination (ESD):</strong> In many reptiles — sea turtles, crocodilians, some lizards — sex is determined by incubation temperature rather than chromosomes. In sea turtles, warmer temperatures produce females and cooler temperatures produce males. Climate change is now producing strongly skewed sex ratios: in the northern Great Barrier Reef population of green sea turtles, warming sands now produce over 99% females among juveniles (Jensen et al., 2018). If this trend continues, the population could eventually face a shortage of males.</p>
 
 <p><strong>Trivers-Willard hypothesis (1973):</strong> In species where maternal condition affects offspring quality, mothers in good condition should bias investment toward the sex that benefits most from high quality (typically males in polygynous species, where large, well-nourished males monopolize mating). Red deer hinds in good condition on the Isle of Rum, Scotland, do indeed produce more sons (Clutton-Brock et al., 1984).</p>
 
 <p><strong>Local mate competition:</strong> Hamilton (1967) predicted female-biased sex ratios when brothers compete with each other for mates — common in parasitoid wasps where multiple siblings emerge from the same host and mate before dispersing. Mothers need produce only enough sons to fertilize all daughters, favoring extreme female bias.</p>
 
-<p><strong>Conservation implication:</strong> In polygynous species where one male can mate with many females, the <strong>effective breeding population size</strong> is determined primarily by the number of breeding females, not total N. A population of 100 with a 50:50 sex ratio and a 90:10 (female-biased) ratio have radically different genetic effective sizes and growth potential.</p>
+<p><strong>Conservation implication — two different questions:</strong> In polygynous species, where one male can mate with many females, the sex ratio affects demography and genetics in opposite ways.</p>
+<ul>
+<li><strong>Demographic growth</strong> (births, λ) is set mainly by the number of breeding <strong>females</strong>, because a few males can fertilize them all.</li>
+<li><strong>Genetic effective size</strong> (N<sub>e</sub>) is limited by the <strong>rarer sex</strong> — in polygynous species, usually the males: N<sub>e</sub> = 4 N<sub>m</sub> N<sub>f</sub> / (N<sub>m</sub> + N<sub>f</sub>).</li>
+</ul>
+<p>Worked comparison for 100 breeding adults: with <strong>50 females : 50 males</strong>, N<sub>e</sub> = 4 × 50 × 50 / 100 = <strong>100</strong>; with <strong>90 females : 10 males</strong>, N<sub>e</sub> = 4 × 90 × 10 / 100 = <strong>36</strong>. The female-biased population produces almost twice as many young per year (90 vs 50 breeding females), but it loses genetic diversity by drift almost three times faster, as if it had only 36 breeders.</p>
 
 <hr>
 
@@ -289,16 +344,26 @@
     <tr><th>Characteristic</th><th>What It Measures</th><th>Key Formula / Metric</th><th>Ecological Significance</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Population size (N)</strong></td><td>Total number of individuals</td><td>Census, mark-recapture (N̂ = MC/R), distance sampling</td><td>Extinction risk; genetic viability (MVP); basis for all other parameters</td></tr>
+    <tr><td><strong>Population size (N)</strong></td><td>Total number of individuals</td><td>Census, mark-recapture (N̂ = MC/R; Chapman correction), distance sampling</td><td>Extinction risk; genetic viability (MVP); basis for all other parameters</td></tr>
     <tr><td><strong>Density</strong></td><td>Individuals per unit area or volume</td><td>Crude (N/A<sub>total</sub>) vs. ecological (N/A<sub>habitat</sub>)</td><td>Competition intensity; disease transmission; carrying capacity assessment</td></tr>
-    <tr><td><strong>Spatial distribution</strong></td><td>Arrangement of individuals in space</td><td>VMR: random (≈1), uniform (<1), clumped (>1)</td><td>Resource distribution; social behavior; sampling design; habitat quality</td></tr>
+    <tr><td><strong>Spatial distribution</strong></td><td>Arrangement of individuals in space</td><td>VMR: random (≈1), uniform (&lt;1), clumped (&gt;1)</td><td>Resource distribution; social behavior; sampling design; habitat quality</td></tr>
     <tr><td><strong>Natality (b)</strong></td><td>Birth rate — production of new individuals</td><td>b = B/N (per capita); maximum vs. realized</td><td>Population growth potential; biotic potential; life history strategy</td></tr>
     <tr><td><strong>Mortality (d)</strong></td><td>Death rate — loss of individuals</td><td>d = D/N (per capita); survivorship curves I/II/III</td><td>Population decline; age-specific vulnerability; conservation target identification</td></tr>
     <tr><td><strong>Age structure</strong></td><td>Proportion of individuals in each age class</td><td>Age pyramids: expansive / stationary / constrictive; Leslie matrix</td><td>Future trajectory prediction; demographic momentum; management priorities</td></tr>
-    <tr><td><strong>Sex ratio</strong></td><td>Proportion of males to females</td><td>Primary / secondary / tertiary; Fisher's principle</td><td>Effective breeding size (N<sub>e</sub>); mating system dynamics; genetic diversity maintenance</td></tr>
+    <tr><td><strong>Sex ratio</strong></td><td>Proportion of males to females</td><td>Primary / secondary / tertiary; Fisher's principle</td><td>Effective size N<sub>e</sub> = 4N<sub>m</sub>N<sub>f</sub>/(N<sub>m</sub>+N<sub>f</sub>); mating system dynamics; genetic diversity maintenance</td></tr>
     <tr><td><strong>Immigration & emigration</strong></td><td>Movement of individuals in and out</td><td>I and E terms in N<sub>t+1</sub> = N<sub>t</sub> + B − D + I − E</td><td>Metapopulation dynamics; rescue effect; gene flow; source-sink structure</td></tr>
   </tbody>
 </table>
+
+<hr>
+
+<h2>🇩🇿 Algerian Context</h2>
+
+<p><strong>Density and dispersion — the desert locust.</strong> In the Algerian Sahara, the desert locust (<em>Schistocerca gregaria</em>) shows how density and spatial distribution drive population behaviour. After good rains, solitarious locusts concentrate on the few patches of green vegetation; when crowding passes a threshold, they change into the gregarious phase and form hopper bands and swarms. Survey teams of the Institut national de la protection des végétaux (INPV), working with the FAO Desert Locust Information Service, therefore record locust <em>density</em> per hectare and the patchiness of the vegetation, not just presence — a direct application of Sections 2 and 3.</p>
+
+<p><strong>Counting large mammals.</strong> The Barbary macaque (<em>Macaca sylvanus</em>), an endangered primate found in the Djurdjura, Chréa and Gouraya national parks, lives in troops and is counted troop by troop — a clumped distribution that makes simple quadrat extrapolation misleading. On the Hauts Plateaux and in the Saharan Atlas, the dorcas gazelle (<em>Gazella dorcas</em>) and Cuvier's gazelle (<em>Gazella cuvieri</em>) are rare, mobile and wary; transect counts with distance sampling, tracks and droppings (indirect indices) are the practical tools.</p>
+
+<p><strong>Small populations and N<sub>e</sub>.</strong> The Barbary deer (<em>Cervus elaphus barbarus</em>), Africa's only native deer, survives in the cork-oak forests of the El Kala region on the Algerian–Tunisian border. For such small, isolated populations, the sex ratio and the number of breeding stags matter genetically as much as the head count, because N<sub>e</sub> is limited by the rarer breeding sex (Section 7). Rodent pests of cereals such as Shaw's jird (<em>Meriones shawi</em>) on the High Plains, by contrast, are typical subjects for mark–recapture estimates (see the worked example in Section 1).</p>
 
 <hr>
 
@@ -310,7 +375,7 @@
 
 <p><strong>3. "High density equals overpopulation."</strong> Density must be interpreted relative to carrying capacity (K). A density of 100 individuals per km² could be healthy, stressed, or dangerously low depending on the species and its environment. The same density can be "overpopulated" for deer (disease, starvation) and "underpopulated" for social species that require minimum group sizes for cooperative defense (Allee effect). Context is everything.</p>
 
-<p><strong>4. "A 1:1 sex ratio is always optimal."</strong> In polygynous species — where one male mates with multiple females — a female-biased sex ratio actually produces faster population growth because each male can fertilize many females. Conservation targets for sex ratio must be species-specific and mating-system-specific. For northern elephant seals, where the dominant male monopolizes a harem, losing males to hunting has less demographic impact than losing females.</p>
+<p><strong>4. "A 1:1 sex ratio is always optimal."</strong> In polygynous species — where one male mates with multiple females — a female-biased sex ratio actually produces faster population growth because each male can fertilize many females. Conservation targets for sex ratio must be species-specific and mating-system-specific. For northern elephant seals, where the dominant male monopolizes a harem, losing males to hunting has less demographic impact than losing females. But the genetic cost is real: when few males breed, N<sub>e</sub> falls (90 females : 10 males gives N<sub>e</sub> = 36, not 100), and the population loses genetic diversity faster.</p>
 
 <p><strong>5. "Census counts give exact population sizes."</strong> Nearly all population estimates carry uncertainty — and acknowledging that uncertainty is part of good science, not a weakness. Mark-recapture estimates depend on assumptions (equal catchability, no mark effects, population closure) that are rarely perfectly met. Quadrat sampling carries spatial bias. Camera traps miss individuals. Even total censuses can double-count or miss mobile individuals. Reporting confidence intervals alongside point estimates is essential for honest ecological assessment.</p>
 
@@ -324,31 +389,67 @@
 
 <p>These eight parameters are not isolated metrics — they interact dynamically. High density triggers density-dependent mortality, shifting survivorship curves. Skewed sex ratios reduce effective population size, increasing genetic drift. Clumped distribution concentrates individuals where disease spreads faster. Constrictive age structure reduces natality even when environmental conditions are favorable. Immigration counteracts genetic erosion from drift. Every parameter touches every other, weaving a web of demographic interdependence that determines whether a population thrives, declines, or vanishes.</p>
 
-<p>Master these eight parameters, and you possess the diagnostic toolkit to assess any population on Earth — from bacteria multiplying in a petri dish to blue whales navigating the Southern Ocean, from Serengeti wildebeest to Amur tigers in the Russian Far East, from coral colonies on the Great Barrier Reef to the eight billion humans reshaping every ecosystem on the planet. Without these parameters, ecology is guesswork. With them, ecology becomes the rigorous, predictive science that Darwin — reading Malthus on a rainy English afternoon in 1838 — first imagined it could be.</p>
+<p>Master these eight parameters, and you possess the diagnostic toolkit to assess any population on Earth — from bacteria multiplying in a petri dish to blue whales navigating the Southern Ocean, from Serengeti wildebeest to Amur tigers in the Russian Far East, from coral colonies on the Great Barrier Reef to the eight billion humans reshaping every ecosystem on the planet. Without these parameters, ecology is guesswork. With them, ecology becomes the rigorous, predictive science that Darwin — reading Malthus in London in September 1838 — first imagined it could be.</p>
 
 <hr>
+
+<h2>✏️ Self-check</h2>
+
+<details class="self-check"><summary>1. Define a population and name the four terms of the population balance equation.</summary><p>A population is a group of individuals of the same species living in the same area at the same time and able to interbreed. N<sub>t+1</sub> = N<sub>t</sub> + B − D + I − E: births and immigration add individuals, deaths and emigration remove them. In a closed population, only B − D counts.</p></details>
+
+<details class="self-check"><summary>2. Calculation: 80 lizards are marked; a second sample of 100 contains 16 marked animals. Estimate N with Lincoln–Petersen and with Chapman.</summary><p>Lincoln–Petersen: N̂ = 80 × 100 / 16 = 500. Chapman: N̂ = (81 × 101)/17 − 1 = 481.2 − 1 ≈ 480. Chapman's estimate is slightly lower because it corrects the upward bias of the simple formula when R is small.</p></details>
+
+<details class="self-check"><summary>3. A quadrat survey gives a mean of 4.0 plants per quadrat and a variance of 1.2. What is the dispersion pattern?</summary><p>VMR = 1.2 / 4.0 = 0.30, well below 1: the plants are uniformly (regularly) spaced, as expected under intense competition for water or space. A χ² test with n − 1 df would confirm whether the departure from 1 is significant.</p></details>
+
+<details class="self-check"><summary>4. Calculation: a deer population has 40 breeding females and 4 breeding males. What is its effective size N<sub>e</sub>?</summary><p>N<sub>e</sub> = 4 × 4 × 40 / (4 + 40) = 640 / 44 ≈ 14.5. Although 44 animals breed, genetic drift proceeds as in an ideal population of about 15, because the 4 males are the bottleneck.</p></details>
+
+<details class="self-check"><summary>5. Why does a population with a broad-based age pyramid keep growing even if fertility falls to replacement level?</summary><p>Because of demographic momentum: the large cohorts of young individuals have not yet reached reproductive age. When they do, the number of births stays high for decades even if each female has only enough offspring to replace herself.</p></details>
+
+<details class="self-check"><summary>6. Why is ecological density more useful than crude density for conservation planning?</summary><p>Crude density divides N by the whole area, including unsuitable habitat; ecological density divides by the habitat actually used. A species can look rare in crude terms but be crowded in its remaining patches, which changes the assessment of competition, disease risk and carrying capacity.</p></details>
 
 <h2>📚 References</h2>
 
 <p>Begon, M., Townsend, C. R., &amp; Harper, J. L. (2006). <em>Ecology: From individuals to ecosystems</em> (4th ed.). Blackwell Publishing.</p>
+<p>Brent, L. J. N., Franks, D. W., Foster, E. A., Balcomb, K. C., Cant, M. A., &amp; Croft, D. P. (2015). Ecological knowledge, leadership, and the evolution of menopause in killer whales. <em>Current Biology</em>, <em>25</em>(6), 746–750.</p>
 <p>Brown, J. H., &amp; Kodric-Brown, A. (1977). Turnover rates in insular biogeography: Effect of immigration on extinction. <em>Ecology</em>, <em>58</em>(2), 445–449.</p>
 <p>Buckland, S. T., Anderson, D. R., Burnham, K. P., Laake, J. L., Borchers, D. L., &amp; Thomas, L. (2001). <em>Introduction to distance sampling</em>. Oxford University Press.</p>
 <p>Caughley, G. (1994). Directions in conservation biology. <em>Journal of Animal Ecology</em>, <em>63</em>(2), 215–244.</p>
+<p>Chapman, D. G. (1951). Some properties of the hypergeometric distribution with applications to zoological sample censuses. <em>University of California Publications in Statistics</em>, <em>1</em>, 131–160.</p>
 <p>Clutton-Brock, T. H., Albon, S. D., &amp; Guinness, F. E. (1984). Maternal dominance, breeding success and birth sex ratios in red deer. <em>Nature</em>, <em>308</em>, 358–360.</p>
+<p>Crouse, D. T., Crowder, L. B., &amp; Caswell, H. (1987). A stage-based population model for loggerhead sea turtles and implications for conservation. <em>Ecology</em>, <em>68</em>(5), 1412–1423.</p>
 <p>Damuth, J. (1981). Population density and body size in mammals. <em>Nature</em>, <em>290</em>, 699–700.</p>
-<p>Darwin, C. (1859). <em>On the origin of species by means of natural selection</em>. John Murray.</p>
+<p>Darwin, C. (1958). <em>The autobiography of Charles Darwin, 1809–1882</em> (N. Barlow, Ed.). Collins. (Original work published 1887)</p>
+<p>De'ath, G., Fabricius, K. E., Sweatman, H., &amp; Puotinen, M. (2012). The 27-year decline of coral cover on the Great Barrier Reef and its causes. <em>Proceedings of the National Academy of Sciences</em>, <em>109</em>(44), 17995–17999.</p>
 <p>Deevey, E. S., Jr. (1947). Life tables for natural populations of animals. <em>The Quarterly Review of Biology</em>, <em>22</em>(4), 283–314.</p>
+<p>Egevang, C., Stenhouse, I. J., Phillips, R. A., Petersen, A., Fox, J. W., &amp; Silk, J. R. D. (2010). Tracking of Arctic terns <em>Sterna paradisaea</em> reveals longest animal migration. <em>Proceedings of the National Academy of Sciences</em>, <em>107</em>(5), 2078–2081.</p>
 <p>Fisher, R. A. (1930). <em>The genetical theory of natural selection</em>. Clarendon Press.</p>
+<p>Fonteyn, P. J., &amp; Mahall, B. E. (1981). An experimental analysis of structure in a desert plant community. <em>Journal of Ecology</em>, <em>69</em>(3), 883–896.</p>
 <p>Frankham, R. (1995). Effective population size/adult population size ratios in wildlife: A review. <em>Genetical Research</em>, <em>66</em>(2), 95–107.</p>
+<p>Fretwell, P. T., &amp; Trathan, P. N. (2009). Penguins from space: Faecal stains reveal the location of emperor penguin colonies. <em>Global Ecology and Biogeography</em>, <em>18</em>(5), 543–552.</p>
+<p>Fretwell, P. T., LaRue, M. A., Morin, P., Kooyman, G. L., Wienecke, B., Ratcliffe, N., Fox, A. J., Fleming, A. H., Porter, C., &amp; Trathan, P. N. (2012). An emperor penguin population estimate: The first global, synoptic survey of a species from space. <em>PLoS ONE</em>, <em>7</em>(4), e33751.</p>
 <p>Gotelli, N. J. (2008). <em>A primer of ecology</em> (4th ed.). Sinauer Associates.</p>
+<p>Hamilton, W. D. (1967). Extraordinary sex ratios. <em>Science</em>, <em>156</em>(3774), 477–488.</p>
 <p>Hanski, I. (1999). <em>Metapopulation ecology</em>. Oxford University Press.</p>
 <p>Hutchings, J. A. (2000). Collapse and recovery of marine fishes. <em>Nature</em>, <em>406</em>, 882–885.</p>
 <p>Jensen, M. P., Allen, C. D., Eguchi, T., Bell, I. P., LaCasella, E. L., Hilton, W. A., Hof, C. A. M., &amp; Dutton, P. H. (2018). Environmental warming and feminization of one of the largest sea turtle populations in the world. <em>Current Biology</em>, <em>28</em>(1), 154–159.</p>
+<p>Jhala, Y. V., Qureshi, Q., &amp; Nayak, A. K. (Eds.). (2020). <em>Status of tigers, co-predators and prey in India 2018</em>. National Tiger Conservation Authority, Government of India, &amp; Wildlife Institute of India.</p>
+<p>Katona, S. K., &amp; Whitehead, H. P. (1981). Identifying humpback whales using their natural markings. <em>Polar Record</em>, <em>20</em>(128), 439–444.</p>
+<p>Keyfitz, N. (1971). On the momentum of population growth. <em>Demography</em>, <em>8</em>(1), 71–80.</p>
+<p>King, T. J., &amp; Woodell, S. R. J. (1973). The causes of regular pattern in desert perennials. <em>Journal of Ecology</em>, <em>61</em>(3), 761–765.</p>
 <p>Krebs, C. J. (2009). <em>Ecology: The experimental analysis of distribution and abundance</em> (6th ed.). Benjamin Cummings.</p>
+<p>Leslie, P. H. (1945). On the use of matrices in certain population mathematics. <em>Biometrika</em>, <em>33</em>(3), 183–212.</p>
 <p>Levin, S. A. (1992). The problem of pattern and scale in ecology. <em>Ecology</em>, <em>73</em>(6), 1943–1967.</p>
+<p>Lincoln, F. C. (1930). <em>Calculating waterfowl abundance on the basis of banding returns</em> (Circular No. 118). U.S. Department of Agriculture.</p>
 <p>Malthus, T. R. (1798). <em>An essay on the principle of population</em>. J. Johnson.</p>
+<p>Morisita, M. (1959). Measuring of the dispersion of individuals and analysis of the distributional patterns. <em>Memoirs of the Faculty of Science, Kyushu University, Series E (Biology)</em>, <em>2</em>, 215–235.</p>
+<p>Murie, A. (1944). <em>The wolves of Mount McKinley</em> (Fauna of the National Parks of the United States, Fauna Series No. 5). U.S. Government Printing Office.</p>
+<p>Pearl, R., &amp; Miner, J. R. (1935). Experimental studies on the duration of life. XIV. The comparative mortality of certain lower organisms. <em>The Quarterly Review of Biology</em>, <em>10</em>(1), 60–79.</p>
+<p>Petersen, C. G. J. (1896). The yearly immigration of young plaice into the Limfjord from the German Sea. <em>Report of the Danish Biological Station</em>, <em>6</em>, 1–48.</p>
 <p>Pulliam, H. R. (1988). Sources, sinks, and population regulation. <em>The American Naturalist</em>, <em>132</em>(5), 652–661.</p>
 <p>Stearns, S. C. (1992). <em>The evolution of life histories</em>. Oxford University Press.</p>
+<p>Thomsen, P. F., &amp; Willerslev, E. (2015). Environmental DNA – An emerging tool in conservation for monitoring past and present biodiversity. <em>Biological Conservation</em>, <em>183</em>, 4–18.</p>
 <p>Trivers, R. L., &amp; Willard, D. E. (1973). Natural selection of parental ability to vary the sex ratio of offspring. <em>Science</em>, <em>179</em>(4068), 90–92.</p>
+<p>Turvey, S. T., Pitman, R. L., Taylor, B. L., Barlow, J., Akamatsu, T., Barrett, L. A., Zhao, X., Reeves, R. R., Stewart, B. S., Wang, K., Wei, Z., Zhang, X., Pusser, L. T., Richlen, M., Brandon, J. R., &amp; Wang, D. (2007). First human-caused extinction of a cetacean species? <em>Biology Letters</em>, <em>3</em>(5), 537–540.</p>
 <p>White, E. P., Ernest, S. K. M., Kerkhoff, A. J., &amp; Enquist, B. J. (2007). Relationships between body size and abundance in ecology. <em>Trends in Ecology &amp; Evolution</em>, <em>22</em>(6), 323–330.</p>
+<p>Whitman, K., Starfield, A. M., Quadling, H. S., &amp; Packer, C. (2004). Sustainable trophy hunting of African lions. <em>Nature</em>, <em>428</em>, 175–178.</p>
 <p>Wright, S. (1931). Evolution in Mendelian populations. <em>Genetics</em>, <em>16</em>(2), 97–159.</p>

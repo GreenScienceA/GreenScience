@@ -4,37 +4,6 @@
 var ROOT  = /\/pages\//.test(window.location.pathname) ? '../' : '';
 var PAGES = ROOT ? '' : 'pages/';
 
-// ══════════════════════════════════════════════════
-// SHARED NAVBAR (edit once, applies to all pages)
-// ══════════════════════════════════════════════════
-(function renderNav() {
-  var el = document.getElementById('mainNav');
-  if (!el) return;
-  el.className = 'nav-bar';
-  el.setAttribute('role', 'navigation');
-  el.setAttribute('aria-label', 'Main navigation');
-  el.innerHTML = '<div class="nav-inner">' +
-    '<a href="' + ROOT + 'index.html" class="nav-brand">' +
-      '<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>' +
-      '<span data-i18n="siteName">Green Science</span>' +
-    '</a>' +
-    '<div class="nav-right">' +
-      '<button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">' +
-        '<svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>' +
-        '<svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>' +
-      '</button>' +
-      '<button class="search-btn" onclick="openSearch()" title="Search (Ctrl+K)" aria-label="Search">' +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>' +
-      '</button>' +
-      '<div class="lang-btns">' +
-        '<button class="lang-btn active" onclick="setLang(\'en\')" aria-label="English">EN</button>' +
-        '<button class="lang-btn" onclick="setLang(\'fr\')" aria-label="Français">FR</button>' +
-        '<button class="lang-btn" onclick="setLang(\'ar\')" aria-label="العربية">عربي</button>' +
-      '</div>' +
-    '</div>' +
-  '</div>';
-})();
-
 // ╔══════════════════════════════════════════════════════════════════════╗
 // ║                 🔧  GREEN SCIENCE — ENGINE                          ║
 // ║                                                                      ║
@@ -93,6 +62,17 @@ function getParam(k) { return new URLSearchParams(window.location.search).get(k)
 function findModule(id) { return modules.find(m => m.id === id); }
 function findSub(mod, subId) { return mod && mod.subModules ? mod.subModules.find(s => s.id === subId) : null; }
 function findTopic(sub, topicId) { return sub && sub.topics ? sub.topics.find(t => t.id === topicId) : null; }
+
+// A module / sub-module with no topics yet is shown as "coming soon"
+function countModuleTopics(mod) {
+  return (mod.subModules || []).reduce(function(s, sm) { return s + (sm.topics ? sm.topics.length : 0); }, 0);
+}
+function isComingSoon(mod) { return countModuleTopics(mod) === 0; }
+
+function comingSoonState() {
+  return '<div class="empty-state coming-soon-state"><div class="coming-soon-icon">⏳</div>' +
+    '<h3>' + tr('comingSoonTitle') + '</h3><p>' + tr('comingSoonDesc') + '</p></div>';
+}
 
 // Book cover fallback — replaces broken <img> with emoji placeholder
 function coverFallback(img) {
@@ -183,6 +163,22 @@ function invalidateDataCache() {
 // ══════════════════════════════════════════════════
 // EXERCISE VIDEO TOGGLE
 // ══════════════════════════════════════════════════
+
+// YouTube "facade": show the thumbnail only, load the real player on click.
+// Saves ~1 MB of YouTube scripts per video on page load.
+function ytEmbed(videoId) {
+  return '<div class="video-frame yt-lite" onclick="ytPlay(this, \'' + videoId + '\')" role="button" tabindex="0" aria-label="Play video" ' +
+    'onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();ytPlay(this, \'' + videoId + '\')}">' +
+    '<img src="https://i.ytimg.com/vi/' + videoId + '/hqdefault.jpg" alt="" loading="lazy">' +
+    '<span class="yt-lite-play"><svg viewBox="0 0 68 48"><path d="M66.5 7.7c-.8-2.9-2.5-5.4-5.4-6.2C55.8.1 34 0 34 0S12.2.1 6.9 1.6c-3 .7-4.6 3.2-5.4 6.1C.1 13 0 24 0 24s.1 11 1.5 16.3c.8 2.9 2.5 5.4 5.4 6.2C12.2 47.9 34 48 34 48s21.8-.1 27.1-1.6c3-.7 4.6-3.2 5.4-6.1C67.9 35 68 24 68 24s-.1-11-1.5-16.3z" fill="#f00"/><path d="M45 24L27 14v20" fill="#fff"/></svg></span>' +
+  '</div>';
+}
+
+function ytPlay(el, videoId) {
+  el.outerHTML = '<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/' + videoId + '?rel=0&modestbranding=1&autoplay=1" ' +
+    'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" ' +
+    'allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+}
 
 function toggleExVideo(slotId, videoId, btn, event) {
   if (event) event.stopPropagation();
@@ -659,11 +655,20 @@ function formatNewsDate(dateStr) {
   } catch(e) { return dateStr; }
 }
 
+// A pinned item stops being pinned automatically once its event (or deadline) has passed
+function isPinActive(item) {
+  if (!item.pin) return false;
+  var end = item.eventDate || item.deadline;
+  if (!end) return true;
+  try { return new Date(end + 'T23:59:59') >= new Date(); } catch(e) { return true; }
+}
+
 function sortedNews() {
   if (typeof newsItems === 'undefined') return [];
   return newsItems.slice().sort(function(a, b) {
-    if (a.pin && !b.pin) return -1;
-    if (!a.pin && b.pin) return 1;
+    var aP = isPinActive(a), bP = isPinActive(b);
+    if (aP && !bP) return -1;
+    if (!aP && bP) return 1;
     return (b.date || '').localeCompare(a.date || '');
   });
 }
@@ -672,7 +677,7 @@ function buildNewsCard(item) {
   var type = item.type || 'news';
   var icon = newsTypeIcons[type] || '📰';
   var typeLabel = tr(newsTypeKeys[type] || 'newsNews');
-  var pinClass = item.pin ? ' pinned' : '';
+  var pinClass = isPinActive(item) ? ' pinned' : '';
   var arrowSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
 
   // Check if deadline is past
@@ -754,7 +759,16 @@ function renderNews() {
 // BOOKS
 // ══════════════════════════════════════════════════
 
-var BOOKS_INLINE_LIMIT = 8;
+var BOOKS_INLINE_LIMIT = 8;   // minimum shown inline; rounded up to full rows
+
+// How many books to show inline in `wrap` (complete rows only)
+function inlineBookLimit(wrap) { return gridPerPage(wrap, 'book-grid', BOOKS_INLINE_LIMIT); }
+
+// Re-render a page when its truncated inline book list needs a different size
+function watchInlineBooks(books, wrapId, rerender) {
+  if (!books || books.length <= BOOKS_INLINE_LIMIT) return;  // never truncated
+  watchGridResize(function() { return inlineBookLimit(document.getElementById(wrapId)); }, rerender);
+}
 
 
 // ══════════════════════════════════════════════════
@@ -907,62 +921,19 @@ var superCategoryOrder = ['earth-env', 'life-sci', 'fundamental', 'tech-comp', '
 
 
 // ══════════════════════════════════════════════════
-// SERVICE WORKER CLEANUP (remove old SW that caused auto-refresh)
+// VISITOR ANALYTICS (GoatCounter — free, privacy-friendly)
 // ══════════════════════════════════════════════════
+// Set goatCounterCode in config.js to enable. Disabled on localhost.
 
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.getRegistrations().then(function(regs) {
-    regs.forEach(function(r) { r.unregister(); });
-  });
-  if ('caches' in window) {
-    caches.keys().then(function(keys) {
-      keys.forEach(function(k) { caches.delete(k); });
-    });
-  }
-}
-
-
-// ══════════════════════════════════════════════════
-// PAGE TRANSITIONS (fade out on navigate)
-// ══════════════════════════════════════════════════
-
-function initPageTransitions() {
-  // Fade out on internal link click
-  document.addEventListener('click', function(e) {
-    var link = e.target.closest('a[href]');
-    if (!link) return;
-    var href = link.getAttribute('href');
-    if (!href || href.charAt(0) === '#' || href.indexOf('http') === 0 ||
-        link.hasAttribute('download') || link.target === '_blank') return;
-
-    e.preventDefault();
-    var wrap = document.querySelector('main.wrap, .wrap');
-    if (wrap) {
-      wrap.classList.add('page-transitioning');
-      setTimeout(function() { window.location.href = href; }, 180);
-    } else {
-      window.location.href = href;
-    }
-  });
-
-  // Restore visibility on back/forward (bfcache + normal)
-  window.addEventListener('pageshow', function(e) {
-    var wrap = document.querySelector('main.wrap, .wrap');
-    if (wrap) {
-      wrap.classList.remove('page-transitioning');
-      wrap.style.opacity = '';
-      wrap.style.transform = '';
-      // Re-trigger fade-in if restored from bfcache
-      if (e.persisted) {
-        wrap.classList.remove('page-fade');
-        void wrap.offsetWidth; // force reflow
-        wrap.classList.add('page-fade');
-      }
-    }
-  });
-}
-
-initPageTransitions();
+(function initAnalytics() {
+  if (typeof goatCounterCode === 'undefined' || !goatCounterCode) return;
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://gc.zgo.at/count.js';
+  s.setAttribute('data-goatcounter', 'https://' + goatCounterCode + '.goatcounter.com/count');
+  document.head.appendChild(s);
+})();
 
 
 // ══════════════════════════════════════════════════
@@ -983,18 +954,6 @@ function markTopicVisited(modId, subId, topicId) {
     visited[key] = Date.now();
     localStorage.setItem(PROGRESS_KEY, JSON.stringify(visited));
   } catch(e) {}
-}
-
-function getModuleProgress(mod) {
-  var visited = getVisitedTopics();
-  var total = 0, done = 0;
-  if (mod.subModules) mod.subModules.forEach(function(sub) {
-    if (sub.topics) sub.topics.forEach(function(topic) {
-      total++;
-      if (visited[mod.id + '/' + sub.id + '/' + topic.id]) done++;
-    });
-  });
-  return { total: total, done: done };
 }
 
 function getSubProgress(modId, sub) {
@@ -1106,73 +1065,6 @@ function removeBookmark(id) {
 
 
 // ══════════════════════════════════════════════════
-// SKELETON LOADERS
-// ══════════════════════════════════════════════════
-
-function showSkeleton(containerId, count) {
-  var el = document.getElementById(containerId);
-  if (!el) return;
-  var h = '<div class="skeleton-grid">';
-  for (var i = 0; i < (count || 4); i++) {
-    h += '<div class="skeleton skeleton-card"></div>';
-  }
-  h += '</div>';
-  el.innerHTML = h;
-}
-
-
-// ══════════════════════════════════════════════════
-// KEYBOARD NAVIGATION (arrow keys on card grids)
-// ══════════════════════════════════════════════════
-
-function initKeyboardNav() {
-  var kbdIdx = -1;
-
-  document.addEventListener('keydown', function(e) {
-    // Only act on arrow keys when not focused in input
-    var tag = document.activeElement ? document.activeElement.tagName : '';
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'Enter') return;
-
-    var cards = Array.from(document.querySelectorAll('.card-grid .card, .bookmarks-grid .bookmark-card, .recent-grid .recent-card'));
-    if (cards.length === 0) return;
-
-    // Remove old focus
-    cards.forEach(function(c) { c.removeAttribute('data-kbd-focus'); });
-
-    if (e.key === 'Enter' && kbdIdx >= 0 && kbdIdx < cards.length) {
-      e.preventDefault();
-      cards[kbdIdx].click();
-      return;
-    }
-
-    var cols = Math.round(cards[0].parentElement.offsetWidth / cards[0].offsetWidth) || 1;
-    var isRTL = document.documentElement.dir === 'rtl';
-
-    if (e.key === 'ArrowRight') kbdIdx += isRTL ? -1 : 1;
-    else if (e.key === 'ArrowLeft') kbdIdx += isRTL ? 1 : -1;
-    else if (e.key === 'ArrowDown') kbdIdx += cols;
-    else if (e.key === 'ArrowUp') kbdIdx -= cols;
-
-    if (kbdIdx < 0) kbdIdx = 0;
-    if (kbdIdx >= cards.length) kbdIdx = cards.length - 1;
-
-    e.preventDefault();
-    cards[kbdIdx].setAttribute('data-kbd-focus', '');
-    cards[kbdIdx].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-  });
-
-  // Clear kbd focus on mouse click
-  document.addEventListener('click', function() {
-    kbdIdx = -1;
-    document.querySelectorAll('[data-kbd-focus]').forEach(function(c) { c.removeAttribute('data-kbd-focus'); });
-  });
-}
-
-initKeyboardNav();
-
-
-// ══════════════════════════════════════════════════
 // READING PROGRESS BAR (for topic page)
 // ══════════════════════════════════════════════════
 
@@ -1185,6 +1077,43 @@ function initReadingProgress() {
     var h = document.documentElement.scrollHeight - window.innerHeight;
     if (h > 0) bar.style.width = Math.min(100, (window.scrollY / h) * 100) + '%';
   }, { passive: true });
+}
+
+
+// ══════════════════════════════════════════════════
+// FULL-ROW PAGE SIZE (dynamic, follows screen width)
+// ══════════════════════════════════════════════════
+// Measures how many columns a CSS grid with class `gridClass` gets inside
+// `container`, then returns a page size made of complete rows only
+// (at least 2 rows and at least `minItems` items) — so a page never ends
+// with a half-empty row while more items wait on the next page.
+
+function gridPerPage(container, gridClass, minItems) {
+  if (!container) return minItems;
+  var probe = document.createElement('div');
+  probe.className = gridClass;
+  probe.style.cssText = 'visibility:hidden;height:0;overflow:hidden;margin:0';
+  container.appendChild(probe);
+  var cols = getComputedStyle(probe).gridTemplateColumns.split(' ').filter(Boolean).length || 1;
+  probe.remove();
+  return cols * Math.max(2, Math.ceil(minItems / cols));
+}
+
+// Calls `rerender` when the page size returned by `getPerPage` changes on resize
+function watchGridResize(getPerPage, rerender) {
+  var last = null;
+  window.addEventListener('resize', debounce(function() {
+    var now = getPerPage();
+    if (last !== null && now !== last) rerender();
+    last = now;
+  }, 200));
+  last = getPerPage();
+}
+
+// Keeps the first visible item on screen when the page size changes
+function remapPage(page, oldPer, newPer) {
+  if (!oldPer || oldPer === newPer) return page;
+  return Math.floor(((page - 1) * oldPer) / newPer) + 1;
 }
 
 
@@ -1246,6 +1175,26 @@ function buildPagination(currentPage, totalPages, onClickFn) {
 var playSvgSmall = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
 var tutorialSvgSmall = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>';
 
+// ══════════════════════════════════════════════════
+// APP CARD (homepage carousel + apps.html)
+// ══════════════════════════════════════════════════
+
+function buildAppCard(app) {
+  var icon = app.icon.replace(/src="\.?\/?files\//, 'src="' + ROOT + 'files/');
+  var h = '<div class="app-card">';
+  h += '<div class="app-header"><div class="app-icon">' + icon + '</div><div class="app-header-info"><div class="app-name">' + localText(app.name) + '</div><div class="app-desc">' + localText(app.description) + '</div></div></div>';
+  if (app.videoId) h += '<div class="app-video">' + ytEmbed(app.videoId) + '</div>';
+  h += '<div class="app-download-row"><a href="' + (app.storeUrl || '#') + '" target="_blank" rel="noopener" class="store-btn">' + dlSvg + ' ' + tr('download') + '</a></div>';
+  if (app.steps && app.steps.length > 0) {
+    h += '<div class="how-to">';
+    app.steps.forEach(function(s, i) { h += '<div class="how-step"><div class="num">' + (i+1) + '</div><h4>' + localText(s.title) + '</h4><p>' + localText(s.desc) + '</p></div>'; });
+    h += '</div>';
+  }
+  h += '</div>';
+  return h;
+}
+
+
 function buildSvcActions(svc) {
   var h = '';
   if (!svc.sampleUrl && !svc.tutorialUrl) return h;
@@ -1262,3 +1211,20 @@ function buildSvcActions(svc) {
   return h;
 }
 
+// ═══ Animated logo: still PNG first, animated WebP after load (skipped for reduced motion / data saver) ═══
+(function () {
+  function animateLogo() {
+    try {
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var c = navigator.connection;
+      if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))) return;
+    } catch (e) {}
+    document.querySelectorAll('img.site-logo[data-anim]').forEach(function (img) {
+      var pre = new Image();
+      pre.onload = function () { img.src = pre.src; };
+      pre.src = img.getAttribute('data-anim');
+    });
+  }
+  if (document.readyState === 'complete') setTimeout(animateLogo, 300);
+  else window.addEventListener('load', function () { setTimeout(animateLogo, 300); });
+})();

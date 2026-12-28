@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Page Not Found — Green Science</title>
-  <link rel="icon" type="image/svg+xml" href="../SS.svg">
+  <link rel="icon" type="image/png" href="/GreenScience/files/images/logo/logo-192.png">
+  <link rel="apple-touch-icon" href="/GreenScience/files/images/logo/logo-192.png">
   <meta name="theme-color" content="#0a0f0a">
   <style>
     *{margin:0;padding:0;box-sizing:border-box}
@@ -22,7 +23,12 @@
     <div class="code">404</div>
     <h1>Page Not Found</h1>
     <p>The page you're looking for doesn't exist or has been moved.</p>
-    <a href="index.html">← Back to Home</a>
+    <a id="home" href="/GreenScience/">← Back to Home</a>
   </div>
+  <script>
+    // GitHub Pages serves this page for any missing URL, at any depth → use an absolute link.
+    // On a local server (no /GreenScience/ prefix) fall back to the site root.
+    if (location.pathname.indexOf('/GreenScience/') !== 0) document.getElementById('home').href = '/';
+  </script>
 </body>
 </html>

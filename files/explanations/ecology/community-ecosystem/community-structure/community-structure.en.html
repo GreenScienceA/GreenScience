@@ -1,12 +1,24 @@
 <h2>🏗️ Community Structure: The Architecture of Living Assemblages</h2>
 
-<p>In 1963, on a wave-battered rocky shore at Mukkaw Bay, Washington, a young zoologist named <strong>Robert T. Paine</strong> began one of the most consequential experiments in the history of ecology. His method was brutally simple: he removed every individual of a single species — the predatory starfish <em>Pisaster ochraceus</em>, an animal weighing less than a kilogram — from a section of intertidal rock and left an adjacent section untouched as a control. Then he watched. Within months, the mussel <em>Mytilus californianus</em>, freed from predation, began spreading across the rock face, smothering barnacles, limpets, and algae beneath an impenetrable mat of shells. Within three years, the 15 species that had coexisted on that rock had collapsed to 8. Within a decade, the community was a virtual monoculture — a solid sheet of mussels stretching from one end to the other, with nearly every other species gone. By removing a single predator constituting less than 1% of the community's biomass, Paine had dismantled the entire architecture of the community (Paine, 1966, 1969).</p>
+<p>In 1963, on a wave-battered rocky shore at Mukkaw Bay, Washington, a young zoologist named <strong>Robert T. Paine</strong> began one of the most consequential experiments in the history of ecology. His method was brutally simple: he removed every individual of a single species — the predatory starfish <em>Pisaster ochraceus</em>, an animal weighing less than a kilogram — from a section of intertidal rock and left an adjacent section untouched as a control. Then he watched. Within months, the mussel <em>Mytilus californianus</em>, freed from predation, began spreading across the rock face, smothering barnacles, limpets, and algae beneath an impenetrable mat of shells. Within three years, the 15 species that had coexisted on that rock had collapsed to 8. In the following years the mussel bed kept spreading down the shore and the removal area became increasingly dominated by mussels. By removing a single, relatively scarce predator, Paine had reorganized the whole community (Paine, 1966, 1969, 1974).</p>
 
-<p>The implications were staggering. Ecologists had long assumed that communities were shaped primarily by competition — the slow, grinding struggle for resources that Darwin had emphasized. Paine's starfish showed that a single predator, by selectively consuming the competitive dominant, could maintain space for inferior competitors and sustain diversity that would otherwise vanish. He coined the term <strong>keystone species</strong> to describe <em>Pisaster</em> — borrowing from architecture, where the keystone is the single wedge-shaped stone at the apex of an arch that, if removed, causes the entire structure to collapse. The concept electrified ecology and forced a fundamental rethinking of what holds communities together (Paine, 1969; Power et al., 1996).</p>
+<p>The implications were far-reaching. Ecologists had long assumed that communities were shaped primarily by competition — the slow, grinding struggle for resources that Darwin had emphasized. Paine's starfish showed that a single predator, by selectively consuming the competitive dominant, could maintain space for inferior competitors and sustain diversity that would otherwise vanish. He coined the term <strong>keystone species</strong> to describe <em>Pisaster</em> — borrowing from architecture, where the keystone is the single wedge-shaped stone at the apex of an arch that, if removed, causes the entire structure to collapse. The concept electrified ecology and forced a fundamental rethinking of what holds communities together (Paine, 1969; Power et al., 1996).</p>
 
 <p>But Paine's experiment also raised a deeper question: <em>what, exactly, is the "architecture" that collapsed?</em> The answer to that question — what community structure is, how we measure it, what forces shape it, and why it matters — is the subject of this chapter. It is the story of how ecologists learned to read the blueprint of life: who is present, how many of each, how they are organized, what roles they play, and why the removal of a single thread can unravel the entire tapestry.</p>
 
 <blockquote>💡 <strong>Core Principle:</strong> Community structure describes the composition and organization of species within a defined ecological community — including species richness, relative abundance, diversity, spatial arrangement, trophic organization, and the functional roles that particular species play. It is the bridge between population ecology (the study of single species) and ecosystem ecology (the study of energy and nutrient flows), and its understanding is the foundation for every practical challenge in conservation, restoration, and environmental management (Begon et al., 2006; Mittelbach, 2012).</blockquote>
+
+<div class="lesson-objectives">
+<h3>🎯 Learning objectives</h3>
+<p>At the end of this lesson, you will be able to:</p>
+<ul>
+<li>Define species richness, relative abundance, evenness and diversity, and the α, β and γ scales of diversity.</li>
+<li>Calculate the Shannon (H′), Simpson (1 − D, 1/D) and Pielou (J) indices, their numbers equivalents, and the Jaccard and Sørensen similarity indices.</li>
+<li>Classify species by their community role (keystone, dominant, foundation, engineer, indicator, umbrella) and by guild or functional group.</li>
+<li>Explain how dispersal, environmental and biotic filters and stochastic processes assemble communities, and how the species–area relationship is used (and misused) to predict extinctions.</li>
+<li>Apply these concepts to Algerian communities along the Tell–Hauts Plateaux–steppe–Sahara gradient.</li>
+</ul>
+</div>
 
 <hr>
 
@@ -30,7 +42,7 @@
   </thead>
   <tbody>
     <tr><td><strong>Species richness (S)</strong></td><td>The total number of species present in the community</td><td>The size of the species pool — how many distinct "players" are in the system</td><td>A coral reef transect in the Great Barrier Reef may contain S = 120 fish species; a boreal lake in Finland may contain S = 12</td></tr>
-    <tr><td><strong>Relative abundance</strong></td><td>The proportional representation of each species — how individuals are distributed among species</td><td>Whether the community is dominated by a single species or equitably balanced among many</td><td>Of 10,000 individual trees censused in a 50-hectare plot on Barro Colorado Island, Panama, <em>Trichilia tuberculata</em> alone constitutes 12% while 200 other species share the remainder (Condit et al., 1996)</td></tr>
+    <tr><td><strong>Relative abundance</strong></td><td>The proportional representation of each species — how individuals are distributed among species</td><td>Whether the community is dominated by a single species or equitably balanced among many</td><td>The 50-hectare plot on Barro Colorado Island, Panama, holds about 21,000 trees ≥ 10 cm in diameter (about 240,000 stems ≥ 1 cm) belonging to some 300 species; a few species such as <em>Trichilia tuberculata</em> account for a large share of the stems, while most species are rare (Condit et al., 1996)</td></tr>
     <tr><td><strong>Species diversity</strong></td><td>A composite measure combining richness and evenness into a single index</td><td>The overall heterogeneity of the community — the effective number of "equally common" species</td><td>A mature temperate forest with 40 tree species of roughly equal basal area has higher diversity than a plantation with 40 species where one dominates 85% of the canopy</td></tr>
   </tbody>
 </table>
@@ -49,29 +61,49 @@
 
 <p>Developed from information theory by the mathematician and electrical engineer <strong>Claude Shannon</strong> (1948) — and independently by <strong>Norbert Wiener</strong> — this index measures the <strong>uncertainty</strong> (entropy) of predicting which species a randomly chosen individual belongs to. High uncertainty means high diversity: if a community has many equally common species, predicting the identity of a random individual is difficult (high H′). If one species dominates overwhelmingly, prediction is easy (low H′).</p>
 
-<p><strong>Formula:</strong> H′ = −Σ(p<sub>i</sub> × ln p<sub>i</sub>)</p>
+<p class="formula"><strong>Formula:</strong> H′ = −Σ(p<sub>i</sub> × ln p<sub>i</sub>)</p>
 
-<p>Where p<sub>i</sub> is the proportion of individuals belonging to species <em>i</em>, and the summation runs over all S species. H′ typically ranges from 1.5 to 3.5 in ecological studies, rarely exceeding 4.5 even in the most diverse tropical communities. The index is sensitive to <em>both</em> richness and evenness, making it the most widely used diversity index in ecology. Its basis in information theory gives it a rigorous mathematical foundation that purely empirical indices lack (Magurran, 2004; Spellerberg &amp; Fedor, 2003).</p>
+<p>Where p<sub>i</sub> is the proportion of individuals belonging to species <em>i</em>, and the summation runs over all S species. H′ commonly ranges from 1.5 to 3.5 in ecological studies (Margalef, 1972). The index is sensitive to <em>both</em> richness and evenness, making it the most widely used diversity index in ecology. Its basis in information theory gives it a rigorous mathematical foundation that purely empirical indices lack (Magurran, 2004; Spellerberg &amp; Fedor, 2003).</p>
 
 <h3>Simpson's Diversity Index (1 − D)</h3>
 
 <p>Proposed by the British statistician <strong>Edward Hugh Simpson</strong> (1949), this index measures the probability that two randomly chosen individuals belong to <em>different</em> species. It is weighted heavily toward <strong>dominant species</strong> — changes in the abundance of rare species have little effect on its value, making it less sensitive to sampling effort than Shannon's H′.</p>
 
-<p><strong>Formula:</strong> D = Σ(p<sub>i</sub>²), used as 1 − D (complement, ranging 0 to 1) or 1/D (reciprocal, ranging 1 to S)</p>
+<p class="formula"><strong>Formula:</strong> D = Σ(p<sub>i</sub>²), used as 1 − D (complement, ranging 0 to 1) or 1/D (reciprocal, ranging 1 to S)</p>
 
-<p>Values of 1 − D range from 0 (complete dominance by a single species) to nearly 1 (many equally abundant species). Simpson's index is preferred in applied ecology when the research question specifically concerns the impact of dominant species on community structure — for example, assessing whether a biological invasion has increased single-species dominance.</p>
+<p>For a finite sample of N individuals, with n<sub>i</sub> individuals of species <em>i</em>, the unbiased form is D = Σ n<sub>i</sub>(n<sub>i</sub> − 1) / [N(N − 1)], i.e. the probability that two individuals drawn <em>without replacement</em> belong to the same species. Values of 1 − D range from 0 (complete dominance by a single species) to nearly 1 (many equally abundant species). Simpson's index is preferred in applied ecology when the research question specifically concerns the impact of dominant species on community structure — for example, assessing whether a biological invasion has increased single-species dominance.</p>
 
 <h3>Pielou's Evenness Index (J)</h3>
 
 <p>Evenness quantifies how equally individuals are distributed among species. <strong>E. C. Pielou</strong> (1966) proposed normalizing Shannon's H′ by its theoretical maximum:</p>
 
-<p><strong>Formula:</strong> J = H′ / H′<sub>max</sub> = H′ / ln(S)</p>
+<p class="formula"><strong>Formula:</strong> J = H′ / H′<sub>max</sub> = H′ / ln(S)</p>
 
-<p>J ranges from 0 (extreme dominance — one species holds virtually all individuals) to 1 (perfect evenness — every species equally abundant). Two communities with identical H′ may have very different S and J — one may be species-rich but highly uneven, the other species-poor but perfectly balanced. Separating richness from evenness via J is essential for diagnosing the structural cause of diversity differences.</p>
+<p>J ranges from 0 (extreme dominance — one species holds virtually all individuals) to 1 (perfect evenness — every species equally abundant). Two communities with identical H′ may have very different S and J — one may be species-rich but highly uneven, the other species-poor but perfectly balanced. Separating richness from evenness via J helps diagnose the structural cause of diversity differences. Note, however, that J itself depends on S (and on how completely S was sampled), so it is unreliable for comparing communities whose richness differs strongly.</p>
 
 <h3>Effective Number of Species: The Numbers Equivalent</h3>
 
-<p><strong>Lou Jost</strong> (2006) revolutionized diversity measurement by demonstrating that traditional indices (H′, D) are not directly comparable across studies because they are measured on different scales with different mathematical properties. He showed that converting any diversity index to its <strong>numbers equivalent</strong> — the number of equally common species that would produce the same index value — produces a true diversity measure with intuitive, linear properties. For Shannon's index, the effective number of species is exp(H′); for Simpson's, it is 1/D. This conversion has become standard practice in modern community ecology because it allows direct, meaningful comparison: saying "Community A has an effective diversity of 15 species and Community B has 30" communicates that B is twice as diverse — a statement impossible to make directly from raw H′ values (Jost, 2006; Chao et al., 2014).</p>
+<p><strong>Lou Jost</strong> (2006) clarified diversity measurement by demonstrating that traditional indices (H′, D) are not directly comparable across studies because they are measured on different scales with different mathematical properties. He showed that converting any diversity index to its <strong>numbers equivalent</strong> — the number of equally common species that would produce the same index value — produces a true diversity measure with intuitive, linear properties. For Shannon's index, the effective number of species is exp(H′); for Simpson's, it is 1/D. This conversion has become standard practice in modern community ecology because it allows direct, meaningful comparison: saying "Community A has an effective diversity of 15 species and Community B has 30" communicates that B is twice as diverse — a statement impossible to make directly from raw H′ values (Jost, 2006; Chao et al., 2014). These numbers equivalents are the <strong>Hill numbers</strong> of order q = 0 (richness S), q = 1 (exp(H′)) and q = 2 (1/D).</p>
+
+<h3>Worked Example: Lakes A and B</h3>
+
+<p>Return to the two lakes above (hypothetical data): each has S = 5 species and N = 100 individuals. Lake A: 20 + 20 + 20 + 20 + 20. Lake B: 96 + 1 + 1 + 1 + 1.</p>
+
+<table>
+  <thead>
+    <tr><th>Index</th><th>Lake A (20/20/20/20/20)</th><th>Lake B (96/1/1/1/1)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Shannon H′ = −Σ p<sub>i</sub> ln p<sub>i</sub></td><td>−5 × 0.2 × ln 0.2 = ln 5 = 1.609</td><td>−(0.96 ln 0.96 + 4 × 0.01 ln 0.01) = 0.039 + 0.184 = 0.223</td></tr>
+    <tr><td>Pielou J = H′ / ln S</td><td>1.609 / 1.609 = 1.00</td><td>0.223 / 1.609 = 0.139</td></tr>
+    <tr><td>Simpson D = Σ p<sub>i</sub>²</td><td>5 × 0.04 = 0.200</td><td>0.9216 + 4 × 0.0001 = 0.922</td></tr>
+    <tr><td>Simpson 1 − D</td><td>0.800</td><td>0.078</td></tr>
+    <tr><td>Inverse Simpson 1/D</td><td>5.00</td><td>1.08</td></tr>
+    <tr><td>exp(H′) (effective number of species)</td><td>5.00</td><td>1.25</td></tr>
+  </tbody>
+</table>
+
+<p>Both lakes have the same richness, but Lake B behaves like a community of only about 1.1–1.25 "equally common" species, against 5 in Lake A: on the effective-number scale Lake A is four to five times as diverse. With the finite-sample form, D = Σ n<sub>i</sub>(n<sub>i</sub> − 1)/[N(N − 1)] gives 0.192 for Lake A (1 − D = 0.808) and 0.921 for Lake B (1 − D = 0.079): the correction matters little at N = 100, but it becomes important for small samples.</p>
 
 <h3>Choosing the Right Index</h3>
 
@@ -82,7 +114,7 @@
   <tbody>
     <tr><td>General-purpose diversity assessment</td><td>Shannon H′ (or exp(H′))</td><td>Sensitive to both richness and evenness; information-theoretic foundation</td></tr>
     <tr><td>Focus on dominant species / invasion impact</td><td>Simpson 1 − D (or 1/D)</td><td>Weighted toward common species; robust to sampling variation</td></tr>
-    <tr><td>Comparing communities of different richness</td><td>Pielou's J</td><td>Normalizes for richness, isolating the evenness component</td></tr>
+    <tr><td>Comparing communities of different richness</td><td>Hill numbers (S, exp(H′), 1/D)</td><td>All expressed as effective numbers of species; Pielou's J depends on S and is unreliable when richness differs</td></tr>
     <tr><td>Conservation prioritization</td><td>Species richness S + endemism + threat status</td><td>Raw count matters for protecting total biodiversity; rarity and irreplaceability add value</td></tr>
     <tr><td>Cross-study meta-analysis</td><td>Numbers equivalent (Jost, 2006)</td><td>Produces true diversity on a linear scale; enables direct comparison</td></tr>
   </tbody>
@@ -105,7 +137,19 @@
   </tbody>
 </table>
 
-<p><strong>Key relationship:</strong> γ = α × β (multiplicative partitioning) or γ = α + β (additive partitioning, depending on formulation). High gamma diversity can result from high alpha diversity (each site is species-rich), high beta diversity (sites are very different from each other), or both. This partitioning is far more than an academic exercise — it is <strong>essential for conservation planning</strong>. If most gamma diversity comes from high alpha, protecting a few rich sites suffices. If it comes from high beta, only a network of many different sites preserves regional biodiversity. The Cape Floristic Region of South Africa owes its extraordinary gamma diversity (~9,000 plant species — more than all of Britain in an area smaller than Portugal) primarily to exceptionally high beta diversity: each mountain, valley, and soil type supports a distinct flora with high species turnover (Cowling et al., 1996; Whittaker, 1972).</p>
+<p><strong>Key relationship:</strong> γ = α × β (multiplicative partitioning) or γ = α + β (additive partitioning, depending on formulation). High gamma diversity can result from high alpha diversity (each site is species-rich), high beta diversity (sites are very different from each other), or both. This partitioning is far more than an academic exercise — it is <strong>essential for conservation planning</strong>. If most gamma diversity comes from high alpha, protecting a few rich sites suffices. If it comes from high beta, only a network of many different sites preserves regional biodiversity. The Cape Floristic Region of South Africa owes its very high gamma diversity (~9,000 plant species — more than all of Britain in an area smaller than Portugal) primarily to high beta diversity: each mountain, valley, and soil type supports a distinct flora with high species turnover (Cowling et al., 1996; Whittaker, 1972).</p>
+
+<h3>Measuring Beta Diversity: Similarity Indices</h3>
+
+<p>In practice, β-diversity between two sites is quantified with <strong>similarity</strong> (or its complement, dissimilarity) indices. With <em>a</em> = number of species shared by the two sites, <em>b</em> = species found only in site 1 and <em>c</em> = species found only in site 2:</p>
+
+<p class="formula"><strong>Jaccard (1912):</strong> C<sub>J</sub> = a / (a + b + c) &nbsp;&nbsp;|&nbsp;&nbsp; <strong>Sørensen (1948):</strong> C<sub>S</sub> = 2a / (2a + b + c)</p>
+
+<p>Both range from 0 (no species in common) to 1 (identical species lists); 1 − C is the corresponding dissimilarity (turnover). Sørensen gives double weight to shared species and is therefore always ≥ Jaccard. When abundances are available, the <strong>Bray–Curtis dissimilarity</strong> BC = 1 − 2 Σ min(x<sub>i1</sub>, x<sub>i2</sub>) / Σ(x<sub>i1</sub> + x<sub>i2</sub>) is used instead (Bray &amp; Curtis, 1957; Magurran, 2004).</p>
+
+<p><strong>Worked example (hypothetical data).</strong> Quadrat 1 contains 12 plant species and quadrat 2 contains 9, of which 6 are shared. Thus a = 6, b = 12 − 6 = 6, c = 9 − 6 = 3. Jaccard: C<sub>J</sub> = 6 / (6 + 6 + 3) = 6/15 = 0.40. Sørensen: C<sub>S</sub> = 12 / (12 + 6 + 3) = 12/21 = 0.57. The two quadrats share less than half of their combined species list: turnover (β-diversity) between them is high (1 − C<sub>J</sub> = 0.60).</p>
+
+<p>Because richness depends on sampling effort, α-values from samples of different size must be standardized before they are compared or partitioned. <strong>Species-accumulation curves</strong> (cumulative species against number of samples) show whether sampling approaches an asymptote, and <strong>rarefaction</strong> estimates the number of species expected in a smaller, standard sample of n individuals (Gotelli &amp; Colwell, 2001).</p>
 
 <hr>
 
@@ -119,15 +163,15 @@
   </thead>
   <tbody>
     <tr><td><strong>Steep, sharply declining</strong></td><td>Geometric series (niche pre-emption)</td><td>Extreme dominance — each successive species captures a constant fraction of remaining resources; highly uneven</td><td>Pioneer communities on recent volcanic lava flows, extreme environments (hydrothermal vents, hypersaline lakes), heavily degraded grasslands</td></tr>
-    <tr><td><strong>Moderately declining, quasi-linear on log scale</strong></td><td>Log-series (Fisher et al., 1943)</td><td>Many rare species, moderate dominance — intermediate evenness typical of diverse but unsaturated communities</td><td>Tropical moth communities caught in light traps; many arthropod assemblages; the original Fisher-Corbet-Williams butterfly data from Rothamsted</td></tr>
+    <tr><td><strong>Moderately declining, quasi-linear on log scale</strong></td><td>Log-series (Fisher et al., 1943)</td><td>Many rare species, moderate dominance — intermediate evenness typical of diverse but unsaturated communities</td><td>Tropical moth communities caught in light traps; many arthropod assemblages; the original Fisher–Corbet–Williams data (Corbet's Malayan butterflies and Williams's Rothamsted light-trap moths)</td></tr>
     <tr><td><strong>Gently declining, sigmoidal, with long tail of rare species</strong></td><td>Log-normal (Preston, 1948)</td><td>Large, complex communities with many species of intermediate abundance — the "canonical" distribution expected when many independent factors multiply to determine abundance</td><td>Tropical rainforest trees (BCI, Panama), coral reef fishes, bird communities in mature temperate forests, large-sample diatom assemblages</td></tr>
     <tr><td><strong>Nearly flat</strong></td><td>Broken stick (MacArthur, 1957)</td><td>Maximum evenness — resources divided simultaneously and randomly among species, like breaking a stick at random points</td><td>Rare in nature; approximated by some bird communities in species-poor boreal forests and some fish assemblages in uniform habitats</td></tr>
   </tbody>
 </table>
 
-<p>The rank-abundance curve is arguably the most information-dense single visualization in community ecology. The <strong>horizontal extent</strong> shows species richness (how far the curve stretches along the x-axis). The <strong>slope</strong> shows evenness (steep = uneven, flat = even). The <strong>height of the first point</strong> shows the dominance of the most common species. And the <strong>overall shape</strong> indicates which statistical model best describes the community's species abundance distribution — and therefore which ecological process (niche pre-emption, random partitioning, multiplicative effects of many factors) most plausibly generated the observed pattern (Magurran, 2004; McGill et al., 2007).</p>
+<p>The rank-abundance curve is one of the most informative single graphs in community ecology. The <strong>horizontal extent</strong> shows species richness (how far the curve stretches along the x-axis). The <strong>slope</strong> shows evenness (steep = uneven, flat = even). The <strong>height of the first point</strong> shows the dominance of the most common species. And the <strong>overall shape</strong> indicates which statistical model best describes the community's species abundance distribution — and therefore which ecological process (niche pre-emption, random partitioning, multiplicative effects of many factors) most plausibly generated the observed pattern (Magurran, 2004; McGill et al., 2007).</p>
 
-<p>One of the most robust empirical patterns in ecology is that <strong>most communities contain many rare species and few common ones</strong> — the log-normal distribution describes the species abundance patterns of an astonishing range of taxa and ecosystems. Preston (1948) called this the "canonical" distribution and suggested it arises whenever species abundances are determined by the multiplicative interaction of many independent factors — a statistical inevitability via the central limit theorem applied to log-transformed abundances. Whether this pattern reflects underlying biological mechanisms or mere statistical artifact remains debated, but its universality is undeniable (McGill et al., 2007).</p>
+<p>One of the most robust empirical patterns in ecology is that <strong>most communities contain many rare species and few common ones</strong> — the log-normal distribution describes the species abundance patterns of a wide range of taxa and ecosystems. Preston (1948, 1962) described a "canonical" log-normal and suggested it arises whenever species abundances are determined by the multiplicative interaction of many independent factors — the central limit theorem applied to log-transformed abundances. The "many rare, few common" pattern is very widespread, but no single model fits all communities, and whether a given fit reflects biological mechanisms or a statistical artifact remains debated (McGill et al., 2007).</p>
 
 <hr>
 
@@ -155,11 +199,11 @@
 
 <h2>🔗 Trophic Structure: The Vertical Architecture of Feeding</h2>
 
-<p>Every community is organized vertically by <strong>who eats whom</strong> — the trophic structure that channels energy from sunlight through successive levels of consumers. This concept, pioneered by <strong>Charles Elton</strong> (1927) in his landmark <em>Animal Ecology</em> and formalized by <strong>Raymond Lindeman</strong> (1942) in his revolutionary paper on the trophic-dynamic aspect of ecology, remains the organizing framework for understanding energy flow through communities.</p>
+<p>Every community is organized vertically by <strong>who eats whom</strong> — the trophic structure that channels energy from sunlight through successive levels of consumers. This concept, pioneered by <strong>Charles Elton</strong> (1927) in his landmark <em>Animal Ecology</em> and formalized by <strong>Raymond Lindeman</strong> (1942) in his classic paper on the trophic-dynamic aspect of ecology, remains the organizing framework for understanding energy flow through communities.</p>
 
-<p><strong>Level 1 — Primary producers:</strong> Autotrophs (plants, algae, cyanobacteria, chemoautotrophs) that capture energy from sunlight or chemical reactions and convert it into organic matter. They are the energetic foundation upon which all heterotrophic life depends. Globally, terrestrial net primary productivity is dominated by tropical forests (~50 Pg C/year), with grasslands, boreal forests, and croplands contributing most of the remainder (Field et al., 1998).</p>
+<p><strong>Level 1 — Primary producers:</strong> Autotrophs (plants, algae, cyanobacteria, chemoautotrophs) that capture energy from sunlight or chemical reactions and convert it into organic matter. They are the energetic foundation upon which all heterotrophic life depends. Globally, terrestrial net primary productivity totals about 56 Pg C/year (ocean ≈ 49 Pg C/year); tropical rainforests (~18 Pg C/year) and savannas (~17 Pg C/year) together provide about 60% of the terrestrial total (Field et al., 1998).</p>
 
-<p><strong>Level 2 — Primary consumers (herbivores):</strong> Animals that feed directly on producers. Caterpillars consuming oak leaves, zooplankton grazing on phytoplankton, wildebeest cropping Serengeti grasses, coral reef parrotfish scraping algae from rock — all are primary consumers converting plant biomass into animal biomass with an efficiency of roughly 10% (Lindeman's "ten percent rule," though actual transfer efficiencies vary from ~5% in forests to ~25% in aquatic phytoplankton-based systems).</p>
+<p><strong>Level 2 — Primary consumers (herbivores):</strong> Animals that feed directly on producers. Caterpillars consuming oak leaves, zooplankton grazing on phytoplankton, wildebeest cropping Serengeti grasses, coral reef parrotfish scraping algae from rock — all are primary consumers converting plant biomass into animal biomass with an efficiency of roughly 10% (the so-called "ten percent rule" — a later generalization, since Lindeman himself reported variable efficiencies; actual transfer efficiencies vary from ~5% in forests to ~25% in aquatic phytoplankton-based systems).</p>
 
 <p><strong>Level 3 — Secondary consumers:</strong> Predators of herbivores. Insectivorous warblers, ladybugs eating aphids, wolves hunting elk, barracuda consuming herbivorous fish on a coral reef.</p>
 
@@ -179,7 +223,7 @@
 
 <p>Taxonomy tells us <em>who</em> is present; functional classification tells us <em>what they do</em>. Two complementary approaches organize species by ecological function rather than evolutionary ancestry:</p>
 
-<p><strong>Guilds</strong> — defined by <strong>Richard Root</strong> (1967) as groups of species that exploit the same class of resources in a similar way, regardless of taxonomic affinity. Guilds cut across taxonomic boundaries: a guild of nectar-feeding animals in a Mediterranean scrubland might include honeybees (<em>Apis mellifera</em>), hummingbird hawk-moths (<em>Macroglossum stellatarum</em>), sunbirds (<em>Cinnyris</em> spp.), and even nectar-feeding bats. Guild analysis reveals the competitive structure of communities — species within the same guild compete more intensely than species in different guilds, and guild membership predicts resource overlap and potential for competitive exclusion.</p>
+<p><strong>Guilds</strong> — defined by <strong>Richard Root</strong> (1967) as groups of species that exploit the same class of resources in a similar way, regardless of taxonomic affinity. Guilds cut across taxonomic boundaries: a guild of nectar-feeding animals in a western-Mediterranean scrubland (such as the Algerian maquis) might include honeybees (<em>Apis mellifera</em>) and wild bees, hummingbird hawk-moths (<em>Macroglossum stellatarum</em>), bee-flies (<em>Bombylius</em> spp.), and even Sardinian warblers (<em>Curruca melanocephala</em>), which occasionally take nectar. Guild analysis reveals the competitive structure of communities — species within the same guild compete more intensely than species in different guilds, and guild membership predicts resource overlap and potential for competitive exclusion.</p>
 
 <p><strong>Functional groups</strong> classify species by their ecological function regardless of taxonomy: nitrogen-fixers, pollinators, seed dispersers, decomposers, filter-feeders, nutrient cyclers. This approach has become increasingly important because the <em>function</em> a species performs often matters more for ecosystem processes than its taxonomic identity. A tropical forest that loses its only large-seeded tree disperser (say, a toucan) may suffer fundamentally different consequences than one that loses one of ten insectivorous bird species, even if both losses reduce species richness by exactly one (Tilman, 2001; Hooper et al., 2005).</p>
 
@@ -209,7 +253,7 @@
   </tbody>
 </table>
 
-<p>Greater vertical complexity supports greater animal diversity by providing more <strong>niches</strong> — nesting sites, foraging zones, microclimates, perching heights, and escape routes from predators. <strong>Robert MacArthur</strong> (1958) demonstrated this elegantly by showing that five species of North American warblers (genus <em>Dendroica</em>) coexisted in the same spruce trees by foraging at different heights and positions within the canopy — a landmark study in niche partitioning. The general principle extends across ecosystems: structurally complex communities (old-growth forests, coral reefs, seagrass meadows) support far more species than structurally simple ones (monoculture plantations, degraded reefs, bare sand), even when primary productivity is held constant (Tews et al., 2004).</p>
+<p>Greater vertical complexity supports greater animal diversity by providing more <strong>niches</strong> — nesting sites, foraging zones, microclimates, perching heights, and escape routes from predators. <strong>Robert MacArthur</strong> (1958) demonstrated this elegantly by showing that five species of North American warblers (genus <em>Dendroica</em>, now <em>Setophaga</em>) coexisted in the same spruce trees by foraging at different heights and positions within the canopy — a landmark study in niche partitioning. The general principle extends across ecosystems: structurally complex communities (old-growth forests, coral reefs, seagrass meadows) support far more species than structurally simple ones (monoculture plantations, degraded reefs, bare sand), even when primary productivity is held constant (Tews et al., 2004).</p>
 
 <hr>
 
@@ -219,7 +263,7 @@
 
 <p><strong>1. Dispersal filter:</strong> A species can only join a community if it can physically reach the site. Geographic barriers (oceans, mountain ranges, deserts), dispersal ability, and historical biogeography determine the regional species pool from which local communities are drawn. This is why oceanic islands have depauperate communities (MacArthur &amp; Wilson, 1967) and why introduced species can transform communities when dispersal barriers are artificially breached.</p>
 
-<p><strong>2. Environmental filter (abiotic):</strong> Of the species that arrive, only those tolerant of local conditions — temperature, moisture, soil chemistry, salinity, disturbance regime — can establish. This filter explains why mangrove communities worldwide converge on similar species despite independent evolutionary origins: the extreme demands of intertidal salt tolerance exclude all but a few lineages.</p>
+<p><strong>2. Environmental filter (abiotic):</strong> Of the species that arrive, only those tolerant of local conditions — temperature, moisture, soil chemistry, salinity, disturbance regime — can establish. This filter explains why mangrove communities worldwide converge on similar <strong>traits</strong> (salt exclusion or excretion, aerial roots, vivipary) despite the independent evolutionary origins of their lineages: the extreme demands of intertidal salt tolerance exclude all but a few lineages.</p>
 
 <p><strong>3. Biotic filter (interactions):</strong> Of the species that establish, only those that can withstand competition, predation, herbivory, and disease from resident species persist. The biotic filter is where Paine's keystone predation, competitive exclusion (Gause, 1934), facilitation, and mutualism all operate.</p>
 
@@ -229,11 +273,32 @@
 
 <h2>🏝️ The Species-Area Relationship: Diversity and Space</h2>
 
-<p>One of the oldest and most robust patterns in ecology is the <strong>species-area relationship</strong> (SAR): larger areas contain more species. First formalized by <strong>Olof Arrhenius</strong> (1921) and independently by <strong>Frank Preston</strong> (1962), the relationship is typically described by the power function:</p>
+<p>One of the oldest and most robust patterns in ecology is the <strong>species-area relationship</strong> (SAR): larger areas contain more species. First formalized by <strong>Olof Arrhenius</strong> (1921) and later developed by <strong>Frank Preston</strong> (1962), the relationship is typically described by the power function:</p>
 
-<p><strong>S = cA<sup>z</sup></strong></p>
+<p class="formula"><strong>S = cA<sup>z</sup></strong></p>
 
-<p>Where S is species richness, A is area, c is a constant reflecting overall richness, and z is the slope on a log-log plot (typically 0.20–0.35 for islands, 0.12–0.18 for continental habitat patches). The SAR is not merely a pattern — it underpins the <strong>theory of island biogeography</strong> (MacArthur &amp; Wilson, 1963, 1967), which explains species richness on islands as a dynamic equilibrium between immigration (decreasing with distance from the mainland) and extinction (decreasing with island area). This theory revolutionized conservation by recasting habitat fragments as "islands" in a "sea" of inhospitable matrix — predicting, alarmingly, that habitat loss should cause predictable species extinctions even long after fragmentation occurs (the "extinction debt"; Tilman et al., 1994). The SAR also provides the quantitative backbone for estimating extinction rates from habitat loss: if 90% of habitat is destroyed, the SAR predicts a loss of roughly 50% of species (using z = 0.25) — a prediction that, while approximate, has been broadly confirmed by empirical studies worldwide (Rosenzweig, 1995; Lomolino, 2000).</p>
+<p>Where S is species richness, A is area, c is a constant reflecting overall richness, and z is the slope on a log-log plot (typically 0.20–0.35 for islands, 0.12–0.18 for continental habitat patches). The SAR is not merely a pattern — it underpins the <strong>theory of island biogeography</strong> (MacArthur &amp; Wilson, 1963, 1967), which explains species richness on islands as a dynamic equilibrium between immigration (decreasing with distance from the mainland) and extinction (decreasing with island area). This theory revolutionized conservation by recasting habitat fragments as "islands" in a "sea" of inhospitable matrix — predicting, alarmingly, that habitat loss should cause predictable species extinctions even long after fragmentation occurs (the "extinction debt"; Tilman et al., 1994). The SAR also provides the quantitative backbone for estimating extinction rates from habitat loss: if 90% of habitat is destroyed, the remaining area is 0.1 A and the SAR predicts S<sub>new</sub>/S = 0.1<sup>0.25</sup> = 0.56, i.e. a loss of about 44% of species (using z = 0.25) (Rosenzweig, 1995; Lomolino, 2000). Such predictions are approximate and debated: running the SAR "backwards" can overestimate extinctions, because the area needed to encounter a species' first individual is much smaller than the area that must be destroyed to eliminate its last one (He &amp; Hubbell, 2011).</p>
+
+<hr>
+
+<h2>🇩🇿 Algerian Context</h2>
+
+<p>Algeria offers a textbook illustration of <strong>β-diversity along an environmental gradient</strong>. Moving south from the humid and sub-humid coastal Tell (El Kala, Kabylie, the Babors) across the Hauts Plateaux and the steppe to the Sahara, rainfall falls and aridity and soil salinity rise; plant communities are replaced one after another — cork-oak and zeen-oak forests, Aleppo-pine and holm-oak woodlands, alfa (<em>Stipa tenacissima</em>) and white wormwood (<em>Artemisia herba-alba</em>) steppes, then sparse Saharan vegetation of wadi beds and regs. Local (α) plant richness generally declines toward the desert, while species turnover between these zones is high, so the national (γ) flora depends on protecting sites in <em>every</em> zone, not only the richest northern forests. Saharan mountains such as the Tassili n'Ajjer and the Ahaggar behave as "islands" in the sense of island biogeography, harbouring isolated relict populations such as the Saharan cypress (<em>Cupressus dupreziana</em>).</p>
+
+<table>
+  <thead>
+    <tr><th>Algerian community</th><th>Foundation or dominant species</th><th>Structural feature illustrated</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Cork-oak forests of El Kala and Kabylie</td><td>Cork oak (<em>Quercus suber</em>)</td><td>Foundation species with a layered maquis understorey (tree heath, strawberry tree, lentisk)</td></tr>
+    <tr><td>Cedar forests (Chréa, Djurdjura, Belezma, Theniet El Had)</td><td>Atlas cedar (<em>Cedrus atlantica</em>)</td><td>Mountain forest whose canopy controls light and microclimate for the understorey</td></tr>
+    <tr><td>Alfa steppe of the Hauts Plateaux</td><td>Alfa (<em>Stipa tenacissima</em>)</td><td>Tussocks trap sand, water and litter, creating "fertile islands" where other plants establish (facilitation)</td></tr>
+    <tr><td>Oasis palm groves (Ziban, M'zab, Touat)</td><td>Date palm (<em>Phoenix dactylifera</em>)</td><td>Man-made vertical stratification: palm canopy, fruit trees, then vegetables and fodder in the shade</td></tr>
+    <tr><td>Coastal sea floor</td><td>Neptune grass (<em>Posidonia oceanica</em>)</td><td>Marine foundation species forming meadows used as nursery habitat by many fishes and invertebrates</td></tr>
+  </tbody>
+</table>
+
+<p>These communities are ideal for practical work in Licence and Master courses. Comparing a few phytosociological relevés in a natural cork-oak stand and in a nearby Aleppo-pine plantation (for example around El Kala or Chréa), with species identified using the flora of Quézel and Santa (1962–1963), allows students to compute S, H′, J and exp(H′) for each stand and the Jaccard and Sørensen similarity between them, exactly as in the worked examples above. Repeated relevés along a north–south transect make the decline of α-diversity and the high β-diversity of the gradient directly measurable.</p>
 
 <hr>
 
@@ -257,16 +322,25 @@
 
 <p>Community structure is the blueprint of how living things organize themselves in space and time. It tells us who is present (richness), how many of each (abundance), how equitably they share resources (evenness), how these numbers translate into meaningful diversity (Shannon's, Simpson's, Jost's numbers equivalents, Whittaker's spatial scales), what roles each species plays (keystone, dominant, foundation, engineer, umbrella), how feeding relationships create vertical architecture (Elton's trophic levels, Lindeman's energy flow, food web networks), how physical layering creates the habitat complexity that supports biodiversity (MacArthur's warblers), and how dispersal, environmental filtering, species interactions, and stochastic processes assemble communities from regional species pools.</p>
 
-<p>Paine's starfish taught us that this architecture is simultaneously <strong>robust and fragile</strong> — robust because multiple species can provide functional redundancy (Yachi &amp; Loreau's insurance), fragile because the removal of a single keystone or foundation species can trigger catastrophic reorganization that cascades through the entire structure. The rank-abundance curve — that elegant, information-dense signature of community structure — tells us at a glance whether a community is balanced or dominated, species-rich or depauperate, healthy or degraded.</p>
+<p>Paine's starfish taught us that this architecture is simultaneously <strong>robust and fragile</strong> — robust because multiple species can provide functional redundancy (Yachi &amp; Loreau's insurance), fragile because the removal of a single keystone or foundation species can trigger catastrophic reorganization that cascades through the entire structure. The rank-abundance curve — a compact, informative signature of community structure — tells us at a glance whether a community is balanced or dominated, species-rich or depauperate, healthy or degraded.</p>
 
 <p>Understanding community structure is not abstract science. It is the intellectual foundation for managing fisheries (how many species can we harvest before the web collapses?), restoring degraded ecosystems (which species must we reintroduce to rebuild the architecture?), predicting the consequences of species invasions (where in the web will the invader insert itself?), designing reserve networks (how much beta diversity must we capture?), and forecasting the ecological consequences of climate change (which species roles will be lost, and what will replace them?). Every conservation decision, at its core, is a decision about community structure — about which threads of the living tapestry we choose to maintain, and which we allow to unravel.</p>
 
 <hr>
 
+<h2>✏️ Self-check</h2>
+<details class="self-check"><summary>1. Two lakes both contain 5 fish species. Why can their diversity differ, and which indices reveal it?</summary><p>Richness (S) only counts species; diversity also depends on evenness. If one species holds almost all individuals (Lake B: 96/1/1/1/1), H′ (0.223), J (0.139), 1 − D (0.078) and exp(H′) (1.25) are much lower than in an even lake (Lake A: H′ = 1.609, J = 1, exp(H′) = 5).</p></details>
+<details class="self-check"><summary>2. A quadrat contains three species with 50, 30 and 20 individuals. Calculate H′, J, 1 − D and exp(H′).</summary><p>p = 0.5, 0.3, 0.2. H′ = −(0.5 ln 0.5 + 0.3 ln 0.3 + 0.2 ln 0.2) = 0.347 + 0.361 + 0.322 = 1.030. J = 1.030 / ln 3 = 1.030 / 1.099 = 0.94. D = 0.25 + 0.09 + 0.04 = 0.38, so 1 − D = 0.62 (1/D = 2.63). exp(H′) = 2.80 effective species, close to the maximum of 3: the community is fairly even.</p></details>
+<details class="self-check"><summary>3. Relevé 1 has 18 species, relevé 2 has 14, and 8 species are shared. Calculate the Jaccard and Sørensen indices.</summary><p>a = 8, b = 18 − 8 = 10, c = 14 − 8 = 6. Jaccard = 8 / (8 + 10 + 6) = 8/24 = 0.33. Sørensen = 16 / (16 + 10 + 6) = 16/32 = 0.50. Only a third of the combined list is shared: β-diversity between the two relevés is high.</p></details>
+<details class="self-check"><summary>4. Classify <em>Pisaster ochraceus</em>, the cork oak in an El Kala forest, and the beaver, and justify each.</summary><p><em>Pisaster</em> is a keystone species: its effect is large relative to its low abundance. The cork oak is a foundation (and dominant) species: it builds the habitat structure and its effect is proportional to its high biomass. The beaver is an ecosystem engineer: it physically transforms streams into ponds and wetlands.</p></details>
+<details class="self-check"><summary>5. With S = cA<sup>z</sup> and z = 0.25, what fraction of species is predicted to be lost when 50% of a habitat is destroyed? Why is this value only an approximation?</summary><p>S<sub>new</sub>/S = 0.5<sup>0.25</sup> = 0.84, i.e. a predicted loss of about 16% of species. It is approximate because z varies among regions and taxa, extinctions may be delayed (extinction debt), and using the SAR backwards can overestimate losses (He &amp; Hubbell, 2011).</p></details>
+<details class="self-check"><summary>6. Why must a reserve network for Algeria include sites from the Tell, the steppe and the Sahara rather than only the richest forest sites?</summary><p>Because much of Algeria's γ-diversity comes from β-diversity — the high turnover of species between climatic and soil zones. Rich northern forests protect high α-diversity, but steppe, Saharan and mountain species are largely different and would be lost if only the richest sites were protected.</p></details>
+
 <h2>📚 References</h2>
 
 <p>Arrhenius, O. (1921). Species and area. <em>Journal of Ecology</em>, <em>9</em>(1), 95–99.</p>
 <p>Begon, M., Townsend, C. R., &amp; Harper, J. L. (2006). <em>Ecology: From individuals to ecosystems</em> (4th ed.). Blackwell Publishing.</p>
+<p>Bray, J. R., &amp; Curtis, J. T. (1957). An ordination of the upland forest communities of southern Wisconsin. <em>Ecological Monographs</em>, <em>27</em>(4), 325–349.</p>
 <p>Chao, A., Chiu, C.-H., &amp; Jost, L. (2014). Unifying species diversity, phylogenetic diversity, functional diversity, and related similarity and differentiation measures. <em>Annual Review of Ecology, Evolution, and Systematics</em>, <em>45</em>, 297–324.</p>
 <p>Clements, F. E. (1916). <em>Plant succession: An analysis of the development of vegetation</em>. Carnegie Institution of Washington.</p>
 <p>Condit, R., Hubbell, S. P., &amp; Foster, R. B. (1996). Changes in tree species abundance in a Neotropical forest: Impact of climate change. <em>Journal of Tropical Ecology</em>, <em>12</em>(2), 231–256.</p>
@@ -280,9 +354,12 @@
 <p>Fisher, R. A., Corbet, A. S., &amp; Williams, C. B. (1943). The relation between the number of species and the number of individuals in a random sample of an animal population. <em>Journal of Animal Ecology</em>, <em>12</em>(1), 42–58.</p>
 <p>Gause, G. F. (1934). <em>The struggle for existence</em>. Williams &amp; Wilkins.</p>
 <p>Gleason, H. A. (1926). The individualistic concept of the plant association. <em>Bulletin of the Torrey Botanical Club</em>, <em>53</em>(1), 7–26.</p>
+<p>Gotelli, N. J., &amp; Colwell, R. K. (2001). Quantifying biodiversity: Procedures and pitfalls in the measurement and comparison of species richness. <em>Ecology Letters</em>, <em>4</em>(4), 379–391.</p>
+<p>He, F., &amp; Hubbell, S. P. (2011). Species–area relationships always overestimate extinction rates from habitat loss. <em>Nature</em>, <em>473</em>(7347), 368–371.</p>
 <p>HilleRisLambers, J., Adler, P. B., Harpole, W. S., Levine, J. M., &amp; Mayfield, M. M. (2012). Rethinking community assembly through the lens of coexistence theory. <em>Annual Review of Ecology, Evolution, and Systematics</em>, <em>43</em>, 227–248.</p>
 <p>Hooper, D. U., Chapin, F. S., Ewel, J. J., Hector, A., Inchausti, P., Lavorel, S., ... &amp; Wardle, D. A. (2005). Effects of biodiversity on ecosystem functioning: A consensus of current knowledge. <em>Ecological Monographs</em>, <em>75</em>(1), 3–35.</p>
 <p>Hubbell, S. P. (2001). <em>The unified neutral theory of biodiversity and biogeography</em>. Princeton University Press.</p>
+<p>Jaccard, P. (1912). The distribution of the flora in the alpine zone. <em>New Phytologist</em>, <em>11</em>(2), 37–50.</p>
 <p>Jones, C. G., Lawton, J. H., &amp; Shachak, M. (1994). Organisms as ecosystem engineers. <em>Oikos</em>, <em>69</em>(3), 373–386.</p>
 <p>Jones, C. G., Lawton, J. H., &amp; Shachak, M. (1997). Positive and negative effects of organisms as physical ecosystem engineers. <em>Ecology</em>, <em>78</em>(7), 1946–1957.</p>
 <p>Jost, L. (2006). Entropy and diversity. <em>Oikos</em>, <em>113</em>(2), 363–375.</p>
@@ -295,6 +372,7 @@
 <p>MacArthur, R. H., &amp; Wilson, E. O. (1963). An equilibrium theory of insular zoogeography. <em>Evolution</em>, <em>17</em>(4), 373–387.</p>
 <p>MacArthur, R. H., &amp; Wilson, E. O. (1967). <em>The theory of island biogeography</em>. Princeton University Press.</p>
 <p>Magurran, A. E. (2004). <em>Measuring biological diversity</em>. Blackwell Publishing.</p>
+<p>Margalef, R. (1972). Homage to Evelyn Hutchinson, or why there is an upper limit to diversity. <em>Transactions of the Connecticut Academy of Arts and Sciences</em>, <em>44</em>, 211–235.</p>
 <p>May, R. M. (1973). <em>Stability and complexity in model ecosystems</em>. Princeton University Press.</p>
 <p>McCann, K., Hastings, A., &amp; Huxel, G. R. (1998). Weak trophic interactions and the balance of nature. <em>Nature</em>, <em>395</em>(6704), 794–798.</p>
 <p>McGill, B. J., Etienne, R. S., Gray, J. S., Alonso, D., Anderson, M. J., Benecha, H. K., ... &amp; White, E. P. (2007). Species abundance distributions: Moving beyond single prediction theories to integration within an ecological framework. <em>Ecology Letters</em>, <em>10</em>(10), 995–1015.</p>
@@ -302,18 +380,21 @@
 <p>Moore, J. C., Berlow, E. L., Coleman, D. C., de Ruiter, P. C., Dong, Q., Hastings, A., ... &amp; Wall, D. H. (2004). Detritus, trophic dynamics and biodiversity. <em>Ecology Letters</em>, <em>7</em>(7), 584–600.</p>
 <p>Paine, R. T. (1966). Food web complexity and species diversity. <em>The American Naturalist</em>, <em>100</em>(910), 65–75.</p>
 <p>Paine, R. T. (1969). A note on trophic complexity and community stability. <em>The American Naturalist</em>, <em>103</em>(929), 91–93.</p>
+<p>Paine, R. T. (1974). Intertidal community structure: Experimental studies on the relationship between a dominant competitor and its principal predator. <em>Oecologia</em>, <em>15</em>(2), 93–120.</p>
 <p>Paine, R. T. (1980). Food webs: Linkage, interaction strength and community infrastructure. <em>Journal of Animal Ecology</em>, <em>49</em>(3), 666–685.</p>
 <p>Pielou, E. C. (1966). The measurement of diversity in different types of biological collections. <em>Journal of Theoretical Biology</em>, <em>13</em>, 131–144.</p>
 <p>Power, M. E., Tilman, D., Estes, J. A., Menge, B. A., Bond, W. J., Mills, L. S., ... &amp; Paine, R. T. (1996). Challenges in the quest for keystones. <em>BioScience</em>, <em>46</em>(8), 609–620.</p>
 <p>Preston, F. W. (1948). The commonness, and rarity, of species. <em>Ecology</em>, <em>29</em>(3), 254–283.</p>
 <p>Preston, F. W. (1962). The canonical distribution of commonness and rarity. <em>Ecology</em>, <em>43</em>(2), 185–215.</p>
 <p>Pringle, R. M. (2008). Elephants as agents of habitat creation for small vertebrates at the patch scale. <em>Ecology</em>, <em>89</em>(1), 26–33.</p>
+<p>Quézel, P., &amp; Santa, S. (1962–1963). <em>Nouvelle flore de l'Algérie et des régions désertiques méridionales</em> (2 vols.). Éditions du CNRS.</p>
 <p>Ricklefs, R. E. (2008). Disintegration of the ecological community. <em>The American Naturalist</em>, <em>172</em>(6), 741–750.</p>
 <p>Root, R. B. (1967). The niche exploitation pattern of the blue-gray gnatcatcher. <em>Ecological Monographs</em>, <em>37</em>(4), 317–350.</p>
 <p>Rosenzweig, M. L. (1995). <em>Species diversity in space and time</em>. Cambridge University Press.</p>
 <p>Sanderson, E. W., Forrest, J., Loucks, C., Ginsberg, J., Dinerstein, E., Seidensticker, J., ... &amp; Leimgruber, P. (2006). Setting priorities for the conservation and recovery of wild tigers: 2005–2015. <em>WCS, WWF, Smithsonian, and NFWF-STF</em>.</p>
 <p>Shannon, C. E. (1948). A mathematical theory of communication. <em>Bell System Technical Journal</em>, <em>27</em>(3), 379–423.</p>
 <p>Simpson, E. H. (1949). Measurement of diversity. <em>Nature</em>, <em>163</em>(4148), 688.</p>
+<p>Sørensen, T. (1948). A method of establishing groups of equal amplitude in plant sociology based on similarity of species content and its application to analyses of the vegetation on Danish commons. <em>Biologiske Skrifter</em>, <em>5</em>(4), 1–34.</p>
 <p>Spellerberg, I. F., &amp; Fedor, P. J. (2003). A tribute to Claude Shannon (1916–2001) and a plea for more rigorous use of species richness, species diversity and the 'Shannon–Wiener' Index. <em>Global Ecology and Biogeography</em>, <em>12</em>(3), 177–179.</p>
 <p>Stirling, G., &amp; Wilsey, B. (2001). Empirical relationships between species richness, evenness, and proportional diversity. <em>The American Naturalist</em>, <em>158</em>(3), 286–299.</p>
 <p>Tews, J., Brose, U., Grimm, V., Tielbörger, K., Wichmann, M. C., Schwager, M., &amp; Jeltsch, F. (2004). Animal species diversity driven by habitat heterogeneity/diversity: The importance of keystone structures. <em>Journal of Biogeography</em>, <em>31</em>(1), 79–92.</p>

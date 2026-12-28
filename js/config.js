@@ -64,8 +64,6 @@ const ytSvg = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.1
 
 const arrowSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>';
 
-const backSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>';
-
 const searchSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>';
 
 
@@ -216,3 +214,14 @@ const services = [
 ];
 
 const serviceEmail = 'greenscience04@gmail.com';
+
+
+// ══════════════════════════════════════════════════
+// VISITOR ANALYTICS (optional, free)
+// ──────────────────────────────────────────────────
+//    1. Create a free account at https://www.goatcounter.com
+//    2. Pick a code, e.g. 'greenscience' → greenscience.goatcounter.com
+//    3. Put that code here. Leave '' to disable.
+// ══════════════════════════════════════════════════
+
+const goatCounterCode = '';

@@ -1,24 +1,36 @@
 <h2>📈 Graphical Representation: When Numbers Learn to Speak</h2>
 
-<p>On the morning of January 28, 1986, the Space Shuttle <em>Challenger</em> broke apart 73 seconds after launch, killing all seven crew members. The night before, engineers at Morton Thiokol had desperately argued against launching in freezing temperatures, presenting thirteen charts to NASA managers showing that the O-ring seals in the solid rocket boosters had experienced problems at low temperatures. NASA overruled them and authorized launch. After the disaster, the physicist Richard Feynman and the information designer Edward Tufte independently analyzed the pre-launch charts and reached a devastating conclusion: <strong>the data clearly predicted the failure</strong> — but the engineers' graphs were so poorly designed that the pattern was invisible. Had the data been plotted in a simple scatter plot — O-ring damage versus temperature — the lethal trend would have been unmistakable (Tufte, 1997). Seven people died, in part, because of a bad graph.</p>
+<p>On the morning of January 28, 1986, the Space Shuttle <em>Challenger</em> broke apart 73 seconds after launch, killing all seven crew members. The night before, engineers at Morton Thiokol had desperately argued against launching in freezing temperatures, presenting thirteen charts to NASA managers showing that the O-ring seals in the solid rocket boosters had experienced problems at low temperatures. NASA and Thiokol managers went ahead with the launch. During the investigation, the physicist Richard Feynman made his famous contribution with a simple experiment: he dipped a piece of O-ring rubber in a glass of iced water and showed that it lost its resilience in the cold. Years later, the information designer Edward Tufte analysed the charts themselves (Tufte, 1997): the launches without any O-ring damage were left out, and O-ring damage was never plotted against launch temperature. Plotted as a simple scatter plot — damage versus temperature, for all flights — the data would have shown that O-ring damage was concentrated in the colder launches — and the forecast for that morning was far colder than any previous launch. Tufte's argument is that a clearer graph could have made the danger far harder to ignore.</p>
 
-<p>This is neither exaggeration nor rhetoric. It is the most consequential lesson in the history of data visualization: <strong>how you display data can be a matter of life and death</strong>. A good graph does not merely decorate a research paper or brighten a presentation — it <em>reveals</em> patterns that tables of numbers hide, it <em>persuades</em> decision-makers to act, and it <em>exposes</em> truths that text alone cannot convey. Roughly 30% of the human cerebral cortex is devoted to visual processing, compared to just 8% for touch and 3% for hearing (Ware, 2012). When we convert a column of numbers into a well-crafted image, we are tapping into the most powerful information-processing system the human brain possesses.</p>
+<p>The lesson is a serious one: <strong>how you display data can shape real decisions, sometimes with lives at stake</strong>. A good graph does not merely decorate a research paper or brighten a presentation — it <em>reveals</em> patterns that tables of numbers hide, it <em>persuades</em> decision-makers to act, and it <em>exposes</em> facts that text alone conveys poorly. Human vision detects shapes, trends, clusters and unusual points rapidly and largely in parallel (Ware, 2012). When we convert a column of numbers into a well-crafted image, we hand the work of pattern detection to the visual system, which does it far better than reading a table.</p>
 
 <p>This explanation is a comprehensive guide to the graphical tools of descriptive statistics — from the humble bar chart to the elegant box plot — designed not merely to teach you <em>how</em> to construct each graph, but <em>why</em> each one exists, <em>when</em> to use it, <em>what</em> it reveals and hides, and <em>how</em> to avoid the traps that turn data visualization from illumination into deception.</p>
 
 <blockquote>💡 <strong>The foundational insight:</strong> « The greatest value of a picture is when it forces us to notice what we never expected to see. » — John Tukey (1977, p. vi). Every graph is a visual argument. Like any argument, it can be brilliant, misleading, or incomprehensible depending on how it is constructed. The goal of this explanation is to ensure yours are always the first.</blockquote>
 
+<div class="lesson-objectives">
+<h3>🎯 Learning objectives</h3>
+<p>At the end of this lesson, you will be able to:</p>
+<ul>
+<li><strong>choose</strong> the appropriate graph from the type of variable (qualitative, discrete, continuous) and the question asked;</li>
+<li><strong>construct</strong> a bar chart, a pie chart (angles fᵢ × 360°), a histogram, a frequency polygon and an ogive from a frequency table;</li>
+<li><strong>calculate</strong> quartiles by interpolation on an ogive and build a box plot with Tukey's fences;</li>
+<li><strong>interpret</strong> the shape of a distribution and a scatter plot, including the effect of an outlier on the correlation coefficient;</li>
+<li><strong>detect</strong> misleading graphs (truncated axis, 3D effects, Lie Factor).</li>
+</ul>
+</div>
+
 <hr>
 
 <h2>🏛️ Part I — A Brief History: The Invention of Statistical Graphics</h2>
 
-<p>Statistical graphics are so ubiquitous today that it is easy to forget how <strong>recently</strong> they were invented. For most of human history — thousands of years of trade, taxation, census-taking, and scientific measurement — numerical data was communicated exclusively through tables and prose. The visual display of quantitative information is barely 250 years old, and its history is inseparable from the stories of a handful of extraordinary individuals (Friendly, 2008).</p>
+<p>Statistical graphics are so ubiquitous today that it is easy to forget how <strong>recently</strong> they were invented. For most of human history — thousands of years of trade, taxation, census-taking, and scientific measurement — numerical data was communicated exclusively through tables and prose. The visual display of quantitative information is barely 250 years old, and its history is inseparable from the stories of a handful of individuals (Friendly, 2008).</p>
 
-<p><strong>William Playfair</strong> (1759–1823), a Scottish engineer and political economist with no formal mathematical training, single-handedly invented nearly every major chart type we use today. In his <em>Commercial and Political Atlas</em> (1786), he introduced the <strong>line graph</strong> — 43 time-series charts tracking England's trade balances — and the <strong>bar chart</strong> (a single example showing Scotland's imports and exports). In his <em>Statistical Breviary</em> (1801), he published the first <strong>pie chart</strong> (showing the proportions of the Turkish Empire's territories in Europe, Asia, and Africa) and the first <strong>circle graph</strong> (comparing the areas, populations, and revenues of European nations). Before Playfair, virtually no one had thought to represent numbers as shapes. His innovations were initially dismissed — contemporaries considered tables superior — but Playfair's visual vocabulary eventually became universal (Spence, 2005).</p>
+<p><strong>William Playfair</strong> (1759–1823), a Scottish engineer and political economist with no formal mathematical training, invented several of the chart types we still use every day — the line graph, the bar chart and the pie chart — although not all of them (the scatter plot, for instance, came later and from others). In his <em>Commercial and Political Atlas</em> (1786), he introduced the <strong>line graph</strong> — 43 time-series charts tracking England's trade balances — and the <strong>bar chart</strong> (a single example showing Scotland's imports and exports). In his <em>Statistical Breviary</em> (1801), he published the first <strong>pie chart</strong> (showing the proportions of the Turkish Empire's territories in Europe, Asia, and Africa) and the first <strong>circle graph</strong> (comparing the areas, populations, and revenues of European nations). Before Playfair, virtually no one had thought to represent numbers as shapes. His innovations were initially dismissed — contemporaries considered tables superior — but Playfair's visual vocabulary eventually became universal (Spence, 2005).</p>
 
-<p>Half a century later, <strong>Florence Nightingale</strong> (1858) demonstrated the <em>persuasive</em> power of graphs when she presented her famous <strong>polar-area diagram</strong> — often called the "coxcomb" — to members of Parliament. The diagram showed that during the Crimean War, <strong>far more British soldiers died from preventable diseases</strong> (typhus, cholera, dysentery) than from battlefield wounds — a pattern that was invisible in the numerical tables but unmistakable in her visualization. Her graph drove sanitary reform across the British military medical system and saved countless lives, proving that a well-crafted graph can literally change the course of public policy (Magnello, 2012). Nightingale was elected the first female member of the Royal Statistical Society in 1859, in recognition of her contributions.</p>
+<p>Half a century later, <strong>Florence Nightingale</strong> (1858) demonstrated the <em>persuasive</em> power of graphs with her <strong>polar-area diagram</strong> — often called the "coxcomb" — which she used to press the government and the public for reform. The diagram showed that during the Crimean War, <strong>far more British soldiers died from preventable diseases</strong> (typhus, cholera, dysentery) than from battlefield wounds — a pattern that was hard to see in the numerical tables but obvious in her visualization. Her statistics supported the sanitary reform of the British military medical system, showing that a well-crafted graph can influence public policy (Magnello, 2012). In 1858 Nightingale was elected the first female member of the Statistical Society of London (today's Royal Statistical Society), in recognition of her statistical work.</p>
 
-<p>Perhaps the greatest single data visualization in history appeared in 1869, when the French civil engineer <strong>Charles Joseph Minard</strong> published his map of Napoleon's 1812 Russian campaign. On a single page, Minard displayed six variables simultaneously — the size of the army, its geographic location, the direction of travel, the temperature, the latitude and longitude, and the dates — creating an image so powerful that Tufte called it "probably the best statistical graphic ever drawn" (Tufte, 1983, p. 40). The width of the flowing band shrinks from 422,000 soldiers departing to a mere 10,000 returning — a visual elegy for the catastrophic toll of war.</p>
+<p>One of the most celebrated data visualizations appeared in 1869, when the French civil engineer <strong>Charles Joseph Minard</strong> published his map of Napoleon's Russian campaign of 1812. On a single page, Minard displayed six variables simultaneously — the size of the army, its position (latitude and longitude, two variables), the direction of travel, the temperature during the retreat, and the dates — creating an image of which Tufte wrote: "It may well be the best statistical graphic ever drawn" (Tufte, 1983, p. 40). The width of the flowing band shrinks from 422,000 soldiers departing to a mere 10,000 returning — a visual elegy for the catastrophic toll of war.</p>
 
 <p>In the 20th century, <strong>John Tukey</strong> (1977) revolutionized the field with his concept of <em>Exploratory Data Analysis</em> (EDA) — the philosophy that statisticians should <em>look</em> at their data before testing hypotheses, using visual tools to discover patterns, anomalies, and surprises. Tukey invented the <strong>stem-and-leaf plot</strong> and the <strong>box-and-whisker plot</strong>, both of which remain staples of modern statistics. And <strong>Edward Tufte</strong> (1983) established the theoretical principles of graphical excellence in his landmark work <em>The Visual Display of Quantitative Information</em> — a book that has influenced every serious data visualization since, from scientific journals to The New York Times.</p>
 
@@ -30,7 +42,7 @@
 
 <p>Yet when you <em>plot</em> them, the four datasets tell radically different stories. Dataset I shows a classic linear relationship. Dataset II reveals a perfect curvilinear (quadratic) pattern — the linear model is completely wrong. Dataset III contains a perfect linear trend with a single influential outlier that warps the regression line. Dataset IV shows a vertical cluster with one extreme point that alone creates the illusion of correlation. No table of summary statistics could possibly reveal these differences — only a graph can.</p>
 
-<p>Anscombe's Quartet delivers a message that every student of statistics must internalize: <strong>never trust summary statistics alone</strong>. Always plot your data first. As Anscombe himself wrote: "Graphs are essential to good statistical analysis... both calculations and graphs should be studied; neither alone is sufficient" (Anscombe, 1973, p. 17). More recently, Matejka and Fitzmaurice (2017) extended this idea with the "Datasaurus Dozen" — thirteen datasets that share the same statistical properties but form shapes ranging from a star to a dinosaur when plotted, a vivid 21st-century restatement of Anscombe's principle.</p>
+<p>Anscombe's Quartet delivers a message that every student of statistics must internalize: <strong>never trust summary statistics alone</strong>. Always plot your data first. Anscombe himself argued that a computer should produce both calculations and graphs, and that both kinds of output should be studied, because each contributes to understanding (Anscombe, 1973, p. 17). More recently, Matejka and Fitzmaurice (2017) extended this idea with the "Datasaurus Dozen" — thirteen datasets that share the same statistical properties but form shapes ranging from a star to a dinosaur when plotted, a vivid 21st-century restatement of Anscombe's principle.</p>
 
 <blockquote>🧪 <strong>The Anscombe Principle:</strong> If someone presents you with a mean, a standard deviation, and a correlation but no graph, you know almost nothing about the data. Summary statistics are a compression — they discard shape, outliers, clusters, gaps, and patterns. Graphs restore what the numbers erase.</blockquote>
 
@@ -71,7 +83,7 @@
 
 <h3>Worked Example</h3>
 
-<p><strong>Scenario:</strong> A global health survey classifies the primary cause of death in a sample of 500 adults across five countries (Brazil, India, Japan, Nigeria, Germany). The results:</p>
+<p><strong>Scenario:</strong> A global health survey classifies the primary cause of death in a sample of 500 adults across five countries (Brazil, India, Japan, Nigeria, Germany). The results (hypothetical data):</p>
 
 <table>
   <thead>
@@ -106,7 +118,7 @@
 
 <p>Pie charts are effective for showing <strong>part-to-whole relationships</strong> when you have a small number of categories (ideally 2–6) and the primary message is about <em>proportions</em> rather than precise comparisons. They answer: <em>What share of the total does each category represent?</em></p>
 
-<p>However, pie charts are <strong>widely criticized</strong> by statisticians and visualization researchers. Edward Tufte (1983) argued that pie charts are "a poor method of comparison because of the difficulty of judging areas and angles." Cleveland and McGill (1984) demonstrated experimentally that people estimate quantities far more accurately from <strong>position along a common scale</strong> (bar charts) than from <strong>angle or area</strong> (pie charts) — a finding replicated across numerous perceptual studies. Heer and Bostock (2010) further confirmed that arc length judgments in pie charts are systematically biased, especially for slices near 50%.</p>
+<p>However, pie charts are <strong>widely criticized</strong> by statisticians and visualization researchers. Edward Tufte put it bluntly: "A table is nearly always better than a dumb pie chart" (Tufte, 1983, p. 178). Cleveland and McGill (1984) demonstrated experimentally that people estimate quantities more accurately from <strong>position along a common scale</strong> (bar charts) than from <strong>angle or area</strong> (pie charts). Heer and Bostock (2010) replicated these graphical-perception experiments with crowdsourced participants recruited online (Amazon Mechanical Turk) and obtained the same ranking: position judgements were more accurate than angle and area judgements.</p>
 
 <h3>Worked Example</h3>
 
@@ -127,7 +139,7 @@
   </tbody>
 </table>
 
-<blockquote>⚠️ <strong>The pie chart debate:</strong> Tufte (1983) wrote that pie charts should be replaced by tables or bar charts in nearly all cases. Cleveland (1985) concurred. Yet pie charts remain enormously popular in executive dashboards, media reporting, and public health communication because they powerfully convey the intuitive idea of "shares of a whole." The compromise: use them sparingly, limit to 2–6 slices, always label with percentages, and <strong>never</strong> use 3D pie charts — the tilted perspective distorts angles and makes accurate comparison impossible. A doughnut chart (pie with a hollow center) performs equally poorly on perceptual accuracy but can accommodate a central label.</blockquote>
+<blockquote>⚠️ <strong>The pie chart debate:</strong> Tufte (1983) considered that a table (or a bar chart) is preferable to a pie chart in nearly all cases. Cleveland (1985) concurred. Yet pie charts remain enormously popular in executive dashboards, media reporting, and public health communication because they powerfully convey the intuitive idea of "shares of a whole." The compromise: use them sparingly, limit to 2–6 slices, always label with percentages, and <strong>never</strong> use 3D pie charts — the tilted perspective distorts angles and makes accurate comparison impossible. A doughnut chart (pie with a hollow center) performs equally poorly on perceptual accuracy but can accommodate a central label.</blockquote>
 
 <hr>
 
@@ -157,11 +169,11 @@
 
 <h3>Worked Example</h3>
 
-<p><strong>Scenario:</strong> A marine biologist measures the body length (in cm) of 50 fish collected during a trawl survey in the North Sea. The grouped frequency table:</p>
+<p><strong>Scenario:</strong> A marine biologist measures the body length (in cm) of 50 fish collected during a trawl survey off the Algerian coast. The grouped frequency table (hypothetical data):</p>
 
 <table>
   <thead>
-    <tr><th>Class Interval [cm)</th><th>Midpoint (xᵢ)</th><th>Frequency (nᵢ)</th><th>Rel. Freq.</th></tr>
+    <tr><th>Class [a, b[ (cm)</th><th>Midpoint (xᵢ)</th><th>Frequency (nᵢ)</th><th>Rel. Freq.</th></tr>
   </thead>
   <tbody>
     <tr><td>[10, 15[</td><td>12.5</td><td>4</td><td>0.08</td></tr>
@@ -176,11 +188,11 @@
 
 <p><strong>Construction rules:</strong> ① X-axis: numerical scale with class boundaries clearly marked (10, 15, 20, ..., 40). ② Y-axis: frequency (or relative frequency, or frequency density). ③ Draw bars with <strong>no gaps</strong> between them — each bar spans exactly one class interval. ④ Bar height = frequency of that class. ⑤ For equal-width classes, both height and area are proportional to frequency.</p>
 
-<blockquote>🔍 <strong>Reading the histogram:</strong> From this histogram you can instantly see that the distribution is <strong>unimodal</strong> (one clear peak), the peak is at [20, 25[ cm (the <strong>modal class</strong>), the distribution is slightly <strong>right-skewed</strong> (the tail extends further to the right than to the left), and most fish are between 15 and 30 cm. None of these patterns are as immediately visible from the table alone — this is precisely why histograms exist.</blockquote>
+<blockquote>🔍 <strong>Reading the histogram:</strong> From this histogram you can instantly see that the distribution is <strong>unimodal</strong> (one clear peak), the peak is at [20, 25[ cm (the <strong>modal class</strong>), the distribution is slightly <strong>right-skewed</strong> (the tail extends further to the right than to the left; the grouped mean, 24.1 cm, lies just above the modal class centre, and the moment skewness computed from the class centres is +0.18), and most fish are between 15 and 30 cm. None of these patterns are as immediately visible from the table alone — this is precisely why histograms exist.</blockquote>
 
 <h3>How Many Bins? The Binning Problem</h3>
 
-<p>The appearance of a histogram depends critically on the number of class intervals (bins). Too few bins produce an over-smoothed picture that hides features; too many bins produce a spiky, noisy picture where random variation obscures the underlying pattern. Several guidelines exist: <strong>Sturges' rule</strong> (1926): k = 1 + 3.322 log₁₀(n); <strong>the square root rule</strong>: k ≈ √n; and <strong>Freedman-Diaconis rule</strong> (1981): bin width = 2 × IQR × n⁻¹/³, which adapts to the data's spread. For n = 50, Sturges' rule gives k ≈ 7 bins, the square root rule gives k ≈ 7, and the Freedman-Diaconis rule adapts to the actual IQR. In practice, try several bin widths and choose the one that best reveals the distribution's shape without excessive noise (Freedman &amp; Diaconis, 1981; Scott, 1979).</p>
+<p>The appearance of a histogram depends critically on the number of class intervals (bins). Too few bins produce an over-smoothed picture that hides features; too many bins produce a spiky, noisy picture where random variation obscures the underlying pattern. Several guidelines exist: <strong>Sturges' rule</strong> (Sturges, 1926): k = 1 + 3.322 log₁₀(n); <strong>the square root rule</strong>: k ≈ √n; and <strong>Freedman-Diaconis rule</strong> (1981): bin width = 2 × IQR × n⁻¹/³, which adapts to the data's spread. For n = 50, Sturges' rule gives k = 1 + 3.322 × 1.699 ≈ 6.6 → 7 bins, the square root rule gives √50 ≈ 7.1 → 7, and the Freedman-Diaconis rule adapts to the actual IQR. In practice, try several bin widths and choose the one that best reveals the distribution's shape without excessive noise (Freedman &amp; Diaconis, 1981; Scott, 1979).</p>
 
 <h3>⚠️ Special Case: Unequal Class Widths</h3>
 
@@ -233,7 +245,19 @@
   </tbody>
 </table>
 
-<blockquote>🔍 <strong>Reading the ogive:</strong> The median ≈ 23 cm (where the curve crosses 25 on the y-axis, i.e., 50% of N = 50). Q₁ ≈ 18.5 cm (crosses at 12.5 on y-axis) and Q₃ ≈ 28.5 cm (crosses at 37.5). The steep section between 20 and 25 cm confirms visually that this is where the greatest concentration of observations lies. The ogive is a direct visual tool for extracting positional statistics — median, quartiles, deciles, percentiles — without calculation.</blockquote>
+<p>Because the ogive joins the points with straight segments, reading it is the same as <strong>linear interpolation</strong> inside the class that contains the target rank pN:</p>
+
+<p class="formula">Q = L + (pN − Nᵢ₋₁) / nᵢ × h</p>
+
+<p>where L is the lower boundary of the class containing rank pN, Nᵢ₋₁ the cumulative frequency before that class, nᵢ its frequency and h its width (here h = 5 cm, N = 50):</p>
+
+<ul>
+<li><strong>Q₁</strong> (p = 0.25, pN = 12.5 → class [15, 20[): Q₁ = 15 + (12.5 − 4)/9 × 5 = <strong>19.7 cm</strong></li>
+<li><strong>Median</strong> (p = 0.50, pN = 25 → class [20, 25[): Me = 20 + (25 − 13)/16 × 5 = <strong>23.75 cm</strong></li>
+<li><strong>Q₃</strong> (p = 0.75, pN = 37.5 → class [25, 30[): Q₃ = 25 + (37.5 − 29)/12 × 5 = <strong>28.5 cm</strong></li>
+</ul>
+
+<blockquote>🔍 <strong>Reading the ogive:</strong> The median ≈ 23.75 cm (where the curve crosses 25 on the y-axis, i.e., 50% of N = 50). Q₁ ≈ 19.7 cm (crosses at 12.5) and Q₃ ≈ 28.5 cm (crosses at 37.5), so the interquartile range is ≈ 28.5 − 19.7 = 8.8 cm. The steep section between 20 and 25 cm confirms visually that this is where the greatest concentration of observations lies. The ogive is a direct visual tool for extracting positional statistics — median, quartiles, deciles, percentiles — and the interpolation formula gives the same values exactly.</blockquote>
 
 <hr>
 
@@ -245,7 +269,7 @@
 
 <h3>Worked Example</h3>
 
-<p><strong>Scenario:</strong> Final exam scores (out of 100) for 30 students in an introductory statistics course at a university in São Paulo, Brazil:</p>
+<p><strong>Scenario:</strong> Final exam scores (out of 100) for 30 students in an introductory statistics course (hypothetical data):</p>
 
 <p>42, 48, 51, 53, 55, 58, 59, 61, 63, 64, 65, 67, 68, 70, 71, 72, 73, 74, 75, 76, 78, 80, 82, 84, 85, 87, 88, 91, 93, 96</p>
 
@@ -265,7 +289,7 @@
 
 <p><strong>Construction rules:</strong> ① Choose the stem unit (here: tens digit) and leaf unit (units digit). ② List stems vertically from smallest to largest. ③ Write each leaf next to its stem, in ascending order. ④ Include a key: "Stem 7 | Leaf 3 = 73." ⑤ Optionally, add a frequency column.</p>
 
-<blockquote>🔑 <strong>What you see instantly:</strong> The distribution is roughly <strong>symmetric and bell-shaped</strong>, with the highest concentration in the 70s (8 students). The lowest score is 42, the highest 96. The median (average of 15th and 16th values) = (71 + 72)/2 = 71.5. You can read <strong>every single score</strong> from the display — something no histogram can offer. This is why Tukey called stem-and-leaf displays a tool for "detective work" on data.</blockquote>
+<blockquote>🔑 <strong>What you see instantly:</strong> The distribution is roughly <strong>symmetric and bell-shaped</strong>, with the highest concentration in the 70s (8 students). The lowest score is 42, the highest 96. The median (average of 15th and 16th values) = (71 + 72)/2 = 71.5. You can read <strong>every single score</strong> from the display — something no histogram can offer. Tukey (1977) described exploratory data analysis as detective work, and the stem-and-leaf display is one of its basic tools.</blockquote>
 
 <h3>Variants and Extensions</h3>
 
@@ -277,7 +301,7 @@
 
 <h3>What They Are</h3>
 
-<p>The <strong>box plot</strong> (or box-and-whisker plot), invented by <strong>John Tukey</strong> (1977) and refined by McGill, Tukey, and Larsen (1978), is one of the most information-dense graphical tools in all of statistics. In a single compact figure, it displays five key statistics simultaneously — the <strong>minimum</strong> (or lower fence), <strong>first quartile (Q₁)</strong>, <strong>median (Q₂)</strong>, <strong>third quartile (Q₃)</strong>, and <strong>maximum</strong> (or upper fence) — plus any <strong>outliers</strong> plotted as individual points. From this display, you can read the center (median), the spread (IQR and range), the skewness (asymmetry of box and whiskers), and the presence of unusual observations — all at a glance (McGill et al., 1978).</p>
+<p>The <strong>box plot</strong> (or box-and-whisker plot), invented by <strong>John Tukey</strong> (1977) and refined by McGill, Tukey, and Larsen (1978), is one of the most information-dense graphical tools in all of statistics. In a single compact figure, it displays five key statistics simultaneously — the <strong>minimum</strong>, <strong>first quartile (Q₁)</strong>, <strong>median (Q₂)</strong>, <strong>third quartile (Q₃)</strong>, and <strong>maximum</strong> (when there are outliers, the whiskers stop at the most extreme values that lie inside the fences) — plus any <strong>outliers</strong> plotted as individual points. From this display, you can read the center (median), the spread (IQR and range), the skewness (asymmetry of box and whiskers), and the presence of unusual observations — all at a glance (McGill et al., 1978).</p>
 
 <h3>Anatomy of a Box Plot</h3>
 
@@ -294,19 +318,26 @@
   </tbody>
 </table>
 
-<p>The 1.5 × IQR rule for defining outliers was proposed by Tukey (1977) and has become the standard convention. Points beyond 3 × IQR from the box are sometimes called <strong>extreme outliers</strong>, distinguished from "mild" outliers between 1.5 and 3 × IQR. The choice of 1.5 was not arbitrary — for a perfectly normal distribution, the inner fences capture approximately 99.3% of the data, meaning about 0.7% would be flagged as potential outliers (Hoaglin et al., 1986).</p>
+<p>The 1.5 × IQR rule for defining outliers was proposed by Tukey (1977) and has become the standard convention. Points beyond 3 × IQR from the box are sometimes called <strong>extreme outliers</strong>, distinguished from "mild" outliers between 1.5 and 3 × IQR. Tukey presented the factor 1.5 as a pragmatic choice that works well in practice, not as the result of a derivation. A consequence is easy to check: for a normal distribution, Q₃ + 1.5 × IQR lies at about 2.698 σ from the mean, so the inner fences contain about 99.3% of the data and about 0.7% of observations would be flagged as potential outliers (Hoaglin et al., 1986).</p>
 
 <h3>Worked Example</h3>
 
-<p>Using the 30 exam scores: Min = 42, Q₁ = 58.5, Median = 71.5, Q₃ = 84.5, Max = 96.</p>
+<p>Using the 30 exam scores of Part IX (already sorted). <strong>Quartile method:</strong> median of halves (Tukey's hinges) — Q₁ is the median of the lower half (the 15 smallest values), Q₃ the median of the upper half (the 15 largest values). Statistical software uses other conventions and may give slightly different values (here 61.5 and 81.5, or 60.5 and 82.5, depending on the method).</p>
 
-<p>IQR = 84.5 − 58.5 = 26. Lower fence = 58.5 − 1.5(26) = 19.5 → since Min = 42 > 19.5, lower whisker extends to 42. Upper fence = 84.5 + 1.5(26) = 123.5 → since Max = 96 < 123.5, upper whisker extends to 96. <strong>No outliers</strong> in this dataset.</p>
+<ul>
+<li>Median = (15th + 16th values)/2 = (71 + 72)/2 = <strong>71.5</strong></li>
+<li>Lower half: 42 … 71 (15 values) → Q₁ = 8th value = <strong>61</strong></li>
+<li>Upper half: 72 … 96 (15 values) → Q₃ = 8th value of that half (23rd overall) = <strong>82</strong></li>
+<li>Five-number summary: Min = 42, Q₁ = 61, Median = 71.5, Q₃ = 82, Max = 96</li>
+</ul>
 
-<blockquote>🔍 <strong>Reading the box plot:</strong> The median line sits slightly below center within the box, and the lower whisker (42 to 58.5 = 16.5 units) is slightly shorter than the upper whisker (84.5 to 96 = 11.5 units). The box itself is relatively wide (IQR = 26), indicating substantial variability. The overall picture suggests a roughly symmetric distribution with a slight right skew.</blockquote>
+<p>IQR = 82 − 61 = 21. Lower fence = 61 − 1.5 × 21 = 29.5 → the smallest value inside the fence is 42, so the lower whisker extends to 42. Upper fence = 82 + 1.5 × 21 = 113.5 → the largest value inside the fence is 96, so the upper whisker extends to 96. <strong>No outliers</strong> in this dataset.</p>
+
+<blockquote>🔍 <strong>Reading the box plot:</strong> The median line sits exactly at the centre of the box (71.5 − 61 = 10.5 and 82 − 71.5 = 10.5). The lower whisker (42 to 61 = 19 points) is slightly <strong>longer</strong> than the upper whisker (82 to 96 = 14 points). The overall picture is a <strong>roughly symmetric</strong> distribution with a slightly longer lower tail, i.e. a very slight <strong>left skew</strong> — consistent with the moment skewness of the 30 scores, −0.12, and with a mean (71.0) just below the median (71.5).</blockquote>
 
 <h3>Side-by-Side Box Plots: The True Power</h3>
 
-<p>The box plot's greatest strength emerges in <strong>comparison</strong>. Placing box plots side by side — for instance, comparing patient recovery times across four hospitals, or crop yields across five fertilizer treatments, or student performance across three teaching methods — allows immediate visual comparison of location, spread, skewness, and outliers across groups. This is why box plots are the default visualization in experimental biology, clinical trials, and agricultural research. Krzywinski and Altman (2014), writing in <em>Nature Methods</em>, recommended that "box plots should be the standard for displaying grouped continuous data" in scientific publications because they reveal distributional information that bar charts of means with error bars systematically conceal.</p>
+<p>The box plot's greatest strength emerges in <strong>comparison</strong>. Placing box plots side by side — for instance, comparing patient recovery times across four hospitals, or crop yields across five fertilizer treatments, or student performance across three teaching methods — allows immediate visual comparison of location, spread, skewness, and outliers across groups. This is why box plots are widely used in experimental biology, clinical trials, and agricultural research. Krzywinski and Altman (2014), writing in <em>Nature Methods</em>, encouraged researchers to show samples with box plots, which display the median, spread and outliers of each group, rather than only bar charts of means with error bars, which hide this distributional information.</p>
 
 <hr>
 
@@ -322,11 +353,11 @@
 
 <h3>Construction Principles</h3>
 
-<p><strong>Scenario:</strong> Monthly average temperature (°C) in Reykjavík, Iceland, over one year: Jan −0.5, Feb −0.2, Mar 0.9, Apr 3.4, May 7.1, Jun 9.8, Jul 11.2, Aug 10.8, Sep 7.4, Oct 3.9, Nov 1.2, Dec −0.1.</p>
+<p><strong>Scenario:</strong> Monthly average temperature (°C) in Reykjavík, Iceland, over one year (approximate values, for illustration): Jan −0.5, Feb −0.2, Mar 0.9, Apr 3.4, May 7.1, Jun 9.8, Jul 11.2, Aug 10.8, Sep 7.4, Oct 3.9, Nov 1.2, Dec −0.1.</p>
 
 <p>① X-axis: time (months) with equal spacing. ② Y-axis: temperature in °C, starting at a value that includes the minimum. ③ Plot each point at the intersection of month and temperature. ④ Connect consecutive points with straight line segments. ⑤ The resulting line reveals the seasonal cycle immediately — the sinusoidal rise from winter to summer and back.</p>
 
-<blockquote>💡 <strong>Design principle:</strong> Avoid "spaghetti graphs" — line graphs with so many overlapping lines that no individual trend is discernible. If you have more than 5–6 groups, consider small multiples (individual panels for each group with identical scales) rather than a single crowded graph. Tufte (1983) called small multiples "the best design solution for a wide range of problems in data presentation."</blockquote>
+<blockquote>💡 <strong>Design principle:</strong> Avoid "spaghetti graphs" — line graphs with so many overlapping lines that no individual trend is discernible. If you have more than 5–6 groups, consider small multiples (individual panels for each group with identical scales) rather than a single crowded graph. Tufte (1983) strongly recommended small multiples as a simple and effective solution to many data-presentation problems.</blockquote>
 
 <hr>
 
@@ -338,7 +369,19 @@
 
 <h3>Worked Example</h3>
 
-<p><strong>Scenario:</strong> A researcher records hours of study (x) and exam score (y) for 15 university students in Seoul, South Korea. Plotting the 15 points reveals a moderately strong positive linear trend — students who studied more tended to score higher — with one notable outlier: a student who studied 12 hours but scored only 55, well below the trend, suggesting an unusual circumstance (illness, test anxiety, or measurement error) that warrants investigation.</p>
+<p><strong>Scenario:</strong> A teacher at an Algerian university records the hours of revision in the week before the exam (x) and the exam mark out of 20 (y) for 15 first-year students (hypothetical data):</p>
+
+<table>
+  <thead>
+    <tr><th>Student</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Hours (x)</strong></td><td>2</td><td>3</td><td>4</td><td>5</td><td>5</td><td>6</td><td>7</td><td>7</td><td>8</td><td>9</td><td>10</td><td>10</td><td>11</td><td>12</td><td>12</td></tr>
+    <tr><td><strong>Mark /20 (y)</strong></td><td>6.5</td><td>9</td><td>8</td><td>11</td><td>8.5</td><td>10</td><td>13</td><td>11</td><td>12.5</td><td>12</td><td>14.5</td><td>12.5</td><td>13.5</td><td>16</td><td>5.5</td></tr>
+  </tbody>
+</table>
+
+<p>Plotting the 15 points reveals a positive linear trend — students who revised more tended to score higher — with one notable outlier: student 15, who revised 12 hours but obtained only 5.5/20. The line fitted to the other 14 students (ŷ = 5.61 + 0.80x) predicts about 15.2/20 for 12 hours, so this mark lies almost 10 points below the trend, suggesting an unusual circumstance (illness, test anxiety, or a data-entry error) that warrants investigation. Computed with all 15 students, x̄ = 7.4 h, ȳ = 10.9, and the correlation coefficient is <strong>r = 0.54</strong> (moderate); without student 15 it rises to <strong>r = 0.93</strong> (strong). A single point is enough to change the summary statistic considerably — which only the graph makes visible.</p>
 
 <p><strong>What to look for in a scatter plot:</strong> ① <strong>Direction:</strong> upward trend (positive), downward (negative), or no pattern. ② <strong>Form:</strong> does the cloud follow a straight line (linear) or a curve (quadratic, exponential, logarithmic)? ③ <strong>Strength:</strong> how tightly do the points cluster around the underlying form? A tight cloud means a strong relationship. ④ <strong>Outliers:</strong> any points that deviate markedly from the general pattern.</p>
 
@@ -366,7 +409,7 @@
 
 <h3>The Lie Factor</h3>
 
-<p>Tufte defined the <strong>Lie Factor</strong> as: Lie Factor = (size of effect shown in graphic) / (size of effect in data). A Lie Factor of 1.0 represents perfect honesty. Values above 1.05 or below 0.95 indicate distortion — whether intentional or accidental. Tufte documented numerous real-world examples where Lie Factors exceeded 2.0 or 3.0, particularly in government reports and journalistic graphics where 3D effects, truncated axes, and area-based encodings inflated small differences into dramatic visual effects (Tufte, 1983).</p>
+<p>Tufte defined the <strong>Lie Factor</strong> as: Lie Factor = (size of effect shown in graphic) / (size of effect in data). A Lie Factor of 1.0 represents perfect honesty. Values above 1.05 or below 0.95 indicate distortion — whether intentional or accidental. Tufte documented real-world examples with Lie Factors far above 1 (his best-known example, a newspaper chart of car fuel-economy standards, has a Lie Factor of 14.8), particularly in government reports and journalistic graphics where 3D effects, truncated axes, and area-based encodings inflated small differences into dramatic visual effects (Tufte, 1983).</p>
 
 <blockquote>🎯 <strong>Tufte's summary:</strong> « Graphical excellence is the well-designed presentation of interesting data — a matter of substance, of statistics, and of design... Graphical excellence consists of complex ideas communicated with clarity, precision, and efficiency » (Tufte, 1983, p. 51). The best graph is not the prettiest — it is the one that most honestly and efficiently reveals what the data has to say.</blockquote>
 
@@ -391,6 +434,41 @@
 </table>
 
 <blockquote>⚠️ <strong>The critical consumer's checklist:</strong> When reading any graph, ask: ① Does the y-axis start at zero? If not, is the break clearly marked? ② Are the axes labeled with units? ③ Is the time range or sample appropriate? ④ Are 3D effects distorting proportions? ⑤ Is the Lie Factor close to 1.0? A statistically literate citizen is a graph-literate citizen — and graph literacy is a form of self-defense against manipulation (Cairo, 2019).</blockquote>
+
+<hr>
+
+<h2>🇩🇿 Algerian Context: Choosing a Graph for Rainfall in the Tell and the Steppe</h2>
+
+<p>Rainfall in northern Algeria falls sharply from the coastal Tell to the steppe of the Hauts Plateaux and then to the Sahara. The table gives the mean monthly rainfall (mm) at two stations, one in the sub-humid Tell and one in the steppe, listed in the agricultural year order, September to August (hypothetical data, built to resemble the regional contrast).</p>
+
+<table>
+  <thead>
+    <tr><th>Station</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dec</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th><th>Jul</th><th>Aug</th><th>Year</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Tell</strong></td><td>30</td><td>65</td><td>95</td><td>110</td><td>95</td><td>80</td><td>65</td><td>55</td><td>40</td><td>12</td><td>3</td><td>6</td><td><strong>656</strong></td></tr>
+    <tr><td><strong>Steppe</strong></td><td>28</td><td>30</td><td>28</td><td>25</td><td>27</td><td>24</td><td>30</td><td>32</td><td>30</td><td>15</td><td>6</td><td>12</td><td><strong>287</strong></td></tr>
+  </tbody>
+</table>
+
+<p><strong>Which graph?</strong> Monthly rainfall is a quantity accumulated over each month, with months in a fixed order: the usual choice is a <strong>grouped bar chart</strong> (12 pairs of bars, one colour per station) on a common y-axis that <strong>starts at 0 mm</strong>. This is also the convention of the ombrothermic diagram used in Algerian ecology and agronomy, where rainfall is drawn as bars and mean temperature as a line on a scale P = 2T (Bagnouls &amp; Gaussen, 1953). A line graph is acceptable because the months are ordered, but a histogram is not (months are not class intervals of a continuous variable), and twelve-slice pie charts would be unreadable.</p>
+
+<p><strong>Seasonal shares.</strong> Grouping the months by season (autumn = Sep–Nov, winter = Dec–Feb, spring = Mar–May, summer = Jun–Aug) gives, for each station, the share fᵢ = season total / annual total and the pie angle fᵢ × 360°:</p>
+
+<table>
+  <thead>
+    <tr><th>Season</th><th>Tell (mm)</th><th>Tell (%)</th><th>Tell angle</th><th>Steppe (mm)</th><th>Steppe (%)</th><th>Steppe angle</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Autumn</td><td>190</td><td>29.0</td><td>104.3°</td><td>86</td><td>30.0</td><td>107.9°</td></tr>
+    <tr><td>Winter</td><td>285</td><td>43.4</td><td>156.4°</td><td>76</td><td>26.5</td><td>95.3°</td></tr>
+    <tr><td>Spring</td><td>160</td><td>24.4</td><td>87.8°</td><td>92</td><td>32.1</td><td>115.4°</td></tr>
+    <tr><td>Summer</td><td>21</td><td>3.2</td><td>11.5°</td><td>33</td><td>11.5</td><td>41.4°</td></tr>
+    <tr><td><strong>Total</strong></td><td><strong>656</strong></td><td><strong>100.0</strong></td><td><strong>360.0°</strong></td><td><strong>287</strong></td><td><strong>100.1*</strong></td><td><strong>360.0°</strong></td></tr>
+  </tbody>
+</table>
+
+<p>(* rounding.) <strong>Reading:</strong> the Tell station receives 656/287 ≈ 2.3 times more rain than the steppe station; its regime has a clear <strong>winter maximum</strong> (43.4 % in Dec–Feb, wettest month December with 110 mm) and an almost dry summer (3.2 %). The steppe station has a much flatter distribution (monthly values from 6 to 32 mm), a slight <strong>spring maximum</strong> (32.1 %, wettest month April) and a larger summer share (11.5 %, mostly from storms). Two pie charts show these shares, but comparing angles between two pies is difficult (Cleveland &amp; McGill, 1984): a <strong>100 % stacked bar chart</strong> (one bar per station, four segments) or simply the table makes the comparison easier — the same lesson as Part V.</p>
 
 <hr>
 
@@ -440,10 +518,27 @@
 
 <hr>
 
+<h2>✏️ Self-check</h2>
+
+<details class="self-check"><summary>1. Why do the bars of a histogram touch each other, while those of a bar chart are separated?</summary><p>A histogram represents a continuous quantitative variable divided into contiguous classes [a, b[: the end of one class is the start of the next, so the bars are adjacent and their area is proportional to the frequency. A bar chart represents separate categories (qualitative or discrete): the gaps signal that nothing exists between two categories.</p></details>
+
+<details class="self-check"><summary>2. A soil-texture class represents 18 % of 200 samples. What angle does it occupy in a pie chart?</summary><p>Angle = fᵢ × 360° = 0.18 × 360° = <strong>64.8°</strong>. (The number of samples, 200, is not needed: only the relative frequency counts.)</p></details>
+
+<details class="self-check"><summary>3. Using the fish ogive (Part VIII), estimate the 90th percentile of body length.</summary><p>Rank pN = 0.90 × 50 = 45. The cumulative frequency passes 45 in the class [30, 35[ (N = 41 before it, nᵢ = 6). P₉₀ = 30 + (45 − 41)/6 × 5 = <strong>33.3 cm</strong>: 90 % of the fish measure less than about 33.3 cm.</p></details>
+
+<details class="self-check"><summary>4. With the box plot of Part X (Q₁ = 61, Q₃ = 82), would a score of 25 be flagged as an outlier? A mild or an extreme one?</summary><p>IQR = 21; lower inner fence = 61 − 1.5 × 21 = 29.5; lower outer fence = 61 − 3 × 21 = −2. Since 25 &lt; 29.5, the score is an <strong>outlier</strong>; since 25 &gt; −2, it is a <strong>mild</strong> outlier, not an extreme one. It would be drawn as an individual point, and the lower whisker would still stop at 42.</p></details>
+
+<details class="self-check"><summary>5. A bar chart compares two yields, 50 and 52 q/ha, with a y-axis starting at 48 q/ha. What is the Lie Factor?</summary><p>Drawn bar heights: 50 − 48 = 2 and 52 − 48 = 4, so the graphic shows an increase of (4 − 2)/2 = 100 %. The data show an increase of (52 − 50)/50 = 4 %. Lie Factor = 100/4 = <strong>25</strong> — a strong distortion; the axis should start at 0 (or the break be clearly marked).</p></details>
+
+<details class="self-check"><summary>6. Why is a grouped bar chart preferable to two pie charts for comparing the Tell and steppe rainfall in the Algerian example?</summary><p>The bar chart compares positions along a common scale, which the eye judges accurately, and it keeps both the monthly order and the absolute amounts (656 vs 287 mm). Two pie charts show only relative shares, hide the 2.3-fold difference in totals, and require comparing angles between separate circles, which is much less accurate (Cleveland &amp; McGill, 1984).</p></details>
+
+<hr>
+
 <h2>📚 References</h2>
 
 <p>Agresti, A., &amp; Franklin, C. (2018). <em>Statistics: The art and science of learning from data</em> (4th ed.). Pearson.</p>
 <p>Anscombe, F. J. (1973). Graphs in statistical analysis. <em>The American Statistician</em>, <em>27</em>(1), 17–21. https://doi.org/10.1080/00031305.1973.10478966</p>
+<p>Bagnouls, F., &amp; Gaussen, H. (1953). Saison sèche et indice xérothermique. <em>Bulletin de la Société d'Histoire Naturelle de Toulouse</em>, <em>88</em>, 193–239.</p>
 <p>Cairo, A. (2019). <em>How charts lie: Getting smarter about visual information</em>. W. W. Norton.</p>
 <p>Cleveland, W. S. (1985). <em>The elements of graphing data</em>. Wadsworth.</p>
 <p>Cleveland, W. S., &amp; McGill, R. (1984). Graphical perception: Theory, experimentation, and application to the development of graphical methods. <em>Journal of the American Statistical Association</em>, <em>79</em>(387), 531–554. https://doi.org/10.1080/01621459.1984.10478080</p>
@@ -464,6 +559,7 @@
 <p>Playfair, W. (1801). <em>The statistical breviary</em>. T. Bensley.</p>
 <p>Scott, D. W. (1979). On optimal and data-based histograms. <em>Biometrika</em>, <em>66</em>(3), 605–610. https://doi.org/10.1093/biomet/66.3.605</p>
 <p>Spence, I. (2005). No humble pie: The origins and usage of a statistical chart. <em>Journal of Educational and Behavioral Statistics</em>, <em>30</em>(4), 353–368. https://doi.org/10.3102/10769986030004353</p>
+<p>Sturges, H. A. (1926). The choice of a class interval. <em>Journal of the American Statistical Association</em>, <em>21</em>(153), 65–66.</p>
 <p>Tufte, E. R. (1983). <em>The visual display of quantitative information</em>. Graphics Press.</p>
 <p>Tufte, E. R. (1997). <em>Visual explanations: Images and quantities, evidence and narrative</em>. Graphics Press.</p>
 <p>Tukey, J. W. (1977). <em>Exploratory data analysis</em>. Addison-Wesley.</p>

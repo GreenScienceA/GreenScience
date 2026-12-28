@@ -10,7 +10,7 @@ modules.push({
     { icon: '📕',
       title:  { en: 'BIOSTATISTIQUE POUR LES SCIENCES DE LA VIE ET DE LA SANTE', fr: 'BIOSTATISTIQUE POUR LES SCIENCES DE LA VIE ET DE LA SANTE', ar: 'BIOSTATISTIQUE POUR LES SCIENCES DE LA VIE ET DE LA SANTE' },
       author: { en: 'Marc TRIOLA et Mario TRIOLA - 2012', fr: 'Marc TRIOLA et Mario TRIOLA - 2012', ar: 'Marc TRIOLA et Mario TRIOLA - 2012' },
-      langs: ['fr'], cover: 'files/images/books/stat/BPSVS.jpg', file: 'https://drive.google.com/file/d/1gwwNyEUYH21SPDAoesk9KUz5ub602xAq/view?usp=sharing' },
+      langs: ['fr'], cover: 'files/images/books/stat/BPSVS.webp', file: 'https://drive.google.com/file/d/1gwwNyEUYH21SPDAoesk9KUz5ub602xAq/view?usp=sharing' },
   ],
   subModules: [
     // ── 1. Descriptive Statistics ──

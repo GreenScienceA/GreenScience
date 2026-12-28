@@ -1,10 +1,22 @@
 <h2>⚖️ Hypothesis Testing: The Engine of Scientific Discovery</h2>
 
-<p>On a summer afternoon in the 1920s at a university garden party in Cambridge, England, a woman named Muriel Bristol made a seemingly trivial claim: she could tell, by taste alone, whether the milk had been poured into her cup before or after the tea. The scientists around her scoffed. But one man — a short, bespectacled statistician named <strong>Ronald A. Fisher</strong> — saw something profound in this moment. Rather than arguing, he proposed an experiment: eight cups of tea, four prepared each way, presented in random order. Bristol would taste each and classify them. Fisher then asked the question that would reshape all of science: <em>How do we know if her correct answers reflect genuine ability, or mere lucky guessing?</em> From this whimsical dispute over tea and milk emerged the formal framework of <strong>hypothesis testing</strong> — the single most influential method of scientific inference ever devised (Salsburg, 2001).</p>
+<p>In the early 1920s, at the Rothamsted Experimental Station in England, the algologist Muriel Bristol made a seemingly trivial claim at afternoon tea: she could tell, by taste alone, whether the milk had been poured into her cup before or after the tea (Box, 1978; Salsburg (2001) tells a more anecdotal version of the story). The statistician <strong>Ronald A. Fisher</strong> saw in it a question of method. Rather than arguing, he proposed an experiment — in his later textbook version, eight cups of tea, four prepared each way, presented in random order — and asked: <em>how do we know whether her correct answers reflect genuine ability or mere lucky guessing?</em> From this kind of reasoning grew the formal framework of <strong>hypothesis testing</strong>, one of the most widely used methods of scientific inference.</p>
 
 <p>Hypothesis testing is the rigorous statistical machinery through which scientists, physicians, engineers, economists, and policymakers separate genuine effects from the noise of chance. Every time a pharmaceutical company seeks drug approval, every time an agronomist evaluates a new crop variety, every time a psychologist claims a new therapy works, every time a government agency assesses an environmental policy — hypothesis testing stands at the gate, demanding evidence. It is, as Lehmann and Romano (2005) described, the formal logic of scientific decision-making under uncertainty.</p>
 
 <blockquote>💡 <strong>Why This Matters to You:</strong> Without a formal framework, human intuition is dangerously unreliable at distinguishing real patterns from coincidence. We see faces in clouds, winning streaks in random coin flips, and miraculous cures in spontaneous remission. Hypothesis testing is our disciplined defense against these cognitive illusions — a structured method for asking, with mathematical precision: <em>Could this result have happened by chance alone?</em></blockquote>
+
+<div class="lesson-objectives">
+<h3>🎯 Learning objectives</h3>
+<p>At the end of this lesson, you will be able to:</p>
+<ul>
+<li>formulate a null and an alternative hypothesis (one- or two-tailed) for a research question;</li>
+<li>define Type I and Type II errors, the significance level α and the power 1 − β;</li>
+<li>calculate a test statistic and decide by both the critical-value (rejection-region) method and the p-value method;</li>
+<li>interpret a p-value correctly and report a test with its effect size and confidence interval;</li>
+<li>recognise the main misuses of testing (p-hacking, multiple comparisons, underpowered studies).</li>
+</ul>
+</div>
 
 <hr>
 
@@ -14,9 +26,9 @@
 
 <h3>🎣 Ronald A. Fisher and the Birth of Significance Testing (1920s–1930s)</h3>
 
-<p>Ronald Aylmer Fisher (1890–1962) was, by any measure, one of the most influential scientists of the twentieth century. Working at the Rothamsted Experimental Station in Hertfordshire, England — a humble agricultural research facility — he single-handedly invented much of modern statistics, including analysis of variance, maximum likelihood estimation, the design of experiments, and the concept of sufficiency. His 1925 masterwork, <em>Statistical Methods for Research Workers</em>, became the bible of empirical science for half a century (Fisher, 1925).</p>
+<p>Ronald Aylmer Fisher, who lived from 1890 to 1962, was one of the most influential scientists of the twentieth century. Working at the Rothamsted Experimental Station in Hertfordshire, England — an agricultural research station — he laid the foundations of much of modern statistics, including analysis of variance, maximum likelihood estimation, the design of experiments, and the concept of sufficiency. His book <em>Statistical Methods for Research Workers</em> became a standard reference of empirical science for decades (Fisher, 1925).</p>
 
-<p>Fisher's approach to testing was rooted in <strong>inductive reasoning</strong>. His key innovation was the <strong>p-value</strong>: a continuous measure quantifying how surprising the observed data would be if the null hypothesis were true. For Fisher, the p-value was not a binary switch but a graduated measure of evidence. A very small p-value cast doubt on the null hypothesis; a large one provided no such evidence. He famously wrote that a p-value around 0.05 meant the result was "worth a second look" — not that it should be mechanically declared "significant" and published without further thought. Fisher conceived of the null hypothesis (H₀) as a straw man to be potentially knocked down, but he never formulated an explicit alternative hypothesis. His was a world of evidence and judgment, not automated decisions.</p>
+<p>Fisher's approach to testing was rooted in <strong>inductive reasoning</strong>. His key innovation was the <strong>p-value</strong>: a continuous measure quantifying how surprising the observed data would be if the null hypothesis were true. For Fisher, the p-value was not a binary switch but a graduated measure of evidence. A very small p-value cast doubt on the null hypothesis; a large one provided no such evidence. In 1925 he wrote that it was <em>convenient</em> to take P = 0.05 as a limit in judging whether a deviation should be considered significant; the popular summary that, for Fisher, such a result was merely "worth a second look" is a modern paraphrase (Nuzzo, 2014), not his own words. Either way, a p-value near 0.05 was for him a reason to investigate further, not a mechanical verdict. Fisher conceived of the null hypothesis (H₀) as a straw man to be potentially knocked down, but he never formulated an explicit alternative hypothesis. His was a world of evidence and judgment, not automated decisions.</p>
 
 <h3>⚙️ Jerzy Neyman and Egon Pearson: The Decision-Theoretic Revolution (1928–1938)</h3>
 
@@ -26,7 +38,7 @@
 
 <h3>⚔️ The Bitter Feud</h3>
 
-<p>Fisher and the Neyman-Pearson camp clashed bitterly for decades. Fisher dismissed their approach as reducing scientific reasoning to "a rule of behavior for automatons" and ridiculed the concept of accepting H₀ as logically absurd. Neyman retorted that Fisher's significance testing was vague and incomplete, lacking any formal mechanism for controlling errors. Their dispute was scientific, philosophical, and deeply personal — Fisher had mentored the young Egon Pearson and felt betrayed (Lehmann, 1993). The hostility persisted until Fisher's death in 1962, and echoes of this intellectual war still reverberate in every statistics classroom today.</p>
+<p>Fisher and the Neyman-Pearson camp clashed for decades. Fisher (1955) compared their tests to the acceptance procedures of industrial quality control — useful for repeated decisions about batches of goods, but in his view unsuited to scientific inference — and rejected the idea of "accepting" H₀. Neyman replied that Fisher's significance testing was vague and lacked any formal mechanism for controlling errors. The dispute was scientific, philosophical and personal (Fisher had earlier quarrelled with Egon's father, Karl Pearson), and it lasted until Fisher's death in 1962 (Lehmann, 1993).</p>
 
 <h3>🔀 The Modern Hybrid: Null Hypothesis Significance Testing (NHST)</h3>
 
@@ -55,7 +67,7 @@
 
 <p>The philosopher Karl Popper (1959) formalized this reasoning in his theory of <strong>falsificationism</strong>: science progresses not by proving theories true, but by attempting to <em>falsify</em> them. A theory that survives rigorous attempts at falsification earns provisional acceptance — not because it is proven, but because it has withstood the strongest challenges. Hypothesis testing operationalizes this Popperian vision: we do not prove that a drug works; we demonstrate that the data are incompatible with the hypothesis that the drug does nothing.</p>
 
-<blockquote>🧠 <strong>The Crucial Asymmetry:</strong> Hypothesis testing is fundamentally asymmetric. We can gather evidence <em>against</em> H₀, but we can never prove H₀ true. Failing to reject H₀ does not mean H₀ is correct — it means we lacked sufficient evidence to overturn it. This asymmetry, borrowed directly from Popper's philosophy, is why we say "fail to reject H₀" rather than "accept H₀." As the epidemiologist Douglas Altman memorably stated: "Absence of evidence is not evidence of absence" (Altman &amp; Bland, 1995).</blockquote>
+<blockquote>🧠 <strong>The Crucial Asymmetry:</strong> Hypothesis testing is fundamentally asymmetric. We can gather evidence <em>against</em> H₀, but we can never prove H₀ true. Failing to reject H₀ does not mean H₀ is correct — it means we lacked sufficient evidence to overturn it. This asymmetry, borrowed directly from Popper's philosophy, is why we say "fail to reject H₀" rather than "accept H₀." The maxim "absence of evidence is not evidence of absence", older than statistics textbooks, was popularised in medicine by the title of a short BMJ note by Altman and Bland (1995).</blockquote>
 
 <hr>
 
@@ -69,14 +81,14 @@
 
 <h3>Step 2: Formulate the Null and Alternative Hypotheses</h3>
 
-<p>Every test involves a pair of mutually exclusive and exhaustive hypotheses about a population parameter θ:</p>
+<p>Every test involves a pair of mutually exclusive hypotheses about a population parameter θ (together they cover all possible values when H₀ is written with ≤ or ≥):</p>
 
 <table>
   <thead>
     <tr><th>Hypothesis</th><th>Symbol</th><th>Meaning</th><th>Clinical Example</th></tr>
   </thead>
   <tbody>
-    <tr><td>🔴 <strong>Null Hypothesis</strong></td><td>H₀</td><td>The "no effect" or "no difference" statement; the status quo to be challenged</td><td>H₀: μ<sub>new</sub> − μ<sub>standard</sub> = 0 (no difference in blood pressure reduction)</td></tr>
+    <tr><td>🔴 <strong>Null Hypothesis</strong></td><td>H₀</td><td>The "no effect" or "no difference" statement; the status quo to be challenged</td><td>H₀: μ<sub>new</sub> − μ<sub>standard</sub> ≤ 0 (the new drug is not better)</td></tr>
     <tr><td>🟢 <strong>Alternative Hypothesis</strong></td><td>H₁ or Hₐ</td><td>The research claim; what we seek evidence to support</td><td>H₁: μ<sub>new</sub> − μ<sub>standard</sub> &gt; 0 (new drug produces greater reduction)</td></tr>
   </tbody>
 </table>
@@ -114,11 +126,11 @@
   </tbody>
 </table>
 
-<blockquote>⚠️ <strong>The Troubled History of α = 0.05:</strong> The near-universal adoption of 0.05 traces to a single sentence in Fisher's 1925 book where he called it a "convenient" level. This arbitrary convention has calcified into a rigid threshold that distorts scientific practice. In 2017, a landmark paper signed by 72 leading statisticians proposed redefining the discovery threshold to α = 0.005, arguing that the 0.05 standard produces far too many false positives (Benjamin et al., 2018). The debate remains unresolved, but the core lesson is clear: the "right" α depends on context — the consequences of false positives versus false negatives, the prior probability of the effect, the sample size, and the standards of your discipline.</blockquote>
+<blockquote>⚠️ <strong>The Troubled History of α = 0.05:</strong> The near-universal adoption of 0.05 traces to a single sentence in Fisher's 1925 book where he called it a "convenient" level. This arbitrary convention has calcified into a rigid threshold that distorts scientific practice. In 2017, a paper signed by 72 researchers from statistics, economics, psychology and other fields proposed redefining the discovery threshold to α = 0.005, arguing that the 0.05 standard produces far too many false positives (Benjamin et al., 2018). The debate remains unresolved, but the core lesson is clear: the "right" α depends on context — the consequences of false positives versus false negatives, the prior probability of the effect, the sample size, and the standards of your discipline.</blockquote>
 
 <h3>Step 4: Conduct a Power Analysis and Determine Sample Size</h3>
 
-<p>Before collecting a single data point, a responsible researcher performs a <strong>power analysis</strong> to determine the minimum sample size needed to detect a meaningful effect. This step — chronologically the most important in the entire procedure — is also the most frequently skipped, with devastating consequences for the reliability of published research (Cohen, 1992). We discuss power in depth in a dedicated section below.</p>
+<p>Before collecting a single data point, a responsible researcher performs a <strong>power analysis</strong> to determine the minimum sample size needed to detect a meaningful effect. This step — chronologically the most important in the entire procedure — is also frequently skipped, with serious consequences for the reliability of published research (Cohen, 1992). We discuss power in depth in a dedicated section below.</p>
 
 <h3>Step 5: Select the Appropriate Test Statistic</h3>
 
@@ -131,7 +143,7 @@
   <tbody>
     <tr><td>One mean, σ known, large n</td><td>z = (x̄ − μ₀) / (σ/√n)</td><td>Standard Normal N(0,1)</td><td>Random sampling; n ≥ 30 or normal population</td></tr>
     <tr><td>One mean, σ unknown</td><td>t = (x̄ − μ₀) / (s/√n)</td><td>Student's t, df = n − 1</td><td>Normal population or large n; random sampling</td></tr>
-    <tr><td>Two independent means</td><td>t = (x̄₁ − x̄₂) / SE<sub>pooled</sub></td><td>Student's t, df = n₁ + n₂ − 2</td><td>Normal populations; equal variances (or use Welch's)</td></tr>
+    <tr><td>Two independent means</td><td>t = (x̄₁ − x̄₂) / SE, with SE = s<sub>p</sub>√(1/n₁ + 1/n₂) (pooled) or √(s₁²/n₁ + s₂²/n₂) (Welch)</td><td>Student's t, df = n₁ + n₂ − 2 (pooled) or Welch df</td><td>Normal populations; equal variances for the pooled version</td></tr>
     <tr><td>Paired means</td><td>t = d̄ / (s<sub>d</sub>/√n)</td><td>Student's t, df = n − 1</td><td>Normal distribution of differences</td></tr>
     <tr><td>One proportion</td><td>z = (p̂ − p₀) / √[p₀(1−p₀)/n]</td><td>Standard Normal (large n)</td><td>np₀ ≥ 10 and n(1−p₀) ≥ 10</td></tr>
     <tr><td>Two proportions</td><td>z = (p̂₁ − p̂₂) / SE<sub>pooled</sub></td><td>Standard Normal (large n)</td><td>Large samples in both groups</td></tr>
@@ -146,25 +158,40 @@
 
 <h3>Step 6: Check Assumptions</h3>
 
-<p>Every parametric test rests on assumptions — normality, independence, equal variances — and violating them can produce misleading results. Before computing anything, assess your assumptions using diagnostic tools: the Shapiro-Wilk test or Q-Q plots for normality, Levene's test for homogeneity of variances, and careful study design to ensure independence. When assumptions are violated, consider either data transformations (log, square root, Box-Cox) or nonparametric alternatives (Mann-Whitney U, Wilcoxon signed-rank, Kruskal-Wallis) that make fewer distributional assumptions (Conover, 1999).</p>
+<p>Every parametric test rests on assumptions — normality, independence, equal variances — and violating them can produce misleading results. Before computing anything, assess your assumptions using diagnostic tools: the Shapiro-Wilk test or Q-Q plots for normality, Levene's test for homogeneity of variances (based on deviations from the group means; the Brown–Forsythe variant uses the medians), and careful study design to ensure independence. When assumptions are violated, consider either data transformations (log, square root, Box-Cox) or nonparametric alternatives (Mann-Whitney U, Wilcoxon signed-rank, Kruskal-Wallis) that make fewer distributional assumptions (Conover, 1999).</p>
 
 <h3>Step 7: Collect Data and Calculate the Test Statistic</h3>
 
-<p>With the trial completed, suppose we observe: 60 patients on the new drug show a mean systolic BP reduction of 14.8 mmHg (s₁ = 6.2), while 60 patients on the standard treatment show a mean reduction of 11.3 mmHg (s₂ = 5.9). The pooled standard error is SE = √(6.2²/60 + 5.9²/60) = √(0.641 + 0.580) = √1.221 ≈ 1.105. The test statistic is t = (14.8 − 11.3) / 1.105 = 3.5 / 1.105 ≈ 3.17.</p>
+<p>With the trial completed, suppose we observe: 60 patients on the new drug show a mean systolic BP reduction of 14.8 mmHg (s₁ = 6.2), while 60 patients on the standard treatment show a mean reduction of 11.3 mmHg (s₂ = 5.9). The unpooled (Welch) standard error is SE = √(6.2²/60 + 5.9²/60) = √(0.641 + 0.580) = √1.221 ≈ 1.105. The test statistic is t = (14.8 − 11.3) / 1.105 = 3.5 / 1.105 ≈ 3.17, with Welch df ≈ 117.7.</p>
 
-<h3>Step 8: Determine the p-Value</h3>
+<h3>Step 8: Compare with the Critical Value (Rejection Region) and Find the p-Value</h3>
 
-<p>Using the t-distribution with approximately 117 degrees of freedom (Welch's approximation), our one-tailed p-value is approximately 0.001. This means: if the new drug truly had zero advantage over the standard treatment, there would be only a 0.1% probability of observing a difference as large as 3.5 mmHg or larger just by random chance.</p>
+<p>There are two equivalent ways to reach the decision. <strong>(a) Critical-value method</strong> — the one used first in most courses and exams. The <strong>rejection region</strong> is the set of values of the test statistic that are too unlikely under H₀; its boundary is the <strong>critical value</strong> read from the table of the test distribution for the chosen α:</p>
+
+<table>
+  <thead>
+    <tr><th>Alternative H₁</th><th>Reject H₀ if…</th><th>Critical value (t test, α = 0.05)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>θ &gt; θ₀ (right-tailed)</td><td>t<sub>obs</sub> &gt; t<sub>α, df</sub></td><td>t₀.₀₅ (upper 5% point)</td></tr>
+    <tr><td>θ &lt; θ₀ (left-tailed)</td><td>t<sub>obs</sub> &lt; −t<sub>α, df</sub></td><td>−t₀.₀₅</td></tr>
+    <tr><td>θ ≠ θ₀ (two-tailed)</td><td>|t<sub>obs</sub>| &gt; t<sub>α/2, df</sub></td><td>±t₀.₀₂₅ (2.5% in each tail)</td></tr>
+  </tbody>
+</table>
+
+<p>For our right-tailed test with df ≈ 117.7, t₀.₀₅ = 1.658. The rejection region is t &gt; 1.658; since t<sub>obs</sub> = 3.17 &gt; 1.658, the observed value falls in the rejection region. (With a large df the critical value approaches z₀.₀₅ = 1.645; for a two-tailed test it would be about 1.98.)</p>
+
+<p><strong>(b) p-value method.</strong> The one-tailed p-value is P(T ≥ 3.17 | H₀) = 0.00098 ≈ 0.001. This means: if the new drug truly had no advantage over the standard treatment, a difference of 3.5 mmHg or more would occur by chance only about once in a thousand trials. The two methods always agree: t<sub>obs</sub> lies in the rejection region exactly when p &lt; α.</p>
 
 <h3>Step 9: Make the Statistical Decision</h3>
 
-<p>Since p = 0.001 &lt; α = 0.05, we <strong>reject H₀</strong>. There is statistically significant evidence that the new drug produces a greater reduction in systolic blood pressure than the standard treatment.</p>
+<p>Since t<sub>obs</sub> = 3.17 &gt; t<sub>crit</sub> = 1.658 (equivalently p ≈ 0.001 &lt; α = 0.05), we <strong>reject H₀</strong>. There is statistically significant evidence that the new drug produces a greater reduction in systolic blood pressure than the standard treatment.</p>
 
 <h3>Step 10: Report and Interpret Fully</h3>
 
 <p>A complete statistical report includes the test statistic, degrees of freedom, exact p-value, effect size, and confidence interval — not just the binary "significant/non-significant" verdict. Following the reporting standards of the American Psychological Association (Wilkinson &amp; Task Force, 1999) and the CONSORT guidelines for clinical trials (Schulz et al., 2010):</p>
 
-<p><em>"Patients receiving the new anti-hypertensive medication showed a significantly greater reduction in systolic blood pressure (M = 14.8 mmHg, SD = 6.2) compared to those receiving standard treatment (M = 11.3 mmHg, SD = 5.9), t(117) = 3.17, p = .001, one-tailed. The mean difference of 3.5 mmHg [95% CI: 1.3, 5.7] corresponds to a medium effect size (Cohen's d = 0.58), suggesting a clinically meaningful improvement."</em></p>
+<p><em>"Patients receiving the new anti-hypertensive medication showed a significantly greater reduction in systolic blood pressure (M = 14.8 mmHg, SD = 6.2) compared to those receiving standard treatment (M = 11.3 mmHg, SD = 5.9), Welch's t(117.7) = 3.17, p = .001, one-tailed. The mean difference of 3.5 mmHg [95% CI: 1.3, 5.7] corresponds to a medium effect size (Cohen's d = 0.58)."</em> (These trial data are illustrative.)</p>
 
 <hr>
 
@@ -186,13 +213,13 @@
 
 <p>A Type I error occurs when you reject H₀ even though it is actually true — you declare an effect exists when it does not. This is the statistical equivalent of a fire alarm sounding when there is no fire, or a radar system detecting an enemy aircraft that is not there.</p>
 
-<p><strong>Real-world consequences are severe.</strong> In medicine, a Type I error could mean approving a drug that is actually ineffective, exposing millions of patients to side effects with no therapeutic benefit — as happened with several hormone replacement therapies in the early 2000s. In criminal justice, it means convicting an innocent person. In manufacturing, it means halting a perfectly functioning production line. In genomics, even a 5% false positive rate becomes catastrophic when testing 20,000 genes simultaneously — you would expect 1,000 spurious "discoveries" purely by chance.</p>
+<p><strong>Real-world consequences can be severe.</strong> In medicine, a Type I error could mean approving a drug that is actually ineffective, exposing patients to side effects with no therapeutic benefit — one reason why regulators usually ask for confirmatory trials. (Hormone replacement therapy is sometimes quoted here, but it illustrates a different problem: observational studies had suggested a cardiovascular benefit because the women who chose the treatment were healthier — confounding — and the randomised Women's Health Initiative trial revealed the risks in 2002; Writing Group for the Women's Health Initiative Investigators, 2002.) In criminal justice, it means convicting an innocent person. In manufacturing, it means halting a perfectly functioning production line. In genomics, even a 5% false positive rate becomes catastrophic when testing 20,000 genes simultaneously — you would expect 1,000 spurious "discoveries" purely by chance.</p>
 
 <h3>🟡 Type II Error (β) — The Missed Discovery</h3>
 
 <p>A Type II error occurs when you fail to reject H₀ even though it is actually false — a real effect exists, but you miss it. This is the smoke detector that fails to sound during an actual fire.</p>
 
-<p><strong>The hidden toll of Type II errors is enormous.</strong> In medicine, it means failing to identify an effective treatment — patients continue suffering from a disease that could have been treated. In environmental science, it means failing to detect a pollutant's toxicity until damage is irreversible. The economic cost of missed discoveries is incalculable because, by their very nature, they are invisible — they populate what Rosenthal (1979) called the <strong>file drawer</strong>: the graveyard of underpowered studies whose real effects went undetected.</p>
+<p><strong>The toll of Type II errors is often hidden.</strong> In medicine, it means failing to identify an effective treatment — patients continue suffering from a disease that could have been treated. In environmental science, it means failing to detect a pollutant's toxicity until damage is irreversible. The economic cost of missed discoveries is incalculable because, by their very nature, they are invisible — they populate what Rosenthal (1979) called the <strong>file drawer</strong>: the graveyard of underpowered studies whose real effects went undetected.</p>
 
 <blockquote>🏛️ <strong>The Courtroom Analogy:</strong> The legal system provides a powerful parallel. The null hypothesis is "the defendant is innocent." A <strong>Type I error</strong> is convicting an innocent person — the gravest miscarriage of justice. A <strong>Type II error</strong> is acquitting a guilty person — unfortunate, but considered less catastrophic. The standard of proof "beyond reasonable doubt" reflects society's deliberate asymmetry: we set α very low (making false conviction rare), accepting that some guilty defendants will go free. Science adopts the same philosophy by convention — setting α at 0.05 guards against false discoveries, but at the cost of missing real effects when studies are underpowered.</blockquote>
 
@@ -210,7 +237,7 @@
 
 <h3>The Four Levers of Power</h3>
 
-<p>Power is determined by four interconnected factors. Knowing any three determines the fourth, which is the mathematical basis for power analysis:</p>
+<p>Power depends on four factors. The basis of power analysis is that, for a given test, any three of <strong>effect size, sample size, α and power</strong> determine the fourth (the variability σ enters through the standardized effect size, d = Δ/σ):</p>
 
 <table>
   <thead>
@@ -226,24 +253,11 @@
 
 <h3>Cohen's Conventions and the 80% Standard</h3>
 
-<p>Jacob Cohen (1923–1998), a psychologist at New York University, dedicated much of his career to promoting power analysis. His 1988 magnum opus, <em>Statistical Power Analysis for the Behavioral Sciences</em>, established benchmark effect sizes and the now-standard recommendation that studies should achieve at least <strong>80% power</strong> (β ≤ 0.20). This means that if a real effect exists, a properly powered study has at least an 80% chance of detecting it. Many funding agencies and journals now require this as a minimum (Cohen, 1988).</p>
-
-<table>
-  <thead>
-    <tr><th>Effect Size Measure</th><th>Small</th><th>Medium</th><th>Large</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><strong>Cohen's d</strong> (mean difference)</td><td>0.20</td><td>0.50</td><td>0.80</td></tr>
-    <tr><td><strong>Pearson's r</strong> (correlation)</td><td>0.10</td><td>0.30</td><td>0.50</td></tr>
-    <tr><td><strong>Cohen's f</strong> (ANOVA)</td><td>0.10</td><td>0.25</td><td>0.40</td></tr>
-    <tr><td><strong>η²</strong> (variance explained)</td><td>0.01</td><td>0.06</td><td>0.14</td></tr>
-    <tr><td><strong>Odds Ratio</strong></td><td>1.5</td><td>2.5</td><td>4.3</td></tr>
-  </tbody>
-</table>
+<p>Jacob Cohen, a psychologist at New York University, dedicated much of his career to promoting power analysis. His book <em>Statistical Power Analysis for the Behavioral Sciences</em> proposed benchmark effect sizes (see the next section and the topic <em>Parametric tests</em>) and the now-standard recommendation that studies should achieve at least <strong>80% power</strong> (β ≤ 0.20): if a real effect of the planned size exists, the study has at least an 80% chance of detecting it. Funding agencies and journals often ask for this as a minimum (Cohen, 1988).</p>
 
 <h3>The Power Crisis in Published Research</h3>
 
-<p>Despite Cohen's decades of advocacy, the statistical power of published research remains alarmingly low. A landmark meta-analysis by Button et al. (2013) examined 730 neuroscience studies and found that the <strong>median statistical power was only 21%</strong> — meaning nearly 80% of real effects went undetected. Similar surveys in ecology (Jennions &amp; Møller, 2003), psychology (Sedlmeier &amp; Gigerenzer, 1989), and economics have revealed comparable figures. This "power failure" has three devastating consequences: (1) most real effects are missed entirely; (2) the significant results that <em>do</em> emerge are likely inflated in magnitude (the "winner's curse"); and (3) the published literature becomes dominated by false positives and exaggerated effects, fueling the <strong>replication crisis</strong> that has shaken multiple scientific disciplines since 2010.</p>
+<p>Despite Cohen's decades of advocacy, the statistical power of published research remains alarmingly low. A landmark meta-analysis by Button et al. (2013) examined 730 neuroscience studies and found that the <strong>median statistical power was only about 21%</strong> — such studies would miss most real effects of the size they were looking for. Surveys in behavioural ecology (Jennions &amp; Møller, 2003) and psychology (Sedlmeier &amp; Gigerenzer, 1989) have also found low power. This "power failure" has three serious consequences: (1) most real effects are missed entirely; (2) the significant results that <em>do</em> emerge are likely inflated in magnitude (the "winner's curse"); and (3) the published literature becomes dominated by false positives and exaggerated effects, fueling the <strong>replication crisis</strong> that has shaken multiple scientific disciplines since 2010.</p>
 
 <blockquote>🎯 <strong>A Priori Power Analysis Is Non-Negotiable:</strong> Power analysis must be performed <em>before</em> data collection, not after. Post-hoc power analysis (computing power after obtaining a non-significant result) is statistically meaningless — it merely restates the p-value in different terms and tells you nothing useful (Hoenig &amp; Heisey, 2001). The time to worry about power is <em>before</em> you invest time, money, and participants in a study that may be doomed to inconclusive results. Tools like G*Power (Faul et al., 2007), R's pwr package, and simulation-based methods make prospective power analysis accessible to every researcher.</blockquote>
 
@@ -251,19 +265,21 @@
 
 <h2>📏 The p-Value: The Most Used and Most Misunderstood Statistic in Science</h2>
 
-<p>No statistical concept has generated more controversy, more confusion, and more heated debate than the p-value. In 2016, the <strong>American Statistical Association (ASA)</strong> took the unprecedented step of issuing a formal consensus statement on p-values — the first time in its 177-year history that the organization had publicly addressed a specific statistical practice. The statement, authored by Wasserstein and Lazar (2016), was motivated by what the ASA called "a world that is awash in poorly understood p-values" and the damage this misunderstanding inflicts on science and public policy.</p>
+<p>No statistical concept has generated more controversy, more confusion, and more heated debate than the p-value. In 2016, the <strong>American Statistical Association (ASA)</strong> took the unprecedented step of issuing a formal statement on p-values — the first time it had taken an official position on a specific matter of statistical practice. The statement (Wasserstein &amp; Lazar, 2016) was motivated by the widespread misunderstanding and misuse of p-values and its consequences for science and policy.</p>
 
 <h3>✅ What the p-Value IS: The Formal Definition</h3>
 
 <p>The p-value is the probability, <strong>calculated under the assumption that H₀ is true</strong>, of obtaining a test statistic as extreme as or more extreme than the value actually observed. Formally:</p>
 
-<p style="text-align: center; font-size: 1.1em;"><strong>p = P(T ≥ t<sub>obs</sub> | H₀ is true)</strong></p>
+<p class="formula"><strong>right-tailed: p = P(T ≥ t<sub>obs</sub> | H₀) &nbsp;&nbsp; left-tailed: p = P(T ≤ t<sub>obs</sub> | H₀) &nbsp;&nbsp; two-tailed: p = P(|T| ≥ |t<sub>obs</sub>| | H₀)</strong></p>
+
+<p>For a symmetric distribution such as t or z, the two-tailed p-value is twice the one-tailed one.</p>
 
 <p>A small p-value means the observed data would be unlikely if H₀ were true, which constitutes evidence against H₀. For our clinical trial, p = 0.001 means: "If the new drug truly had zero advantage over the standard treatment, there would be only a 0.1% probability of observing a difference of 3.5 mmHg or larger just from random sampling variation." The data are therefore highly incompatible with the null hypothesis.</p>
 
 <h3>❌ The Six Great Misconceptions</h3>
 
-<p>Decades of surveys have documented alarming rates of p-value misinterpretation among researchers, students, and even statistics instructors. Oakes (1986) found that 97% of academic psychologists endorsed at least one false interpretation. Haller and Krauss (2002) replicated this finding with statistics professors in Germany. The persistence of these errors is one of the most troubling features of modern scientific practice.</p>
+<p>Decades of surveys have documented alarming rates of p-value misinterpretation among researchers, students, and even statistics instructors. Oakes (1986) found that almost all the academic psychologists he surveyed endorsed at least one false interpretation, and Haller and Krauss (2002) found similar errors among German psychology students and even among teachers of statistics.</p>
 
 <table>
   <thead>
@@ -271,10 +287,10 @@
   </thead>
   <tbody>
     <tr><td>"p = 0.03 means there is a 3% probability that H₀ is true"</td><td>The p-value is P(data | H₀), <strong>not</strong> P(H₀ | data). These are entirely different quantities. Converting between them requires Bayes' theorem and a prior probability for H₀, which the p-value does not provide.</td></tr>
-    <tr><td>"p = 0.03 means there is a 97% probability that the effect is real"</td><td>This is the same inverse probability error. You cannot compute P(H₁ | data) from the p-value without Bayesian methods. Sellke, Bayarri, and Berger (2001) showed that a p-value of 0.05 can correspond to a posterior probability of H₀ being true as high as 30–50%, depending on prior assumptions.</td></tr>
+    <tr><td>"p = 0.03 means there is a 97% probability that the effect is real"</td><td>This is the same inverse probability error. You cannot compute P(H₁ | data) from the p-value without Bayesian methods. Sellke, Bayarri, and Berger (2001) showed that, with equal prior odds for H₀ and H₁, a p-value of 0.05 corresponds to a posterior probability of H₀ of <em>at least</em> about 29% (a lower bound, whatever the alternative).</td></tr>
     <tr><td>"A smaller p-value means a larger effect"</td><td>The p-value conflates effect size and sample size. A tiny, trivial effect (d = 0.01) can yield p &lt; 0.001 with a large enough sample, while a large, important effect (d = 0.8) can yield p = 0.30 with a small sample. The p-value reveals neither the magnitude nor the practical importance of an effect.</td></tr>
-    <tr><td>"p &gt; 0.05 means there is no effect"</td><td>A non-significant result may reflect insufficient statistical power rather than a true null effect. With small samples, even large real effects frequently produce p &gt; 0.05. As Altman and Bland (1995) emphasized: <strong>"Absence of evidence is not evidence of absence."</strong></td></tr>
-    <tr><td>"p = 0.049 is fundamentally different from p = 0.051"</td><td>The difference between these two p-values is trivial and carries no meaningful distinction in evidence. Yet one is published as a "significant finding" and the other as a null result. As Gelman and Stern (2006) proved: "The difference between significant and not significant is not itself statistically significant."</td></tr>
+    <tr><td>"p &gt; 0.05 means there is no effect"</td><td>A non-significant result may reflect insufficient statistical power rather than a true null effect. With small samples, even large real effects frequently produce p &gt; 0.05. Hence the maxim recalled by Altman and Bland (1995): <strong>absence of evidence is not evidence of absence.</strong></td></tr>
+    <tr><td>"p = 0.049 is fundamentally different from p = 0.051"</td><td>The difference between these two p-values is trivial and carries no meaningful distinction in evidence. Yet one is published as a "significant finding" and the other as a null result. As Gelman and Stern (2006) argued in the title of their paper, the difference between "significant" and "not significant" is not itself statistically significant.</td></tr>
     <tr><td>"A replication study will produce a similar p-value"</td><td>p-values are highly variable across replications, even when the alternative hypothesis is true. A study yielding p = 0.04 in one replication could easily yield p = 0.35 in the next. Cumming (2008) demonstrated this "dance of the p-values" using simulation, showing that p-values from identical studies bounce around unpredictably.</td></tr>
   </tbody>
 </table>
@@ -310,15 +326,15 @@
     <tr><td><strong>η² (Eta squared)</strong></td><td>SS<sub>effect</sub> / SS<sub>total</sub></td><td>Proportion of total variance explained by factor (ANOVA)</td><td>Small: 0.01 | Medium: 0.06 | Large: 0.14</td></tr>
     <tr><td><strong>ω² (Omega squared)</strong></td><td>Bias-corrected η²</td><td>Less biased estimate of population effect size for ANOVA</td><td>Same as η², approximately</td></tr>
     <tr><td><strong>Cohen's f²</strong></td><td>R² / (1 − R²)</td><td>Effect size for regression models</td><td>Small: 0.02 | Medium: 0.15 | Large: 0.35</td></tr>
-    <tr><td><strong>Odds Ratio (OR)</strong></td><td>ad / bc</td><td>Association in 2×2 tables; logistic regression</td><td>Small: 1.5 | Medium: 2.5 | Large: 4.3</td></tr>
+    <tr><td><strong>Odds Ratio (OR)</strong></td><td>ad / bc</td><td>Association in 2×2 tables; logistic regression</td><td>About 1.5 | 2.5 | 4.3 when converted from d = 0.2 | 0.5 | 0.8 (not Cohen's own benchmarks)</td></tr>
     <tr><td><strong>Risk Ratio (RR)</strong></td><td>p₁ / p₂</td><td>Relative risk in cohort studies and clinical trials</td><td>Context-dependent</td></tr>
     <tr><td><strong>Number Needed to Treat (NNT)</strong></td><td>1 / |p₁ − p₂|</td><td>Clinical interpretability: patients needed to treat for one additional benefit</td><td>Context-dependent</td></tr>
   </tbody>
 </table>
 
-<p>Cohen (1988) himself cautioned that his benchmarks were "general guidelines, not rigid standards" — the practical importance of any given effect depends entirely on context. In our clinical trial, d = 0.58 represents a medium effect, suggesting the blood pressure improvement is not just detectable but clinically relevant. For comparison, the effect size of aspirin in preventing heart attacks is only d ≈ 0.07 — a tiny effect by Cohen's standards but one that saves thousands of lives annually because of the enormous population at risk (Rosenthal, 1994).</p>
+<p>Cohen (1988) himself cautioned that his benchmarks are rough conventions, to be used only when no better basis exists — the practical importance of any given effect depends on context. In our clinical trial, d = 0.58 represents a medium effect, suggesting the blood pressure improvement is not just detectable but clinically relevant. For comparison, the effect size of aspirin in preventing heart attacks is only d ≈ 0.07 — a tiny effect by Cohen's standards but one that saves thousands of lives annually because of the enormous population at risk (Rosenthal, 1994).</p>
 
-<blockquote>💬 <strong>Cohen's Enduring Wisdom:</strong> "The primary product of a research inquiry is one or more measures of effect size, not p-values" (Cohen, 1990). This message, repeated by Cohen for three decades, was slow to penetrate scientific practice but is now standard policy: the APA Publication Manual, the CONSORT guidelines for clinical trials, and an increasing number of journals require effect sizes alongside significance tests.</blockquote>
+<p>Cohen (1990) insisted that the main product of research is a measure of effect size rather than a p-value (see the topic <em>Parametric tests</em>); the APA Publication Manual, the CONSORT guidelines and many journals now require effect sizes alongside significance tests.</p>
 
 <hr>
 
@@ -336,7 +352,7 @@
 
 <h3>Example 1: Education — Do Smaller Class Sizes Improve Achievement? (Tennessee, USA)</h3>
 
-<p>The Tennessee STAR experiment (Student/Teacher Achievement Ratio), one of the largest randomized experiments in education history, assigned 11,600 students across 79 schools to small classes (13–17 students) or regular classes (22–25 students) from kindergarten through third grade.</p>
+<p>The Tennessee STAR experiment (Student/Teacher Achievement Ratio), one of the largest randomized experiments in education history, assigned 11,600 students across 79 schools to small classes (13–17 students) or regular classes (22–25 students) from kindergarten through third grade. The published effect of small classes was about 0.15–0.25 standard deviation (Krueger, 1999). The group statistics below are <strong>hypothetical</strong>, built to resemble such a comparison; they are not STAR results.</p>
 
 <table>
   <thead>
@@ -351,38 +367,38 @@
     <tr><td><strong>Data</strong></td><td>Small class: n = 1,900, x̄ = 534.2, s = 29.5; Regular class: n = 2,100, x̄ = 524.6, s = 30.1</td></tr>
     <tr><td><strong>SE</strong></td><td>√(29.5²/1900 + 30.1²/2100) = √(0.458 + 0.431) = √0.889 ≈ 0.943</td></tr>
     <tr><td><strong>t<sub>obs</sub></strong></td><td>(534.2 − 524.6) / 0.943 = 9.6 / 0.943 ≈ 10.18</td></tr>
+    <tr><td><strong>Critical value</strong></td><td>t₀.₀₅,₃₉₉₈ = 1.645; rejection region t &gt; 1.645; 10.18 &gt; 1.645 → reject H₀</td></tr>
     <tr><td><strong>p-value</strong></td><td>p &lt; 0.0001 (extremely small)</td></tr>
     <tr><td><strong>Effect size</strong></td><td>d = 9.6 / 29.8 ≈ 0.32 (small-to-medium effect)</td></tr>
     <tr><td><strong>95% CI</strong></td><td>[7.75, 11.45] points</td></tr>
-    <tr><td><strong>Conclusion</strong></td><td>Students in smaller classes scored significantly higher on reading (t(3998) = 10.18, p &lt; .0001, d = 0.32, 95% CI [7.8, 11.4]). The effect size of d = 0.32, while modest by Cohen's benchmarks, translates to an educationally meaningful advantage — roughly equivalent to several additional months of learning.</td></tr>
+    <tr><td><strong>Conclusion</strong></td><td>Students in smaller classes scored significantly higher on reading (t(3998) = 10.18, p &lt; .0001, d = 0.32, 95% CI [7.8, 11.4]). With n ≈ 2,000 per group, even a small-to-moderate effect (d = 0.32) is detected with near certainty: the p-value says the difference is real, the effect size says how large it is.</td></tr>
   </tbody>
 </table>
 
-<h3>Example 2: Environmental Science — Lead Contamination in Drinking Water (Flint, Michigan)</h3>
+<h3>Example 2: Environmental Science — Lead in Tap Water (hypothetical data)</h3>
 
-<p>In 2015, researchers suspected that the water source switch in Flint, Michigan, had elevated lead levels in residential drinking water. The EPA action level is 15 parts per billion (ppb).</p>
+<p>Under the U.S. Lead and Copper Rule, the 15 parts per billion (ppb) <strong>action level</strong> is not a limit on the <em>mean</em>: it is exceeded when more than 10% of the sampled homes are above 15 ppb, i.e. when the <strong>90th percentile</strong> of the samples exceeds 15 ppb. Lead concentrations are also strongly right-skewed (most homes low, a few very high), so a t-test of the mean against 15 ppb would answer the wrong question with an unsuitable test. The right test is on the <strong>proportion of homes above 15 ppb</strong>. (During the Flint, Michigan, crisis of 2015, a citizen-science campaign sampled about 252 homes; the numbers below are hypothetical and are not those data.)</p>
 
 <table>
   <thead>
     <tr><th>Step</th><th>Application</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Research Question</strong></td><td>Does the mean lead concentration in Flint residential water exceed the EPA action level of 15 ppb?</td></tr>
-    <tr><td><strong>H₀</strong></td><td>μ ≤ 15 ppb (water meets the safety standard)</td></tr>
-    <tr><td><strong>H₁</strong></td><td>μ &gt; 15 ppb (water exceeds the safety standard) — right-tailed</td></tr>
+    <tr><td><strong>Research Question</strong></td><td>Do more than 10% of the city's homes have first-draw lead above 15 ppb (90th percentile &gt; 15 ppb)?</td></tr>
+    <tr><td><strong>H₀</strong></td><td>π ≤ 0.10 (the action level is not exceeded)</td></tr>
+    <tr><td><strong>H₁</strong></td><td>π &gt; 0.10 — right-tailed</td></tr>
     <tr><td><strong>α</strong></td><td>0.01 (stringent due to public health implications)</td></tr>
-    <tr><td><strong>Test</strong></td><td>One-sample t-test (σ unknown)</td></tr>
-    <tr><td><strong>Data</strong></td><td>n = 252 homes sampled; x̄ = 23.4 ppb; s = 18.6 ppb</td></tr>
-    <tr><td><strong>t<sub>obs</sub></strong></td><td>(23.4 − 15) / (18.6/√252) = 8.4 / 1.172 ≈ 7.17</td></tr>
-    <tr><td><strong>p-value</strong></td><td>p &lt; 0.0001</td></tr>
-    <tr><td><strong>Effect size</strong></td><td>d = 8.4 / 18.6 ≈ 0.45 (medium effect)</td></tr>
-    <tr><td><strong>Conclusion</strong></td><td>Mean lead concentration significantly exceeded the EPA threshold (t(251) = 7.17, p &lt; .0001, d = 0.45, 95% CI [21.1, 25.7] ppb). This finding provided statistical evidence for the public health emergency declaration and triggered one of the most consequential environmental interventions in recent American history.</td></tr>
+    <tr><td><strong>Test</strong></td><td>Exact one-sided binomial test (X = number of homes above 15 ppb, X ~ B(n, 0.10) under H₀)</td></tr>
+    <tr><td><strong>Data</strong></td><td>n = 252 randomly sampled homes; 42 above 15 ppb; p̂ = 42/252 = 0.167</td></tr>
+    <tr><td><strong>Critical value</strong></td><td>Smallest k with P(X ≥ k | π = 0.10) ≤ 0.01 is k = 38: rejection region X ≥ 38. Observed X = 42 ≥ 38 → reject H₀</td></tr>
+    <tr><td><strong>p-value</strong></td><td>P(X ≥ 42 | π = 0.10) = 0.0007 (normal approximation: z = (0.167 − 0.10)/√(0.10 × 0.90/252) = 3.53 &gt; z₀.₀₁ = 2.326)</td></tr>
+    <tr><td><strong>Conclusion</strong></td><td>The proportion of homes above 15 ppb (16.7%) is significantly greater than 10% (exact binomial test, p = 0.0007): in this hypothetical survey the action level is exceeded. To describe typical concentrations, report the median and percentiles, or analyse log-transformed values, rather than the arithmetic mean.</td></tr>
   </tbody>
 </table>
 
 <h3>Example 3: Agriculture — Comparing Irrigation Methods (Global Application)</h3>
 
-<p>An international agricultural research consortium tests whether drip irrigation reduces water consumption in tomato cultivation compared to traditional flood irrigation across field stations in Spain, India, and Brazil.</p>
+<p>A research consortium tests whether drip irrigation reduces water consumption in tomato cultivation compared to traditional flood irrigation (hypothetical data).</p>
 
 <table>
   <thead>
@@ -395,9 +411,36 @@
     <tr><td><strong>Data</strong></td><td>Drip: n = 45, x̄ = 4,200 m³/ha, s = 380; Flood: n = 45, x̄ = 5,100 m³/ha, s = 420</td></tr>
     <tr><td><strong>SE</strong></td><td>√(380²/45 + 420²/45) = √(3209 + 3920) = √7129 ≈ 84.4</td></tr>
     <tr><td><strong>t<sub>obs</sub></strong></td><td>(4200 − 5100) / 84.4 = −900 / 84.4 ≈ −10.66</td></tr>
+    <tr><td><strong>Critical value</strong></td><td>Left-tailed, df = 88: −t₀.₀₅,₈₈ = −1.662; rejection region t &lt; −1.662; −10.66 &lt; −1.662 → reject H₀</td></tr>
     <tr><td><strong>p-value</strong></td><td>p &lt; 0.0001</td></tr>
     <tr><td><strong>Effect size</strong></td><td>d = 900 / 400.6 ≈ 2.25 (very large)</td></tr>
-    <tr><td><strong>Conclusion</strong></td><td>Drip irrigation reduced water consumption by approximately 900 m³/ha (17.6% reduction; t(86) = −10.66, p &lt; .0001, d = 2.25, 95% CI [−1,068, −732] m³/ha). The very large effect size demonstrates both statistical and practical significance, with implications for water-scarce agricultural regions worldwide.</td></tr>
+    <tr><td><strong>Conclusion</strong></td><td>Drip irrigation reduced water consumption by approximately 900 m³/ha (17.6% reduction; t(88) = −10.66 (Welch df = 87.1 gives the same conclusion), p &lt; .0001, d = 2.25, 95% CI [−1,068, −732] m³/ha). The very large effect size demonstrates both statistical and practical significance, with implications for water-scarce agricultural regions worldwide.</td></tr>
+  </tbody>
+</table>
+
+<hr>
+
+<h2>🇩🇿 Algerian Context</h2>
+
+<p>Hypothesis tests are used daily in Algerian agronomy, for example to decide whether a new durum-wheat or barley variety outyields the reference variety in the trials of the Institut technique des grandes cultures (ITGC), whether a fertiliser dose changes soil or yield, or whether irrigation water in an oasis exceeds a salinity threshold. Most Licence and Master courses teach the <strong>critical-value method</strong> first; the example below gives both methods.</p>
+
+<h3>Worked example: does a new durum-wheat variety yield more than 25 q/ha around Sétif? (hypothetical data)</h3>
+
+<p>A new variety is grown on n = 12 farmers' fields in the Sétif high plains. The reference variety averages 25 q/ha in the area. Yields (q/ha): 27.5, 30.2, 24.8, 28.9, 26.1, 31.4, 25.6, 29.3, 27.0, 23.9, 28.4, 26.7.</p>
+
+<table>
+  <thead>
+    <tr><th>Step</th><th>Application</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Hypotheses</strong></td><td>H₀: μ ≤ 25 q/ha; H₁: μ &gt; 25 q/ha (right-tailed)</td></tr>
+    <tr><td><strong>α</strong></td><td>0.05</td></tr>
+    <tr><td><strong>Statistics</strong></td><td>x̄ = 329.8/12 = 27.48 q/ha; s = 2.24 q/ha; SE = 2.24/√12 = 0.647</td></tr>
+    <tr><td><strong>Test statistic</strong></td><td>t<sub>obs</sub> = (27.48 − 25)/0.647 = 3.84, df = 11</td></tr>
+    <tr><td><strong>Critical-value method</strong></td><td>t₀.₀₅,₁₁ = 1.796; rejection region t &gt; 1.796; 3.84 &gt; 1.796 → reject H₀</td></tr>
+    <tr><td><strong>p-value method</strong></td><td>p = P(T₁₁ ≥ 3.84) = 0.0014 &lt; 0.05 → reject H₀</td></tr>
+    <tr><td><strong>Effect size and CI</strong></td><td>d = 2.48/2.24 = 1.11; 95% CI for μ: 27.48 ± 2.201 × 0.647 = (26.06 ; 28.91) q/ha</td></tr>
+    <tr><td><strong>Conclusion</strong></td><td>The new variety yields significantly more than 25 q/ha (t(11) = 3.84, p = 0.001, one-tailed); the gain is estimated at 1.1 to 3.9 q/ha. Before recommending it, the agronomist should compare it with the reference variety <em>in the same fields and year</em> (paired or block design — see the topics <em>Parametric tests</em> and <em>ANOVA</em>), because one season's regional average is not a controlled comparison.</td></tr>
   </tbody>
 </table>
 
@@ -419,7 +462,7 @@
     <tr><td>📂 <strong>Publication Bias</strong></td><td>Journals preferentially publish significant results (the "file drawer problem" described by Rosenthal, 1979); non-significant findings are hidden</td><td>Published literature systematically overestimates effect sizes and significance rates</td></tr>
     <tr><td>📊 <strong>Ignoring Effect Size</strong></td><td>Reporting only "significant" or "non-significant" without quantifying the magnitude of the effect</td><td>Trivial effects are overvalued; important non-significant effects are discarded</td></tr>
     <tr><td>🔋 <strong>Chronic Underpowering</strong></td><td>Running studies with sample sizes far too small for the expected effect size</td><td>High β; the few significant results that emerge are likely inflated (winner's curse)</td></tr>
-    <tr><td>🔁 <strong>Multiple Comparisons</strong></td><td>Performing many tests without adjusting α. With 20 independent tests at α = 0.05, the probability of at least one false positive is 1 − (0.95)²⁰ = 64%</td><td>Family-wise error rate explodes; spurious discoveries multiply</td></tr>
+    <tr><td>🔁 <strong>Multiple Comparisons</strong></td><td>Performing many tests without adjusting α. With 20 independent tests at α = 0.05, the probability of at least one false positive is 1 − (0.95)²⁰ = 64% (see the topic <em>ANOVA</em> for corrections)</td><td>Family-wise error rate explodes; spurious discoveries multiply</td></tr>
     <tr><td>🔄 <strong>Optional Stopping</strong></td><td>Repeatedly checking results during data collection and stopping when p &lt; 0.05</td><td>Massively inflates Type I error; a study that would eventually be non-significant is terminated prematurely at a random fluctuation</td></tr>
     <tr><td>📉 <strong>Dichotomania</strong></td><td>Treating p = 0.049 and p = 0.051 as qualitatively different categories rather than points on a continuous scale</td><td>Creates a false binary that obscures the uncertainty inherent in all statistical evidence</td></tr>
   </tbody>
@@ -463,7 +506,22 @@
   </tbody>
 </table>
 
-<blockquote>🔮 <strong>The Future of Scientific Inference:</strong> The trend in modern statistics is not to abandon hypothesis testing but to <em>enrich</em> it — combining p-values with effect sizes, confidence intervals, Bayesian evidence measures, and replication to build a multi-layered picture of what the data reveal. As the ASA Task Force (Wasserstein et al., 2019) concluded in their follow-up statement titled "Moving to a World Beyond p &lt; 0.05": significance tests, properly applied, remain important tools, but they must be integrated with complementary methods, transparent reporting, and honest acknowledgment of uncertainty. The future belongs to researchers who master not one method but the entire inferential toolkit.</blockquote>
+<blockquote>🔮 <strong>The Future of Scientific Inference:</strong> The trend in modern statistics is to <em>enrich</em> hypothesis testing — combining p-values with effect sizes, confidence intervals, Bayesian evidence measures, and replication.Two documents are often confused. The 2019 editorial by Wasserstein, Schirm and Lazar, "Moving to a World Beyond p &lt; 0.05", recommended abandoning the expression "statistically significant". The later ASA President's Task Force (Benjamini et al., 2021) stated that p-values and significance tests, properly applied and interpreted, remain useful tools that increase the rigour of conclusions. Both agree that tests must be combined with effect sizes, transparent reporting and an honest account of uncertainty.</blockquote>
+
+<hr>
+
+<h2>🧩 Summary</h2>
+
+<p>A hypothesis test asks whether the data are compatible with a null hypothesis H₀. The procedure is: state H₀ and H₁ (one- or two-tailed), fix α, choose the test statistic and check its assumptions, compute the statistic, then decide — either by checking whether it falls in the rejection region beyond the critical value, or by comparing the p-value with α; the two methods always agree. Two errors are possible: rejecting a true H₀ (Type I, probability α) and missing a real effect (Type II, probability β); power 1 − β must be planned with the sample size before collecting data. A p-value is not the probability that H₀ is true and says nothing about the size of the effect, so every test should be reported with an effect size and a confidence interval.</p>
+
+<h2>✏️ Self-check</h2>
+
+<details class="self-check"><summary>1. What is the difference between a Type I and a Type II error? Which one does α control?</summary><p>Type I: rejecting H₀ when it is true (false positive), probability α, fixed by the researcher. Type II: not rejecting H₀ when it is false (missed effect), probability β; power = 1 − β depends on effect size, n and α.</p></details>
+<details class="self-check"><summary>2. Calculation: n = 16, x̄ = 52.0, s = 8.0, H₀: μ = 48 against H₁: μ ≠ 48 at α = 0.05. Decide with the critical-value method.</summary><p>SE = 8/√16 = 2.0; t<sub>obs</sub> = (52 − 48)/2 = 2.00; two-tailed critical value t₀.₀₂₅,₁₅ = 2.131. Since |2.00| &lt; 2.131, t<sub>obs</sub> is not in the rejection region: H₀ is not rejected (two-tailed p ≈ 0.064).</p></details>
+<details class="self-check"><summary>3. A study reports p = 0.03. Is there a 3% probability that H₀ is true?</summary><p>No. p = P(data at least as extreme | H₀), not P(H₀ | data). Turning one into the other needs a prior and Bayes' theorem; with equal prior odds, p = 0.05 still leaves P(H₀ | data) of at least about 29% (Sellke et al., 2001).</p></details>
+<details class="self-check"><summary>4. Why is a t-test of the mean against 15 ppb the wrong way to check the lead action level?</summary><p>The action level concerns the 90th percentile (more than 10% of homes above 15 ppb), not the mean, and lead data are strongly skewed. Test the proportion of homes above 15 ppb against 0.10 with a binomial test.</p></details>
+<details class="self-check"><summary>5. A trial finds p = 0.20. Can we conclude that the treatment has no effect?</summary><p>No. Absence of evidence is not evidence of absence: the study may lack power. Look at the confidence interval — if it still includes important effects, the question remains open; equivalence testing (TOST) is needed to show that an effect is negligible.</p></details>
+<details class="self-check"><summary>6. Why do the critical-value method and the p-value method always lead to the same decision?</summary><p>The critical value is the point beyond which the tail probability under H₀ equals α. t<sub>obs</sub> lies beyond it exactly when the tail probability beyond t<sub>obs</sub> — the p-value — is smaller than α.</p></details>
 
 <hr>
 
@@ -473,7 +531,11 @@
 
 <p>Begley, C. G., &amp; Ellis, L. M. (2012). Drug development: Raise standards for preclinical cancer research. <em>Nature</em>, 483(7391), 531–533. https://doi.org/10.1038/483531a</p>
 
+<p>Benjamini, Y., De Veaux, R. D., Efron, B., Evans, S., Glickman, M., Graubard, B. I., ... &amp; Kafadar, K. (2021). The ASA President's Task Force statement on statistical significance and replicability. <em>The Annals of Applied Statistics</em>, 15(3), 1084–1085. https://doi.org/10.1214/21-AOAS1501</p>
+
 <p>Benjamin, D. J., Berger, J. O., Johannesson, M., Nosek, B. A., Wagenmakers, E.-J., Berk, R., ... &amp; Johnson, V. E. (2018). Redefine statistical significance. <em>Nature Human Behaviour</em>, 2(1), 6–10. https://doi.org/10.1038/s41562-017-0189-z</p>
+
+<p>Box, J. F. (1978). <em>R. A. Fisher: The life of a scientist</em>. John Wiley &amp; Sons.</p>
 
 <p>Button, K. S., Ioannidis, J. P. A., Mokrysz, C., Nosek, B. A., Flint, J., Robinson, E. S. J., &amp; Munafò, M. R. (2013). Power failure: Why small sample size undermines the reliability of neuroscience. <em>Nature Reviews Neuroscience</em>, 14(5), 365–376. https://doi.org/10.1038/nrn3475</p>
 
@@ -495,6 +557,8 @@
 
 <p>Fisher, R. A. (1925). <em>Statistical methods for research workers</em>. Oliver and Boyd.</p>
 
+<p>Fisher, R. A. (1955). Statistical methods and scientific induction. <em>Journal of the Royal Statistical Society: Series B</em>, 17(1), 69–78.</p>
+
 <p>Gelman, A., &amp; Stern, H. (2006). The difference between "significant" and "not significant" is not itself statistically significant. <em>The American Statistician</em>, 60(4), 328–331. https://doi.org/10.1198/000313006X152649</p>
 
 <p>Gigerenzer, G. (2004). Mindless statistics. <em>The Journal of Socio-Economics</em>, 33(5), 587–606. https://doi.org/10.1016/j.socec.2004.09.033</p>
@@ -507,6 +571,8 @@
 
 <p>Kerr, N. L. (1998). HARKing: Hypothesizing after the results are known. <em>Personality and Social Psychology Review</em>, 2(3), 196–217. https://doi.org/10.1207/s15327957pspr0203_4</p>
 
+<p>Krueger, A. B. (1999). Experimental estimates of education production functions. <em>The Quarterly Journal of Economics</em>, 114(2), 497–532. https://doi.org/10.1162/003355399556052</p>
+
 <p>Lakens, D. (2017). Equivalence tests: A practical primer for t tests, correlations, and meta-analyses. <em>Social Psychological and Personality Science</em>, 8(4), 355–362. https://doi.org/10.1177/1948550617697177</p>
 
 <p>Lehmann, E. L. (1993). The Fisher, Neyman-Pearson theories of testing hypotheses: One theory or two? <em>Journal of the American Statistical Association</em>, 88(424), 1242–1249. https://doi.org/10.1080/01621459.1993.10476404</p>
@@ -516,6 +582,8 @@
 <p>Lombardi, C. M., &amp; Hurlbert, S. H. (2009). Misprescription and misuse of one-tailed tests. <em>Austral Ecology</em>, 34(4), 447–468. https://doi.org/10.1111/j.1442-9993.2009.01946.x</p>
 
 <p>Neyman, J., &amp; Pearson, E. S. (1933). On the problem of the most efficient tests of statistical hypotheses. <em>Philosophical Transactions of the Royal Society A</em>, 231(694–706), 289–337. https://doi.org/10.1098/rsta.1933.0009</p>
+
+<p>Nuzzo, R. (2014). Scientific method: Statistical errors. <em>Nature</em>, 506(7487), 150–152. https://doi.org/10.1038/506150a</p>
 
 <p>Oakes, M. (1986). <em>Statistical inference: A commentary for the social and behavioural sciences</em>. John Wiley &amp; Sons.</p>
 
@@ -531,6 +599,8 @@
 
 <p>Schulz, K. F., Altman, D. G., &amp; Moher, D. (2010). CONSORT 2010 statement: Updated guidelines for reporting parallel group randomised trials. <em>BMJ</em>, 340, c332. https://doi.org/10.1136/bmj.c332</p>
 
+<p>Sedlmeier, P., &amp; Gigerenzer, G. (1989). Do studies of statistical power have an effect on the power of studies? <em>Psychological Bulletin</em>, 105(2), 309–316. https://doi.org/10.1037/0033-2909.105.2.309</p>
+
 <p>Sellke, T., Bayarri, M. J., &amp; Berger, J. O. (2001). Calibration of p values for testing precise null hypotheses. <em>The American Statistician</em>, 55(1), 62–71. https://doi.org/10.1198/000313001300339950</p>
 
 <p>Simmons, J. P., Nelson, L. D., &amp; Simonsohn, U. (2011). False-positive psychology: Undisclosed flexibility in data collection and analysis allows presenting anything as significant. <em>Psychological Science</em>, 22(11), 1359–1366. https://doi.org/10.1177/0956797611417632</p>
@@ -540,5 +610,7 @@
 <p>Wasserstein, R. L., &amp; Lazar, N. A. (2016). The ASA's statement on p-values: Context, process, and purpose. <em>The American Statistician</em>, 70(2), 129–133. https://doi.org/10.1080/00031305.2016.1154108</p>
 
 <p>Wasserstein, R. L., Schirm, A. L., &amp; Lazar, N. A. (2019). Moving to a world beyond "p &lt; 0.05." <em>The American Statistician</em>, 73(sup1), 1–19. https://doi.org/10.1080/00031305.2019.1583913</p>
+
+<p>Writing Group for the Women's Health Initiative Investigators. (2002). Risks and benefits of estrogen plus progestin in healthy postmenopausal women: Principal results from the Women's Health Initiative randomized controlled trial. <em>JAMA</em>, 288(3), 321–333. https://doi.org/10.1001/jama.288.3.321</p>
 
 <p>Wilkinson, L., &amp; the Task Force on Statistical Inference. (1999). Statistical methods in psychology journals: Guidelines and explanations. <em>American Psychologist</em>, 54(8), 594–604. https://doi.org/10.1037/0003-066X.54.8.594</p>

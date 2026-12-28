@@ -1,12 +1,24 @@
 <h2>📊 EIA Methods &amp; Tools: The Scientific Toolkit for Predicting Environmental Consequences</h2>
 
-<p>On January 1, 1970, the United States enacted the <strong>National Environmental Policy Act (NEPA)</strong> — a law that, for the first time in history, required federal agencies to evaluate the environmental consequences of their actions <em>before</em> carrying them out. It was a revolutionary idea: you cannot build the dam first and worry about the fish later. But NEPA had a problem — it told agencies <em>what</em> to do, but not <em>how</em> to do it. As science journalist Robert Gillette wrote in <em>Science</em> in 1971, the law's instructions were "not specific enough to ensure that an agency will fully, or even usefully, examine the environmental effects of the projects it plans" (Leopold et al., 1971).</p>
+<p>On January 1, 1970, President Nixon signed the <strong>National Environmental Policy Act (NEPA)</strong>, passed by the U.S. Congress in December 1969 — a law that, for the first time, required federal agencies to evaluate the environmental consequences of their actions <em>before</em> carrying them out. It was a new idea: you cannot build the dam first and worry about the fish later. But NEPA had a problem — it told agencies <em>what</em> to do, but not <em>how</em> to do it. Geologist Luna Leopold and his colleagues at the U.S. Geological Survey noted that the law provided no procedure to ensure that the environmental effects of a project would be examined fully and usefully; their 1971 circular was designed to fill that gap (Leopold et al., 1971).</p>
 
-<p>This gap between legal mandate and scientific method triggered one of the most creative periods in applied environmental science. Within a single decade (1971–1982), researchers invented an entire family of systematic tools — <strong>matrices, checklists, networks, overlay maps, and quantitative evaluation systems</strong> — each designed to answer the same deceptively simple question: <em>"What will happen to the environment if we do this?"</em></p>
+<p>This gap between legal mandate and scientific method triggered one of the most creative periods in applied environmental science. Within about a decade (1969–1980), researchers invented an entire family of systematic tools — <strong>matrices, checklists, networks, overlay maps, and quantitative evaluation systems</strong> — each designed to answer the same deceptively simple question: <em>"What will happen to the environment if we do this?"</em> Later tools, such as RIAM (1998), have since completed this family.</p>
 
-<p>Today, over 200 countries have adopted EIA legislation, and these foundational methods — refined, digitized, and integrated with GIS — remain the backbone of environmental assessment worldwide (Morgan, 2012). Understanding them is a professional necessity for anyone who will write, review, or decide based on an Environmental Impact Statement.</p>
+<p>By 2012, 191 of the 193 UN member states had EIA legislation or had signed an international legal instrument referring to EIA, and these foundational methods — refined, digitized, and integrated with GIS and remote sensing — remain the backbone of environmental assessment worldwide (Morgan, 2012). Understanding them is not merely academic: it is a professional necessity for anyone who will write, review, or make decisions based on an environmental impact statement.</p>
 
-<blockquote>💡 <strong>The Big Idea:</strong> EIA methods are systematic frameworks that transform the overwhelming complexity of environment-project interactions into structured, comparable, and communicable assessments. No single method is perfect — each has strengths and limitations — and real-world practice combines several methods. The art of EIA lies in choosing the right combination for the right project.</blockquote>
+<blockquote>💡 <strong>The Big Idea:</strong> EIA methods are systematic frameworks that transform the complexity of environment–project interactions into structured, comparable, and communicable assessments. No method is perfect — each has strengths and limitations — and real-world practice combines several methods. The art of EIA lies in choosing the right combination for the right project (Glasson et al., 2012; Sadler, 1996).</blockquote>
+
+<div class="lesson-objectives">
+<h3>🎯 Learning objectives</h3>
+<p>At the end of this lesson, you will be able to:</p>
+<ul>
+<li>Define the six families of EIA methods (ad hoc, checklists, matrices, networks, overlays, quantitative systems) and place their appearance in the history of EIA.</li>
+<li>Build and interpret a Leopold matrix (magnitude, importance, row and column sums).</li>
+<li>Calculate a Battelle score (EIU = EQ × PIU) and a RIAM environmental score, then assign it to the correct range band.</li>
+<li>Compare the strengths and limitations of the methods and choose a combination suited to a given project.</li>
+<li>Apply a multi-method approach to an Algerian project subject to Executive Decree 07-145.</li>
+</ul>
+</div>
 
 <hr>
 
@@ -14,125 +26,128 @@
 
 <table>
   <thead>
-    <tr><th>Method Family</th><th>Core Principle</th><th>Key Examples</th><th>First Developed</th></tr>
+    <tr><th>Method family</th><th>Core principle</th><th>Key examples</th><th>First appearance</th></tr>
   </thead>
   <tbody>
-    <tr><td>🔲 <strong>Ad Hoc Methods</strong></td><td>Expert judgment, unstructured brainstorming</td><td>Expert panels, Delphi technique</td><td>Pre-1970</td></tr>
-    <tr><td>✅ <strong>Checklists</strong></td><td>Predefined lists of potential impacts</td><td>Simple, descriptive, scaling, weighting checklists</td><td>1970s</td></tr>
-    <tr><td>📊 <strong>Matrices</strong></td><td>Two-dimensional grids: actions × environmental factors</td><td><strong>Leopold Matrix</strong> (1971), Component Interaction Matrix (1974)</td><td>1971</td></tr>
-    <tr><td>🔗 <strong>Networks</strong></td><td>Cause-effect chains showing direct, indirect, cumulative impacts</td><td>Sorensen Network (1971), Odum Pathway Analysis (1971)</td><td>1971</td></tr>
-    <tr><td>🗺️ <strong>Overlay Mapping</strong></td><td>Spatial superposition of environmental sensitivity layers</td><td><strong>McHarg Overlay</strong> (1969), GIS-based weighted overlay</td><td>1969</td></tr>
-    <tr><td>🔢 <strong>Quantitative Systems</strong></td><td>Numerical scoring, weighting, aggregation into commensurable units</td><td><strong>Battelle EES</strong> (1972), <strong>RIAM</strong> (1998)</td><td>1972</td></tr>
+    <tr><td>🔲 <strong>Ad hoc methods</strong></td><td>Expert judgement, unstructured brainstorming</td><td>Expert panels, Delphi technique</td><td>Before 1970</td></tr>
+    <tr><td>✅ <strong>Checklists</strong></td><td>Predefined lists of potential impacts</td><td>Simple, descriptive, scaling, weighting-scaling checklists</td><td>1970s</td></tr>
+    <tr><td>📊 <strong>Matrices</strong></td><td>Two-dimensional grids: actions × environmental factors</td><td><strong>Leopold matrix</strong> (1971), component interaction matrix (1970s)</td><td>1971</td></tr>
+    <tr><td>🔗 <strong>Networks</strong></td><td>Cause–effect chains showing direct, indirect, cumulative impacts</td><td>Sorensen network (1971), H. T. Odum's energy-flow diagrams (1971)</td><td>1971</td></tr>
+    <tr><td>🗺️ <strong>Overlay mapping</strong></td><td>Spatial superposition of environmental sensitivity layers</td><td><strong>McHarg overlay</strong> (1969), GIS weighted overlay</td><td>1969</td></tr>
+    <tr><td>🔢 <strong>Quantitative systems</strong></td><td>Numerical scoring, weighting, aggregation into commensurable units</td><td><strong>Battelle EES</strong> (1972), <strong>RIAM</strong> (1998)</td><td>1972</td></tr>
   </tbody>
 </table>
 
-<p>Each family emerged to solve a specific weakness in previous approaches: checklists solved the randomness of ad hoc methods; matrices added cross-referencing between actions and impacts; networks revealed hidden cause-effect chains; overlays introduced the spatial dimension; and quantitative systems enabled numerical comparison of alternatives. Together, they form a complementary toolkit where each tool's strength compensates for another's weakness.</p>
+<p>Each family arose to solve a specific weakness of earlier approaches: checklists solved the randomness of ad hoc methods; matrices added the cross-tabulation of actions and impacts; networks revealed hidden cause–effect chains; overlays introduced the spatial dimension; and quantitative systems allowed numerical comparison of alternatives. Together they form a complementary toolkit in which the strength of each tool offsets the weakness of another (Canter, 1996).</p>
 
 <hr>
 
-<h2>📜 Historical Evolution: How EIA Spread Across the Globe</h2>
+<h2>📜 Historical Evolution: How EIA Methods Spread Across the Globe</h2>
 
-<p>The development of EIA methods cannot be understood without the legal and institutional framework that drove their invention. The history of EIA is a story of how a single American law triggered a worldwide transformation in environmental governance within just three decades.</p>
+<p>The development of EIA methods cannot be understood without the legal and institutional framework that drove their invention. The history of EIA is the story of how one American law triggered, within a few decades, a worldwide transformation of environmental governance.</p>
 
 <table>
   <thead>
     <tr><th>Year</th><th>Milestone</th><th>Significance</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>1962</strong></td><td>Rachel Carson publishes <em>Silent Spring</em></td><td>Awakens public consciousness about pesticide impacts; catalyzes the modern environmental movement.</td></tr>
-    <tr><td><strong>1969</strong></td><td><strong>U.S. National Environmental Policy Act (NEPA)</strong> signed by President Nixon</td><td>First law in history requiring EIA for major federal actions. Establishes the Council on Environmental Quality (CEQ). Creates the Environmental Impact Statement (EIS) requirement.</td></tr>
-    <tr><td><strong>1971</strong></td><td>Leopold Matrix published (USGS Circular 645)</td><td>First systematic method for structuring impact assessment — fills the "how" gap in NEPA.</td></tr>
-    <tr><td><strong>1972</strong></td><td>UN Conference on the Human Environment (Stockholm)</td><td>Principle 21 establishes state responsibility for transboundary environmental harm. 113 nations adopt the Stockholm Declaration.</td></tr>
-    <tr><td><strong>1972</strong></td><td>Battelle EES developed</td><td>First fully quantitative EIA method — converts all impacts to commensurable units.</td></tr>
-    <tr><td><strong>1973</strong></td><td>Canada adopts EIA (EARP)</td><td>First country after the U.S. to formalize EIA requirements.</td></tr>
-    <tr><td><strong>1984</strong></td><td>World Bank adopts Environmental Policy and Procedures</td><td>Makes EIA mandatory for all Bank-financed projects — extends EIA to developing countries.</td></tr>
-    <tr><td><strong>1985</strong></td><td><strong>EU EIA Directive (85/337/EEC)</strong></td><td>Mandates EIA for all EU Member States. Defines Annex I (mandatory EIA) and Annex II (screening required) project categories. Amended 1997, 2003, and replaced by Directive 2011/92/EU (codified 2014/52/EU).</td></tr>
-    <tr><td><strong>1991</strong></td><td><strong>Espoo Convention</strong> (UNECE)</td><td>First international treaty on <strong>transboundary EIA</strong> — requires states to assess and notify each other about cross-border environmental impacts. Entered into force 1997.</td></tr>
-    <tr><td><strong>1992</strong></td><td>Rio Earth Summit</td><td>Principle 17 of the Rio Declaration: "EIA, as a national instrument, shall be undertaken for proposed activities that are likely to have a significant adverse impact on the environment."</td></tr>
-    <tr><td><strong>1998</strong></td><td>Aarhus Convention</td><td>Establishes public rights to environmental information, participation, and justice — reinforces the public participation pillar of EIA.</td></tr>
-    <tr><td><strong>2001</strong></td><td>EU SEA Directive (2001/42/EC)</td><td>Extends environmental assessment from <em>projects</em> to <em>plans and programmes</em> — Strategic Environmental Assessment becomes law.</td></tr>
-    <tr><td><strong>2003</strong></td><td><strong>Algeria: Law 03-10</strong></td><td>Establishes comprehensive environmental protection framework including mandatory EIA for development projects. Followed by Executive Decree 07-145 (2007) defining EIA scope and procedures.</td></tr>
-    <tr><td><strong>2025</strong></td><td>Over 200 countries with EIA legislation</td><td>EIA has become a universal tool of environmental governance — from a single U.S. law to a global standard in 55 years.</td></tr>
+    <tr><td><strong>1962</strong></td><td>Rachel Carson publishes <em>Silent Spring</em></td><td>Awakens public awareness of pesticide impacts; catalyses the modern environmental movement that made environmental legislation politically possible (Carson, 1962).</td></tr>
+    <tr><td><strong>1969–1970</strong></td><td><strong>U.S. National Environmental Policy Act (NEPA)</strong>: passed by Congress in December 1969, signed by President Nixon on January 1, 1970</td><td>First law requiring environmental assessment of major federal actions. Establishes the Council on Environmental Quality (CEQ). Creates the requirement for the Environmental Impact Statement (EIS). Section 102(2)(C) requires assessment of environmental effects, unavoidable adverse effects, and alternatives to the proposed action.</td></tr>
+    <tr><td><strong>1971</strong></td><td>Leopold matrix published (USGS Circular 645)</td><td>First systematic method for structuring impact assessment — fills NEPA's "how" gap. 100 actions × 88 environmental factors = 8,800 potential interactions (Leopold et al., 1971).</td></tr>
+    <tr><td><strong>1972</strong></td><td>United Nations Conference on the Human Environment (Stockholm)</td><td>Principle 21 establishes state responsibility for transboundary environmental damage. The 113 participating states adopt the Stockholm Declaration — the first framework of global environmental governance.</td></tr>
+    <tr><td><strong>1972</strong></td><td>Battelle Environmental Evaluation System (EES) developed</td><td>First fully quantitative EIA method — converts all impacts into commensurable Environmental Impact Units (EIU) using value functions (Dee et al., 1973).</td></tr>
+    <tr><td><strong>1973</strong></td><td>Canada adopts EIA (EARP)</td><td>First country after the United States to formalise EIA requirements — the Environmental Assessment and Review Process is established by Cabinet decision.</td></tr>
+    <tr><td><strong>1978</strong></td><td>CEQ regulations implementing NEPA</td><td>Codify the procedure: scoping, draft EIS, public comment, final EIS, record of decision. Require analysis of alternatives, including the "no action" alternative (40 CFR Parts 1500–1508).</td></tr>
+    <tr><td><strong>1984</strong></td><td>The World Bank adopts Operational Manual Statement OMS 2.36 on the environmental aspects of its work</td><td>The Bank's first formal commitment, without making environmental assessment mandatory. EA became mandatory with Operational Directive OD 14.70 (1989), then OD 4.01 (1991) and Operational Policy OP 4.01 (World Bank, 1999); since October 1, 2018, the Environmental and Social Framework (standard ESS1) replaces OP 4.01 for new projects.</td></tr>
+    <tr><td><strong>1985</strong></td><td><strong>EU EIA Directive (85/337/EEC)</strong></td><td>Makes EIA mandatory in all member states. Defines Annex I projects (mandatory EIA) and Annex II projects (case-by-case screening). Amended in 1997 (97/11/EC), 2003 (2003/35/EC) and 2009 (2009/31/EC); codified as Directive 2011/92/EU, itself amended by Directive 2014/52/EU.</td></tr>
+    <tr><td><strong>1991</strong></td><td><strong>Espoo Convention</strong> (UNECE)</td><td>First international treaty on <strong>transboundary EIA</strong> — requires states to assess and notify each other of transboundary environmental impacts before decisions are made. Entered into force in 1997 (UNECE, 1991).</td></tr>
+    <tr><td><strong>1992</strong></td><td>Rio Earth Summit</td><td>Principle 17 of the Rio Declaration: "Environmental impact assessment, as a national instrument, shall be undertaken for proposed activities that are likely to have a significant adverse impact on the environment and are subject to a decision of a competent national authority." EIA becomes a globally recognised governance norm.</td></tr>
+    <tr><td><strong>1998</strong></td><td>Aarhus Convention &amp; publication of RIAM</td><td>Aarhus establishes public rights to environmental information, participation, and access to justice — strengthening the public-participation pillar of EIA. Pastakia &amp; Jensen (1998) publish the Rapid Impact Assessment Matrix (RIAM).</td></tr>
+    <tr><td><strong>2001</strong></td><td>EU SEA Directive (2001/42/EC)</td><td>Extends environmental assessment from <em>projects</em> to <em>plans and programmes</em> — Strategic Environmental Assessment (SEA) becomes mandatory in the EU.</td></tr>
+    <tr><td><strong>2003</strong></td><td><strong>Algeria: Law 03-10</strong></td><td>After Law 83-03 of 5 February 1983 (the first to provide for impact studies) and Executive Decree 90-78 of 27 February 1990 (the first decree on impact studies), Law 03-10 of 19 July 2003 sets the current framework (arts. 15–16: prior impact study or impact notice). It is implemented by Executive Decree 07-145 (2007), which repealed 90-78 and was amended by EDs 18-255 (2018) and 19-241 (2019).</td></tr>
+    <tr><td><strong>2012–present</strong></td><td>Era of digital transformation</td><td>GIS, remote sensing, machine learning and digital twins transform EIA practice, moving from manual procedures to data-driven, spatially explicit assessments (Morgan, 2012).</td></tr>
   </tbody>
 </table>
 
-<blockquote>🌍 <strong>The Algerian System:</strong> Algeria's EIA framework is built on <strong>Law 03-10</strong> (July 19, 2003) on environmental protection within the framework of sustainable development, implemented through <strong>Executive Decree 07-145</strong> (May 19, 2007). The system uses a two-tier approach: (1) a full <strong>étude d'impact sur l'environnement</strong> (Environmental Impact Study) for major projects — dams, highways, industrial zones, new cities over 100,000 inhabitants, and hydrocarbon facilities; and (2) a lighter <strong>notice d'impact</strong> (Impact Notice) for smaller projects. The EIA must include: project description, baseline environment, impact analysis with alternatives, mitigation measures, and an environmental management plan. It must be approved by the relevant Wilaya Environmental Directorate or (for major projects) the National Committee for Environmental Impact Studies. Non-compliance carries fines up to 500,000 DA and mandatory cessation of activity.</blockquote>
+<blockquote>🌍 <strong>The Algerian EIA system:</strong> The Algerian framework rests on <strong>Law 03-10</strong> (19 July 2003) on environmental protection within sustainable development, implemented by <strong>Executive Decree 07-145</strong> (19 May 2007), amended and supplemented by Executive Decrees 18-255 (2018) and 19-241 (2019), which replaced the annexed project lists. The system has two tiers: (1) a full <strong>impact study</strong> (<em>étude d'impact sur l'environnement</em>) for Annex I projects (large dams, motorways, ports, airports, hydrocarbon installations…); and (2) a lighter <strong>impact notice</strong> (<em>notice d'impact</em>) for Annex II projects. The file includes, in particular: description of the project and its alternatives, baseline state of the environment, analysis of effects, mitigation measures, and the environmental management plan. After examination by the wilaya environment services and a one-month <strong>public inquiry</strong> (<em>enquête publique</em>) opened by order of the wali, the impact study is approved by the <strong>minister in charge of the environment</strong> and the impact notice by the territorially competent <strong>wali</strong>. Criminal penalties are not in the decree but in Title VI of Law 03-10 (République Algérienne, 2003, 2007).</blockquote>
 
 <hr>
 
 <h2>1️⃣ Ad Hoc Methods: Expert-Driven Assessment</h2>
 
-<p>Ad hoc methods are the simplest and oldest approach: assemble a team of qualified experts, present the project proposal, and ask them to identify likely environmental impacts based on their professional knowledge and field experience.</p>
+<p>Ad hoc methods are the simplest and oldest approach: assemble a team of qualified experts, present the project proposal, and ask them to identify likely environmental impacts based on their professional knowledge and field experience. These were the only methods available before NEPA created the demand for systematic tools.</p>
 
 <h3>The Delphi Technique</h3>
 
-<p>Developed by the RAND Corporation in the 1950s for military forecasting, the Delphi technique was adapted for EIA to structure expert opinion. It works in iterative rounds:</p>
+<p>Developed by the RAND Corporation in the 1950s for military forecasting, the <strong>Delphi technique</strong> was adapted to EIA to structure expert opinion and reduce the biases inherent in face-to-face group discussion. It works in iterative rounds:</p>
 
-<p><strong>Round 1:</strong> Each expert independently identifies potential impacts and rates their severity (e.g., on a 1–10 scale). Responses are anonymous.</p>
-<p><strong>Round 2:</strong> Results from Round 1 are compiled and shared. Each expert sees the group's range of responses (median, quartiles) and can revise their own rating with written justification.</p>
-<p><strong>Round 3+:</strong> Process repeats until convergence (usually 3–4 rounds). Final results represent an informed consensus.</p>
+<p><strong>Round 1:</strong> Each expert independently identifies potential impacts and rates their severity (for example, on a 1–10 scale). All responses are anonymous — no expert knows who said what.</p>
 
-<p>The anonymity eliminates "groupthink" and the influence of dominant personalities — a senior professor's opinion carries the same weight as a junior ecologist's, and both must justify their ratings with evidence.</p>
+<p><strong>Round 2:</strong> Round 1 results are compiled and shared. Each expert sees the range of group responses (median, quartiles, outliers) and may revise their own assessment, with a written justification for any change.</p>
 
-<p><strong>Strengths:</strong> Rapid, low-cost, harnesses deep expertise. Ideal for preliminary scoping, novel projects, and situations with limited baseline data.</p>
+<p><strong>Round 3+:</strong> The process repeats until convergence (usually 3–4 rounds). The final results represent an informed consensus that has been tested against diverse expert perspectives.</p>
 
-<p><strong>Weaknesses:</strong> Results depend entirely on the selection and expertise of panelists. Not reproducible — a different panel may reach different conclusions. No systematic framework to ensure comprehensiveness. Difficult to audit or defend in legal proceedings (Glasson et al., 2012).</p>
+<p>Anonymity limits "groupthink" and the influence of dominant personalities — a senior professor's opinion carries the same weight as a young ecologist's, and both must justify their assessments. Linstone and Turoff (2002) describe the conditions under which this procedure improves collective judgement, as well as its pitfalls (panel selection, question wording, artificial consensus).</p>
+
+<p><strong>Strengths:</strong> Rapid deployment, low cost, draws on deep expertise from multiple disciplines. Ideal for preliminary scoping, unprecedented projects, and situations with limited baseline data. Effective at identifying impacts that standardised checklists might miss.</p>
+
+<p><strong>Weaknesses:</strong> Results depend entirely on the selection, diversity, and expertise of the panellists. Not reproducible — a different panel may reach different conclusions. No systematic framework to ensure completeness. Difficult to audit or defend in legal proceedings. Cannot be standardised across projects (Glasson et al., 2012).</p>
 
 <hr>
 
 <h2>2️⃣ Checklists: The Organized Inventory</h2>
 
-<p>Checklists overcome the randomness of ad hoc approaches by providing a <strong>predefined, comprehensive list</strong> of potential impacts that the assessor systematically evaluates for relevance. They ensure nothing obvious is overlooked — a simple but powerful improvement (Canter, 1996).</p>
+<p>Checklists overcome the randomness of ad hoc approaches by providing a <strong>predefined, comprehensive list</strong> of potential impacts that the assessor systematically reviews for relevance. They ensure that no obvious item is overlooked — a simple but powerful improvement that made EIA a reproducible procedure (Canter, 1996).</p>
 
 <h3>Types of Checklists — From Simple to Sophisticated</h3>
 
 <table>
   <thead>
-    <tr><th>Type</th><th>What It Does</th><th>Output</th><th>Example</th></tr>
+    <tr><th>Type</th><th>What it does</th><th>Output</th><th>Example</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Simple (Screening)</strong></td><td>List of factors. "Is this relevant? Yes/No."</td><td>Qualitative — binary check</td><td>World Bank's Environmental Screening Checklist for development projects.</td></tr>
-    <tr><td><strong>Descriptive</strong></td><td>Adds guidance on <em>how</em> to measure each factor and what data to collect.</td><td>Qualitative with measurement guidance</td><td>Including recommended sampling methods, data sources, and assessment criteria for each item.</td></tr>
-    <tr><td><strong>Scaling</strong></td><td>Assigns a numerical score (e.g., 1–5) to each impact parameter based on severity.</td><td>Semi-quantitative ranking</td><td>Scoring air quality impact from 1 (negligible) to 5 (critical). Enables rough ranking of impacts.</td></tr>
-    <tr><td><strong>Weighting-Scaling</strong></td><td>Assigns <em>both</em> a severity score and a relative importance weight, then calculates a weighted sum.</td><td>Quantitative composite score</td><td><strong>Battelle EES</strong> is the most sophisticated weighting-scaling checklist. Produces Environmental Impact Units.</td></tr>
+    <tr><td><strong>Simple (screening)</strong></td><td>List of environmental factors. "Is it relevant? Yes/No."</td><td>Qualitative — binary check</td><td>World Bank environmental screening checklist for development projects.</td></tr>
+    <tr><td><strong>Descriptive</strong></td><td>Adds guidance on <em>how</em> to measure each factor and which data to collect.</td><td>Qualitative with measurement guidance</td><td>Including recommended sampling methods, data sources, and evaluation criteria for each item.</td></tr>
+    <tr><td><strong>Scaling</strong></td><td>Assigns a numerical score (e.g., 1–5) to each impact parameter according to severity.</td><td>Semi-quantitative ranking</td><td>Rating the air-quality impact from 1 (negligible) to 5 (critical). Allows a rough ranking of impacts by severity.</td></tr>
+    <tr><td><strong>Weighting-scaling</strong></td><td>Assigns <em>both</em> a severity score and a relative-importance weight, then computes a weighted sum.</td><td>Quantitative composite score</td><td>The <strong>Battelle EES</strong> is the best-known weighting-scaling checklist. Produces Environmental Impact Units (EIU).</td></tr>
   </tbody>
 </table>
 
 <h3>Threshold of Concern Approach</h3>
 
-<p>Some regulatory frameworks use a <strong>Threshold of Concern (ToC)</strong> checklist where each environmental factor has a predefined critical threshold. If the predicted impact exceeds the threshold, it automatically triggers detailed study. For example: "Will noise levels exceed 65 dB at the nearest residence?" — if yes, a full noise impact study is required. This approach converts the checklist from a passive inventory into an active decision tool.</p>
+<p>Some regulatory frameworks use a <strong>Threshold of Concern (ToC)</strong> checklist in which each environmental factor has a predefined critical threshold. If the predicted impact exceeds the threshold, a detailed study is automatically triggered. For example: "Will the noise level exceed 65 dB(A) at the nearest residence?" — if yes, a full noise study is required. This approach turns the checklist from a passive inventory into an active decision tool that links screening directly to mandatory investigation (Therivel &amp; Morris, 2009).</p>
 
-<p><strong>Strengths:</strong> Systematic, reproducible, easy to standardize across projects and agencies. Excellent for regulatory compliance — agencies can mandate specific checklists.</p>
+<p><strong>Strengths:</strong> Systematic, reproducible, easy to standardise across projects and agencies. Excellent for regulatory compliance — agencies can impose specific checklists for specific project types. Guarantees minimum coverage of all relevant environmental categories.</p>
 
-<p><strong>Weaknesses:</strong> Static — cannot show cause-effect relationships or interactions between impacts. Risk of becoming a mechanical "box-ticking" exercise. No spatial or temporal dimensions. Cannot identify impacts not already on the list (Glasson et al., 2012).</p>
+<p><strong>Weaknesses:</strong> Static and one-dimensional — cannot show cause–effect relationships or interactions between impacts. Risk of becoming a mechanical "box-ticking" exercise that replaces real analysis. No spatial or temporal dimension. Cannot identify impacts not already on the list — creating a false sense of completeness (Glasson et al., 2012).</p>
 
 <hr>
 
 <h2>3️⃣ The Leopold Matrix (1971): The Landmark Innovation</h2>
 
-<p>In 1971, geologist <strong>Luna Bergere Leopold</strong> and colleagues at the U.S. Geological Survey published <em>A Procedure for Evaluating Environmental Impact</em> (USGS Circular 645) — the most widely cited EIA method in history (Leopold et al., 1971). Born from the frustration of NEPA's vague requirements, it provided what regulators desperately needed: a structured, visual, comprehensive framework that any agency could adopt.</p>
+<p>In 1971, geologist <strong>Luna Bergere Leopold</strong> and his colleagues at the U.S. Geological Survey published <em>A Procedure for Evaluating Environmental Impact</em> (USGS Circular 645) — one of the most cited EIA methods. Born of NEPA's still vague requirements, it provided what agencies needed: a structured, visual, and comprehensive framework that any agency could adopt immediately (Leopold et al., 1971).</p>
 
 <h3>Structure of the Matrix</h3>
 
 <p>A two-dimensional grid with:</p>
 
-<p><strong>Horizontal axis (100 columns):</strong> Project actions grouped into 10 categories — (a) Modification of regime (exotic fauna introduction, biological controls, modification of habitat, alteration of ground cover, alteration of groundwater hydrology, alteration of drainage, river control and flow modification, canalization, irrigation, weather modification, burning, surface or paving, noise and vibration); (b) Land transformation and construction; (c) Resource extraction; (d) Processing; (e) Land alteration; (f) Resource renewal; (g) Changes in traffic; (h) Waste emplacement and treatment; (i) Chemical treatment; (j) Accidents.</p>
+<p><strong>Horizontal axis (100 columns):</strong> Project actions grouped into broad categories — (a) Modification of regime (exotic fauna introduction, biological controls, habitat modification, alteration of ground cover, alteration of groundwater hydrology, alteration of drainage, river control and flow modification, canalisation, irrigation, weather modification, burning, surface or paving, noise and vibration); (b) Land transformation and construction; (c) Resource extraction; (d) Processing; (e) Land alteration; (f) Resource renewal; (g) Changes in traffic; (h) Waste emplacement and treatment; (i) Chemical treatment; (j) Accidents.</p>
 
-<p><strong>Vertical axis (88 rows):</strong> Environmental factors grouped into 4 categories — (A) Physical and chemical characteristics (earth, water, atmosphere, processes); (B) Biological conditions (flora, fauna); (C) Cultural factors (land use, recreation, aesthetics, cultural status, human-made facilities); (D) Ecological relationships (salinization, eutrophication, disease vectors, food chains, etc.).</p>
+<p><strong>Vertical axis (88 rows):</strong> Environmental factors grouped into 4 categories — (A) Physical and chemical characteristics (earth, water, atmosphere, processes); (B) Biological conditions (flora, fauna); (C) Cultural factors (land use, recreation, aesthetics, cultural status, man-made facilities); (D) Ecological relationships (salinisation, eutrophication, disease vectors, food chains, etc.).</p>
 
-<p>This creates <strong>8,800 potential interactions</strong> — but Leopold emphasized that only <strong>25–50 are significant</strong> for a typical project.</p>
+<p>This creates <strong>8,800 potential interactions</strong> — but for any given project only a small fraction of these cells (often a few dozen) corresponds to a real interaction. The matrix works simultaneously as a checklist (ensuring comprehensive screening) and as an analytical tool (scoring each interaction).</p>
 
 <h3>Step-by-Step Procedure for Filling the Matrix</h3>
 
-<p><strong>Step 1 — Identify relevant actions:</strong> Go through the 100 columns and check (✓) each action that applies to the proposed project. Typically, only about a dozen actions are significant.</p>
+<p><strong>Step 1 — Identify relevant actions:</strong> Scan the 100 columns and tick (✓) every action that applies to the proposed project. Usually only a dozen or so actions are significant for a given project.</p>
 
-<p><strong>Step 2 — Identify impacted factors:</strong> For each checked action, scan down the 88 rows and place a diagonal slash (/) in each cell where a significant interaction is expected.</p>
+<p><strong>Step 2 — Identify affected factors:</strong> For each ticked action, scan down the 88 rows and draw a diagonal slash (/) in every cell where a significant interaction is expected.</p>
 
-<p><strong>Step 3 — Score magnitude:</strong> In the upper-left triangle of each slashed cell, assign a <strong>magnitude score from −10 to +10</strong>. This reflects the <em>objective extent</em> of the impact: How much area is affected? How severe is the change? Negative values = adverse; positive = beneficial. <em>Base on factual data wherever possible</em>.</p>
+<p><strong>Step 3 — Score magnitude:</strong> In the upper-left triangle of each slashed cell, assign a <strong>magnitude score from −10 to +10</strong>. This reflects the <em>extent</em> of the impact: how large an area is affected? How severe is the physical change? Negative values = harmful impacts; positive values = beneficial impacts. <em>Base it on factual data as far as possible</em>.</p>
 
-<p><strong>Step 4 — Score importance:</strong> In the lower-right triangle, assign an <strong>importance score from 1 to 10</strong>. This reflects the <em>significance</em> of the impact in the context of the specific project and environment. This score is more subjective and reflects professional judgment about environmental values.</p>
+<p><strong>Step 4 — Score importance:</strong> In the lower-right triangle, assign an <strong>importance score from 1 to 10</strong>. This reflects the <em>significance</em> of the impact in the context of the specific project and environment. This score is more subjective and reflects professional judgement about environmental values and societal priorities.</p>
 
-<p><strong>Step 5 — Write the text:</strong> Leopold et al. (1971) insisted that "the matrix is not a complete EIA in itself" — each significant interaction must be explained in an accompanying narrative that justifies the scores, describes the impact mechanism, and discusses temporal dimensions (short-term vs. long-term).</p>
+<p><strong>Step 5 — Write the narrative text:</strong> Leopold et al. (1971) stress that the matrix is not, by itself, an impact assessment: every significant interaction must be explained in a text that justifies the scores, describes the impact mechanism, discusses the time dimensions (short vs. long term), and identifies possible mitigation measures.</p>
 
 <h3>Scoring System</h3>
 
@@ -141,28 +156,28 @@
     <tr><th>Score</th><th>Position</th><th>Scale</th><th>Basis</th><th>Meaning</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Magnitude (M)</strong></td><td>Upper-left ◣</td><td>−10 to +10</td><td>Factual/objective</td><td>How large is the impact? (−) adverse, (+) beneficial. ±1 = smallest, ±10 = largest.</td></tr>
-    <tr><td><strong>Importance (I)</strong></td><td>Lower-right ◥</td><td>1 to 10</td><td>Subjective/professional</td><td>How significant is this in context? 1 = least, 10 = most important.</td></tr>
+    <tr><td><strong>Magnitude (M)</strong></td><td>Upper-left triangle ◤</td><td>−10 to +10</td><td>Factual/objective</td><td>How large is the impact? (−) harmful, (+) beneficial. ±1 = smallest detectable, ±10 = maximum conceivable.</td></tr>
+    <tr><td><strong>Importance (I)</strong></td><td>Lower-right triangle ◢</td><td>1 to 10</td><td>Subjective/professional judgement</td><td>How significant is this impact in context? 1 = least important, 10 = most critical.</td></tr>
   </tbody>
 </table>
 
-<blockquote>🧠 <strong>Critical distinction:</strong> Magnitude and importance are related but independent. Leopold gave this example: a stream may significantly alter erosion patterns in an area (high magnitude), but if the stream already transports large amounts of sediment naturally, the additional erosion may not be environmentally significant (low importance). Conversely, a small amount of pesticide contamination (low magnitude) in a drinking water source may be extremely important (high importance).</blockquote>
+<blockquote>🧠 <strong>Critical distinction:</strong> Magnitude and importance are related but independent dimensions. Leopold gave this example: a development may strongly alter erosion in a stream (high magnitude), but if the stream already naturally carries large sediment loads, the additional erosion may not be environmentally significant (low importance). Conversely, a small pesticide contamination (low magnitude) of a drinking-water source can be extremely important for human health (high importance). This two-dimensional scoring makes the Leopold matrix more informative than a simple severity rating.</blockquote>
 
 <h3>Aggregation Methods</h3>
 
-<p>After filling the matrix, the results can be summarized in several ways:</p>
+<p>Once the matrix is filled in, the results can be summarised in several ways to guide decision-making:</p>
 
-<p><strong>Row summation:</strong> Sum all magnitude scores in a row to get the <em>total impact on each environmental factor</em> across all project actions. The environmental factors with the largest negative row sums are the most impacted and need priority attention.</p>
+<p><strong>Row summation:</strong> Add all magnitude scores in a row to obtain the <em>total impact on each environmental factor</em> across all project actions. Factors with the most negative row sums are the most affected and need priority attention in the mitigation plan.</p>
 
-<p><strong>Column summation:</strong> Sum all magnitude scores in a column to get the <em>total impact of each project action</em> across all environmental factors. The actions with the largest negative column sums are the most environmentally damaging and are candidates for mitigation or redesign.</p>
+<p><strong>Column summation:</strong> Add all magnitude scores in a column to obtain the <em>total impact of each project action</em> across all environmental factors. Actions with the most negative column sums are the most environmentally damaging and are the prime candidates for mitigation, redesign, or elimination.</p>
 
-<p><strong>Overall assessment:</strong> Count the number of positive vs. negative interactions, and the number of high-magnitude vs. low-magnitude impacts. This gives a rapid visual summary of the project's overall environmental character.</p>
+<p><strong>Overall evaluation:</strong> Count the number of positive vs. negative interactions, and the number of high- vs. low-magnitude impacts. This gives a quick visual summary of the project's overall environmental character — is it mainly beneficial, neutral, or damaging?</p>
 
 <h3>Worked Example: Road Construction Through Agricultural Land</h3>
 
 <table>
   <thead>
-    <tr><th>Environmental Factor ↓ / Action →</th><th>Land Clearing</th><th>Cut &amp; Fill</th><th>Paving</th><th>Traffic Operation</th><th>Row Sum (M)</th></tr>
+    <tr><th>Environmental factor ↓ / Action →</th><th>Clearing</th><th>Cut &amp; Fill</th><th>Paving</th><th>Traffic operation</th><th>Row sum (M)</th></tr>
   </thead>
   <tbody>
     <tr><td><strong>Topsoil quality</strong></td><td>M: −6 / I: 8</td><td>M: −5 / I: 7</td><td>—</td><td>—</td><td><strong>−11</strong></td></tr>
@@ -172,110 +187,112 @@
     <tr><td><strong>Air quality</strong></td><td>M: −2 / I: 3</td><td>M: −2 / I: 3</td><td>—</td><td>M: −6 / I: 8</td><td><strong>−10</strong></td></tr>
     <tr><td><strong>Noise levels</strong></td><td>M: −3 / I: 4</td><td>M: −4 / I: 5</td><td>—</td><td>M: −7 / I: 8</td><td><strong>−14</strong></td></tr>
     <tr><td><strong>Local employment</strong></td><td>M: +3 / I: 4</td><td>M: +5 / I: 6</td><td>M: +4 / I: 5</td><td>M: +2 / I: 3</td><td><strong>+14</strong></td></tr>
-    <tr><td><strong>Transportation access</strong></td><td>—</td><td>—</td><td>M: +3 / I: 5</td><td>M: +8 / I: 9</td><td><strong>+11</strong></td></tr>
-    <tr><td><strong>Column Sum (M)</strong></td><td><strong>−19</strong></td><td><strong>−22</strong></td><td><strong>−2</strong></td><td><strong>−10</strong></td><td></td></tr>
+    <tr><td><strong>Transport accessibility</strong></td><td>—</td><td>—</td><td>M: +3 / I: 5</td><td>M: +8 / I: 9</td><td><strong>+11</strong></td></tr>
+    <tr><td><strong>Column sum (M)</strong></td><td><strong>−19</strong></td><td><strong>−22</strong></td><td><strong>−2</strong></td><td><strong>−10</strong></td><td></td></tr>
   </tbody>
 </table>
 
-<p><strong>Reading the matrix:</strong> Row sums reveal that <em>surface water quality</em> and <em>wildlife habitat</em> (both −17) are the most impacted environmental factors. Column sums show that <em>Cut &amp; Fill</em> (−22) is the most damaging action. The matrix immediately tells the EIA team: focus mitigation efforts on erosion control and habitat compensation during earthwork phases.</p>
+<p><strong>Reading the matrix:</strong> Row sums reveal that <em>surface water quality</em> and <em>wildlife habitat</em> (both −17) are the most affected factors — they need priority mitigation. Column sums show that <em>cut &amp; fill</em> (−22) is the most damaging action — erosion control during earthworks is critical. The matrix immediately tells the EIA team where to focus: erosion control, sediment traps, and habitat compensation during earthworks. The positive row sums for employment (+14) and accessibility (+11) document the project's socio-economic benefits. The sum of all magnitudes is −53 (−19 − 22 − 2 − 10).</p>
 
 <h3>Modified and Extended Leopold Matrices</h3>
 
-<p>Since 1971, many practitioners have adapted Leopold's original framework:</p>
+<p>Since 1971, many practitioners have adapted Leopold's original framework to address specific limitations:</p>
 
-<p><strong>Simplified Leopold:</strong> Reduces the 100×88 grid to only project-relevant actions and factors (e.g., 15×20), making it more practical for smaller projects while retaining the systematic approach.</p>
+<p><strong>Simplified Leopold:</strong> Reduces the 100 × 88 grid to only the actions and factors relevant to the project (e.g., 15 × 20), making it more practical for smaller projects while keeping the systematic approach. This is the most common form in use today.</p>
 
-<p><strong>Three-dimensional Leopold:</strong> Adds a third axis for <em>time phases</em> (construction, operation, decommissioning), creating separate matrices for each project phase.</p>
+<p><strong>Three-dimensional Leopold:</strong> Adds a third axis for <em>phases</em> (construction, operation, decommissioning), creating separate matrices for each project phase. This solves the temporal limitation of the original single-phase design.</p>
 
-<p><strong>Component Interaction Matrix (Environment Canada, 1974):</strong> Instead of crossing actions with factors, this matrix crosses <em>environmental factors with each other</em> to detect indirect linkages. Both axes list environmental components, and cells are marked 0 (no linkage), 1 (primary linkage), or 2 (secondary linkage). This overcomes Leopold's inability to show cascading effects — for example, showing that "soil erosion" links to "water turbidity" (primary) which links to "fish populations" (secondary) (Canter, 1996).</p>
+<p><strong>Component interaction matrix:</strong> Instead of crossing actions with environmental factors, this matrix crosses <em>environmental factors with each other</em> to detect indirect links. Both axes list environmental components, and cells are marked 0 (no link), 1 (primary link), or 2 (secondary link). This overcomes Leopold's inability to show cascading effects — for example, showing that "soil erosion" is linked to "water turbidity" (primary link), which is in turn linked to "fish populations" (secondary link) (Canter, 1996).</p>
 
 <h3>Strengths</h3>
 
-<p>Comprehensive (8,800 interactions as checklist against overlooking). Visual summary for decision-makers. Flexible — expandable or contractable. Separates objective magnitude from subjective importance. Provides aggregation through row/column sums. Most widely understood method internationally.</p>
+<p>Comprehensive coverage (the 8,800 cells work as a checklist against overlooked impacts). Visual summary accessible to decision-makers. Highly flexible — can be expanded or reduced to any project scale. Separates magnitude from importance, allowing a more nuanced evaluation. Provides quantitative aggregation through row/column sums. Widely understood and accepted internationally — a common language for impact assessment (Glasson et al., 2012).</p>
 
 <h3>Limitations</h3>
 
-<p>Does not show cause-effect chains or cumulative impacts. No temporal dynamics within a single matrix. Scoring is subjective — two assessors may assign different values. Risk of double-counting related impacts (e.g., scoring "soil erosion" and "loss of topsoil" separately). Biased toward biophysical impacts — social dimensions underrepresented. The full 100×88 matrix can be overwhelming for small projects (Glasson et al., 2012).</p>
+<p>Does not show cause–effect chains or cumulative impacts — each cell is treated as independent. No temporal dynamics within a single matrix. Scoring remains subjective — two qualified assessors may assign different values to the same interaction. Risk of double counting linked impacts (e.g., scoring "soil erosion" and "loss of topsoil" as separate items). Bias towards biophysical impacts — social and economic dimensions are under-represented in the original 88 factors. The full 100 × 88 matrix is cumbersome and impractical for small projects (Glasson et al., 2012).</p>
 
-<blockquote>🧠 <strong>Key Insight:</strong> Leopold himself emphasized that the matrix was a <em>framework for thinking</em>, not a mechanical scoring machine. The numbers are tools for structured discussion, not final answers. The accompanying narrative text justifying each score is more important than the scores themselves (Leopold et al., 1971).</blockquote>
+<blockquote>🧠 <strong>Key insight:</strong> Leopold and his colleagues presented the matrix as a <em>framework for thinking</em>, not as a mechanical scoring machine. The numbers serve to structure a professional discussion; they are not definitive answers. The text justifying each score matters more than the scores themselves (Leopold et al., 1971).</blockquote>
 
 <hr>
 
 <h2>4️⃣ Network Methods: Tracing the Chain of Consequences</h2>
 
-<p>The fundamental weakness of matrices is that they treat each impact as <strong>independent</strong> — but in reality, impacts cascade. Building a dam reduces downstream flow, which reduces groundwater recharge, which lowers well yields, which causes water stress for farmers, which triggers economic migration. <strong>Network methods</strong> explicitly trace these cause-effect chains, revealing indirect and cumulative impacts invisible to any matrix.</p>
+<p>The fundamental weakness of matrices is that they treat each impact as <strong>independent</strong> — but in reality, environmental impacts cascade through interconnected systems. Building a dam reduces downstream flow, which reduces groundwater recharge, which lowers well yields, which causes water stress for farmers, which may trigger economic migration. <strong>Network methods</strong> explicitly trace these cause–effect chains, revealing indirect and cumulative impacts that remain invisible in a matrix (Canter, 1996).</p>
 
 <h3>Sorensen Network (1971)</h3>
 
-<p>Developed by <strong>Ray Sorensen</strong> at the University of California, this method maps the sequence: <em>Action → Initial Condition Change → Consequent Condition Change → Effect on Human or Environmental Value</em>. Each link is connected by arrows, creating a visual flowchart.</p>
+<p>Developed by <strong>Jens C. Sorensen</strong> in his master's thesis at the University of California, Berkeley, on the multiple uses of the coastal zone, this network maps the sequence: <em>Action → Initial condition change → Consequent condition change → Effect on a human or environmental value</em>. Each link is drawn as an arrow, creating a flowchart that makes hidden cascading consequences visible (Sorensen, 1971).</p>
 
-<p><strong>Example — Irrigation dam network (three cascading chains):</strong></p>
-<p><strong>Chain 1:</strong> Dam construction → Reduced downstream flow → ↓ Sediment delivery to coast → Coastal erosion → Loss of beaches → ↓ Tourism revenue → Community economic stress</p>
-<p><strong>Chain 2:</strong> Dam construction → Reservoir creation → Waterlogging of adjacent land → Salinization → ↓ Crop yield → Farm abandonment → Rural poverty</p>
-<p><strong>Chain 3:</strong> Dam construction → Reservoir creation → Still water body → Mosquito breeding habitat → ↑ Malaria incidence → ↑ Public health costs → ↓ Labour productivity</p>
+<p><strong>Example — Network for an irrigation dam (three cascading chains):</strong></p>
+<p><strong>Chain 1:</strong> Dam construction → Reduced downstream flow → ↓ Sediment transport to the coast → Coastal erosion → Beach loss → ↓ Tourism revenue → Economic stress on communities</p>
+<p><strong>Chain 2:</strong> Dam construction → Irrigation water supply → Irrigation without adequate drainage → Rising water table (waterlogging) → Salinisation → ↓ Crop yield → Farm abandonment</p>
+<p><strong>Chain 3:</strong> Dam construction → Reservoir creation → Shallow stagnant water along the shores → Mosquito breeding sites → ↑ Risk of vector-borne diseases (malaria in endemic regions) → ↑ Public health costs</p>
 
-<p>The power of networks is immediately visible: Chain 1's final impact (community economic stress) is <em>seven steps removed</em> from the initial action. No matrix would capture this. Yet this is exactly the kind of cascading consequence that has derailed major infrastructure projects worldwide.</p>
+<p>The power of networks is immediately visible: the final impact of Chain 1 (economic stress on communities) lies <em>six links</em> away from the initial action. No matrix would capture this. It is exactly the kind of cascading consequence that has affected major infrastructure projects — the retreat of the Nile Delta, starved of the sediment trapped by the Aswan High Dam, is the best-known example (Canter, 1996).</p>
 
 <h3>Odum Pathway Analysis (1971)</h3>
 
-<p>Developed by Eugene Odum at the University of Georgia, this approach uses <strong>energy flow diagrams</strong> (from systems ecology) to trace environmental impacts through ecosystem pathways. It is particularly powerful for projects that alter energy flows — dams, power plants, deforestation — because it connects physical changes to ecological and eventually economic consequences through quantified energy budgets.</p>
+<p>Developed by ecologist <strong>Howard T. Odum</strong> (Eugene Odum's brother), who joined the University of Florida in 1970, this approach uses the <strong>energy-circuit diagrams</strong> of systems ecology, presented in <em>Environment, Power and Society</em>, to trace impacts through ecosystem pathways. It is particularly useful for projects that alter energy and material flows — dams, power plants, deforestation — because it links physical changes to ecological and then economic consequences through energy budgets. Odum's approach treats ecosystems as thermodynamic systems in which every intervention redistributes energy; environmental impact is the reorganisation of these flows (Odum, 1971).</p>
 
 <h3>When to Use Networks</h3>
 
-<p>Networks are most valuable when: (a) the project involves complex ecological systems (wetlands, estuaries, river basins); (b) indirect impacts are likely to be significant; (c) cumulative effects from multiple projects need assessment; (d) the EIA needs to trace impacts across sectors (environment → economy → public health).</p>
+<p>Networks are most valuable when: (a) the project involves complex ecological systems (wetlands, estuaries, watersheds, coastal zones); (b) indirect impacts are likely to be significant; (c) cumulative effects of multiple projects need assessment; (d) the EIA must track impacts across sectors (environment → economy → public health → social well-being).</p>
 
-<p><strong>Strengths:</strong> Reveals indirect and cumulative impacts invisible to matrices. Shows the pathway from cause to effect, enabling targeted mitigation at any chain link. Forces the assessor to think about <em>mechanisms</em>, not just outcomes. Valuable for public communication — people understand cause-and-effect stories (Canter, 1996).</p>
+<p><strong>Strengths:</strong> Reveals indirect and cumulative impacts invisible to matrices. Shows the full path from cause to effect, allowing targeted mitigation at any link of the chain. Forces the assessor to think about <em>mechanisms</em>, not just outcomes. Valuable for public communication — cause-and-effect stories are easier to understand than abstract numbers (Canter, 1996).</p>
 
-<p><strong>Weaknesses:</strong> Can become extremely complex for large projects (dozens of branching, intersecting pathways). Difficult to assign magnitudes. No standard format — hard to compare across projects. Requires deep ecological and systems understanding to construct accurately. Can appear overwhelming to non-specialists.</p>
+<p><strong>Weaknesses:</strong> Can become very complex for large projects (dozens of branching and crossing pathways). Difficult to assign quantitative magnitudes to each link. No standard format — hard to compare across projects. Requires deep ecological and systems understanding. Can become unreadable for non-specialists when many chains interact.</p>
 
 <hr>
 
 <h2>5️⃣ Overlay Mapping: The Spatial Dimension</h2>
 
-<p>In 1969, landscape architect <strong>Ian McHarg</strong> published <em>Design with Nature</em>, a landmark book that introduced <strong>environmental suitability mapping</strong> through transparent map overlays. His central argument was revolutionary yet simple: the environment itself tells us where development should and should not go — if only we learn to read its signals (McHarg, 1969).</p>
+<p>In 1969, landscape architect <strong>Ian McHarg</strong> published <em>Design with Nature</em>, a seminal book that introduced <strong>environmental suitability mapping</strong> by overlaying transparent maps. His central argument was simple: the environment itself tells us where development should and should not go — if only we learn to read its signals. The book turned landscape planning into an ecologically based practice (McHarg, 1969).</p>
 
 <h3>McHarg's Original Manual Method</h3>
 
-<p><strong>Step 1:</strong> Prepare a series of thematic maps on transparent acetate sheets, each showing one environmental characteristic: topographic slope, soil erodibility, flood risk, wildlife corridors, vegetation sensitivity, aquifer recharge zones, archaeological sites, scenic value, etc.</p>
+<p><strong>Step 1:</strong> Prepare a series of thematic maps on transparent acetate sheets, each showing one environmental characteristic: slope, soil erodibility, flood risk, wildlife corridors, vegetation sensitivity, aquifer recharge zones, archaeological sites, scenic value, etc.</p>
 
-<p><strong>Step 2:</strong> Assign shading intensity based on sensitivity (dark = highly sensitive/constrained, light = low sensitivity/suitable for development).</p>
+<p><strong>Step 2:</strong> Assign a shading intensity according to environmental sensitivity (dark = high sensitivity/constrained, light = low sensitivity/suitable for development).</p>
 
-<p><strong>Step 3:</strong> Stack all transparencies on a light table. Areas that appear <strong>darkest</strong> on the composite are the most environmentally constrained — development should be avoided there. Areas that appear <strong>lightest</strong> are the most suitable for development.</p>
+<p><strong>Step 3:</strong> Stack all the transparencies on a light table. Areas that appear <strong>darkest</strong> on the composite are the most constrained — development should avoid them. The <strong>lightest</strong> areas are the most suitable for low-impact development.</p>
 
-<p>McHarg's genius was recognizing that this visual technique simultaneously communicates to scientists, planners, politicians, and the public — everyone can understand a map that says "build here, not there."</p>
+<p>The value of this visual technique is that it speaks at once to scientists, planners, elected officials, and the public — everyone understands a map that says "build here, not there". His Staten Island study, presented in <em>Design with Nature</em>, overlaid many environmental layers to guide urban growth and remains one of the most cited cases in environmental planning.</p>
 
 <h3>GIS-Based Weighted Overlay Analysis</h3>
 
-<p>Modern GIS software (ArcGIS, QGIS) transforms McHarg's acetate technique into a computationally powerful tool:</p>
+<p>Modern Geographic Information Systems (ArcGIS, QGIS) turn McHarg's acetate technique into a powerful analytical tool:</p>
 
-<p><strong>Raster conversion:</strong> Each thematic map is converted to a raster grid where every pixel has a numerical sensitivity value (e.g., 1–5).</p>
+<p><strong>Raster conversion:</strong> Each thematic map is converted into a raster grid in which every pixel has a numerical sensitivity value (e.g., 1–5 or 1–10).</p>
 
-<p><strong>Reclassification:</strong> All layers are reclassified to a common scale (typically 1–5 or 1–10) so that different types of data (slope in degrees, species count, distance to water in meters) become comparable.</p>
+<p><strong>Reclassification:</strong> All layers are reclassified to a common sensitivity scale (typically 1–5) so that fundamentally different data (slope in degrees, species counts, distance to water in metres) become directly comparable.</p>
 
-<p><strong>Weight assignment:</strong> Each layer receives a relative importance weight based on expert judgment or analytic hierarchy process (AHP). For example: wildlife habitat = 25%, water resources = 20%, soil quality = 15%, slope = 15%, cultural heritage = 10%, vegetation = 10%, scenic value = 5%.</p>
+<p><strong>Weight assignment:</strong> Each layer receives a relative-importance weight based on expert judgement or on the Analytic Hierarchy Process (AHP) developed by Saaty (1980). For example: wildlife habitat = 25%, water resources = 20%, soil quality = 15%, slope = 15%, cultural heritage = 10%, vegetation = 10%, scenic value = 5%. The weights must total 100%.</p>
 
-<p><strong>Weighted overlay:</strong> The GIS multiplies each reclassified layer by its weight and sums them: <strong>Suitability Score = Σ (Layer<sub>i</sub> × Weight<sub>i</sub>)</strong>. The resulting map shows a continuous gradient of environmental constraint.</p>
+<p><strong>Weighted overlay calculation:</strong> The GIS multiplies each reclassified layer by its weight and adds the results:</p>
+<p class="formula"><strong>Suitability score = Σ (Layer<sub>i</sub> × Weight<sub>i</sub>)</strong></p>
+<p>The resulting map shows a continuous gradient of environmental constraint, from green (low constraint, suitable for development) to red (high constraint, avoid).</p>
 
-<p><strong>Strengths:</strong> Explicitly spatial — shows <em>where</em> impacts matter. Ideal for route selection (roads, pipelines), site selection (landfills, factories), and land-use planning. Visually compelling. GIS enables rapid scenario testing with different weights.</p>
+<p><strong>Strengths:</strong> Explicitly spatial — shows <em>where</em> impacts matter most, not just what they are. Ideal for route selection (roads, pipelines, power lines), site selection (landfills, factories, airports), and regional planning. Visually compelling and accessible to non-experts. GIS allows rapid testing of scenarios with different weight sets (Glasson et al., 2012).</p>
 
-<p><strong>Weaknesses:</strong> Does not show temporal dynamics or cause-effect chains. Requires extensive spatial data (often unavailable in data-poor regions). Weight assignment is subjective. Reduces complex environmental qualities to single numbers per pixel. Poor for social/economic impacts (Glasson et al., 2012).</p>
+<p><strong>Weaknesses:</strong> Shows neither temporal dynamics nor cause–effect chains. Requires extensive, good-quality spatial data (often unavailable in data-poor regions). Weight assignment is inherently subjective — different weightings can produce very different suitability maps. Reduces complex environmental qualities to a single value per pixel. Poorly suited to social and economic impacts that are hard to map.</p>
 
 <hr>
 
 <h2>6️⃣ Battelle Environmental Evaluation System (1972): The First Commensurable Method</h2>
 
-<p>Developed by <strong>Dee et al. (1972)</strong> at Battelle Columbus Laboratories for the U.S. Bureau of Reclamation, the Battelle EES was the first method to achieve <strong>full commensurability</strong> — converting all environmental impacts, however diverse, to a single numerical unit: the <strong>Environmental Impact Unit (EIU)</strong>. This enables what no previous method could: direct numerical comparison of project alternatives on a common scale (Dee et al., 1973).</p>
+<p>Developed in 1972 by Norbert Dee and colleagues at the Battelle Columbus Laboratories for the U.S. Bureau of Reclamation, the Battelle EES was the first method to achieve <strong>full commensurability</strong> — converting all environmental impacts, however diverse, into a single numerical unit: the <strong>Environmental Impact Unit (EIU)</strong>. This allows what no earlier method could do: direct numerical comparison of project alternatives on one common scale (Dee et al., 1973).</p>
 
 <h3>Hierarchical Classification</h3>
 
 <table>
   <thead>
-    <tr><th>Level</th><th>Name</th><th>Count</th><th>Examples</th><th>Total PIU Weight</th></tr>
+    <tr><th>Level</th><th>Name</th><th>Number</th><th>Examples</th><th>Total PIU weight</th></tr>
   </thead>
   <tbody>
-    <tr><td>I</td><td><strong>Categories</strong></td><td>4</td><td>Ecology, Physical/Chemical, Aesthetics, Human Interest</td><td>1,000 (total)</td></tr>
-    <tr><td>II</td><td><strong>Components</strong></td><td>18</td><td>Species &amp; populations, Habitats, Water pollution, Air pollution, Land use, etc.</td><td>(distributed)</td></tr>
-    <tr><td>III</td><td><strong>Parameters</strong></td><td>78</td><td>BOD, dissolved oxygen, fecal coliforms, noise, species diversity, erosion rate, turbidity, etc.</td><td>(individual weights)</td></tr>
+    <tr><td>I</td><td><strong>Categories</strong></td><td>4</td><td>Ecology, Environmental Pollution, Aesthetics, Human Interest</td><td>1,000 (total)</td></tr>
+    <tr><td>II</td><td><strong>Components</strong></td><td>18</td><td>Species &amp; populations, Habitats &amp; communities, Water pollution, Air pollution, Land pollution, etc.</td><td>(distributed among the 18)</td></tr>
+    <tr><td>III</td><td><strong>Parameters</strong></td><td>78</td><td>BOD, dissolved oxygen, faecal coliforms, noise, species diversity, soil erosion, turbidity, etc.</td><td>(individual weights assigned)</td></tr>
   </tbody>
 </table>
 
@@ -283,118 +300,127 @@
 
 <table>
   <thead>
-    <tr><th>Category (Level I)</th><th>PIU Allocation</th><th>% of Total</th><th>Key Components</th></tr>
+    <tr><th>Category (Level I)</th><th>PIU allocation</th><th>% of total</th><th>Components (total PIU of each component)</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Ecology</strong></td><td>240</td><td>24%</td><td>Terrestrial species (14), Aquatic species (14), Terrestrial habitats (12), Aquatic habitats (12)</td></tr>
-    <tr><td><strong>Physical/Chemical</strong></td><td>402</td><td>40.2%</td><td>Water pollution (20), Air pollution (5), Land pollution (14), Noise (4)</td></tr>
-    <tr><td><strong>Aesthetics</strong></td><td>153</td><td>15.3%</td><td>Land (6), Air (3), Water (10), Biota (5), Human-made objects (5)</td></tr>
-    <tr><td><strong>Human Interest</strong></td><td>205</td><td>20.5%</td><td>Education/scientific (13), Historical (13), Cultures (14), Mood/atmosphere (11)</td></tr>
-    <tr><td><strong>Total</strong></td><td><strong>1,000</strong></td><td><strong>100%</strong></td><td></td></tr>
+    <tr><td><strong>Ecology</strong></td><td>240</td><td>24%</td><td>Species &amp; populations (140), Habitats &amp; communities (100), Ecosystems (descriptive, no PIU)</td></tr>
+    <tr><td><strong>Environmental Pollution</strong></td><td>402</td><td>40.2%</td><td>Water pollution (318), Air pollution (52), Land pollution (28), Noise (4)</td></tr>
+    <tr><td><strong>Aesthetics</strong></td><td>153</td><td>15.3%</td><td>Land (32), Air (5), Water (52), Biota (24), Man-made objects (10), Composition (30)</td></tr>
+    <tr><td><strong>Human Interest</strong></td><td>205</td><td>20.5%</td><td>Educational/scientific packages (48), Historical packages (55), Cultures (28), Mood/atmosphere (37), Life patterns (37)</td></tr>
+    <tr><td><strong>Total</strong></td><td><strong>1,000</strong></td><td><strong>100%</strong></td><td><strong>18 components, 78 parameters</strong></td></tr>
   </tbody>
 </table>
 
-<h3>The Calculation Process</h3>
+<h3>The Calculation Process — Five Steps</h3>
 
-<p><strong>Step 1 — Baseline measurement:</strong> Measure each of the 78 parameters in natural units (mg/L for BOD, dB for noise, species count for diversity, NTU for turbidity, etc.) for current conditions ("without project").</p>
+<p><strong>Step 1 — Baseline measurement:</strong> Measure each of the 78 parameters in its natural units (mg/L for BOD, dB(A) for noise, number of species for diversity, NTU for turbidity, etc.) for current conditions (the "without project" scenario).</p>
 
-<p><strong>Step 2 — Value function transformation:</strong> Each parameter has a specific <strong>value function curve</strong> — a graph that converts the raw measurement to an <strong>Environmental Quality (EQ)</strong> score on a standardized 0–1 scale. These curves are the intellectual heart of the system — they encode scientific and professional judgment about what constitutes good vs. poor environmental quality.</p>
+<p><strong>Step 2 — Value-function transformation:</strong> Each parameter has a <strong>value-function curve</strong> — a graph that converts the raw measurement into an <strong>Environmental Quality (EQ)</strong> score on a 0–1 scale. These curves are the heart of the system — they encode scientific and professional judgement about what constitutes good or poor quality for each parameter.</p>
 
-<p><em>Example:</em> For dissolved oxygen in water — EQ = 1.0 at 10+ mg/L (excellent), EQ = 0.5 at ~5 mg/L (moderate), EQ = 0.0 at 0 mg/L (anoxic). The curve is not linear but follows an S-shaped function reflecting ecological thresholds.</p>
+<p><em>Example (illustrative):</em> For dissolved oxygen — EQ close to 1.0 above about 10 mg/L (very good ecological condition), EQ ≈ 0.5 around 5 mg/L (stressed), EQ = 0 at 0 mg/L (anoxia). The curve is not linear but S-shaped (sigmoid), reflecting ecological thresholds — the difference between 9 and 10 mg/L matters far less than the difference between 4 and 5 mg/L.</p>
 
-<p><strong>Step 3 — Calculate EIU:</strong> <strong>EIU<sub>i</sub> = EQ<sub>i</sub> × PIU<sub>i</sub></strong></p>
+<p><strong>Step 3 — Compute the EIU for each parameter:</strong></p>
+<p class="formula"><strong>EIU<sub>i</sub> = EQ<sub>i</sub> × PIU<sub>i</sub></strong></p>
 
-<p><strong>Step 4 — Sum for total score:</strong> <strong>Total EIU = Σ EIU<sub>i</sub></strong> (sum across all 78 parameters)</p>
+<p><strong>Step 4 — Sum for the total environmental score:</strong> sum over the 78 parameters; maximum possible = 1,000 (perfect quality for every parameter).</p>
+<p class="formula"><strong>Total EIU = Σ EIU<sub>i</sub></strong></p>
 
-<p><strong>Step 5 — Net impact:</strong> <strong>Net Impact = Σ EIU<sub>with project</sub> − Σ EIU<sub>without project</sub></strong></p>
+<p><strong>Step 5 — Compute the net impact:</strong></p>
+<p class="formula"><strong>Net impact = Σ EIU<sub>with project</sub> − Σ EIU<sub>without project</sub></strong></p>
 
-<p>A <em>negative</em> net impact means the project degrades overall environmental quality; <em>positive</em> means improvement.</p>
+<p>A <em>negative</em> net impact means the project degrades overall environmental quality; <em>positive</em> means improvement. The calculation can be made separately for each category to show whether impacts are concentrated in ecology, pollution, aesthetics, or human interest — revealing the nature of the environmental trade-offs.</p>
 
 <h3>Worked Calculation Fragment</h3>
 
 <table>
   <thead>
-    <tr><th>Parameter</th><th>PIU Weight</th><th>Without Project EQ</th><th>EIU₁</th><th>With Project EQ</th><th>EIU₂</th><th>Change</th></tr>
+    <tr><th>Parameter</th><th>PIU weight</th><th>EQ without project</th><th>EIU₁</th><th>EQ with project</th><th>EIU₂</th><th>Change (ΔEIU)</th></tr>
   </thead>
   <tbody>
-    <tr><td>Dissolved oxygen</td><td>31</td><td>0.85</td><td>26.4</td><td>0.55</td><td>17.1</td><td>−9.3</td></tr>
-    <tr><td>BOD</td><td>25</td><td>0.80</td><td>20.0</td><td>0.40</td><td>10.0</td><td>−10.0</td></tr>
-    <tr><td>Species diversity</td><td>14</td><td>0.70</td><td>9.8</td><td>0.45</td><td>6.3</td><td>−3.5</td></tr>
-    <tr><td>Employment</td><td>13</td><td>0.30</td><td>3.9</td><td>0.65</td><td>8.5</td><td>+4.6</td></tr>
+    <tr><td>Dissolved oxygen</td><td>31</td><td>0.85</td><td>26.4</td><td>0.55</td><td>17.1</td><td><strong>−9.3</strong></td></tr>
+    <tr><td>BOD</td><td>25</td><td>0.80</td><td>20.0</td><td>0.40</td><td>10.0</td><td><strong>−10.0</strong></td></tr>
+    <tr><td>Species diversity</td><td>14</td><td>0.70</td><td>9.8</td><td>0.45</td><td>6.3</td><td><strong>−3.5</strong></td></tr>
+    <tr><td>Employment opportunities</td><td>13</td><td>0.30</td><td>3.9</td><td>0.65</td><td>8.5</td><td><strong>+4.6</strong></td></tr>
   </tbody>
 </table>
 
-<p><strong>Strengths:</strong> Fully quantitative and commensurable. Enables direct numerical comparison of alternatives — the gold standard for decision-support. Reproducible with same value functions. Forces systematic measurement of baseline conditions. The most rigorous method available.</p>
+<p><strong>Reading the table (hypothetical EQ values):</strong> Dissolved oxygen and BOD show the largest negative changes (−9.3 and −10.0 EIU): degraded water quality is the dominant environmental cost of this project. Employment shows a positive change (+4.6 EIU), documenting the socio-economic benefit. Over these four parameters the net change is −18.2 EIU; the total ΔEIU over all 78 parameters gives the project's overall net impact.</p>
 
-<p><strong>Weaknesses:</strong> Value functions and PIU weights embed subjective expert judgments that are difficult to validate. Originally developed only for U.S. water resource projects — applying to other sectors/countries requires significant adaptation. Extremely data-intensive. Can create a false sense of precision — the numbers look exact but rest on uncertain assumptions. Complex to implement without specialized training (Canter, 1996).</p>
+<p><strong>Strengths:</strong> Fully quantitative and commensurable — all impacts expressed in one common unit. Allows direct numerical comparison of alternatives. Reproducible when the same value functions are used. Forces systematic measurement of baseline conditions. One of the most analytically rigorous methods (Dee et al., 1973).</p>
+
+<p><strong>Weaknesses:</strong> Value functions and PIU weights embed expert judgements that are hard to validate empirically. Developed for U.S. water-resource projects — applying it to other sectors or countries requires substantial adaptation of parameters, weights, and value functions. Very data-intensive — requires measuring all 78 parameters for baseline and projected conditions. Can create a false sense of precision — the numbers look exact but rest on uncertain assumptions. Complex to implement without specialised training (Canter, 1996).</p>
 
 <hr>
 
 <h2>7️⃣ RIAM: The Rapid Impact Assessment Matrix (1998)</h2>
 
-<p>Developed by <strong>Pastakia &amp; Jensen (1998)</strong> in Denmark, RIAM was designed to address two persistent criticisms of existing methods: <strong>lack of consistency</strong> (different methods giving different results) and <strong>lack of transparency</strong> (subjective judgments buried in complex calculations). RIAM combines the visual clarity of Leopold with the structured scoring of Battelle into a practical, semi-quantitative system (Pastakia &amp; Jensen, 1998).</p>
+<p>Developed by <strong>Pastakia &amp; Jensen (1998)</strong> in Denmark, RIAM was designed to answer two persistent criticisms of existing methods: <strong>lack of consistency</strong> (different methods giving different results for the same project) and <strong>lack of transparency</strong> (subjective judgements buried in complex calculations, so that outsiders cannot see how conclusions were reached). RIAM combines Leopold's visual clarity with structured scoring in a practical semi-quantitative system that is both rigorous and accessible (Pastakia &amp; Jensen, 1998).</p>
 
 <h3>Environmental Categories</h3>
 
-<p>RIAM requires environmental components to be classified into four categories: (PC) Physical/Chemical, (BE) Biological/Ecological, (SC) Social/Cultural, (EO) Economic/Operational.</p>
+<p>RIAM requires environmental components to be classified into four categories to ensure comprehensive coverage: <strong>(PC)</strong> Physical/Chemical — pollution, erosion, hydrology, climate; <strong>(BE)</strong> Biological/Ecological — flora, fauna, habitats, biodiversity; <strong>(SC)</strong> Social/Cultural — health, education, cultural heritage, community structure; <strong>(EO)</strong> Economic/Operational — employment, infrastructure, cost, operational viability.</p>
 
 <h3>Five Assessment Criteria</h3>
 
 <table>
   <thead>
-    <tr><th>Criterion</th><th>Code</th><th>Scale</th><th>Description</th></tr>
+    <tr><th>Criterion</th><th>Code</th><th>Scale</th><th>Description (after Pastakia &amp; Jensen, 1998)</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Importance of condition</strong></td><td>A1</td><td>0–4</td><td>0 = no importance, 1 = local, 2 = regional, 3 = national, 4 = international importance</td></tr>
-    <tr><td><strong>Magnitude of change</strong></td><td>A2</td><td>−3 to +3</td><td>−3 = major negative, 0 = no change, +3 = major positive benefit</td></tr>
-    <tr><td><strong>Permanence</strong></td><td>B1</td><td>1–3</td><td>1 = temporary, 2 = temporary long-term, 3 = permanent</td></tr>
-    <tr><td><strong>Reversibility</strong></td><td>B2</td><td>1–3</td><td>1 = reversible, 2 = partially reversible, 3 = irreversible</td></tr>
-    <tr><td><strong>Cumulativeness</strong></td><td>B3</td><td>1–3</td><td>1 = non-cumulative, 2 = partly cumulative, 3 = cumulative/synergistic</td></tr>
+    <tr><td><strong>Importance of condition</strong></td><td>A1</td><td>0–4</td><td>4 = important to national/international interests, 3 = important to regional/national interests, 2 = important to areas immediately outside the local condition, 1 = important only to the local condition, 0 = no importance</td></tr>
+    <tr><td><strong>Magnitude of change</strong></td><td>A2</td><td>−3 to +3</td><td>+3 = major positive benefit, +2 = significant improvement, +1 = improvement, 0 = no change/status quo, −1 = negative change, −2 = significant negative change, −3 = major negative change</td></tr>
+    <tr><td><strong>Permanence</strong></td><td>B1</td><td>1–3</td><td>1 = no change/not applicable, 2 = temporary, 3 = permanent</td></tr>
+    <tr><td><strong>Reversibility</strong></td><td>B2</td><td>1–3</td><td>1 = no change/not applicable, 2 = reversible, 3 = irreversible</td></tr>
+    <tr><td><strong>Cumulativeness</strong></td><td>B3</td><td>1–3</td><td>1 = no change/not applicable, 2 = non-cumulative/single, 3 = cumulative/synergistic</td></tr>
   </tbody>
 </table>
 
 <h3>Scoring Formula</h3>
 
-<p>RIAM distinguishes two groups: <strong>Group A</strong> criteria (A1, A2) are multiplied together because they are the primary determinants of significance. <strong>Group B</strong> criteria (B1, B2, B3) are summed because they represent secondary modifiers.</p>
+<p>RIAM distinguishes two groups according to their mathematical role: <strong>group A</strong> criteria (A1, A2) are multiplied together because they are the primary determinants of significance — an impact cannot be significant if it has neither importance nor magnitude. <strong>Group B</strong> criteria (B1, B2, B3) are added because they are modifiers that adjust the primary score.</p>
 
-<p style="text-align:center;"><strong>AT = A1 × A2</strong> (primary score)</p>
-<p style="text-align:center;"><strong>BT = B1 + B2 + B3</strong> (secondary score)</p>
-<p style="text-align:center;"><strong>Environmental Score (ES) = AT × BT</strong></p>
+<p class="formula"><strong>AT = A1 × A2</strong> (primary score: −12 to +12)</p>
+<p class="formula"><strong>BT = B1 + B2 + B3</strong> (secondary score: 3 to 9)</p>
+<p class="formula"><strong>Environmental Score (ES) = AT × BT</strong> (−108 to +108, since 4 × 3 × 9 = 108)</p>
 
-<p>The ES is then converted to a <strong>Range Band</strong> from −E (major negative) through 0 (no change) to +E (major positive), enabling rapid visual comparison across all environmental components.</p>
+<p>The ES is then converted into a <strong>range band</strong> from −E (major negative impact) through N (no change) to +E (major positive impact), allowing quick visual comparison across all components with simple bar charts.</p>
 
 <h3>Range Band Classification</h3>
 
 <table>
   <thead>
-    <tr><th>ES Range</th><th>Band</th><th>Description</th></tr>
+    <tr><th>ES range</th><th>Band</th><th>Description</th></tr>
   </thead>
   <tbody>
-    <tr><td>−72 to −36</td><td>−E</td><td>Major negative change/impact</td></tr>
-    <tr><td>−35 to −19</td><td>−D</td><td>Significant negative change</td></tr>
-    <tr><td>−18 to −10</td><td>−C</td><td>Moderate negative change</td></tr>
-    <tr><td>−9 to −1</td><td>−B</td><td>Slight negative change</td></tr>
-    <tr><td>0</td><td>N</td><td>No change</td></tr>
-    <tr><td>+1 to +9</td><td>+B</td><td>Slight positive change</td></tr>
-    <tr><td>+10 to +18</td><td>+C</td><td>Moderate positive change</td></tr>
-    <tr><td>+19 to +35</td><td>+D</td><td>Significant positive change</td></tr>
-    <tr><td>+36 to +72</td><td>+E</td><td>Major positive change/impact</td></tr>
+    <tr><td>+72 to +108</td><td>+E</td><td>Major positive change/impact</td></tr>
+    <tr><td>+36 to +71</td><td>+D</td><td>Significant positive change/impact</td></tr>
+    <tr><td>+19 to +35</td><td>+C</td><td>Moderately positive change/impact</td></tr>
+    <tr><td>+10 to +18</td><td>+B</td><td>Positive change/impact</td></tr>
+    <tr><td>+1 to +9</td><td>+A</td><td>Slightly positive change/impact</td></tr>
+    <tr><td>0</td><td>N</td><td>No change/status quo/not applicable</td></tr>
+    <tr><td>−1 to −9</td><td>−A</td><td>Slightly negative change/impact</td></tr>
+    <tr><td>−10 to −18</td><td>−B</td><td>Negative change/impact</td></tr>
+    <tr><td>−19 to −35</td><td>−C</td><td>Moderately negative change/impact</td></tr>
+    <tr><td>−36 to −71</td><td>−D</td><td>Significant negative change/impact</td></tr>
+    <tr><td>−72 to −108</td><td>−E</td><td>Major negative change/impact</td></tr>
   </tbody>
 </table>
 
-<p><strong>Strengths:</strong> Transparent scoring with defined criteria. Computerized output as bar charts for easy communication. Handles both quantitative and qualitative data. Faster than Battelle while more structured than Leopold. Enables rapid comparison of project alternatives. Leaves permanent record of all judgments made (Pastakia &amp; Jensen, 1998).</p>
+<p><strong>Example calculation:</strong> For the component "loss of farmland" of a project: A1 = 2, A2 = −3, B1 = 3 (permanent), B2 = 3 (irreversible), B3 = 2 (non-cumulative). AT = 2 × (−3) = −6; BT = 3 + 3 + 2 = 8; ES = −6 × 8 = −48 → band <strong>−D</strong> (significant negative).</p>
 
-<p><strong>Weaknesses:</strong> Still relies on expert judgment for criteria scoring. Does not show spatial dimensions. Does not trace cause-effect chains. The multiplicative formula means that a zero in A1 or A2 eliminates any impact from consideration regardless of B scores.</p>
+<p><strong>Strengths:</strong> Transparent scoring with defined, documented criteria — every judgement is traceable. The software produces bar charts that are easy to communicate to non-specialists. Handles both quantitative and qualitative data. Faster than Battelle while more structured than Leopold. Allows rapid, defensible comparison of alternatives. Leaves a permanent, auditable record of all professional judgements made (Pastakia &amp; Jensen, 1998).</p>
+
+<p><strong>Weaknesses:</strong> Still relies on expert judgement for scoring the criteria — different experts may assign different values. Does not show the spatial dimension — where impacts occur is not captured. Does not trace cause–effect chains — cascading consequences remain invisible. The multiplicative formula means that a zero in A1 or A2 cancels the score whatever the B criteria — which may hide important cumulative effects.</p>
 
 <hr>
 
 <h2>8️⃣ Cost-Benefit Analysis (CBA) in EIA</h2>
 
-<p>While not strictly an environmental method, <strong>Cost-Benefit Analysis</strong> is increasingly integrated into EIA to provide economic valuation of environmental impacts — converting ecological changes into monetary values so they can be weighed against project economic benefits.</p>
+<p>Although not strictly an environmental assessment method, <strong>cost-benefit analysis</strong> is increasingly combined with EIA to provide an economic valuation of environmental impacts — converting ecological changes into monetary values so that they can be weighed directly against the project's economic benefits within a single analytical framework.</p>
 
-<p><strong>Key techniques:</strong> Contingent valuation (willingness to pay for environmental protection), hedonic pricing (property value changes near environmental degradation), travel cost method (value of recreational sites), replacement cost (cost to artificially replace lost ecosystem services), damage cost avoided (value of flood protection by wetlands).</p>
+<p><strong>Main environmental valuation techniques:</strong> Contingent valuation — surveys measuring willingness to pay for environmental protection or willingness to accept compensation for environmental loss (Mitchell &amp; Carson, 1989). Hedonic pricing — measuring changes in property values linked to environmental quality to estimate its implicit price. Travel-cost method — estimating the economic value of recreational sites from visitor expenditure. Replacement cost — calculating the cost of artificially replacing lost ecosystem services (treatment plants replacing wetland filtration). Avoided damage cost — valuing ecosystem services by the damage they prevent (flood protection by wetlands, carbon sequestration by forests).</p>
 
-<p><strong>Controversy:</strong> Many environmentalists and ethicists object that CBA reduces irreplaceable natural values to dollar figures — "What is the price of a species?" — creating a false equivalence between economic and ecological values. Nevertheless, CBA remains a powerful tool for communicating environmental costs to decision-makers who think in economic terms (Glasson et al., 2012).</p>
+<p><strong>Controversy:</strong> Many environmentalists and ethicists object that CBA reduces irreplaceable natural values to monetary figures — "What is the price of a species?" — creating a false equivalence between economic and ecological values that tends to undervalue nature. Philosopher Mark Sagoff (1988) argued that environmental values are not commensurable with market prices. Nevertheless, CBA remains a useful tool for communicating environmental costs to decision-makers who reason in economic terms, and international financial institutions (World Bank, European Investment Bank) increasingly ask for economic valuation of environmental impacts as part of EIA (Glasson et al., 2012).</p>
 
 <hr>
 
@@ -402,15 +428,15 @@
 
 <table>
   <thead>
-    <tr><th>Criterion</th><th>Ad Hoc</th><th>Checklist</th><th>Leopold</th><th>Network</th><th>Overlay</th><th>Battelle</th><th>RIAM</th></tr>
+    <tr><th>Criterion</th><th>Ad hoc</th><th>Checklist</th><th>Leopold</th><th>Network</th><th>Overlay</th><th>Battelle</th><th>RIAM</th></tr>
   </thead>
   <tbody>
     <tr><td>Impact identification</td><td>⚠️</td><td>✅</td><td>✅✅</td><td>✅</td><td>⚠️</td><td>✅</td><td>✅</td></tr>
-    <tr><td>Cause-effect chains</td><td>❌</td><td>❌</td><td>❌</td><td>✅✅</td><td>❌</td><td>❌</td><td>❌</td></tr>
+    <tr><td>Cause–effect chains</td><td>❌</td><td>❌</td><td>❌</td><td>✅✅</td><td>❌</td><td>❌</td><td>❌</td></tr>
     <tr><td>Magnitude/severity</td><td>❌</td><td>⚠️</td><td>✅</td><td>❌</td><td>❌</td><td>✅✅</td><td>✅</td></tr>
     <tr><td>Spatial dimension</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>✅✅</td><td>❌</td><td>❌</td></tr>
     <tr><td>Temporal dimension</td><td>❌</td><td>❌</td><td>⚠️</td><td>⚠️</td><td>❌</td><td>❌</td><td>✅</td></tr>
-    <tr><td>Compare alternatives</td><td>❌</td><td>⚠️</td><td>⚠️</td><td>❌</td><td>✅</td><td>✅✅</td><td>✅✅</td></tr>
+    <tr><td>Comparing alternatives</td><td>❌</td><td>⚠️</td><td>⚠️</td><td>❌</td><td>✅</td><td>✅✅</td><td>✅✅</td></tr>
     <tr><td>Cumulative impacts</td><td>❌</td><td>❌</td><td>❌</td><td>✅</td><td>⚠️</td><td>❌</td><td>⚠️</td></tr>
     <tr><td>Ease of use</td><td>✅✅</td><td>✅</td><td>⚠️</td><td>⚠️</td><td>⚠️</td><td>❌</td><td>✅</td></tr>
     <tr><td>Public communication</td><td>❌</td><td>⚠️</td><td>✅</td><td>✅</td><td>✅✅</td><td>❌</td><td>✅</td></tr>
@@ -418,99 +444,137 @@
   </tbody>
 </table>
 
-<blockquote>🎯 <strong>The Golden Rule of EIA Practice:</strong> No single method is adequate for a complete assessment. Professional EIA practitioners combine methods — <strong>checklists for scoping</strong>, the <strong>Leopold Matrix for systematic identification</strong>, <strong>networks for tracing indirect effects</strong>, <strong>GIS overlays for spatial analysis</strong>, <strong>Battelle/RIAM for comparing alternatives</strong>, and <strong>CBA for economic context</strong>. The choice depends on project type, available data, regulatory requirements, and the decisions to be made (Morgan, 2012).</blockquote>
+<blockquote>🎯 <strong>The golden rule of EIA practice:</strong> No single method is enough for a complete environmental assessment. Practitioners combine methods — <strong>checklists for scoping</strong>, the <strong>Leopold matrix for systematic impact identification</strong>, <strong>networks for tracing indirect and cumulative effects</strong>, <strong>GIS overlays for spatial analysis</strong>, <strong>Battelle or RIAM for comparing alternatives</strong>, and <strong>CBA for economic context</strong>. The choice depends on the project type, available data, regulatory requirements, and the decisions to be made (Morgan, 2012; Glasson et al., 2012).</blockquote>
 
 <hr>
 
 <h2>🌾 Comprehensive Worked Example: Multi-Method EIA for a Proposed Dam in the Sétif Region</h2>
 
-<p>A 45-meter earth dam is proposed on Oued Boussellam upstream of the Sétif plain to supply irrigation water for 5,000 hectares of cereal farmland. The EIA team applies five methods sequentially:</p>
+<p><em>Hypothetical teaching case (hypothetical data).</em> A 45 m high earth-fill dam is proposed on Oued Boussellam, upstream of Sétif, to irrigate 5,000 ha of cereal land and supply drinking water to 200,000 inhabitants. Its reservoir would flood 200 ha (80 ha of tamarisk and oleander riparian woodland and 120 ha of farmland). This imaginary project must not be confused with the real Aïn Zada dam on the same oued. Under Law 03-10 and Executive Decree 07-145 as amended, a full impact study is required. The EIA team applies five methods in sequence to show the value of the multi-method approach:</p>
 
-<p><strong>Phase 1 — Scoping (Ad Hoc + Checklist):</strong> An interdisciplinary team (hydrologist, ecologist, agronomist, sociologist, archaeologist) conducts a 2-day field visit and Delphi-style brainstorm. A regulatory checklist ensures coverage of all legally required categories under Algerian Law 03-10 on environmental protection. Key issues identified: downstream flow reduction, reservoir sedimentation, submersion of 350 ha agricultural land, displacement of 3 villages (180 families), potential archaeological site in reservoir zone, malaria risk, induced salinization.</p>
+<p><strong>Phase 1 — Scoping (ad hoc + checklist):</strong> An interdisciplinary team (hydrologist, ecologist, agronomist, sociologist, archaeologist) carries out a site visit followed by an expert workshop; a Delphi-type consultation (anonymous, iterative rounds, conducted remotely) then refines the ranking of issues. A regulatory checklist ensures coverage of every heading required by ED 07-145. Key issues identified: reduced downstream flow, reservoir sedimentation, flooding of 120 ha of farmland and 80 ha of riparian woodland, relocation of 150 households (3 hamlets), traditional water heritage in the reservoir area (seguias and an old water mill), mosquito proliferation in shallow water, induced salinisation of irrigated land.</p>
 
-<p><strong>Phase 2 — Impact Identification (Leopold Matrix):</strong> A simplified 12×10 matrix is constructed. Highest magnitude-importance cells: "Reservoir filling × Loss of agricultural land" (M: −8, I: 9 → priority for compensation), "Dam operation × Downstream flow reduction" (M: −7, I: 10 → mandatory minimum environmental flow), "Construction × Employment" (M: +6, I: 7 → positive socioeconomic benefit). Row sums identify downstream ecology (−23) as the most impacted category. Column sums identify reservoir filling (−28) as the most damaging phase.</p>
+<p><strong>Phase 2 — Impact identification (Leopold matrix):</strong> A simplified 12 × 10 matrix is built with 12 project actions and 10 environmental factors. Cells with the highest magnitude and importance: "Reservoir filling × Loss of farmland" (M: −8, I: 9 → priority for compensation and resettlement), "Dam operation × Reduced downstream flow" (M: −7, I: 10 → a minimum environmental flow must be imposed), "Construction × Local employment" (M: +6, I: 7 → socio-economic benefit). Row sums identify downstream ecology (−23) as the most affected factor; column sums identify reservoir filling (−28) as the most damaging phase — the one where mitigation effort should be concentrated.</p>
 
-<p><strong>Phase 3 — Cause-Effect Analysis (Sorensen Network):</strong> Three critical cascading chains are mapped: (a) ↓ Downstream flow → ↓ Groundwater recharge → ↓ Well yields for 12 downstream villages → Water stress → Potential inter-community conflict over water rights; (b) Reservoir creation → Still water → Mosquito habitat → Malaria risk for construction workers and nearby population; (c) Reservoir sedimentation → Reduced storage capacity → Dam lifespan reduced from projected 80 to estimated 45 years → Long-term economic viability questioned. Chain (a) reveals an impact invisible in the matrix — the 12 downstream villages were not initially considered because they are 25 km from the dam site.</p>
+<p><strong>Phase 3 — Cause–effect analysis (Sorensen network):</strong> Three critical chains are mapped: (a) ↓ Downstream flow → ↓ Recharge of the alluvial aquifer → ↓ Well yields in 12 downstream villages → Water stress → Possible conflicts over water rights; (b) Reservoir creation → Shallow stagnant water along the shores → <em>Culex</em> mosquito breeding sites → Nuisance and risk of mosquito-borne viruses such as West Nile virus → Need for entomological surveillance (malaria is not a local risk: Algeria was certified malaria-free by WHO in 2019); (c) Catchment erosion → Reservoir sedimentation estimated at 1.2 million m³/yr → Progressive loss of storage (1.2 × 20 = 24 million m³ after 20 years without sediment management) → Long-term viability dependent on a sediment-management programme. Chain (a) reveals an impact invisible in the Leopold matrix — the 12 downstream villages had not been considered at first because they lie 25 km from the site, outside the project's direct footprint.</p>
 
-<p><strong>Phase 4 — Spatial Analysis (GIS Weighted Overlay):</strong> Seven environmental layers are overlaid: soil quality, slope, flood risk, archaeological sensitivity, vegetation cover, aquifer recharge zones, proximity to settlements. The weighted overlay reveals that the proposed reservoir footprint overlaps with (a) a Zone of Archaeological Interest (Ottoman-era agricultural structures), and (b) a Class I aquifer recharge zone. Alternative dam site B, 3 km upstream, avoids both constraints while losing only 8% of storage capacity — a finding that fundamentally changes the project design.</p>
+<p><strong>Phase 4 — Spatial analysis (GIS weighted overlay):</strong> Seven sensitivity layers are overlaid in QGIS: soil quality, slope, flood risk, heritage sensitivity, vegetation cover, aquifer recharge zones, and proximity to dwellings. Weights are assigned by AHP (Saaty, 1980). The map reveals that the proposed reservoir footprint (site A) covers (a) the network of traditional seguias and the old water mill, and (b) the recharge zone of the alluvial aquifer that feeds the drinking-water wells of four villages. Alternative site B, 3 km upstream in a narrower gorge, avoids both constraints while losing only about 8% of storage capacity — a finding that changes the design recommendation.</p>
 
-<p><strong>Phase 5 — Alternative Comparison (RIAM):</strong> Sites A and B are scored across 25 environmental components using RIAM criteria. Site A total: −142 (9 components in −D or −E range). Site B total: −87 (only 3 components in −D range, none in −E). RIAM clearly recommends Site B, and the bar chart visualization makes this conclusion immediately accessible to non-technical decision-makers at the Wilaya level.</p>
+<p><strong>Phase 5 — Comparison of alternatives (RIAM):</strong> Sites A and B are scored on 25 environmental components using the five RIAM criteria. At site A, 9 components fall in bands −D or −E (significant to major negative impacts); at site B, only 3 components are in band −D and none in −E. Example for the component "loss of farmland": site A — A1 = 2, A2 = −3, B1 = 3, B2 = 3, B3 = 2 → ES = (2 × −3) × (3 + 3 + 2) = −48 (−D); site B — A2 = −2, other criteria unchanged → ES = (2 × −2) × 8 = −32 (−C). RIAM clearly points to site B, and its bar charts make this conclusion readable for non-technical decision-makers at wilaya level.</p>
 
-<p><strong>Conclusion:</strong> The multi-method approach revealed critical impacts (downstream village water stress, archaeological destruction, aquifer compromise) that no single method would have caught alone. The final recommendation: proceed with Site B, mandate 2 m³/s minimum environmental flow, establish mosquito control program during construction, implement a 15-year sedimentation monitoring program, and compensate 180 displaced families with equivalent irrigated land.</p>
+<p><strong>Final recommendation:</strong> The multi-method approach revealed critical impacts (water stress in downstream villages, destruction of water heritage, threat to the drinking-water aquifer) that no single method would have detected. The impact study recommends: select site B; impose a minimum environmental flow of 0.2 m³/s; fit the dam with a fish pass for barbel (<em>Luciobarbus</em> sp.) — a mitigation measure; set up entomological surveillance during construction and operation; establish a 15-year sedimentation monitoring programme with periodic flushing and catchment reforestation; resettle the 150 households with equivalent irrigated land and housing; survey and document the seguias and the mill before impoundment; and submit an annual monitoring report to the wilaya environment directorate.</p>
+
+<hr>
+
+<h2>🇩🇿 Algerian Context</h2>
+
+<p>Executive Decree 07-145 (amended by EDs 18-255 and 19-241) sets the <em>content</em> of the impact study and impact notice but imposes no particular method: the choice of tools rests with the approved consultancy, under the scrutiny of the services that examine the file. The table below links the headings of the file to the methods of this lesson.</p>
+
+<table>
+  <thead>
+    <tr><th>Heading of the file (ED 07-145)</th><th>Suitable methods</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Description of the project and its alternatives</td><td>Project-type checklists; GIS overlay to compare sites</td></tr>
+    <tr><td>Baseline analysis</td><td>Descriptive checklists (what to measure, where, how); GIS thematic maps</td></tr>
+    <tr><td>Identification and evaluation of effects</td><td>Simplified Leopold matrix, Sorensen networks, RIAM</td></tr>
+    <tr><td>Mitigation measures and management plan</td><td>Networks (choosing the link at which to act), indicators and thresholds drawn from checklists</td></tr>
+  </tbody>
+</table>
+
+<p>The layers of an overlay are not the same from north to south. In the Tell, slope erosion, reservoir siltation and seismicity dominate; on the Hauts Plateaux and in the steppe, rangeland degradation, desertification and calcareous or saline soils; in the Sahara, protection of the deep aquifers of the North-Western Sahara Aquifer System and of the oases (palm groves, foggaras). The same method must therefore be recalibrated — factors, weights, thresholds — for each region.</p>
+
+<p>Baseline data come from several public bodies: the Agence nationale des ressources hydrauliques (ANRH) for hydrology, the Institut national de cartographie et de télédétection (INCT) for maps and imagery, the Office national de la météorologie (ONM) for climate, and the Observatoire national de l'environnement et du développement durable (ONEDD) for environmental quality. Their availability determines the choice between quantitative methods (Battelle, weighted overlay) and qualitative methods (Delphi, checklists).</p>
 
 <hr>
 
 <h2>⚠️ Common Misconceptions</h2>
 
-<p><strong>1. "The Leopold Matrix gives objective, scientific results."</strong> The matrix is a structured framework for professional judgment, not an objective measurement instrument. Two qualified teams may produce different scores — which is why the accompanying narrative text justifying each score is more important than the numbers themselves (Leopold et al., 1971).</p>
+<p><strong>1. "The Leopold matrix gives objective, scientific results."</strong> The matrix is a structured framework for professional judgement, not an objective measuring instrument. Two qualified teams assessing the same project may produce different scores — which is precisely why Leopold et al. (1971) insisted on the text that justifies each score.</p>
 
-<p><strong>2. "Quantitative methods (Battelle) are always better than qualitative ones."</strong> Numbers can create a false sense of precision. A Battelle score of 487 vs. 492 may reflect noise in the data and uncertainty in value functions rather than a meaningful environmental difference. The precision of the output can never exceed the precision of the input assumptions (Canter, 1996).</p>
+<p><strong>2. "Quantitative methods (Battelle) are always better than qualitative ones."</strong> Numbers can create a false sense of precision. A Battelle score of 487 versus 492 EIU may reflect data noise, uncertainty in the value functions, or arbitrary weighting rather than a real environmental difference. The precision of the output can never exceed that of the input data and assumptions (Canter, 1996).</p>
 
-<p><strong>3. "EIA methods predict exactly what will happen."</strong> EIA methods identify <em>likely</em> impacts and assess their <em>probable</em> magnitude. They are forecasting tools, not crystal balls. Uncertainty is inherent — from incomplete baseline data, model limitations, and unpredictable ecological responses — and should be explicitly acknowledged in every assessment.</p>
+<p><strong>3. "EIA methods predict exactly what will happen."</strong> EIA methods identify <em>probable</em> impacts and estimate their <em>likely</em> magnitude. They are forecasting tools, not crystal balls. Uncertainty is inherent — incomplete baseline data, model limitations, unpredictable ecological responses — and must be explicitly acknowledged and communicated in every assessment (Sadler, 1996).</p>
 
-<p><strong>4. "One method is enough."</strong> No single method captures spatial, temporal, direct, indirect, cumulative, biophysical, social, and economic dimensions simultaneously. The worked example above demonstrates that each method reveals impacts invisible to the others.</p>
+<p><strong>4. "One method is enough for any project."</strong> No single method captures spatial, temporal, direct, indirect, cumulative, biophysical, social, and economic dimensions all at once. The Sétif dam example above shows it: each method reveals impacts invisible to the others — the downstream villages discovered by network analysis, the water heritage and the recharge zone located by the GIS overlay.</p>
 
-<p><strong>5. "The matrix or checklist IS the EIA."</strong> The matrix is one tool <em>within</em> the EIA process — one component alongside baseline studies, public consultation, mitigation planning, environmental management plans, and post-project monitoring. Reducing EIA to a single tool is like reducing medicine to a thermometer.</p>
+<p><strong>5. "The matrix or the checklist IS the EIA."</strong> The matrix is an analytical tool <em>within</em> the EIA process — one component among others: baseline, public consultation, mitigation, environmental management plan, and post-project follow-up. Reducing EIA to a single method is like reducing medicine to a thermometer — the tool is necessary but far from sufficient.</p>
 
-<p><strong>6. "More complex methods are always better."</strong> The best method is the simplest one that adequately addresses the assessment needs. A small quarry extension may need only a modified Leopold matrix and a checklist, while a transnational pipeline requires the full multi-method arsenal. Methodological overkill wastes resources and can obscure key issues in unnecessary complexity.</p>
+<p><strong>6. "More complex methods are always better."</strong> The best method is the simplest one that meets the needs of the assessment. A small quarry extension may need only a simplified Leopold matrix and a checklist, while a transnational gas pipeline calls for the full set of methods. Methodological excess wastes resources, delays decisions, and can bury key issues in needless complexity.</p>
 
 <hr>
 
 <h2>🌲 Method Selection Decision Tree</h2>
 
-<p>In practice, the choice of EIA method depends on several contextual factors. The following decision framework guides practitioners through the selection process:</p>
+<p>In practice, the choice of EIA method depends on several factors. The following framework guides practitioners through the selection:</p>
 
-<p><strong>Question 1 — What is the project scale?</strong></p>
-<p>• <em>Small project</em> (quarry extension, small building, local road repair): Simple checklist + simplified Leopold matrix (10×10) may suffice.</p>
-<p>• <em>Medium project</em> (factory, residential development, irrigation scheme): Leopold matrix + checklist + GIS overlay recommended.</p>
-<p>• <em>Large/complex project</em> (dam, highway, industrial zone, pipeline): Full multi-method approach required — all six method families should be considered.</p>
+<p><strong>Question 1 — What is the scale of the project?</strong></p>
+<p>• <em>Small project</em> (quarry extension, small building, local road repair): a simple checklist + a simplified Leopold matrix (10 × 10) may be enough.</p>
+<p>• <em>Medium project</em> (factory, housing estate, irrigation scheme): Leopold matrix + descriptive checklist + GIS overlay recommended.</p>
+<p>• <em>Large, complex project</em> (dam, motorway, industrial zone, pipeline, port): full multi-method approach — all six method families should be considered.</p>
 
-<p><strong>Question 2 — Are indirect/cumulative impacts likely?</strong></p>
-<p>• If yes → Network analysis is essential. No other method will capture cascading effects.</p>
-<p>• If no → Leopold matrix and checklist are likely sufficient for impact identification.</p>
+<p><strong>Question 2 — Are indirect or cumulative impacts likely?</strong></p>
+<p>• If yes → network analysis is essential. No other method will capture cascading cause–effect chains.</p>
+<p>• If no → the Leopold matrix and checklist are probably sufficient for impact identification.</p>
 
 <p><strong>Question 3 — Is spatial analysis critical?</strong></p>
-<p>• If yes (route selection, site selection, land-use planning) → GIS overlay mapping is essential.</p>
-<p>• If no → Spatial methods can be omitted.</p>
+<p>• If yes (route selection, site selection, land-use planning) → GIS overlay is essential.</p>
+<p>• If no (single fixed-location project) → spatial methods can be omitted or simplified.</p>
 
 <p><strong>Question 4 — Must alternatives be compared quantitatively?</strong></p>
-<p>• If yes → Battelle EES or RIAM provides the most rigorous comparison.</p>
-<p>• If no → Qualitative comparison using side-by-side Leopold matrices may suffice.</p>
+<p>• If yes → Battelle or RIAM provide the most rigorous and defensible comparison.</p>
+<p>• If no → a qualitative comparison using side-by-side Leopold matrices may suffice.</p>
 
-<p><strong>Question 5 — What data is available?</strong></p>
-<p>• <em>Data-rich environment</em> → Quantitative methods (Battelle, GIS weighted overlay) can be used with confidence.</p>
-<p>• <em>Data-poor environment</em> → Qualitative methods (Delphi, checklists, simplified Leopold) are more appropriate. Applying quantitative methods to poor data creates false precision.</p>
+<p><strong>Question 5 — What data are available?</strong></p>
+<p>• <em>Data-rich setting</em> → quantitative methods (Battelle, GIS weighted overlay) can be used with confidence.</p>
+<p>• <em>Data-poor setting</em> → qualitative methods (Delphi, checklists, simplified Leopold) are more appropriate. Applying quantitative methods to poor data creates false precision — a number is not automatically more reliable than a qualitative judgement.</p>
 
 <p><strong>Question 6 — Who is the audience?</strong></p>
-<p>• <em>Technical reviewers</em> → Battelle or RIAM with detailed calculations.</p>
-<p>• <em>Decision-makers (Wali, Minister)</em> → Leopold matrix (visual) + GIS maps + RIAM bar charts.</p>
-<p>• <em>Public participation</em> → GIS overlay maps + network diagrams (people understand stories and maps better than numbers).</p>
+<p>• <em>Technical reviewers</em> → Battelle or RIAM with detailed calculations and sensitivity analysis.</p>
+<p>• <em>Decision-makers (wali, minister)</em> → Leopold matrix (visual summary) + GIS suitability maps + RIAM bar charts.</p>
+<p>• <em>Public participation</em> → GIS overlay maps + network diagrams (maps and stories are easier to grasp than formulas).</p>
 
 <hr>
 
-<h2>🔬 Limitations of Current Methods & Future Directions</h2>
+<h2>🔬 Limitations of Current Methods &amp; Future Directions</h2>
 
-<p>Despite 50+ years of development, EIA methods still face significant challenges that drive ongoing research:</p>
+<p>Despite more than 50 years of development, EIA methods still face significant challenges that drive ongoing methodological research:</p>
 
-<p><strong>1. Subjectivity remains embedded.</strong> Even the most "quantitative" methods (Battelle, RIAM) depend on expert judgment for weight assignment, value function design, and scoring. Different experts produce different results. Research into <strong>fuzzy logic</strong>, <strong>Bayesian networks</strong>, and <strong>multi-criteria decision analysis (MCDA)</strong> aims to make these judgments more transparent and systematic (Glasson et al., 2012).</p>
+<p><strong>1. Subjectivity remains embedded.</strong> Even the most "quantitative" methods (Battelle, RIAM) depend on expert judgement for weights, value functions, and criteria scoring. Different experts produce different results. Research on <strong>fuzzy logic</strong>, <strong>Bayesian networks</strong>, and <strong>multi-criteria decision analysis (MCDA)</strong> aims to make these judgements more transparent, systematic, and defensible (Glasson et al., 2012; Sadler, 1996).</p>
 
-<p><strong>2. Cumulative effects remain poorly handled.</strong> Traditional methods assess single projects in isolation, yet real environmental degradation results from the cumulative burden of many projects. <strong>Cumulative Effects Assessment (CEA)</strong> and <strong>Strategic Environmental Assessment (SEA)</strong> extend the toolkit to plans, programmes, and regional scales — but CEA methods remain underdeveloped compared to project-level EIA.</p>
+<p><strong>2. Cumulative effects remain poorly handled.</strong> Traditional methods assess each project in isolation, whereas real degradation results from the accumulation of many projects over time. <strong>Cumulative effects assessment (CEA)</strong> and <strong>strategic environmental assessment (SEA)</strong> extend the toolkit to plans, programmes, and regional scales — but CEA methods remain less developed than project-level EIA tools.</p>
 
-<p><strong>3. Social impacts are underrepresented.</strong> Most methods were designed for biophysical impacts. Social Impact Assessment (SIA) — displacement, livelihood disruption, cultural heritage loss, health effects — requires different tools: stakeholder analysis, participatory mapping, health impact assessment. Integrating SIA with EIA remains a frontier challenge.</p>
+<p><strong>3. Social impacts are under-represented.</strong> Most methods were designed for biophysical impacts. Social impact assessment (SIA) — population displacement, disruption of livelihoods, loss of cultural heritage, health effects, community cohesion, gender impacts — requires other tools: stakeholder analysis, participatory mapping, health impact assessment, heritage assessment. Fully integrating SIA into EIA remains a challenge (Vanclay, 2003).</p>
 
-<p><strong>4. Climate change integration.</strong> Traditional EIA asks "How will this project affect the environment?" Climate-adapted EIA must also ask "How will climate change affect this project?" A dam designed for current rainfall patterns may be undersized or oversized under future climate scenarios. Integrating climate projections into EIA is increasingly required by international lenders (World Bank, European Investment Bank) and some national regulations.</p>
+<p><strong>4. Climate change integration.</strong> Traditional EIA asks: "How will this project affect the environment?" Climate-proofed EIA must also ask: "How will climate change affect this project?" A dam sized on today's rainfall may prove over- or under-sized in future climates. International lenders (World Bank, European Investment Bank) and some national regulations increasingly require climate projections to be integrated, but standardised methods are still being developed.</p>
 
-<p><strong>5. Digital transformation.</strong> Emerging technologies are reshaping EIA practice: <strong>GIS and remote sensing</strong> provide real-time environmental monitoring; <strong>machine learning</strong> can analyse satellite imagery to detect land-use change and predict cumulative impacts; <strong>digital twins</strong> (virtual models of projects and their environments) enable real-time scenario simulation; <strong>drone surveys</strong> reduce the cost of baseline ecological surveys. These technologies do not replace human judgment but dramatically enhance the speed, scale, and accuracy of data collection and impact prediction.</p>
+<p><strong>5. Digital transformation.</strong> Emerging technologies are transforming EIA practice: <strong>GIS and remote sensing</strong> provide large-scale environmental monitoring; <strong>machine learning</strong> analyses satellite imagery to detect land-use change; <strong>digital twins</strong> (virtual models of projects and their environment) make it possible to simulate scenarios before construction begins; <strong>drone surveys</strong> sharply reduce the cost of field inventories. These technologies do not replace professional judgement but improve the speed, scale, spatial resolution, and accuracy of data collection (Morgan, 2012).</p>
 
-<p><strong>6. Adaptive EIA.</strong> Traditional EIA produces a single assessment at project approval, but environmental conditions change over the project lifetime. Adaptive EIA — combining initial assessment with ongoing monitoring, periodic reassessment, and management response — is emerging as best practice, particularly for long-lived infrastructure like dams and mines (Morgan, 2012).</p>
+<p><strong>6. Adaptive EIA.</strong> Traditional EIA produces a single assessment at the time of approval, whereas environmental conditions change throughout the life of the project. <strong>Adaptive EIA</strong> — combining the initial assessment with continuous monitoring, periodic reassessment, and adaptive management — is emerging as international good practice, especially for long-lived infrastructure (dams, mines, motorways) whose lifetimes span decades (Morrison-Saunders &amp; Arts, 2004).</p>
 
 <hr>
 
 <h2>🧩 Summary: The Right Tool for the Right Question</h2>
 
-<p>From Leopold's pioneering 8,800-cell matrix in 1971 to Pastakia's RIAM in 1998 and today's GIS-integrated multi-method assessments, EIA methods represent a continuous 50-year effort to make environmental decision-making more systematic, transparent, and scientifically grounded. Each tool in the family addresses a specific dimension of the impact puzzle: matrices identify <em>what</em> impacts may occur, networks trace <em>how</em> they cascade, overlays show <em>where</em> they matter most, quantitative systems measure <em>how much</em> the environment will change, and RIAM enables rapid comparison of <em>which</em> alternative is least damaging.</p>
+<p>From Leopold's 8,800-cell matrix in 1971 to Pastakia and Jensen's RIAM in 1998 and today's GIS-integrated multi-method assessments, EIA methods represent a continuous effort of more than 50 years to make environmental decision-making more systematic, transparent, and scientifically grounded. Each tool addresses one dimension of the problem: matrices identify <em>which</em> impacts may occur, networks show <em>how</em> they propagate through interconnected systems, overlays show <em>where</em> they matter most, quantitative systems measure <em>how much</em> the environment will change, and RIAM allows a quick comparison of <em>which</em> alternative is least damaging.</p>
 
-<p>The master skill of the environmental professional is not mastering any single method but knowing <strong>which combination of methods</strong> will produce the most complete, honest, and useful assessment for any given project — and then communicating the results with clarity, transparency about uncertainties, and genuine commitment to protecting the environment that sustains us all.</p>
+<p>The key skill of the environmental professional is not to master a single method, but to know <strong>which combination of methods</strong> will produce the most complete, honest, and useful assessment for a given project — and then to communicate the results clearly, with transparency about uncertainties. In the end, the quality of an EIA depends less on the sophistication of the method chosen than on the rigour and honesty with which it is applied.</p>
+
+<hr>
+
+<h2>✏️ Self-check</h2>
+
+<details class="self-check"><summary>1. Why does the Leopold matrix score magnitude and importance separately?</summary><p>Because they are two different dimensions: magnitude (−10 to +10, upper-left triangle) measures the size of the change, importance (1 to 10, lower-right triangle) measures its significance in context. A small contamination of a drinking-water source has low magnitude but very high importance; additional erosion in an oued already carrying heavy sediment loads may have high magnitude but low importance.</p></details>
+
+<details class="self-check"><summary>2. Calculate the RIAM score of an impact rated A1 = 4, A2 = +2, B1 = 3, B2 = 2, B3 = 2. Which band does it fall in? What would the score be if A2 = 0?</summary><p>AT = 4 × 2 = 8; BT = 3 + 2 + 2 = 7; ES = 8 × 7 = +56, between +36 and +71 → band <strong>+D</strong> (significant positive impact). If A2 = 0, AT = 0 and therefore ES = 0 → band N, whatever the B criteria.</p></details>
+
+<details class="self-check"><summary>3. In the Battelle method, turbidity has a weight of 20 PIU. Its EQ falls from 0.90 without the project to 0.60 with the project. What is the change in EIU?</summary><p>EIU without project = 0.90 × 20 = 18; EIU with project = 0.60 × 20 = 12; ΔEIU = 12 − 18 = −6 EIU, i.e. a deterioration of water quality.</p></details>
+
+<details class="self-check"><summary>4. In the Sétif dam example, why did the Leopold matrix not reveal the water stress of the 12 downstream villages? Which method detected it?</summary><p>The matrix only crosses actions and factors one by one; it does not follow indirect effects that propagate beyond the project footprint (flow → aquifer → wells → villages 25 km away). The Sorensen network, which traces the cause–effect chain link by link, revealed it.</p></details>
+
+<details class="self-check"><summary>5. Why should the result of a GIS weighted overlay always be accompanied by a sensitivity analysis of the weights?</summary><p>Because the weights (assigned by expert judgement or AHP) are subjective: different weightings can produce very different suitability maps and hence a different "optimal" site. Testing several weight sets shows whether the conclusion is robust.</p></details>
+
+<details class="self-check"><summary>6. In Algeria, who approves an impact study and who approves an impact notice?</summary><p>Under Executive Decree 07-145 (amended by EDs 18-255 and 19-241), the impact study is approved by the minister in charge of the environment and the impact notice by the territorially competent wali, after examination by the wilaya environment services and a one-month public inquiry opened by order of the wali.</p></details>
 
 <hr>
 
@@ -518,15 +582,25 @@
 
 <p>Canter, L. W. (1996). <em>Environmental impact assessment</em> (2nd ed.). McGraw-Hill.</p>
 
+<p>Carson, R. (1962). <em>Silent spring</em>. Houghton Mifflin.</p>
+
 <p>Dee, N., Baker, J., Drobny, N., Duke, K., Whitman, I., &amp; Fahringer, D. (1973). An environmental evaluation system for water resource planning. <em>Water Resources Research</em>, <em>9</em>(3), 523–535. https://doi.org/10.1029/WR009i003p00523</p>
 
 <p>Glasson, J., Therivel, R., &amp; Chadwick, A. (2012). <em>Introduction to environmental impact assessment</em> (4th ed.). Routledge.</p>
 
 <p>Leopold, L. B., Clarke, F. E., Hanshaw, B. B., &amp; Balsley, J. R. (1971). <em>A procedure for evaluating environmental impact</em> (U.S. Geological Survey Circular 645). USGS. https://doi.org/10.3133/cir645</p>
 
+<p>Linstone, H. A., &amp; Turoff, M. (Eds.). (2002). <em>The Delphi method: Techniques and applications</em>. Addison-Wesley.</p>
+
 <p>McHarg, I. L. (1969). <em>Design with nature</em>. Natural History Press.</p>
 
+<p>Mitchell, R. C., &amp; Carson, R. T. (1989). <em>Using surveys to value public goods: The contingent valuation method</em>. Resources for the Future.</p>
+
 <p>Morgan, R. K. (2012). Environmental impact assessment: The state of the art. <em>Impact Assessment and Project Appraisal</em>, <em>30</em>(1), 5–14. https://doi.org/10.1080/14615517.2012.661557</p>
+
+<p>Morrison-Saunders, A., &amp; Arts, J. (Eds.). (2004). <em>Assessing impact: Handbook of EIA and SEA follow-up</em>. Earthscan.</p>
+
+<p>Odum, H. T. (1971). <em>Environment, power, and society</em>. Wiley-Interscience.</p>
 
 <p>Pastakia, C. M. R., &amp; Jensen, A. (1998). The rapid impact assessment matrix (RIAM) for EIA. <em>Environmental Impact Assessment Review</em>, <em>18</em>(5), 461–482. https://doi.org/10.1016/S0195-9255(98)00018-3</p>
 
@@ -534,6 +608,18 @@
 
 <p>République Algérienne Démocratique et Populaire. (2007). <em>Décret exécutif n° 07-145 du 19 mai 2007 déterminant le champ d'application, le contenu et les modalités d'approbation des études et des notices d'impact sur l'environnement</em>. Journal Officiel No. 34.</p>
 
+<p>Saaty, T. L. (1980). <em>The analytic hierarchy process</em>. McGraw-Hill.</p>
+
 <p>Sadler, B. (1996). <em>Environmental assessment in a changing world: Evaluating practice to improve performance</em>. Canadian Environmental Assessment Agency &amp; International Association for Impact Assessment.</p>
 
+<p>Sagoff, M. (1988). <em>The economy of the earth: Philosophy, law, and the environment</em>. Cambridge University Press.</p>
+
+<p>Sorensen, J. C. (1971). <em>A framework for identification and control of resource degradation and conflict in the multiple use of the coastal zone</em> [Master's thesis, University of California, Berkeley].</p>
+
+<p>Therivel, R., &amp; Morris, P. (2009). <em>Methods of environmental impact assessment</em> (3rd ed.). Routledge.</p>
+
 <p>UNECE. (1991). <em>Convention on Environmental Impact Assessment in a Transboundary Context</em> (Espoo Convention). United Nations Economic Commission for Europe.</p>
+
+<p>Vanclay, F. (2003). International principles for social impact assessment. <em>Impact Assessment and Project Appraisal</em>, <em>21</em>(1), 5–12. https://doi.org/10.3152/147154603781766491</p>
+
+<p>World Bank. (1999). <em>Operational Policy OP 4.01: Environmental assessment</em>. World Bank Group.</p>

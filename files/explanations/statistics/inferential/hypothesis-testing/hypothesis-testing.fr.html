@@ -1,10 +1,22 @@
 <h2>⚖️ Test d'hypothèses : Le moteur de la découverte scientifique</h2>
 
-<p>Par un après-midi d'été dans les années 1920, lors d'une garden-party universitaire à Cambridge, en Angleterre, une femme nommée Muriel Bristol fit une affirmation apparemment anodine : elle pouvait distinguer, par le goût seul, si le lait avait été versé dans sa tasse avant ou après le thé. Les scientifiques autour d'elle se moquèrent. Mais un homme — un statisticien de petite taille portant des lunettes épaisses nommé <strong>Ronald A. Fisher</strong> — vit quelque chose de profond dans ce moment. Plutôt que de discuter, il proposa une expérience : huit tasses de thé, quatre préparées de chaque manière, présentées dans un ordre aléatoire. Bristol devait goûter chacune et les classifier. Fisher posa alors la question qui allait remodeler toute la science : <em>Comment savoir si ses réponses correctes reflètent une capacité réelle, ou une simple chance au devinement ?</em> De cette dispute ludique autour du thé et du lait naquit le cadre formel du <strong>test d'hypothèses</strong> — la méthode d'inférence scientifique la plus influente jamais conçue (Salsburg, 2001).</p>
+<p>Au début des années 1920, à la station expérimentale de Rothamsted en Angleterre, l'algologue Muriel Bristol fit, à l'heure du thé, une affirmation apparemment anodine : elle pouvait distinguer, par le goût seul, si le lait avait été versé dans sa tasse avant ou après le thé (Box, 1978 ; Salsburg (2001) en donne une version plus anecdotique). Le statisticien <strong>Ronald A. Fisher</strong> y vit une question de méthode. Plutôt que de discuter, il proposa une expérience — dans la version de son manuel, huit tasses, quatre préparées de chaque manière, présentées dans un ordre aléatoire — et demanda : <em>comment savoir si ses bonnes réponses reflètent une capacité réelle ou une simple chance ?</em> De ce type de raisonnement est né le cadre formel du <strong>test d'hypothèses</strong>, l'une des méthodes d'inférence scientifique les plus utilisées.</p>
 
 <p>Le test d'hypothèses est la machinerie statistique rigoureuse par laquelle les scientifiques, médecins, ingénieurs, économistes et décideurs politiques séparent les effets réels du bruit du hasard. Chaque fois qu'une entreprise pharmaceutique cherche l'approbation d'un médicament, chaque fois qu'un agronome évalue une nouvelle variété de culture, chaque fois qu'un psychologue prétend qu'une nouvelle thérapie fonctionne, chaque fois qu'une agence gouvernementale évalue une politique environnementale — le test d'hypothèses se tient à la porte, exigeant des preuves. C'est, comme l'ont décrit Lehmann et Romano (2005), la logique formelle de la prise de décision scientifique sous incertitude.</p>
 
 <blockquote>💡 <strong>Pourquoi cela vous concerne :</strong> Sans cadre formel, l'intuition humaine est dangereusement peu fiable pour distinguer les vrais patterns des coïncidences. Nous voyons des visages dans les nuages, des séries gagnantes dans des lancers de pièce aléatoires, et des guérisons miraculeuses dans des rémissions spontanées. Le test d'hypothèses est notre défense disciplinée contre ces illusions cognitives — une méthode structurée pour poser, avec une précision mathématique : <em>Ce résultat aurait-il pu se produire par le seul hasard ?</em></blockquote>
+
+<div class="lesson-objectives">
+<h3>🎯 Objectifs d'apprentissage</h3>
+<p>À la fin de cette leçon, vous serez capable de :</p>
+<ul>
+<li>formuler une hypothèse nulle et une hypothèse alternative (unilatérale ou bilatérale) pour une question de recherche ;</li>
+<li>définir les erreurs de type I et de type II, le seuil α et la puissance 1 − β ;</li>
+<li>calculer une statistique de test et décider à la fois par la méthode de la valeur critique (région de rejet) et par la méthode de la valeur p ;</li>
+<li>interpréter correctement une valeur p et rapporter un test avec sa taille d'effet et son intervalle de confiance ;</li>
+<li>reconnaître les principaux mésusages des tests (p-hacking, comparaisons multiples, études sous-puissantes).</li>
+</ul>
+</div>
 
 <hr>
 
@@ -14,9 +26,9 @@
 
 <h3>🎣 Ronald A. Fisher et la naissance du test de significativité (années 1920–1930)</h3>
 
-<p>Ronald Aylmer Fisher (1890–1962) fut, selon tout critère, l'un des scientifiques les plus influents du vingtième siècle. Travaillant à la Station expérimentale de Rothamsted dans le Hertfordshire, en Angleterre — un humble centre de recherche agricole — il inventa à lui seul la majeure partie de la statistique moderne, incluant l'analyse de la variance, l'estimation du maximum de vraisemblance, le plan d'expériences et le concept de suffisance. Son ouvrage magistral de 1925, <em>Statistical Methods for Research Workers</em>, devint la bible de la science empirique pendant un demi-siècle (Fisher, 1925).</p>
+<p>Ronald Aylmer Fisher, qui vécut de 1890 à 1962, fut l'un des scientifiques les plus influents du vingtième siècle. Travaillant à la station expérimentale de Rothamsted dans le Hertfordshire, en Angleterre — une station de recherche agricole — il posa les fondements d'une grande partie de la statistique moderne : analyse de la variance, estimation du maximum de vraisemblance, plan d'expériences, concept de suffisance. Son livre <em>Statistical Methods for Research Workers</em> devint pour des décennies une référence de la science empirique (Fisher, 1925).</p>
 
-<p>L'approche de Fisher en matière de test était enracinée dans le <strong>raisonnement inductif</strong>. Son innovation clé fut la <strong>valeur p (p-value)</strong> : une mesure continue quantifiant à quel point les données observées seraient surprenantes si l'hypothèse nulle était vraie. Pour Fisher, la valeur p n'était pas un interrupteur binaire mais une mesure graduée de la preuve. Une très petite valeur p jetait le doute sur l'hypothèse nulle ; une grande valeur ne fournissait pas une telle preuve. Il écrivit de manière célèbre qu'une valeur p autour de 0.05 signifiait que le résultat « méritait un second regard » — non qu'il devait être mécaniquement déclaré « significatif » et publié sans plus de réflexion. Fisher concevait l'hypothèse nulle (H₀) comme un homme de paille à potentiellement renverser, mais il ne formula jamais d'hypothèse alternative explicite. Son univers était celui de la preuve et du jugement, non des décisions automatisées.</p>
+<p>L'approche de Fisher en matière de test était enracinée dans le <strong>raisonnement inductif</strong>. Son innovation clé fut la <strong>valeur p (p-value)</strong> : une mesure continue quantifiant à quel point les données observées seraient surprenantes si l'hypothèse nulle était vraie. Pour Fisher, la valeur p n'était pas un interrupteur binaire mais une mesure graduée de la preuve. Une très petite valeur p jetait le doute sur l'hypothèse nulle ; une grande valeur ne fournissait pas une telle preuve. En 1925, il écrivit qu'il était <em>commode</em> de prendre P = 0,05 comme limite pour juger si un écart devait être considéré comme significatif ; le résumé populaire selon lequel un tel résultat « méritait un second regard » est une paraphrase moderne (Nuzzo, 2014), non ses propres mots. Dans les deux cas, une valeur p proche de 0,05 était pour lui une raison de poursuivre l'investigation, non un verdict mécanique. Fisher concevait l'hypothèse nulle (H₀) comme un homme de paille à potentiellement renverser, mais il ne formula jamais d'hypothèse alternative explicite. Son univers était celui de la preuve et du jugement, non des décisions automatisées.</p>
 
 <h3>⚙️ Jerzy Neyman et Egon Pearson : La révolution de la théorie de la décision (1928–1938)</h3>
 
@@ -26,7 +38,7 @@
 
 <h3>⚔️ La querelle amère</h3>
 
-<p>Fisher et le camp Neyman-Pearson s'affrontèrent amèrement pendant des décennies. Fisher rejeta leur approche en la décrivant comme réduisant le raisonnement scientifique à « une règle de comportement pour automates » et ridiculisa le concept d'acceptation de H₀ comme logiquement absurde. Neyman répliqua que le test de significativité de Fisher était vague et incomplet, dépourvu de tout mécanisme formel de contrôle des erreurs. Leur dispute fut scientifique, philosophique et profondément personnelle — Fisher avait été le mentor du jeune Egon Pearson et se sentit trahi (Lehmann, 1993). L'hostilité persista jusqu'à la mort de Fisher en 1962, et les échos de cette guerre intellectuelle résonnent encore aujourd'hui dans chaque salle de cours de statistique.</p>
+<p>Fisher et le camp Neyman-Pearson s'affrontèrent pendant des décennies. Fisher (1955) compara leurs tests aux procédures d'acceptation du contrôle qualité industriel — utiles pour des décisions répétées sur des lots de marchandises, mais selon lui inadaptées à l'inférence scientifique — et refusa l'idée d'« accepter » H₀. Neyman répliqua que le test de significativité de Fisher était vague et dépourvu de mécanisme formel de contrôle des erreurs. La dispute fut scientifique, philosophique et personnelle (Fisher s'était déjà brouillé avec le père d'Egon, Karl Pearson), et dura jusqu'à la mort de Fisher en 1962 (Lehmann, 1993).</p>
 
 <h3>🔀 L'hybride moderne : Le test de significativité de l'hypothèse nulle (NHST)</h3>
 
@@ -55,7 +67,7 @@
 
 <p>Le philosophe Karl Popper (1959) formalisa ce raisonnement dans sa théorie de la <strong>falsifiabilité</strong> : la science progresse non en prouvant que les théories sont vraies, mais en tentant de les <em>falsifier</em>. Une théorie qui survit à de rigoureuses tentatives de falsification gagne une acceptation provisoire — non parce qu'elle est prouvée, mais parce qu'elle a résisté aux défis les plus forts. Le test d'hypothèses opérationnalise cette vision poppérienne : nous ne prouvons pas qu'un médicament fonctionne ; nous démontrons que les données sont incompatibles avec l'hypothèse que le médicament ne fait rien.</p>
 
-<blockquote>🧠 <strong>L'asymétrie cruciale :</strong> Le test d'hypothèses est fondamentalement asymétrique. Nous pouvons rassembler des preuves <em>contre</em> H₀, mais nous ne pouvons jamais prouver que H₀ est vraie. Ne pas rejeter H₀ ne signifie pas que H₀ est correcte — cela signifie que nous avons manqué de preuves suffisantes pour la réfuter. Cette asymétrie, empruntée directement à la philosophie de Popper, est la raison pour laquelle nous disons « on ne rejette pas H₀ » plutôt que « on accepte H₀ ». Comme l'épidémiologiste Douglas Altman l'a mémorablement déclaré : « L'absence de preuve n'est pas une preuve d'absence » (Altman &amp; Bland, 1995).</blockquote>
+<blockquote>🧠 <strong>L'asymétrie cruciale :</strong> Le test d'hypothèses est fondamentalement asymétrique. Nous pouvons rassembler des preuves <em>contre</em> H₀, mais nous ne pouvons jamais prouver que H₀ est vraie. Ne pas rejeter H₀ ne signifie pas que H₀ est correcte — cela signifie que nous avons manqué de preuves suffisantes pour la réfuter. Cette asymétrie, empruntée directement à la philosophie de Popper, est la raison pour laquelle nous disons « on ne rejette pas H₀ » plutôt que « on accepte H₀ ». La maxime « l'absence de preuve n'est pas la preuve de l'absence », plus ancienne que les manuels de statistique, a été popularisée en médecine par le titre d'une courte note du BMJ d'Altman et Bland (1995).</blockquote>
 
 <hr>
 
@@ -69,14 +81,14 @@
 
 <h3>Étape 2 : Formuler l'hypothèse nulle et l'hypothèse alternative</h3>
 
-<p>Chaque test implique une paire d'hypothèses mutuellement exclusives et exhaustives portant sur un paramètre de population θ :</p>
+<p>Chaque test implique une paire d'hypothèses mutuellement exclusives portant sur un paramètre de population θ (elles couvrent ensemble toutes les valeurs possibles quand H₀ s'écrit avec ≤ ou ≥) :</p>
 
 <table>
   <thead>
     <tr><th>Hypothèse</th><th>Symbole</th><th>Signification</th><th>Exemple clinique</th></tr>
   </thead>
   <tbody>
-    <tr><td>🔴 <strong>Hypothèse nulle</strong></td><td>H₀</td><td>L'énoncé « pas d'effet » ou « pas de différence » ; le statu quo à contester</td><td>H₀ : μ<sub>nouveau</sub> − μ<sub>standard</sub> = 0 (pas de différence dans la réduction de PA)</td></tr>
+    <tr><td>🔴 <strong>Hypothèse nulle</strong></td><td>H₀</td><td>L'énoncé « pas d'effet » ou « pas de différence » ; le statu quo à contester</td><td>H₀ : μ<sub>nouveau</sub> − μ<sub>standard</sub> ≤ 0 (le nouveau médicament n'est pas meilleur)</td></tr>
     <tr><td>🟢 <strong>Hypothèse alternative</strong></td><td>H₁ ou Hₐ</td><td>L'affirmation de recherche ; ce pour quoi nous cherchons des preuves</td><td>H₁ : μ<sub>nouveau</sub> − μ<sub>standard</sub> &gt; 0 (le nouveau médicament produit une réduction plus grande)</td></tr>
   </tbody>
 </table>
@@ -107,18 +119,18 @@
     <tr><th>Niveau α</th><th>Risque d'erreur de Type I</th><th>Domaine d'application typique</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>0.10</strong></td><td>Taux de fausse alarme de 10 % ; libéral</td><td>Recherche exploratoire, études pilotes, screening écologique</td></tr>
-    <tr><td><strong>0.05</strong></td><td>Taux de fausse alarme de 5 % ; conventionnel</td><td>La plupart des disciplines scientifiques (psychologie, biologie, agriculture)</td></tr>
-    <tr><td><strong>0.01</strong></td><td>Taux de fausse alarme de 1 % ; strict</td><td>Essais cliniques, contrôle qualité, décisions réglementaires</td></tr>
-    <tr><td><strong>0.001</strong></td><td>Taux de fausse alarme de 0.1 % ; très strict</td><td>Génomique (souvent 5 × 10⁻⁸), physique des particules (5σ ≈ 3 × 10⁻⁷)</td></tr>
+    <tr><td><strong>0,10</strong></td><td>Taux de fausse alarme de 10 % ; libéral</td><td>Recherche exploratoire, études pilotes, screening écologique</td></tr>
+    <tr><td><strong>0,05</strong></td><td>Taux de fausse alarme de 5 % ; conventionnel</td><td>La plupart des disciplines scientifiques (psychologie, biologie, agriculture)</td></tr>
+    <tr><td><strong>0,01</strong></td><td>Taux de fausse alarme de 1 % ; strict</td><td>Essais cliniques, contrôle qualité, décisions réglementaires</td></tr>
+    <tr><td><strong>0,001</strong></td><td>Taux de fausse alarme de 0,1 % ; très strict</td><td>Génomique (souvent 5 × 10⁻⁸), physique des particules (5σ ≈ 3 × 10⁻⁷)</td></tr>
   </tbody>
 </table>
 
-<blockquote>⚠️ <strong>L'histoire troublée de α = 0.05 :</strong> L'adoption quasi universelle de 0.05 remonte à une seule phrase du livre de Fisher de 1925 où il le qualifia de niveau « pratique ». Cette convention arbitraire s'est pétrifiée en un seuil rigide qui déforme la pratique scientifique. En 2017, un article historique signé par 72 statisticiens éminents proposa de redéfinir le seuil de découverte à α = 0.005, arguant que le standard 0.05 produit beaucoup trop de faux positifs (Benjamin et al., 2018). Le débat reste irrésolu, mais la leçon fondamentale est claire : le « bon » α dépend du contexte — les conséquences des faux positifs versus faux négatifs, la probabilité a priori de l'effet, la taille de l'échantillon et les standards de votre discipline.</blockquote>
+<blockquote>⚠️ <strong>L'histoire troublée de α = 0,05 :</strong> L'adoption quasi universelle de 0,05 remonte à une seule phrase du livre de Fisher de 1925 où il le qualifia de niveau « pratique ». Cette convention arbitraire s'est pétrifiée en un seuil rigide qui déforme la pratique scientifique. En 2017, un article signé par 72 chercheurs issus de la statistique, de l'économie, de la psychologie et d'autres domaines proposa de redéfinir le seuil de découverte à α = 0,005, arguant que le standard 0,05 produit beaucoup trop de faux positifs (Benjamin et al., 2018). Le débat reste irrésolu, mais la leçon fondamentale est claire : le « bon » α dépend du contexte — les conséquences des faux positifs versus faux négatifs, la probabilité a priori de l'effet, la taille de l'échantillon et les standards de votre discipline.</blockquote>
 
 <h3>Étape 4 : Conduire une analyse de puissance et déterminer la taille de l'échantillon</h3>
 
-<p>Avant de collecter un seul point de données, un chercheur responsable effectue une <strong>analyse de puissance</strong> pour déterminer la taille minimale d'échantillon nécessaire pour détecter un effet significatif. Cette étape — chronologiquement la plus importante de toute la procédure — est aussi la plus fréquemment omise, avec des conséquences dévastatrices pour la fiabilité de la recherche publiée (Cohen, 1992). Nous discutons la puissance en détail dans une section dédiée ci-dessous.</p>
+<p>Avant de collecter un seul point de données, un chercheur responsable effectue une <strong>analyse de puissance</strong> pour déterminer la taille minimale d'échantillon nécessaire pour détecter un effet significatif. Cette étape — chronologiquement la plus importante de toute la procédure — est aussi souvent omise, avec de graves conséquences pour la fiabilité de la recherche publiée (Cohen, 1992). Nous discutons la puissance en détail dans une section dédiée ci-dessous.</p>
 
 <h3>Étape 5 : Sélectionner la statistique de test appropriée</h3>
 
@@ -131,7 +143,7 @@
   <tbody>
     <tr><td>Une moyenne, σ connu, grand n</td><td>z = (x̄ − μ₀) / (σ/√n)</td><td>Normale standard N(0,1)</td><td>Échantillonnage aléatoire ; n ≥ 30 ou population normale</td></tr>
     <tr><td>Une moyenne, σ inconnu</td><td>t = (x̄ − μ₀) / (s/√n)</td><td>Student t, df = n − 1</td><td>Population normale ou grand n ; échantillonnage aléatoire</td></tr>
-    <tr><td>Deux moyennes indépendantes</td><td>t = (x̄₁ − x̄₂) / SE<sub>groupé</sub></td><td>Student t, df = n₁ + n₂ − 2</td><td>Populations normales ; variances égales (ou utiliser Welch)</td></tr>
+    <tr><td>Deux moyennes indépendantes</td><td>t = (x̄₁ − x̄₂) / SE, avec SE = s<sub>p</sub>√(1/n₁ + 1/n₂) (variance commune) ou √(s₁²/n₁ + s₂²/n₂) (Welch)</td><td>Student t, df = n₁ + n₂ − 2 (variance commune) ou df de Welch</td><td>Populations normales ; variances égales pour la version à variance commune</td></tr>
     <tr><td>Moyennes appariées</td><td>t = d̄ / (s<sub>d</sub>/√n)</td><td>Student t, df = n − 1</td><td>Distribution normale des différences</td></tr>
     <tr><td>Une proportion</td><td>z = (p̂ − p₀) / √[p₀(1−p₀)/n]</td><td>Normale standard (grand n)</td><td>np₀ ≥ 10 et n(1−p₀) ≥ 10</td></tr>
     <tr><td>Deux proportions</td><td>z = (p̂₁ − p̂₂) / SE<sub>groupé</sub></td><td>Normale standard (grand n)</td><td>Grands échantillons dans les deux groupes</td></tr>
@@ -146,25 +158,40 @@
 
 <h3>Étape 6 : Vérifier les hypothèses</h3>
 
-<p>Chaque test paramétrique repose sur des hypothèses — normalité, indépendance, égalité des variances — et les violer peut produire des résultats trompeurs. Avant de calculer quoi que ce soit, évaluez vos hypothèses à l'aide d'outils diagnostiques : le test de Shapiro-Wilk ou les graphiques Q-Q pour la normalité, le test de Levene pour l'homogénéité des variances, et un plan d'étude soigné pour garantir l'indépendance. Lorsque les hypothèses sont violées, envisagez soit des transformations de données (logarithmique, racine carrée, Box-Cox) soit des alternatives non paramétriques (Mann-Whitney U, Wilcoxon pour rangs signés, Kruskal-Wallis) qui font moins d'hypothèses distributionnelles (Conover, 1999).</p>
+<p>Chaque test paramétrique repose sur des hypothèses — normalité, indépendance, égalité des variances — et les violer peut produire des résultats trompeurs. Avant de calculer quoi que ce soit, évaluez vos hypothèses à l'aide d'outils diagnostiques : le test de Shapiro-Wilk ou les graphiques Q-Q pour la normalité, le test de Levene pour l'homogénéité des variances (fondé sur les écarts aux moyennes des groupes ; la variante de Brown–Forsythe utilise les médianes), et un plan d'étude soigné pour garantir l'indépendance. Lorsque les hypothèses sont violées, envisagez soit des transformations de données (logarithmique, racine carrée, Box-Cox) soit des alternatives non paramétriques (Mann-Whitney U, Wilcoxon pour rangs signés, Kruskal-Wallis) qui font moins d'hypothèses distributionnelles (Conover, 1999).</p>
 
 <h3>Étape 7 : Collecter les données et calculer la statistique de test</h3>
 
-<p>L'essai terminé, supposons que nous observions : 60 patients sous le nouveau médicament montrent une réduction moyenne de la pression artérielle systolique de 14.8 mmHg (s₁ = 6.2), tandis que 60 patients sous le traitement standard montrent une réduction moyenne de 11.3 mmHg (s₂ = 5.9). L'erreur standard groupée est SE = √(6.2²/60 + 5.9²/60) = √(0.641 + 0.580) = √1.221 ≈ 1.105. La statistique de test est t = (14.8 − 11.3) / 1.105 = 3.5 / 1.105 ≈ 3.17.</p>
+<p>L'essai terminé, supposons que nous observions : 60 patients sous le nouveau médicament montrent une réduction moyenne de la pression artérielle systolique de 14,8 mmHg (s₁ = 6,2), tandis que 60 patients sous le traitement standard montrent une réduction moyenne de 11,3 mmHg (s₂ = 5,9). L'erreur standard non groupée (de Welch) est SE = √(6,2²/60 + 5,9²/60) = √(0,641 + 0,580) = √1,221 ≈ 1,105. La statistique de test est t = (14,8 − 11,3) / 1,105 = 3,5 / 1,105 ≈ 3,17, avec un ddl de Welch ≈ 117,7.</p>
 
-<h3>Étape 8 : Déterminer la valeur p</h3>
+<h3>Étape 8 : Comparer à la valeur critique (région de rejet) et trouver la valeur p</h3>
 
-<p>En utilisant la distribution t avec approximativement 117 degrés de liberté (approximation de Welch), notre valeur p unilatérale est approximativement 0.001. Cela signifie : si le nouveau médicament n'avait véritablement aucun avantage sur le traitement standard, il n'y aurait qu'une probabilité de 0.1 % d'observer une différence de 3.5 mmHg ou plus grande par la seule variation aléatoire d'échantillonnage.</p>
+<p>Deux méthodes équivalentes mènent à la décision. <strong>(a) Méthode de la valeur critique</strong> — celle qu'on enseigne et utilise en premier dans la plupart des cours et examens. La <strong>région de rejet</strong> est l'ensemble des valeurs de la statistique de test trop peu probables sous H₀ ; sa limite est la <strong>valeur critique</strong>, lue dans la table de la loi du test pour le α choisi :</p>
+
+<table>
+  <thead>
+    <tr><th>Alternative H₁</th><th>Rejeter H₀ si…</th><th>Valeur critique (test t, α = 0,05)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>θ &gt; θ₀ (unilatéral à droite)</td><td>t<sub>obs</sub> &gt; t<sub>α, ddl</sub></td><td>t₀,₀₅ (point supérieur à 5 %)</td></tr>
+    <tr><td>θ &lt; θ₀ (unilatéral à gauche)</td><td>t<sub>obs</sub> &lt; −t<sub>α, ddl</sub></td><td>−t₀,₀₅</td></tr>
+    <tr><td>θ ≠ θ₀ (bilatéral)</td><td>|t<sub>obs</sub>| &gt; t<sub>α/2, ddl</sub></td><td>±t₀,₀₂₅ (2,5 % dans chaque queue)</td></tr>
+  </tbody>
+</table>
+
+<p>Pour notre test unilatéral à droite avec ddl ≈ 117,7, t₀,₀₅ = 1,658. La région de rejet est t &gt; 1,658 ; comme t<sub>obs</sub> = 3,17 &gt; 1,658, la valeur observée tombe dans la région de rejet. (Pour un grand ddl la valeur critique tend vers z₀,₀₅ = 1,645 ; en bilatéral elle serait d'environ 1,98.)</p>
+
+<p><strong>(b) Méthode de la valeur p.</strong> La valeur p unilatérale est P(T ≥ 3,17 | H₀) = 0,00098 ≈ 0,001. Cela signifie : si le nouveau médicament n'avait réellement aucun avantage, une différence de 3,5 mmHg ou plus ne se produirait par hasard qu'environ une fois sur mille essais. Les deux méthodes concordent toujours : t<sub>obs</sub> est dans la région de rejet exactement quand p &lt; α.</p>
 
 <h3>Étape 9 : Prendre la décision statistique</h3>
 
-<p>Puisque p = 0.001 &lt; α = 0.05, nous <strong>rejetons H₀</strong>. Il existe une preuve statistiquement significative que le nouveau médicament produit une réduction plus importante de la pression artérielle systolique par rapport au traitement standard.</p>
+<p>Puisque t<sub>obs</sub> = 3,17 &gt; t<sub>crit</sub> = 1,658 (ou, de façon équivalente, p ≈ 0,001 &lt; α = 0,05), nous <strong>rejetons H₀</strong>. Il existe une preuve statistiquement significative que le nouveau médicament produit une réduction plus importante de la pression artérielle systolique par rapport au traitement standard.</p>
 
 <h3>Étape 10 : Rapporter et interpréter complètement</h3>
 
 <p>Un rapport statistique complet inclut la statistique de test, les degrés de liberté, la valeur p exacte, la taille d'effet et l'intervalle de confiance — pas seulement le verdict binaire « significatif/non significatif ». Conformément aux normes de reporting de l'American Psychological Association (Wilkinson &amp; Task Force, 1999) et aux lignes directrices CONSORT pour les essais cliniques (Schulz et al., 2010) :</p>
 
-<p><em>« Les patients recevant le nouveau médicament antihypertenseur ont montré une réduction significativement plus importante de la pression artérielle systolique (M = 14.8 mmHg, ET = 6.2) comparés à ceux recevant le traitement standard (M = 11.3 mmHg, ET = 5.9), t(117) = 3.17, p = .001, unilatéral. La différence moyenne de 3.5 mmHg [IC à 95 % : 1.3, 5.7] correspond à une taille d'effet moyenne (d de Cohen = 0.58), suggérant une amélioration cliniquement significative. »</em></p>
+<p><em>« Les patients recevant le nouveau médicament antihypertenseur ont montré une réduction significativement plus importante de la pression artérielle systolique (M = 14,8 mmHg, ET = 6,2) comparés à ceux recevant le traitement standard (M = 11,3 mmHg, ET = 5,9), t de Welch(117,7) = 3,17, p = 0,001, unilatéral. La différence moyenne de 3,5 mmHg [IC à 95 % : 1,3 ; 5,7] correspond à une taille d'effet moyenne (d de Cohen = 0,58). »</em> (Données de l'essai à titre illustratif.)</p>
 
 <hr>
 
@@ -186,15 +213,15 @@
 
 <p>Une erreur de Type I se produit quand vous rejetez H₀ alors qu'elle est en réalité vraie — vous déclarez qu'un effet existe alors qu'il n'existe pas. C'est l'équivalent statistique d'une alarme incendie qui se déclenche sans feu, ou d'un système radar qui détecte un avion ennemi qui n'est pas là.</p>
 
-<p><strong>Les conséquences dans le monde réel sont sévères.</strong> En médecine, une erreur de Type I pourrait signifier l'approbation d'un médicament en réalité inefficace, exposant des millions de patients à des effets secondaires sans bénéfice thérapeutique — comme cela s'est produit avec plusieurs thérapies de remplacement hormonal au début des années 2000. En justice pénale, cela signifie condamner un innocent. En fabrication, cela signifie arrêter une ligne de production parfaitement fonctionnelle. En génomique, même un taux de faux positifs de 5 % devient catastrophique lorsqu'on teste 20 000 gènes simultanément — on s'attendrait à 1 000 « découvertes » fallacieuses par le seul hasard.</p>
+<p><strong>Les conséquences peuvent être sévères.</strong> En médecine, une erreur de Type I pourrait signifier l'approbation d'un médicament en réalité inefficace, exposant des patients à des effets secondaires sans bénéfice thérapeutique — c'est l'une des raisons pour lesquelles les autorités exigent des essais de confirmation. (Le traitement hormonal substitutif est parfois cité ici, mais il illustre un autre problème : des études observationnelles avaient suggéré un bénéfice cardiovasculaire parce que les femmes qui prenaient ce traitement étaient en meilleure santé — un biais de confusion — et l'essai randomisé Women's Health Initiative en a révélé les risques en 2002 ; Writing Group for the Women's Health Initiative Investigators, 2002.) En justice pénale, cela signifie condamner un innocent. En fabrication, cela signifie arrêter une ligne de production parfaitement fonctionnelle. En génomique, même un taux de faux positifs de 5 % devient catastrophique lorsqu'on teste 20 000 gènes simultanément — on s'attendrait à 1 000 « découvertes » fallacieuses par le seul hasard.</p>
 
 <h3>🟡 Erreur de Type II (β) — La découverte manquée</h3>
 
 <p>Une erreur de Type II se produit quand vous ne rejetez pas H₀ alors qu'elle est en réalité fausse — un effet réel existe, mais vous le manquez. C'est le détecteur de fumée qui ne se déclenche pas lors d'un vrai incendie.</p>
 
-<p><strong>Le coût caché des erreurs de Type II est énorme.</strong> En médecine, cela signifie ne pas identifier un traitement efficace — les patients continuent de souffrir d'une maladie qui aurait pu être traitée. En sciences de l'environnement, cela signifie ne pas détecter la toxicité d'un polluant jusqu'à ce que les dommages soient irréversibles. Le coût économique des découvertes manquées est incalculable car, par leur nature même, elles sont invisibles — elles peuplent ce que Rosenthal (1979) appela le <strong>tiroir de classement</strong> : le cimetière des études sous-puissantes dont les effets réels n'ont pas été détectés.</p>
+<p><strong>Le coût des erreurs de Type II est souvent caché.</strong> En médecine, cela signifie ne pas identifier un traitement efficace — les patients continuent de souffrir d'une maladie qui aurait pu être traitée. En sciences de l'environnement, cela signifie ne pas détecter la toxicité d'un polluant jusqu'à ce que les dommages soient irréversibles. Le coût économique des découvertes manquées est incalculable car, par leur nature même, elles sont invisibles — elles peuplent ce que Rosenthal (1979) appela le <strong>tiroir de classement</strong> : le cimetière des études sous-puissantes dont les effets réels n'ont pas été détectés.</p>
 
-<blockquote>🏛️ <strong>L'analogie du tribunal :</strong> Le système juridique fournit un parallèle puissant. L'hypothèse nulle est « l'accusé est innocent ». Une <strong>erreur de Type I</strong> est de condamner un innocent — la plus grave erreur judiciaire. Une <strong>erreur de Type II</strong> est d'acquitter un coupable — regrettable, mais considéré comme moins catastrophique. Le standard de preuve « au-delà du doute raisonnable » reflète l'asymétrie délibérée de la société : on fixe α très bas (rendant la condamnation erronée rare), en acceptant que certains coupables soient acquittés. La science adopte la même philosophie par convention — fixer α à 0.05 protège contre les fausses découvertes, mais au prix de manquer des effets réels quand les études sont sous-puissantes.</blockquote>
+<blockquote>🏛️ <strong>L'analogie du tribunal :</strong> Le système juridique fournit un parallèle puissant. L'hypothèse nulle est « l'accusé est innocent ». Une <strong>erreur de Type I</strong> est de condamner un innocent — la plus grave erreur judiciaire. Une <strong>erreur de Type II</strong> est d'acquitter un coupable — regrettable, mais considéré comme moins catastrophique. Le standard de preuve « au-delà du doute raisonnable » reflète l'asymétrie délibérée de la société : on fixe α très bas (rendant la condamnation erronée rare), en acceptant que certains coupables soient acquittés. La science adopte la même philosophie par convention — fixer α à 0,05 protège contre les fausses découvertes, mais au prix de manquer des effets réels quand les études sont sous-puissantes.</blockquote>
 
 <h3>Le compromis inévitable α–β</h3>
 
@@ -206,11 +233,11 @@
 
 <h2>💪 La puissance statistique : Le pilier négligé de la bonne science</h2>
 
-<p>La <strong>puissance statistique</strong> est la probabilité qu'un test rejette correctement une H₀ fausse — c'est-à-dire la probabilité de détecter un effet réel quand il existe véritablement. Mathématiquement, puissance = 1 − β. Si β = 0.20 (une chance de 20 % de manquer un effet réel), alors la puissance = 0.80 (une chance de 80 % de le détecter). La puissance est sans doute le concept le plus important et le plus négligé dans l'ensemble du cadre du test d'hypothèses.</p>
+<p>La <strong>puissance statistique</strong> est la probabilité qu'un test rejette correctement une H₀ fausse — c'est-à-dire la probabilité de détecter un effet réel quand il existe véritablement. Mathématiquement, puissance = 1 − β. Si β = 0,20 (une chance de 20 % de manquer un effet réel), alors la puissance = 0,80 (une chance de 80 % de le détecter). La puissance est sans doute le concept le plus important et le plus négligé dans l'ensemble du cadre du test d'hypothèses.</p>
 
 <h3>Les quatre leviers de la puissance</h3>
 
-<p>La puissance est déterminée par quatre facteurs interconnectés. Connaître trois d'entre eux détermine le quatrième, ce qui constitue la base mathématique de l'analyse de puissance :</p>
+<p>La puissance dépend de quatre facteurs. Le principe de l'analyse de puissance est que, pour un test donné, trois des quatre quantités <strong>taille d'effet, taille d'échantillon, α et puissance</strong> déterminent la quatrième (la variabilité σ intervient à travers la taille d'effet standardisée d = Δ/σ) :</p>
 
 <table>
   <thead>
@@ -226,24 +253,11 @@
 
 <h3>Les conventions de Cohen et le standard de 80 %</h3>
 
-<p>Jacob Cohen (1923–1998), psychologue à l'Université de New York, consacra une grande partie de sa carrière à promouvoir l'analyse de puissance. Son magnum opus de 1988, <em>Statistical Power Analysis for the Behavioral Sciences</em>, établit des tailles d'effet de référence et la recommandation désormais standard que les études devraient atteindre au moins une <strong>puissance de 80 %</strong> (β ≤ 0.20). Cela signifie que si un effet réel existe, une étude correctement puissante a au moins 80 % de chances de le détecter. De nombreuses agences de financement et revues exigent maintenant cela comme minimum (Cohen, 1988).</p>
-
-<table>
-  <thead>
-    <tr><th>Mesure de taille d'effet</th><th>Petit</th><th>Moyen</th><th>Grand</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><strong>d de Cohen</strong> (différence de moyennes)</td><td>0.20</td><td>0.50</td><td>0.80</td></tr>
-    <tr><td><strong>r de Pearson</strong> (corrélation)</td><td>0.10</td><td>0.30</td><td>0.50</td></tr>
-    <tr><td><strong>f de Cohen</strong> (ANOVA)</td><td>0.10</td><td>0.25</td><td>0.40</td></tr>
-    <tr><td><strong>η²</strong> (variance expliquée)</td><td>0.01</td><td>0.06</td><td>0.14</td></tr>
-    <tr><td><strong>Rapport des cotes</strong></td><td>1.5</td><td>2.5</td><td>4.3</td></tr>
-  </tbody>
-</table>
+<p>Jacob Cohen, psychologue à l'Université de New York, consacra une grande partie de sa carrière à promouvoir l'analyse de puissance. Son livre <em>Statistical Power Analysis for the Behavioral Sciences</em> proposa des tailles d'effet de référence (voir la section suivante et le thème <em>Tests paramétriques</em>) et la recommandation désormais standard d'atteindre au moins une <strong>puissance de 80 %</strong> (β ≤ 0,20) : si un effet réel de la taille prévue existe, l'étude a au moins 80 % de chances de le détecter. Les agences de financement et les revues le demandent souvent comme minimum (Cohen, 1988).</p>
 
 <h3>La crise de la puissance dans la recherche publiée</h3>
 
-<p>Malgré des décennies de plaidoyer de Cohen, la puissance statistique de la recherche publiée reste alarmante. Une méta-analyse historique de Button et al. (2013) examina 730 études en neuroscience et trouva que la <strong>puissance statistique médiane n'était que de 21 %</strong> — signifiant que près de 80 % des effets réels passaient inaperçus. Des enquêtes similaires en écologie (Jennions &amp; Møller, 2003), psychologie (Sedlmeier &amp; Gigerenzer, 1989) et économie ont révélé des chiffres comparables. Cette « défaillance de puissance » a trois conséquences dévastatrices : (1) la plupart des effets réels sont entièrement manqués ; (2) les résultats significatifs qui <em>émergent</em> sont probablement gonflés en magnitude (la « malédiction du gagnant ») ; et (3) la littérature publiée devient dominée par les faux positifs et les effets exagérés, alimentant la <strong>crise de la réplication</strong> qui a ébranlé de multiples disciplines scientifiques depuis 2010.</p>
+<p>Malgré des décennies de plaidoyer de Cohen, la puissance statistique de la recherche publiée reste alarmante. Une méta-analyse historique de Button et al. (2013) examina 730 études en neuroscience et trouva que la <strong>puissance statistique médiane n'était que d'environ 21 %</strong> — de telles études manqueraient la plupart des effets réels de la taille recherchée. Des enquêtes en écologie comportementale (Jennions &amp; Møller, 2003) et en psychologie (Sedlmeier &amp; Gigerenzer, 1989) ont aussi trouvé une faible puissance. Cette « défaillance de puissance » a trois conséquences graves : (1) la plupart des effets réels sont entièrement manqués ; (2) les résultats significatifs qui <em>émergent</em> sont probablement gonflés en magnitude (la « malédiction du gagnant ») ; et (3) la littérature publiée devient dominée par les faux positifs et les effets exagérés, alimentant la <strong>crise de la réplication</strong> qui a ébranlé de multiples disciplines scientifiques depuis 2010.</p>
 
 <blockquote>🎯 <strong>L'analyse de puissance a priori est non négociable :</strong> L'analyse de puissance doit être effectuée <em>avant</em> la collecte des données, non après. L'analyse de puissance post hoc (calculer la puissance après avoir obtenu un résultat non significatif) est statistiquement dénuée de sens — elle ne fait que reformuler la valeur p en d'autres termes et ne vous dit rien d'utile (Hoenig &amp; Heisey, 2001). Le moment de se préoccuper de la puissance est <em>avant</em> d'investir du temps, de l'argent et des participants dans une étude potentiellement vouée à des résultats non concluants. Des outils comme G*Power (Faul et al., 2007), le package pwr de R et les méthodes basées sur la simulation rendent l'analyse de puissance prospective accessible à tout chercheur.</blockquote>
 
@@ -251,31 +265,33 @@
 
 <h2>📏 La valeur p : La statistique la plus utilisée et la plus mal comprise en science</h2>
 
-<p>Aucun concept statistique n'a généré plus de controverse, plus de confusion et plus de débats passionnés que la valeur p. En 2016, l'<strong>American Statistical Association (ASA)</strong> prit la mesure sans précédent de publier une déclaration formelle de consensus sur les valeurs p — la première fois en 177 ans d'histoire que l'organisation s'adressait publiquement à une pratique statistique spécifique. La déclaration, rédigée par Wasserstein et Lazar (2016), fut motivée par ce que l'ASA qualifia de « monde submergé de valeurs p mal comprises » et les dommages que cette incompréhension inflige à la science et aux politiques publiques.</p>
+<p>Aucun concept statistique n'a généré plus de controverse, plus de confusion et plus de débats passionnés que la valeur p. En 2016, l'<strong>American Statistical Association (ASA)</strong> prit la mesure sans précédent de publier une déclaration formelle sur les valeurs p — la première fois qu'elle prenait officiellement position sur une question précise de pratique statistique. La déclaration (Wasserstein &amp; Lazar, 2016) était motivée par l'incompréhension et le mauvais usage répandus des valeurs p et par leurs conséquences pour la science et les politiques publiques.</p>
 
 <h3>✅ Ce qu'EST la valeur p : La définition formelle</h3>
 
 <p>La valeur p est la probabilité, <strong>calculée sous l'hypothèse que H₀ est vraie</strong>, d'obtenir une statistique de test aussi extrême ou plus extrême que la valeur effectivement observée. Formellement :</p>
 
-<p style="text-align: center; font-size: 1.1em;"><strong>p = P(T ≥ t<sub>obs</sub> | H₀ est vraie)</strong></p>
+<p class="formula"><strong>unilatéral à droite : p = P(T ≥ t<sub>obs</sub> | H₀) &nbsp;&nbsp; à gauche : p = P(T ≤ t<sub>obs</sub> | H₀) &nbsp;&nbsp; bilatéral : p = P(|T| ≥ |t<sub>obs</sub>| | H₀)</strong></p>
 
-<p>Une petite valeur p signifie que les données observées seraient improbables si H₀ était vraie, ce qui constitue une preuve contre H₀. Pour notre essai clinique, p = 0.001 signifie : « Si le nouveau médicament n'avait véritablement aucun avantage sur le traitement standard, il n'y aurait qu'une probabilité de 0.1 % d'observer une différence de 3.5 mmHg ou plus grande par la seule variation aléatoire d'échantillonnage. » Les données sont donc hautement incompatibles avec l'hypothèse nulle.</p>
+<p>Pour une loi symétrique comme t ou z, la valeur p bilatérale est le double de la valeur unilatérale.</p>
+
+<p>Une petite valeur p signifie que les données observées seraient improbables si H₀ était vraie, ce qui constitue une preuve contre H₀. Pour notre essai clinique, p = 0,001 signifie : « Si le nouveau médicament n'avait véritablement aucun avantage sur le traitement standard, il n'y aurait qu'une probabilité de 0,1 % d'observer une différence de 3,5 mmHg ou plus grande par la seule variation aléatoire d'échantillonnage. » Les données sont donc hautement incompatibles avec l'hypothèse nulle.</p>
 
 <h3>❌ Les six grandes idées fausses</h3>
 
-<p>Des décennies d'enquêtes ont documenté des taux alarmants de mauvaise interprétation de la valeur p parmi les chercheurs, étudiants et même les enseignants de statistique. Oakes (1986) trouva que 97 % des psychologues académiques approuvaient au moins une interprétation erronée. Haller et Krauss (2002) répliquèrent cette conclusion avec des professeurs de statistique en Allemagne. La persistance de ces erreurs est l'une des caractéristiques les plus troublantes de la pratique scientifique moderne.</p>
+<p>Des décennies d'enquêtes ont documenté des taux alarmants de mauvaise interprétation de la valeur p parmi les chercheurs, étudiants et même les enseignants de statistique. Oakes (1986) trouva que presque tous les psychologues universitaires interrogés approuvaient au moins une interprétation erronée, et Haller et Krauss (2002) constatèrent des erreurs semblables chez des étudiants allemands en psychologie et même chez des enseignants de statistique.</p>
 
 <table>
   <thead>
     <tr><th>Idée fausse</th><th>Pourquoi c'est faux</th></tr>
   </thead>
   <tbody>
-    <tr><td>« p = 0.03 signifie qu'il y a 3 % de probabilité que H₀ soit vraie »</td><td>La valeur p est P(données | H₀), <strong>pas</strong> P(H₀ | données). Ce sont des quantités entièrement différentes. La conversion entre elles requiert le théorème de Bayes et une probabilité a priori pour H₀, que la valeur p ne fournit pas.</td></tr>
-    <tr><td>« p = 0.03 signifie qu'il y a 97 % de probabilité que l'effet soit réel »</td><td>C'est la même erreur de probabilité inverse. Vous ne pouvez pas calculer P(H₁ | données) à partir de la valeur p sans méthodes bayésiennes. Sellke, Bayarri et Berger (2001) ont montré qu'une valeur p de 0.05 peut correspondre à une probabilité postérieure de H₀ étant vraie allant jusqu'à 30–50 %, selon les hypothèses a priori.</td></tr>
-    <tr><td>« Une valeur p plus petite signifie un effet plus grand »</td><td>La valeur p confond taille d'effet et taille d'échantillon. Un effet minuscule et trivial (d = 0.01) peut produire p &lt; 0.001 avec un échantillon assez grand, tandis qu'un effet important (d = 0.8) peut donner p = 0.30 avec un petit échantillon. La valeur p ne révèle ni la magnitude ni l'importance pratique d'un effet.</td></tr>
-    <tr><td>« p &gt; 0.05 signifie qu'il n'y a pas d'effet »</td><td>Un résultat non significatif peut refléter une puissance statistique insuffisante plutôt qu'un vrai effet nul. Avec de petits échantillons, même de grands effets réels produisent fréquemment p &gt; 0.05. Comme Altman et Bland (1995) l'ont souligné : <strong>« L'absence de preuve n'est pas une preuve d'absence. »</strong></td></tr>
-    <tr><td>« p = 0.049 est fondamentalement différent de p = 0.051 »</td><td>La différence entre ces deux valeurs p est triviale et ne porte aucune distinction significative en termes de preuve. Pourtant l'une est publiée comme « résultat significatif » et l'autre comme résultat nul. Comme Gelman et Stern (2006) l'ont démontré : « La différence entre significatif et non significatif n'est pas elle-même statistiquement significative. »</td></tr>
-    <tr><td>« Une étude de réplication produira une valeur p similaire »</td><td>Les valeurs p sont hautement variables d'une réplication à l'autre, même quand l'hypothèse alternative est vraie. Une étude donnant p = 0.04 dans une réplication pourrait facilement donner p = 0.35 dans la suivante. Cumming (2008) a démontré cette « danse des valeurs p » par simulation, montrant que les valeurs p d'études identiques rebondissent de manière imprévisible.</td></tr>
+    <tr><td>« p = 0,03 signifie qu'il y a 3 % de probabilité que H₀ soit vraie »</td><td>La valeur p est P(données | H₀), <strong>pas</strong> P(H₀ | données). Ce sont des quantités entièrement différentes. La conversion entre elles requiert le théorème de Bayes et une probabilité a priori pour H₀, que la valeur p ne fournit pas.</td></tr>
+    <tr><td>« p = 0,03 signifie qu'il y a 97 % de probabilité que l'effet soit réel »</td><td>C'est la même erreur de probabilité inverse. Vous ne pouvez pas calculer P(H₁ | données) à partir de la valeur p sans méthodes bayésiennes. Sellke, Bayarri et Berger (2001) ont montré qu'avec des chances a priori égales pour H₀ et H₁, une valeur p de 0,05 correspond à une probabilité a posteriori de H₀ d'<em>au moins</em> 29 % environ (une borne inférieure, quelle que soit l'alternative).</td></tr>
+    <tr><td>« Une valeur p plus petite signifie un effet plus grand »</td><td>La valeur p confond taille d'effet et taille d'échantillon. Un effet minuscule et trivial (d = 0,01) peut produire p &lt; 0,001 avec un échantillon assez grand, tandis qu'un effet important (d = 0,8) peut donner p = 0,30 avec un petit échantillon. La valeur p ne révèle ni la magnitude ni l'importance pratique d'un effet.</td></tr>
+    <tr><td>« p &gt; 0,05 signifie qu'il n'y a pas d'effet »</td><td>Un résultat non significatif peut refléter une puissance statistique insuffisante plutôt qu'un vrai effet nul. Avec de petits échantillons, même de grands effets réels produisent fréquemment p &gt; 0.05. D'où la maxime rappelée par Altman et Bland (1995) : <strong>l'absence de preuve n'est pas la preuve de l'absence.</strong></td></tr>
+    <tr><td>« p = 0,049 est fondamentalement différent de p = 0,051 »</td><td>La différence entre ces deux valeurs p est triviale et ne porte aucune distinction significative en termes de preuve. Pourtant l'une est publiée comme « résultat significatif » et l'autre comme résultat nul. Comme Gelman et Stern (2006) l'ont soutenu dans le titre de leur article, la différence entre « significatif » et « non significatif » n'est pas elle-même statistiquement significative.</td></tr>
+    <tr><td>« Une étude de réplication produira une valeur p similaire »</td><td>Les valeurs p sont hautement variables d'une réplication à l'autre, même quand l'hypothèse alternative est vraie. Une étude donnant p = 0,04 dans une réplication pourrait facilement donner p = 0,35 dans la suivante. Cumming (2008) a démontré cette « danse des valeurs p » par simulation, montrant que les valeurs p d'études identiques rebondissent de manière imprévisible.</td></tr>
   </tbody>
 </table>
 
@@ -294,7 +310,7 @@
 
 <h2>📐 La taille d'effet : La grandeur qui compte vraiment</h2>
 
-<p>Si la valeur p répond à « Y a-t-il une preuve d'un effet ? », la <strong>taille d'effet</strong> répond à la question bien plus conséquente : « <strong>Quelle est la grandeur de l'effet ? </strong>» Cette distinction est critique car la significativité statistique et l'importance pratique sont des choses entièrement différentes. Une entreprise pharmaceutique testant un remède contre les maux de tête sur 100 000 patients pourrait trouver une amélioration statistiquement significative de 0.3 minute dans la durée du mal de tête (p &lt; 0.001) — un effet réel mais totalement insignifiant. Inversement, une étude pilote d'un traitement anticancéreux sur 20 patients pourrait montrer une amélioration de 40 % de la survie mais ne pas atteindre la significativité (p = 0.08) simplement en raison du petit échantillon — une découverte manquée aux implications vitales.</p>
+<p>Si la valeur p répond à « Y a-t-il une preuve d'un effet ? », la <strong>taille d'effet</strong> répond à la question bien plus conséquente : « <strong>Quelle est la grandeur de l'effet ? </strong>» Cette distinction est critique car la significativité statistique et l'importance pratique sont des choses entièrement différentes. Une entreprise pharmaceutique testant un remède contre les maux de tête sur 100 000 patients pourrait trouver une amélioration statistiquement significative de 0,3 minute dans la durée du mal de tête (p &lt; 0,001) — un effet réel mais totalement insignifiant. Inversement, une étude pilote d'un traitement anticancéreux sur 20 patients pourrait montrer une amélioration de 40 % de la survie mais ne pas atteindre la significativité (p = 0,08) simplement en raison du petit échantillon — une découverte manquée aux implications vitales.</p>
 
 <h3>La famille des mesures de taille d'effet</h3>
 
@@ -303,22 +319,22 @@
     <tr><th>Mesure</th><th>Formule</th><th>Cas d'utilisation</th><th>Repères de Cohen</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>d de Cohen</strong></td><td>d = (x̄₁ − x̄₂) / s<sub>groupé</sub></td><td>Différence standardisée entre les moyennes de deux groupes</td><td>Petit : 0.2 | Moyen : 0.5 | Grand : 0.8</td></tr>
+    <tr><td><strong>d de Cohen</strong></td><td>d = (x̄₁ − x̄₂) / s<sub>groupé</sub></td><td>Différence standardisée entre les moyennes de deux groupes</td><td>Petit : 0,2 | Moyen : 0,5 | Grand : 0,8</td></tr>
     <tr><td><strong>g de Hedges</strong></td><td>d corrigé du biais</td><td>Préféré pour les petits échantillons (n &lt; 20) ; utilisé en méta-analyse</td><td>Approximativement comme d</td></tr>
     <tr><td><strong>Δ de Glass</strong></td><td>Δ = (x̄₁ − x̄₂) / s<sub>contrôle</sub></td><td>Quand les variances des groupes sont inégales ; utilise l'ET du groupe contrôle uniquement</td><td>Approximativement comme d</td></tr>
-    <tr><td><strong>r de Pearson</strong></td><td>Coefficient de corrélation</td><td>Force de l'association linéaire entre deux variables</td><td>Petit : 0.1 | Moyen : 0.3 | Grand : 0.5</td></tr>
-    <tr><td><strong>η² (Êta carré)</strong></td><td>SC<sub>effet</sub> / SC<sub>total</sub></td><td>Proportion de la variance totale expliquée par le facteur (ANOVA)</td><td>Petit : 0.01 | Moyen : 0.06 | Grand : 0.14</td></tr>
+    <tr><td><strong>r de Pearson</strong></td><td>Coefficient de corrélation</td><td>Force de l'association linéaire entre deux variables</td><td>Petit : 0,1 | Moyen : 0,3 | Grand : 0,5</td></tr>
+    <tr><td><strong>η² (Êta carré)</strong></td><td>SC<sub>effet</sub> / SC<sub>total</sub></td><td>Proportion de la variance totale expliquée par le facteur (ANOVA)</td><td>Petit : 0,01 | Moyen : 0,06 | Grand : 0,14</td></tr>
     <tr><td><strong>ω² (Oméga carré)</strong></td><td>η² corrigé du biais</td><td>Estimation moins biaisée de la taille d'effet de la population pour l'ANOVA</td><td>Approximativement comme η²</td></tr>
-    <tr><td><strong>f² de Cohen</strong></td><td>R² / (1 − R²)</td><td>Taille d'effet pour les modèles de régression</td><td>Petit : 0.02 | Moyen : 0.15 | Grand : 0.35</td></tr>
-    <tr><td><strong>Rapport des cotes (OR)</strong></td><td>ad / bc</td><td>Association dans les tableaux 2×2 ; régression logistique</td><td>Petit : 1.5 | Moyen : 2.5 | Grand : 4.3</td></tr>
+    <tr><td><strong>f² de Cohen</strong></td><td>R² / (1 − R²)</td><td>Taille d'effet pour les modèles de régression</td><td>Petit : 0,02 | Moyen : 0,15 | Grand : 0,35</td></tr>
+    <tr><td><strong>Rapport des cotes (OR)</strong></td><td>ad / bc</td><td>Association dans les tableaux 2×2 ; régression logistique</td><td>Environ 1,5 | 2,5 | 4,3 par conversion de d = 0,2 | 0,5 | 0,8 (pas des repères de Cohen lui-même)</td></tr>
     <tr><td><strong>Risque relatif (RR)</strong></td><td>p₁ / p₂</td><td>Risque relatif dans les études de cohorte et essais cliniques</td><td>Dépend du contexte</td></tr>
     <tr><td><strong>Nombre de sujets à traiter (NNT)</strong></td><td>1 / |p₁ − p₂|</td><td>Interprétabilité clinique : nombre de patients à traiter pour un bénéfice additionnel</td><td>Dépend du contexte</td></tr>
   </tbody>
 </table>
 
-<p>Cohen (1988) lui-même mit en garde que ses repères étaient des « lignes directrices générales, pas des standards rigides » — l'importance pratique de toute taille d'effet donnée dépend entièrement du contexte. Dans notre essai clinique, d = 0.58 représente un effet moyen, suggérant que l'amélioration de la pression artérielle est non seulement détectable mais cliniquement pertinente. À titre de comparaison, la taille d'effet de l'aspirine dans la prévention des crises cardiaques n'est que d ≈ 0.07 — un effet minuscule selon les standards de Cohen mais qui sauve des milliers de vies annuellement en raison de l'énorme population à risque (Rosenthal, 1994).</p>
+<p>Cohen (1988) lui-même avertissait que ses repères sont des conventions approximatives, à n'utiliser qu'à défaut de meilleure base — l'importance pratique d'un effet dépend du contexte. Dans notre essai clinique, d = 0,58 représente un effet moyen, suggérant que l'amélioration de la pression artérielle est non seulement détectable mais cliniquement pertinente. À titre de comparaison, la taille d'effet de l'aspirine dans la prévention des crises cardiaques n'est que d ≈ 0,07 — un effet minuscule selon les standards de Cohen mais qui sauve des milliers de vies annuellement en raison de l'énorme population à risque (Rosenthal, 1994).</p>
 
-<blockquote>💬 <strong>La sagesse durable de Cohen :</strong> « Le produit principal d'une recherche est une ou plusieurs mesures de taille d'effet, pas des valeurs p » (Cohen, 1990). Ce message, répété par Cohen pendant trois décennies, fut lent à pénétrer la pratique scientifique mais est désormais une politique standard : le Manuel de publication de l'APA, les lignes directrices CONSORT pour les essais cliniques et un nombre croissant de revues exigent des tailles d'effet aux côtés des tests de significativité.</blockquote>
+<p>Cohen (1990) insistait sur le fait que le produit principal d'une recherche est une mesure de taille d'effet plutôt qu'une valeur p (voir le thème <em>Tests paramétriques</em>) ; le Manuel de publication de l'APA, les lignes directrices CONSORT et de nombreuses revues exigent désormais des tailles d'effet aux côtés des tests.</p>
 
 <hr>
 
@@ -326,7 +342,7 @@
 
 <p>Un <strong>intervalle de confiance (IC)</strong> fournit une plage de valeurs plausibles pour le paramètre de population, offrant une information plus riche qu'un simple verdict binaire de rejet/non-rejet. Un IC à 95 % signifie : si nous répétions l'étude un nombre infini de fois, 95 % des intervalles calculés contiendraient la vraie valeur du paramètre. L'IC communique simultanément la taille d'effet estimée, sa précision et le résultat du test de significativité — c'est trois informations en un seul ensemble élégant.</p>
 
-<p>Dans notre essai clinique, l'IC à 95 % pour la différence des moyennes de réduction de pression artérielle était [1.3, 5.7] mmHg. Cela nous dit trois choses : (1) la meilleure estimation est 3.5 mmHg ; (2) nous sommes confiants à 95 % que la vraie différence se situe entre 1.3 et 5.7 mmHg ; et (3) comme l'intervalle n'inclut pas zéro, le résultat est significatif à α = 0.05. Remarquez combien c'est plus informatif que de simplement déclarer « p = 0.001 » — l'IC révèle à la fois la magnitude de l'effet et l'incertitude qui l'entoure.</p>
+<p>Dans notre essai clinique, l'IC à 95 % pour la différence des moyennes de réduction de pression artérielle était [1,3, 5,7] mmHg. Cela nous dit trois choses : (1) la meilleure estimation est 3,5 mmHg ; (2) nous sommes confiants à 95 % que la vraie différence se situe entre 1,3 et 5,7 mmHg ; et (3) comme l'intervalle n'inclut pas zéro, le résultat est significatif à α = 0.05. Remarquez combien c'est plus informatif que de simplement déclarer « p = 0,001 » — l'IC révèle à la fois la magnitude de l'effet et l'incertitude qui l'entoure.</p>
 
 <p>Cumming (2014) a plaidé avec force pour un paradigme de « nouvelles statistiques » mettant l'accent sur les tailles d'effet et les intervalles de confiance plutôt que sur le test de significativité dichotomique. Bien que ce changement n'ait pas entièrement remplacé le NHST, il a considérablement enrichi les pratiques de reporting, et de nombreuses revues exigent désormais à la fois les valeurs p et les IC comme outils complémentaires.</p>
 
@@ -336,7 +352,7 @@
 
 <h3>Exemple 1 : Éducation — Les classes plus petites améliorent-elles la réussite ? (Tennessee, États-Unis)</h3>
 
-<p>L'expérience STAR du Tennessee (Student/Teacher Achievement Ratio), l'une des plus grandes expériences randomisées de l'histoire de l'éducation, assigna 11 600 élèves dans 79 écoles à des classes petites (13–17 élèves) ou des classes régulières (22–25 élèves) de la maternelle à la troisième année.</p>
+<p>L'expérience STAR du Tennessee (Student/Teacher Achievement Ratio), l'une des plus grandes expériences randomisées de l'histoire de l'éducation, assigna 11 600 élèves dans 79 écoles à des classes petites (13–17 élèves) ou des classes régulières (22–25 élèves) de la maternelle à la troisième année. L'effet publié des petites classes était d'environ 0,15 à 0,25 écart-type (Krueger, 1999). Les statistiques de groupe ci-dessous sont <strong>fictives</strong>, construites pour ressembler à une telle comparaison ; ce ne sont pas des résultats de STAR.</p>
 
 <table>
   <thead>
@@ -346,43 +362,43 @@
     <tr><td><strong>Question de recherche</strong></td><td>Les élèves en classes plus petites obtiennent-ils des scores de lecture standardisés plus élevés après un an ?</td></tr>
     <tr><td><strong>H₀</strong></td><td>μ<sub>petit</sub> − μ<sub>régulier</sub> = 0 (pas de différence de réussite)</td></tr>
     <tr><td><strong>H₁</strong></td><td>μ<sub>petit</sub> − μ<sub>régulier</sub> &gt; 0 (les classes petites améliorent les scores) — unilatéral droit</td></tr>
-    <tr><td><strong>α</strong></td><td>0.05</td></tr>
+    <tr><td><strong>α</strong></td><td>0,05</td></tr>
     <tr><td><strong>Test</strong></td><td>Test t pour deux échantillons (groupes indépendants, grand n)</td></tr>
-    <tr><td><strong>Données</strong></td><td>Classe petite : n = 1 900, x̄ = 534.2, s = 29.5 ; Classe régulière : n = 2 100, x̄ = 524.6, s = 30.1</td></tr>
-    <tr><td><strong>SE</strong></td><td>√(29.5²/1900 + 30.1²/2100) = √(0.458 + 0.431) = √0.889 ≈ 0.943</td></tr>
-    <tr><td><strong>t<sub>obs</sub></strong></td><td>(534.2 − 524.6) / 0.943 = 9.6 / 0.943 ≈ 10.18</td></tr>
-    <tr><td><strong>Valeur p</strong></td><td>p &lt; 0.0001 (extrêmement petite)</td></tr>
-    <tr><td><strong>Taille d'effet</strong></td><td>d = 9.6 / 29.8 ≈ 0.32 (petit à moyen)</td></tr>
-    <tr><td><strong>IC à 95 %</strong></td><td>[7.75, 11.45] points</td></tr>
-    <tr><td><strong>Conclusion</strong></td><td>Les élèves en classes plus petites ont obtenu des scores de lecture significativement plus élevés (t(3998) = 10.18, p &lt; .0001, d = 0.32, IC à 95 % [7.8, 11.4]). La taille d'effet de d = 0.32, bien que modeste selon les repères de Cohen, se traduit par un avantage éducatif significatif — approximativement équivalent à plusieurs mois supplémentaires d'apprentissage.</td></tr>
+    <tr><td><strong>Données</strong></td><td>Classe petite : n = 1 900, x̄ = 534,2, s = 29,5 ; Classe régulière : n = 2 100, x̄ = 524,6, s = 30,1</td></tr>
+    <tr><td><strong>SE</strong></td><td>√(29.5²/1900 + 30.1²/2100) = √(0,458 + 0,431) = √0,889 ≈ 0,943</td></tr>
+    <tr><td><strong>t<sub>obs</sub></strong></td><td>(534,2 − 524,6) / 0,943 = 9,6 / 0,943 ≈ 10,18</td></tr>
+    <tr><td><strong>Valeur critique</strong></td><td>t₀,₀₅;₃₉₉₈ = 1,645 ; région de rejet t &gt; 1,645 ; 10,18 &gt; 1,645 → rejet de H₀</td></tr>
+    <tr><td><strong>Valeur p</strong></td><td>p &lt; 0,0001 (extrêmement petite)</td></tr>
+    <tr><td><strong>Taille d'effet</strong></td><td>d = 9,6 / 29,8 ≈ 0,32 (petit à moyen)</td></tr>
+    <tr><td><strong>IC à 95 %</strong></td><td>[7,75, 11,45] points</td></tr>
+    <tr><td><strong>Conclusion</strong></td><td>Les élèves en classes plus petites ont obtenu des scores de lecture significativement plus élevés (t(3998) = 10,18, p &lt; 0,0001, d = 0,32, IC à 95 % [7,8, 11,4]). Avec n ≈ 2 000 par groupe, même un effet faible à moyen (d = 0,32) est détecté presque à coup sûr : la valeur p dit que la différence est réelle, la taille d'effet dit quelle est son ampleur.</td></tr>
   </tbody>
 </table>
 
-<h3>Exemple 2 : Sciences environnementales — Contamination au plomb de l'eau potable (Flint, Michigan)</h3>
+<h3>Exemple 2 : Sciences environnementales — Le plomb dans l'eau du robinet (données fictives)</h3>
 
-<p>En 2015, des chercheurs soupçonnèrent que le changement de source d'eau à Flint, Michigan, avait élevé les niveaux de plomb dans l'eau potable résidentielle. Le seuil d'action de l'EPA est de 15 parties par milliard (ppb).</p>
+<p>Selon la Lead and Copper Rule américaine, le <strong>seuil d'action</strong> de 15 parties par milliard (ppb) ne porte pas sur la <em>moyenne</em> : il est dépassé quand plus de 10 % des logements échantillonnés dépassent 15 ppb, c'est-à-dire quand le <strong>90e percentile</strong> des échantillons dépasse 15 ppb. Les concentrations en plomb sont en outre très asymétriques à droite (la plupart des logements bas, quelques-uns très élevés) : un test t de la moyenne contre 15 ppb répondrait donc à la mauvaise question avec un test inadapté. Le bon test porte sur la <strong>proportion de logements au-dessus de 15 ppb</strong>. (Pendant la crise de Flint, Michigan, en 2015, une campagne de science citoyenne a échantillonné environ 252 logements ; les chiffres ci-dessous sont fictifs et ne sont pas ces données.)</p>
 
 <table>
   <thead>
     <tr><th>Étape</th><th>Application</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Question de recherche</strong></td><td>La concentration moyenne en plomb dans l'eau résidentielle de Flint dépasse-t-elle le seuil d'action de l'EPA de 15 ppb ?</td></tr>
-    <tr><td><strong>H₀</strong></td><td>μ ≤ 15 ppb (l'eau respecte le standard de sécurité)</td></tr>
-    <tr><td><strong>H₁</strong></td><td>μ &gt; 15 ppb (l'eau dépasse le standard de sécurité) — unilatéral droit</td></tr>
-    <tr><td><strong>α</strong></td><td>0.01 (strict en raison des implications de santé publique)</td></tr>
-    <tr><td><strong>Test</strong></td><td>Test t pour un échantillon (σ inconnu)</td></tr>
-    <tr><td><strong>Données</strong></td><td>n = 252 foyers échantillonnés ; x̄ = 23.4 ppb ; s = 18.6 ppb</td></tr>
-    <tr><td><strong>t<sub>obs</sub></strong></td><td>(23.4 − 15) / (18.6/√252) = 8.4 / 1.172 ≈ 7.17</td></tr>
-    <tr><td><strong>Valeur p</strong></td><td>p &lt; 0.0001</td></tr>
-    <tr><td><strong>Taille d'effet</strong></td><td>d = 8.4 / 18.6 ≈ 0.45 (effet moyen)</td></tr>
-    <tr><td><strong>Conclusion</strong></td><td>La concentration moyenne en plomb a significativement dépassé le seuil de l'EPA (t(251) = 7.17, p &lt; .0001, d = 0.45, IC à 95 % [21.1, 25.7] ppb). Cette constatation a fourni la preuve statistique pour la déclaration d'urgence de santé publique et a déclenché l'une des interventions environnementales les plus conséquentes de l'histoire américaine récente.</td></tr>
+    <tr><td><strong>Question de recherche</strong></td><td>Plus de 10 % des logements de la ville ont-ils une teneur en plomb au premier jet supérieure à 15 ppb (90e percentile &gt; 15 ppb) ?</td></tr>
+    <tr><td><strong>H₀</strong></td><td>π ≤ 0,10 (le seuil d'action n'est pas dépassé)</td></tr>
+    <tr><td><strong>H₁</strong></td><td>π &gt; 0,10 — unilatéral à droite</td></tr>
+    <tr><td><strong>α</strong></td><td>0,01 (strict en raison des enjeux de santé publique)</td></tr>
+    <tr><td><strong>Test</strong></td><td>Test binomial exact unilatéral (X = nombre de logements au-dessus de 15 ppb, X ~ B(n ; 0,10) sous H₀)</td></tr>
+    <tr><td><strong>Données</strong></td><td>n = 252 logements tirés au hasard ; 42 au-dessus de 15 ppb ; p̂ = 42/252 = 0,167</td></tr>
+    <tr><td><strong>Valeur critique</strong></td><td>Le plus petit k tel que P(X ≥ k | π = 0,10) ≤ 0,01 est k = 38 : région de rejet X ≥ 38. X observé = 42 ≥ 38 → rejet de H₀</td></tr>
+    <tr><td><strong>Valeur p</strong></td><td>P(X ≥ 42 | π = 0,10) = 0,0007 (approximation normale : z = (0,167 − 0,10)/√(0,10 × 0,90/252) = 3,53 &gt; z₀,₀₁ = 2,326)</td></tr>
+    <tr><td><strong>Conclusion</strong></td><td>La proportion de logements au-dessus de 15 ppb (16,7 %) est significativement supérieure à 10 % (test binomial exact, p = 0,0007) : dans cette enquête fictive, le seuil d'action est dépassé. Pour décrire les teneurs typiques, on rapporte la médiane et les percentiles, ou on analyse les valeurs log-transformées, plutôt que la moyenne arithmétique.</td></tr>
   </tbody>
 </table>
 
 <h3>Exemple 3 : Agriculture — Comparaison des méthodes d'irrigation (Application mondiale)</h3>
 
-<p>Un consortium international de recherche agricole teste si l'irrigation goutte-à-goutte réduit la consommation d'eau dans la culture de la tomate comparée à l'irrigation traditionnelle par submersion, à travers des stations de terrain en Espagne, en Inde et au Brésil.</p>
+<p>Un consortium de recherche teste si l'irrigation goutte-à-goutte réduit la consommation d'eau de la tomate par rapport à l'irrigation traditionnelle par submersion (données fictives).</p>
 
 <table>
   <thead>
@@ -391,13 +407,40 @@
   <tbody>
     <tr><td><strong>H₀</strong></td><td>μ<sub>goutte</sub> − μ<sub>submersion</sub> = 0 (pas de différence de consommation d'eau)</td></tr>
     <tr><td><strong>H₁</strong></td><td>μ<sub>goutte</sub> − μ<sub>submersion</sub> &lt; 0 (le goutte-à-goutte consomme moins) — unilatéral gauche</td></tr>
-    <tr><td><strong>α</strong></td><td>0.05</td></tr>
+    <tr><td><strong>α</strong></td><td>0,05</td></tr>
     <tr><td><strong>Données</strong></td><td>Goutte-à-goutte : n = 45, x̄ = 4 200 m³/ha, s = 380 ; Submersion : n = 45, x̄ = 5 100 m³/ha, s = 420</td></tr>
-    <tr><td><strong>SE</strong></td><td>√(380²/45 + 420²/45) = √(3209 + 3920) = √7129 ≈ 84.4</td></tr>
-    <tr><td><strong>t<sub>obs</sub></strong></td><td>(4200 − 5100) / 84.4 = −900 / 84.4 ≈ −10.66</td></tr>
-    <tr><td><strong>Valeur p</strong></td><td>p &lt; 0.0001</td></tr>
-    <tr><td><strong>Taille d'effet</strong></td><td>d = 900 / 400.6 ≈ 2.25 (très grand)</td></tr>
-    <tr><td><strong>Conclusion</strong></td><td>L'irrigation goutte-à-goutte a réduit la consommation d'eau d'environ 900 m³/ha (réduction de 17.6 % ; t(86) = −10.66, p &lt; .0001, d = 2.25, IC à 95 % [−1 068, −732] m³/ha). La très grande taille d'effet démontre à la fois une significativité statistique et pratique, avec des implications pour les régions agricoles en stress hydrique dans le monde entier.</td></tr>
+    <tr><td><strong>SE</strong></td><td>√(380²/45 + 420²/45) = √(3209 + 3920) = √7129 ≈ 84,4</td></tr>
+    <tr><td><strong>t<sub>obs</sub></strong></td><td>(4200 − 5100) / 84,4 = −900 / 84,4 ≈ −10,66</td></tr>
+    <tr><td><strong>Valeur critique</strong></td><td>Unilatéral à gauche, ddl = 88 : −t₀,₀₅;₈₈ = −1,662 ; région de rejet t &lt; −1,662 ; −10,66 &lt; −1,662 → rejet de H₀</td></tr>
+    <tr><td><strong>Valeur p</strong></td><td>p &lt; 0,0001</td></tr>
+    <tr><td><strong>Taille d'effet</strong></td><td>d = 900 / 400,6 ≈ 2,25 (très grand)</td></tr>
+    <tr><td><strong>Conclusion</strong></td><td>L'irrigation goutte-à-goutte a réduit la consommation d'eau d'environ 900 m³/ha (réduction de 17,6 % ; t(88) = −10,66 (le ddl de Welch = 87,1 donne la même conclusion), p &lt; 0,0001, d = 2,25, IC à 95 % [−1 068, −732] m³/ha). La très grande taille d'effet démontre à la fois une significativité statistique et pratique, avec des implications pour les régions agricoles en stress hydrique dans le monde entier.</td></tr>
+  </tbody>
+</table>
+
+<hr>
+
+<h2>🇩🇿 Contexte algérien</h2>
+
+<p>Les tests d'hypothèses sont utilisés quotidiennement en agronomie algérienne, par exemple pour décider si une nouvelle variété de blé dur ou d'orge dépasse la variété de référence dans les essais de l'Institut technique des grandes cultures (ITGC), si une dose d'engrais modifie le sol ou le rendement, ou si l'eau d'irrigation d'une oasis dépasse un seuil de salinité. La plupart des cours de Licence et de Master enseignent d'abord la <strong>méthode de la valeur critique</strong> ; l'exemple ci-dessous présente les deux méthodes.</p>
+
+<h3>Exemple corrigé : une nouvelle variété de blé dur donne-t-elle plus de 25 q/ha autour de Sétif ? (données fictives)</h3>
+
+<p>Une nouvelle variété est cultivée chez n = 12 agriculteurs des hautes plaines sétifiennes. La variété de référence donne en moyenne 25 q/ha dans la région. Rendements (q/ha) : 27,5 ; 30,2 ; 24,8 ; 28,9 ; 26,1 ; 31,4 ; 25,6 ; 29,3 ; 27,0 ; 23,9 ; 28,4 ; 26,7.</p>
+
+<table>
+  <thead>
+    <tr><th>Étape</th><th>Application</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Hypothèses</strong></td><td>H₀ : μ ≤ 25 q/ha ; H₁ : μ &gt; 25 q/ha (unilatéral à droite)</td></tr>
+    <tr><td><strong>α</strong></td><td>0,05</td></tr>
+    <tr><td><strong>Statistiques</strong></td><td>x̄ = 329,8/12 = 27,48 q/ha ; s = 2,24 q/ha ; SE = 2,24/√12 = 0,647</td></tr>
+    <tr><td><strong>Statistique de test</strong></td><td>t<sub>obs</sub> = (27,48 − 25)/0,647 = 3,84 ; ddl = 11</td></tr>
+    <tr><td><strong>Méthode de la valeur critique</strong></td><td>t₀,₀₅;₁₁ = 1,796 ; région de rejet t &gt; 1,796 ; 3,84 &gt; 1,796 → rejet de H₀</td></tr>
+    <tr><td><strong>Méthode de la valeur p</strong></td><td>p = P(T₁₁ ≥ 3,84) = 0,0014 &lt; 0,05 → rejet de H₀</td></tr>
+    <tr><td><strong>Taille d'effet et IC</strong></td><td>d = 2,48/2,24 = 1,11 ; IC à 95 % de μ : 27,48 ± 2,201 × 0,647 = (26,06 ; 28,91) q/ha</td></tr>
+    <tr><td><strong>Conclusion</strong></td><td>La nouvelle variété donne significativement plus de 25 q/ha (t(11) = 3,84 ; p = 0,001 unilatéral) ; le gain est estimé entre 1,1 et 3,9 q/ha. Avant de la recommander, l'agronome doit la comparer à la variété de référence <em>dans les mêmes parcelles et la même année</em> (dispositif apparié ou en blocs — voir les thèmes <em>Tests paramétriques</em> et <em>ANOVA</em>), car la moyenne régionale d'une campagne n'est pas une comparaison contrôlée.</td></tr>
   </tbody>
 </table>
 
@@ -414,14 +457,14 @@
     <tr><th>Écueil</th><th>Description</th><th>Conséquence</th></tr>
   </thead>
   <tbody>
-    <tr><td>🎣 <strong>p-Hacking</strong></td><td>Essayer de multiples analyses, définitions de variables, sous-groupes ou spécifications de modèles jusqu'à obtenir p &lt; 0.05 — puis ne rapporter que l'analyse « réussie ». Simmons, Nelson et Simonsohn (2011) ont démontré que les « degrés de liberté du chercheur » courants peuvent gonfler le taux de faux positifs à plus de 60 %.</td><td>Le taux de faux positifs publié dépasse largement le α nominal ; des résultats non réplicables inondent la littérature</td></tr>
+    <tr><td>🎣 <strong>p-Hacking</strong></td><td>Essayer de multiples analyses, définitions de variables, sous-groupes ou spécifications de modèles jusqu'à obtenir p &lt; 0,05 — puis ne rapporter que l'analyse « réussie ». Simmons, Nelson et Simonsohn (2011) ont démontré que les « degrés de liberté du chercheur » courants peuvent gonfler le taux de faux positifs à plus de 60 %.</td><td>Le taux de faux positifs publié dépasse largement le α nominal ; des résultats non réplicables inondent la littérature</td></tr>
     <tr><td>🗂️ <strong>HARKing</strong></td><td>Formuler les hypothèses après avoir connu les résultats — présenter des résultats exploratoires issus des données comme s'ils étaient des hypothèses confirmatoires planifiées (Kerr, 1998)</td><td>Le biais de confirmation se déguise en science rigoureuse ; confiance exagérée dans des résultats fallacieux</td></tr>
     <tr><td>📂 <strong>Biais de publication</strong></td><td>Les revues publient préférentiellement les résultats significatifs (le « problème du tiroir de classement » décrit par Rosenthal, 1979) ; les résultats non significatifs restent cachés</td><td>La littérature publiée surestime systématiquement les tailles d'effet et les taux de significativité</td></tr>
     <tr><td>📊 <strong>Ignorer la taille d'effet</strong></td><td>Ne rapporter que « significatif » ou « non significatif » sans quantifier la magnitude de l'effet</td><td>Les effets triviaux sont surévalués ; les effets importants non significatifs sont écartés</td></tr>
     <tr><td>🔋 <strong>Sous-puissance chronique</strong></td><td>Mener des études avec des tailles d'échantillon bien trop petites pour la taille d'effet attendue</td><td>β élevé ; les quelques résultats significatifs qui émergent sont probablement gonflés (malédiction du gagnant)</td></tr>
-    <tr><td>🔁 <strong>Comparaisons multiples</strong></td><td>Effectuer de nombreux tests sans ajuster α. Avec 20 tests indépendants à α = 0.05, la probabilité d'au moins un faux positif est 1 − (0.95)²⁰ = 64 %</td><td>Le taux d'erreur par famille explose ; les découvertes fallacieuses se multiplient</td></tr>
-    <tr><td>🔄 <strong>Arrêt optionnel</strong></td><td>Vérifier répétitivement les résultats pendant la collecte et s'arrêter quand p &lt; 0.05</td><td>Gonfle massivement l'erreur de Type I ; une étude qui aurait fini non significative est interrompue prématurément sur une fluctuation aléatoire</td></tr>
-    <tr><td>📉 <strong>Dichotomanie</strong></td><td>Traiter p = 0.049 et p = 0.051 comme des catégories qualitativement différentes plutôt que des points sur une échelle continue</td><td>Crée une fausse dichotomie qui obscurcit l'incertitude inhérente à toute preuve statistique</td></tr>
+    <tr><td>🔁 <strong>Comparaisons multiples</strong></td><td>Effectuer de nombreux tests sans ajuster α. Avec 20 tests indépendants à α = 0,05, la probabilité d'au moins un faux positif est 1 − (0,95)²⁰ = 64 % (voir le thème <em>ANOVA</em> pour les corrections)</td><td>Le taux d'erreur par famille explose ; les découvertes fallacieuses se multiplient</td></tr>
+    <tr><td>🔄 <strong>Arrêt optionnel</strong></td><td>Vérifier répétitivement les résultats pendant la collecte et s'arrêter quand p &lt; 0,05</td><td>Gonfle massivement l'erreur de Type I ; une étude qui aurait fini non significative est interrompue prématurément sur une fluctuation aléatoire</td></tr>
+    <tr><td>📉 <strong>Dichotomanie</strong></td><td>Traiter p = 0,049 et p = 0,051 comme des catégories qualitativement différentes plutôt que des points sur une échelle continue</td><td>Crée une fausse dichotomie qui obscurcit l'incertitude inhérente à toute preuve statistique</td></tr>
   </tbody>
 </table>
 
@@ -436,7 +479,7 @@
     <tr><td>📏 <strong>Toujours rapporter les tailles d'effet et les intervalles de confiance</strong></td><td>Fournit la significativité pratique et la précision au-delà du verdict binaire de la valeur p</td></tr>
     <tr><td>🔋 <strong>Conduire une analyse de puissance a priori</strong></td><td>Assure que la taille d'échantillon est adéquate pour détecter des effets significatifs avec au moins 80 % de probabilité</td></tr>
     <tr><td>🔢 <strong>Corriger pour les comparaisons multiples</strong></td><td>Contrôle l'erreur par famille lors du test de multiples hypothèses (procédures de Bonferroni, Holm, Benjamini-Hochberg FDR)</td></tr>
-    <tr><td>📊 <strong>Rapporter les valeurs p exactes</strong></td><td>Écrire « p = 0.032 » et non simplement « p &lt; 0.05 » — donne aux lecteurs la preuve complète à évaluer</td></tr>
+    <tr><td>📊 <strong>Rapporter les valeurs p exactes</strong></td><td>Écrire « p = 0,032 » et non simplement « p &lt; 0,05 » — donne aux lecteurs la preuve complète à évaluer</td></tr>
     <tr><td>🔄 <strong>Poursuivre la réplication</strong></td><td>Les études isolées ne sont jamais définitives ; la réplication est l'étalon-or de la preuve scientifique</td></tr>
     <tr><td>📈 <strong>Considérer les alternatives bayésiennes</strong></td><td>Les méthodes bayésiennes peuvent quantifier la preuve <em>en faveur de</em> H₀ (pas seulement contre elle) et incorporer des connaissances a priori</td></tr>
     <tr><td>🔍 <strong>Distinguer exploratoire et confirmatoire</strong></td><td>Les analyses exploratoires génèrent des hypothèses ; les analyses confirmatoires les testent. Confondre les deux est l'une des sources les plus courantes de fausses découvertes.</td></tr>
@@ -463,7 +506,22 @@
   </tbody>
 </table>
 
-<blockquote>🔮 <strong>L'avenir de l'inférence scientifique :</strong> La tendance en statistique moderne n'est pas d'abandonner le test d'hypothèses mais de l'<em>enrichir</em> — en combinant les valeurs p avec les tailles d'effet, les intervalles de confiance, les mesures bayésiennes de preuve et la réplication pour construire une image multicouche de ce que les données révèlent. Comme la Task Force de l'ASA (Wasserstein et al., 2019) l'a conclu dans sa déclaration de suivi intitulée « Vers un monde au-delà de p &lt; 0.05 » : les tests de significativité, correctement appliqués, restent des outils importants, mais ils doivent être intégrés avec des méthodes complémentaires, un reporting transparent et une reconnaissance honnête de l'incertitude. L'avenir appartient aux chercheurs qui maîtrisent non pas une seule méthode mais l'ensemble de la boîte à outils inférentielle.</blockquote>
+<blockquote>🔮 <strong>L'avenir de l'inférence scientifique :</strong> La tendance en statistique moderne est d'<em>enrichir</em> le test d'hypothèses — en combinant les valeurs p avec les tailles d'effet, les intervalles de confiance, les mesures bayésiennes de preuve et la réplication. Deux documents sont souvent confondus. L'éditorial de 2019 de Wasserstein, Schirm et Lazar, « Moving to a World Beyond p &lt; 0,05 », recommandait d'abandonner l'expression « statistiquement significatif ». La Task Force présidentielle de l'ASA, plus tardive (Benjamini et al., 2021), a affirmé que les valeurs p et les tests de significativité, correctement appliqués et interprétés, restent des outils utiles qui renforcent la rigueur des conclusions. Tous deux s'accordent sur la nécessité d'associer les tests aux tailles d'effet, à un reporting transparent et à une reconnaissance honnête de l'incertitude.</blockquote>
+
+<hr>
+
+<h2>🧩 Synthèse</h2>
+
+<p>Un test d'hypothèse demande si les données sont compatibles avec une hypothèse nulle H₀. La démarche : énoncer H₀ et H₁ (unilatérale ou bilatérale), fixer α, choisir la statistique de test et vérifier ses conditions, la calculer, puis décider — soit en regardant si elle tombe dans la région de rejet au-delà de la valeur critique, soit en comparant la valeur p à α ; les deux méthodes concordent toujours. Deux erreurs sont possibles : rejeter une H₀ vraie (type I, probabilité α) et manquer un effet réel (type II, probabilité β) ; la puissance 1 − β doit être planifiée avec la taille d'échantillon avant la collecte. Une valeur p n'est pas la probabilité que H₀ soit vraie et ne dit rien de la taille de l'effet : tout test doit être rapporté avec une taille d'effet et un intervalle de confiance.</p>
+
+<h2>✏️ Auto-évaluation</h2>
+
+<details class="self-check"><summary>1. Quelle est la différence entre une erreur de type I et une erreur de type II ? Laquelle α contrôle-t-il ?</summary><p>Type I : rejeter H₀ alors qu'elle est vraie (faux positif), probabilité α, fixée par le chercheur. Type II : ne pas rejeter H₀ alors qu'elle est fausse (effet manqué), probabilité β ; la puissance 1 − β dépend de la taille d'effet, de n et de α.</p></details>
+<details class="self-check"><summary>2. Calcul : n = 16, x̄ = 52,0, s = 8,0 ; H₀ : μ = 48 contre H₁ : μ ≠ 48 au seuil α = 0,05. Décidez par la méthode de la valeur critique.</summary><p>SE = 8/√16 = 2,0 ; t<sub>obs</sub> = (52 − 48)/2 = 2,00 ; valeur critique bilatérale t₀,₀₂₅;₁₅ = 2,131. Comme |2,00| &lt; 2,131, t<sub>obs</sub> n'est pas dans la région de rejet : on ne rejette pas H₀ (p bilatérale ≈ 0,064).</p></details>
+<details class="self-check"><summary>3. Une étude rapporte p = 0,03. Y a-t-il 3 % de probabilité que H₀ soit vraie ?</summary><p>Non. p = P(données au moins aussi extrêmes | H₀), et non P(H₀ | données). Passer de l'une à l'autre exige une probabilité a priori et le théorème de Bayes ; avec des chances a priori égales, p = 0,05 laisse encore P(H₀ | données) d'au moins 29 % environ (Sellke et al., 2001).</p></details>
+<details class="self-check"><summary>4. Pourquoi un test t de la moyenne contre 15 ppb est-il une mauvaise façon de vérifier le seuil d'action du plomb ?</summary><p>Le seuil d'action porte sur le 90e percentile (plus de 10 % des logements au-dessus de 15 ppb), non sur la moyenne, et les données de plomb sont très asymétriques. On teste la proportion de logements au-dessus de 15 ppb contre 0,10 par un test binomial.</p></details>
+<details class="self-check"><summary>5. Un essai trouve p = 0,20. Peut-on conclure que le traitement n'a aucun effet ?</summary><p>Non. L'absence de preuve n'est pas la preuve de l'absence : l'étude manque peut-être de puissance. Il faut regarder l'intervalle de confiance — s'il contient encore des effets importants, la question reste ouverte ; un test d'équivalence (TOST) est nécessaire pour montrer qu'un effet est négligeable.</p></details>
+<details class="self-check"><summary>6. Pourquoi la méthode de la valeur critique et celle de la valeur p mènent-elles toujours à la même décision ?</summary><p>La valeur critique est le point au-delà duquel la probabilité de queue sous H₀ vaut α. t<sub>obs</sub> se trouve au-delà exactement quand la probabilité de queue au-delà de t<sub>obs</sub> — la valeur p — est inférieure à α.</p></details>
 
 <hr>
 
@@ -473,7 +531,11 @@
 
 <p>Begley, C. G., &amp; Ellis, L. M. (2012). Drug development: Raise standards for preclinical cancer research. <em>Nature</em>, 483(7391), 531–533. https://doi.org/10.1038/483531a</p>
 
+<p>Benjamini, Y., De Veaux, R. D., Efron, B., Evans, S., Glickman, M., Graubard, B. I., ... &amp; Kafadar, K. (2021). The ASA President's Task Force statement on statistical significance and replicability. <em>The Annals of Applied Statistics</em>, 15(3), 1084–1085. https://doi.org/10.1214/21-AOAS1501</p>
+
 <p>Benjamin, D. J., Berger, J. O., Johannesson, M., Nosek, B. A., Wagenmakers, E.-J., Berk, R., ... &amp; Johnson, V. E. (2018). Redefine statistical significance. <em>Nature Human Behaviour</em>, 2(1), 6–10. https://doi.org/10.1038/s41562-017-0189-z</p>
+
+<p>Box, J. F. (1978). <em>R. A. Fisher: The life of a scientist</em>. John Wiley &amp; Sons.</p>
 
 <p>Button, K. S., Ioannidis, J. P. A., Mokrysz, C., Nosek, B. A., Flint, J., Robinson, E. S. J., &amp; Munafò, M. R. (2013). Power failure: Why small sample size undermines the reliability of neuroscience. <em>Nature Reviews Neuroscience</em>, 14(5), 365–376. https://doi.org/10.1038/nrn3475</p>
 
@@ -495,6 +557,8 @@
 
 <p>Fisher, R. A. (1925). <em>Statistical methods for research workers</em>. Oliver and Boyd.</p>
 
+<p>Fisher, R. A. (1955). Statistical methods and scientific induction. <em>Journal of the Royal Statistical Society: Series B</em>, 17(1), 69–78.</p>
+
 <p>Gelman, A., &amp; Stern, H. (2006). The difference between "significant" and "not significant" is not itself statistically significant. <em>The American Statistician</em>, 60(4), 328–331. https://doi.org/10.1198/000313006X152649</p>
 
 <p>Gigerenzer, G. (2004). Mindless statistics. <em>The Journal of Socio-Economics</em>, 33(5), 587–606. https://doi.org/10.1016/j.socec.2004.09.033</p>
@@ -507,6 +571,8 @@
 
 <p>Kerr, N. L. (1998). HARKing: Hypothesizing after the results are known. <em>Personality and Social Psychology Review</em>, 2(3), 196–217. https://doi.org/10.1207/s15327957pspr0203_4</p>
 
+<p>Krueger, A. B. (1999). Experimental estimates of education production functions. <em>The Quarterly Journal of Economics</em>, 114(2), 497–532. https://doi.org/10.1162/003355399556052</p>
+
 <p>Lakens, D. (2017). Equivalence tests: A practical primer for t tests, correlations, and meta-analyses. <em>Social Psychological and Personality Science</em>, 8(4), 355–362. https://doi.org/10.1177/1948550617697177</p>
 
 <p>Lehmann, E. L. (1993). The Fisher, Neyman-Pearson theories of testing hypotheses: One theory or two? <em>Journal of the American Statistical Association</em>, 88(424), 1242–1249. https://doi.org/10.1080/01621459.1993.10476404</p>
@@ -516,6 +582,8 @@
 <p>Lombardi, C. M., &amp; Hurlbert, S. H. (2009). Misprescription and misuse of one-tailed tests. <em>Austral Ecology</em>, 34(4), 447–468. https://doi.org/10.1111/j.1442-9993.2009.01946.x</p>
 
 <p>Neyman, J., &amp; Pearson, E. S. (1933). On the problem of the most efficient tests of statistical hypotheses. <em>Philosophical Transactions of the Royal Society A</em>, 231(694–706), 289–337. https://doi.org/10.1098/rsta.1933.0009</p>
+
+<p>Nuzzo, R. (2014). Scientific method: Statistical errors. <em>Nature</em>, 506(7487), 150–152. https://doi.org/10.1038/506150a</p>
 
 <p>Oakes, M. (1986). <em>Statistical inference: A commentary for the social and behavioural sciences</em>. John Wiley &amp; Sons.</p>
 
@@ -531,6 +599,8 @@
 
 <p>Schulz, K. F., Altman, D. G., &amp; Moher, D. (2010). CONSORT 2010 statement: Updated guidelines for reporting parallel group randomised trials. <em>BMJ</em>, 340, c332. https://doi.org/10.1136/bmj.c332</p>
 
+<p>Sedlmeier, P., &amp; Gigerenzer, G. (1989). Do studies of statistical power have an effect on the power of studies? <em>Psychological Bulletin</em>, 105(2), 309–316. https://doi.org/10.1037/0033-2909.105.2.309</p>
+
 <p>Sellke, T., Bayarri, M. J., &amp; Berger, J. O. (2001). Calibration of p values for testing precise null hypotheses. <em>The American Statistician</em>, 55(1), 62–71. https://doi.org/10.1198/000313001300339950</p>
 
 <p>Simmons, J. P., Nelson, L. D., &amp; Simonsohn, U. (2011). False-positive psychology: Undisclosed flexibility in data collection and analysis allows presenting anything as significant. <em>Psychological Science</em>, 22(11), 1359–1366. https://doi.org/10.1177/0956797611417632</p>
@@ -540,5 +610,7 @@
 <p>Wasserstein, R. L., &amp; Lazar, N. A. (2016). The ASA's statement on p-values: Context, process, and purpose. <em>The American Statistician</em>, 70(2), 129–133. https://doi.org/10.1080/00031305.2016.1154108</p>
 
 <p>Wasserstein, R. L., Schirm, A. L., &amp; Lazar, N. A. (2019). Moving to a world beyond "p &lt; 0.05." <em>The American Statistician</em>, 73(sup1), 1–19. https://doi.org/10.1080/00031305.2019.1583913</p>
+
+<p>Writing Group for the Women's Health Initiative Investigators. (2002). Risks and benefits of estrogen plus progestin in healthy postmenopausal women: Principal results from the Women's Health Initiative randomized controlled trial. <em>JAMA</em>, 288(3), 321–333. https://doi.org/10.1001/jama.288.3.321</p>
 
 <p>Wilkinson, L., &amp; the Task Force on Statistical Inference. (1999). Statistical methods in psychology journals: Guidelines and explanations. <em>American Psychologist</em>, 54(8), 594–604. https://doi.org/10.1037/0003-066X.54.8.594</p>

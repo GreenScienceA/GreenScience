@@ -1,26 +1,38 @@
 <h2>📏 Intervalles de Confiance : Quantifier l'incertitude avec précision</h2>
 
-<p>Au matin du 8 novembre 2016, chaque grand institut de sondage américain rapportait la même conclusion : Hillary Clinton allait presque certainement remporter l'élection présidentielle. Le <em>New York Times</em> lui accordait 85 % de chances. Le Princeton Election Consortium disait 99 %. Mais quand les votes furent dépouillés, Donald Trump l'emporta — et le monde exigea une explication. L'American Association for Public Opinion Research (AAPOR) lança une enquête formelle, et son rapport de 2017 identifia un échec statistique crucial : les sondages au niveau des États avaient publié des estimations ponctuelles du soutien aux candidats — « Clinton mène de 3 points » — sans communiquer adéquatement l'<em>incertitude</em> autour de ces estimations. Les marges d'erreur, bien que techniquement rapportées, étaient enfouies dans les notes de bas de page et systématiquement mal comprises par les journalistes et le public. Une avance de 3 % avec une marge d'erreur de ±4 % ne signifie pas que le candidat en tête gagnera — cela signifie que la course est, statistiquement parlant, <em>indécise</em>. Les chiffres n'étaient jamais aussi certains que les gros titres le suggéraient ; ce qui échoua ne fut pas les mathématiques mais la communication de l'incertitude (Kennedy et al., 2018).</p>
+<p>Au matin du 8 novembre 2016, la plupart des prévisions électorales américaines donnaient Hillary Clinton gagnante. Le modèle du <em>New York Times</em> lui accordait 85 % de chances ; le Princeton Election Consortium, 99 %. Une fois les votes dépouillés, Donald Trump remporta le collège électoral. L'American Association for Public Opinion Research (AAPOR) mit en place un comité dont le rapport (Kennedy et al., 2018) constata que les sondages nationaux avaient été assez exacts — Clinton remporta bien le vote populaire d'environ 2 points — mais que plusieurs sondages d'États clés avaient sous-estimé Trump, surtout à cause des électeurs décidés tardivement et parce que beaucoup de sondages d'États ne redressaient pas leurs échantillons selon le niveau d'études. Le rapport notait aussi que l'incertitude des sondages et des prévisions avait été mal communiquée. Une avance de 3 points avec une marge d'erreur de ±4 points ne signifie pas que le candidat en tête gagnera — la course est, statistiquement parlant, ouverte. Communiquer cette incertitude est précisément le rôle d'un intervalle de confiance.</p>
 
 <p>C'est le problème que les intervalles de confiance ont été inventés pour résoudre. Une <strong>estimation ponctuelle</strong> — un nombre unique comme « la moyenne est 4,2 » ou « le candidat mène de 3 % » — est la meilleure estimation à partir des données, mais elle dissimule l'incertitude inévitable qui découle de l'observation d'un <em>échantillon</em> plutôt que de la <em>population</em> entière. Un <strong>intervalle de confiance</strong> remplace ce nombre unique par un <em>ensemble de valeurs plausibles</em> pour le paramètre de population, calculé à partir des données de l'échantillon, qui transmet à la fois l'estimation <em>et</em> sa précision dans un seul ensemble interprétable. Il répond à la question qui préoccupe véritablement chaque chercheur : non pas simplement <em>« L'effet est-il non nul ? »</em> mais <em>« Quelle est sa taille, et avec quelle précision le sais-je ? »</em> (Cumming, 2014).</p>
 
-<p>Depuis les années 1980, les revues de premier plan, les organisations professionnelles et les réformateurs méthodologiques ont exhorté les scientifiques à passer des valeurs p à l'estimation par intervalles de confiance. L'article marquant de Gardner et Altman (1986) dans le <em>British Medical Journal</em> a démontré que les intervalles de confiance transmettent des informations bien plus utiles que les valeurs p seules. L'American Psychological Association a imposé leur présentation dans la 6e édition de son <em>Publication Manual</em> (APA, 2010). La déclaration historique de l'American Statistical Association de 2016 sur les valeurs p — la première prise de position formelle dans les 177 ans d'histoire de l'ASA — a souligné qu'« aucun indice unique ne devrait se substituer au raisonnement scientifique » et a pointé les intervalles de confiance comme une alternative plus riche (Wasserstein &amp; Lazar, 2016). Aujourd'hui, les intervalles de confiance sont requis ou fortement recommandés par le Comité international des rédacteurs de revues médicales (ICMJE) et les directives de reporting incluant CONSORT (essais cliniques), STROBE (études observationnelles) et PRISMA (revues systématiques).</p>
+<p>Depuis les années 1980, les revues de premier plan, les organisations professionnelles et les réformateurs méthodologiques ont exhorté les scientifiques à passer des valeurs p à l'estimation par intervalles de confiance. L'article marquant de Gardner et Altman (1986) dans le <em>British Medical Journal</em> a démontré que les intervalles de confiance transmettent des informations bien plus utiles que les valeurs p seules. L'American Psychological Association a fortement recommandé leur présentation dans la 6e édition de son <em>Publication Manual</em> (APA, 2010). La déclaration de l'American Statistical Association de 2016 sur les valeurs p (Wasserstein &amp; Lazar, 2016) a elle aussi désigné l'estimation par intervalles de confiance comme une approche plus informative (cette déclaration est présentée dans le thème <em>Tests d'hypothèse</em>). Aujourd'hui, les intervalles de confiance sont requis ou fortement recommandés par le Comité international des rédacteurs de revues médicales (ICMJE) et les directives de reporting incluant CONSORT (essais cliniques), STROBE (études observationnelles) et PRISMA (revues systématiques).</p>
 
 <blockquote>💡 <strong>L'idée fondamentale :</strong> Une estimation ponctuelle est comme une fléchette lancée sur une cible — elle donne votre meilleure estimation unique. Un intervalle de confiance est l'<em>anneau autour de la fléchette</em> qui vous indique à quel point vous êtes probablement proche. Plus l'anneau est large, moins votre estimation est précise ; plus l'anneau est étroit, plus vos données portent d'information sur la vraie valeur. Rapporter une estimation ponctuelle sans intervalle de confiance revient à rapporter vos coordonnées GPS sans dire si la précision est de ±1 mètre ou ±1 kilomètre.</blockquote>
+
+<div class="lesson-objectives">
+<h3>🎯 Objectifs d'apprentissage</h3>
+<p>À la fin de cette leçon, vous serez capable de :</p>
+<ul>
+<li>définir un intervalle de confiance et énoncer son interprétation fréquentiste correcte ;</li>
+<li>calculer des intervalles de confiance pour une moyenne (z et t), une proportion (Wald et Wilson), une différence de moyennes ou de proportions, et une variance ;</li>
+<li>expliquer comment la taille d'échantillon, la variabilité et le niveau de confiance déterminent la largeur d'un intervalle ;</li>
+<li>relier un intervalle de confiance au test d'hypothèse bilatéral correspondant ;</li>
+<li>reconnaître et corriger les mauvaises interprétations classiques des intervalles de confiance.</li>
+</ul>
+</div>
 
 <hr>
 
 <h2>📜 Partie I — Origines historiques : L'idée révolutionnaire de Neyman</h2>
 
-<p>L'intervalle de confiance fut inventé par le mathématicien polono-américain <strong>Jerzy Neyman</strong> dans les années 1930 — un concept remarquablement moderne avec une histoire intellectuelle tumultueuse. L'histoire commence à Varsovie vers 1930, quand le doctorant de Neyman, Wacław Pytkowski, posa une question en apparence simple : comment caractériser la précision d'un coefficient de régression estimé sans formuler de revendications probabilistes dogmatiques sur le paramètre lui-même ? Neyman travailla sur ce problème pendant des années, publiant des idées préliminaires dans un article de 1934 et présentant la théorie complète lors d'une réunion de la Royal Statistical Society à Londres en 1934, avant sa publication définitive dans les <em>Philosophical Transactions of the Royal Society</em> en 1937 (Neyman, 1937).</p>
+<p>L'intervalle de confiance fut inventé par le mathématicien polono-américain <strong>Jerzy Neyman</strong> dans les années 1930 — un concept remarquablement moderne avec une histoire intellectuelle tumultueuse. L'histoire commence à Varsovie vers 1930, quand l'élève de Neyman, Wacław Pytkowski, qui travaillait sur l'estimation du revenu moyen des petites exploitations agricoles en Pologne, posa une question en apparence simple : comment caractériser la précision d'une telle estimation sans formuler d'énoncé probabiliste sur le paramètre, qui est fixe ? Neyman travailla sur ce problème pendant des années, publiant des idées préliminaires dans un article de 1934 et présentant la théorie complète lors d'une réunion de la Royal Statistical Society à Londres en 1934, avant sa publication définitive dans les <em>Philosophical Transactions of the Royal Society</em> en 1937 (Neyman, 1937).</p>
 
 <p>La percée conceptuelle brillante de Neyman fut de déplacer le focus de la <em>probabilité d'un paramètre</em> (qui, dans la théorie fréquentiste, est une constante inconnue fixe sans distribution de probabilité) vers la <em>probabilité de la procédure</em>. Il demanda : pouvons-nous concevoir un algorithme qui, appliqué de manière répétée à des échantillons aléatoires de la même population, produit des intervalles qui <em>capturent</em> la vraie valeur du paramètre une proportion spécifiée du temps ? Il appela les intervalles résultants « intervalles de confiance » — évitant délibérément le mot « probabilité » pour prévenir toute confusion avec l'approche bayésienne d'assignation de distributions de probabilité aux paramètres (Neyman, 1937).</p>
 
-<p>L'accueil fut conflictuel. <strong>Ronald Fisher</strong>, alors la figure dominante de la statistique britannique, rejeta les intervalles de confiance comme inférieurs à ses propres « intervalles fiduciaires » — une approche concurrente qui tentait d'assigner des probabilités aux paramètres sans a priori bayésiens. Le différend Neyman-Fisher fut amer et personnel, durant des décennies et divisant la profession statistique. L'histoire a donné raison à Neyman : les intervalles de confiance sont devenus l'outil standard de la statistique appliquée dans le monde entier, tandis que l'argument fiduciaire de Fisher est aujourd'hui considéré comme logiquement défectueux par la plupart des statisticiens (Lehmann, 1993 ; Reid &amp; Cox, 2015). L'ironie est que les praticiens interprètent routinièrement les intervalles de confiance comme s'ils <em>étaient</em> des énoncés de probabilité sur les paramètres — l'interprétation même que Neyman a explicitement rejetée et que Fisher a poursuivie par erreur.</p>
+<p>L'accueil fut conflictuel. <strong>Ronald Fisher</strong>, alors la figure dominante de la statistique britannique, rejeta les intervalles de confiance comme inférieurs à ses propres « intervalles fiduciaires » — une approche concurrente qui tentait d'assigner des probabilités aux paramètres sans a priori bayésiens. Le différend Neyman-Fisher fut amer et personnel, durant des décennies et divisant la profession statistique. Les intervalles de confiance sont devenus l'outil standard de la statistique appliquée, tandis que l'argument fiduciaire de Fisher est généralement jugé problématique et n'est guère utilisé aujourd'hui (Lehmann, 1993 ; Reid &amp; Cox, 2015). L'ironie est que les praticiens interprètent routinièrement les intervalles de confiance comme s'ils <em>étaient</em> des énoncés de probabilité sur les paramètres — l'interprétation même que Neyman a explicitement rejetée et que Fisher a poursuivie par erreur.</p>
 
-<p>Il fallut encore cinquante ans avant que les sciences médicales ne commencent à adopter systématiquement les intervalles de confiance. Le moment charnière vint avec l'article influent de Gardner et Altman (1986) dans le <em>BMJ</em>, qui démontra à travers des exemples détaillés que les intervalles de confiance transmettent des informations cliniquement bien plus utiles que les valeurs p. Suivit l'ouvrage de référence <em>Statistics with Confidence</em> (Altman et al., 2000), qui devint la référence standard pour l'estimation par intervalles en recherche biomédicale. Dans les années 2000, le mouvement s'était étendu à travers les disciplines : l'APA imposa les IC pour la psychologie (2010), l'ICMJE les recommanda pour toute recherche clinique, et les directives CONSORT et STROBE les intégrèrent comme exigences de publication.</p>
+<p>Il fallut encore cinquante ans avant que les sciences médicales ne commencent à adopter systématiquement les intervalles de confiance. Le moment charnière vint avec l'article influent de Gardner et Altman (1986) dans le <em>BMJ</em>, qui démontra à travers des exemples détaillés que les intervalles de confiance transmettent des informations cliniquement bien plus utiles que les valeurs p. Suivit l'ouvrage de référence <em>Statistics with Confidence</em> (Altman et al., 2000), qui devint la référence standard pour l'estimation par intervalles en recherche biomédicale. Dans les années 2000, le mouvement s'était étendu à travers les disciplines : l'APA recommanda fortement les IC pour la psychologie (2010), l'ICMJE les recommanda pour toute recherche clinique, et les directives CONSORT et STROBE les intégrèrent comme exigences de publication.</p>
 
-<blockquote>🧠 <strong>Les propres mots de Neyman :</strong> « Le statisticien qui calcule des intervalles de confiance aborde le problème de l'estimation d'une manière entièrement différente du bayésien. Il ne prétend pas que le paramètre a une quelconque probabilité d'être dans l'intervalle. Il prétend plutôt que la <em>méthode</em> qu'il a utilisée a un taux de réussite à long terme connu. » Cette distinction subtile mais cruciale — entre la confiance dans la <em>méthode</em> et la probabilité du <em>paramètre</em> — reste la source de la plupart des malentendus sur les intervalles de confiance quatre-vingts ans plus tard.</blockquote>
+<blockquote>🧠 <strong>L'idée de Neyman en bref (paraphrase) :</strong> le statisticien qui calcule un intervalle de confiance ne prétend pas que le paramètre a une certaine probabilité de se trouver dans l'intervalle ; il affirme que la <em>méthode</em> utilisée a un taux de réussite à long terme connu (Neyman, 1937). Cette distinction subtile mais cruciale — entre la confiance dans la <em>méthode</em> et la probabilité du <em>paramètre</em> — reste la source de la plupart des malentendus sur les intervalles de confiance quatre-vingts ans plus tard.</blockquote>
 
 <hr>
 
@@ -28,11 +40,11 @@
 
 <p>Chaque intervalle de confiance possède la même structure fondamentale, qu'il concerne une moyenne, une proportion, un coefficient de régression ou tout autre paramètre :</p>
 
-<p style="text-align:center; font-size:1.15em;"><strong>IC = Estimation ponctuelle ± Marge d'erreur</strong></p>
+<p class="formula"><strong>IC = Estimation ponctuelle ± Marge d'erreur</strong></p>
 
 <p>Ou de manière équivalente :</p>
 
-<p style="text-align:center; font-size:1.15em;"><strong>IC = (Borne inférieure, Borne supérieure) = (θ̂ − E, θ̂ + E)</strong></p>
+<p class="formula"><strong>IC = (Borne inférieure, Borne supérieure) = (θ̂ − E, θ̂ + E)</strong></p>
 
 <p>Disséquons chaque composante avec un exemple concret. Supposons qu'un chercheur en santé publique à São Paulo, au Brésil, mesure la pression artérielle systolique de n = 64 adultes sélectionnés aléatoirement, trouvant une moyenne d'échantillon de x̄ = 128 mmHg avec un écart-type d'échantillon de s = 16 mmHg.</p>
 
@@ -57,9 +69,9 @@
 
 <h3>Cas 1 : IC pour une moyenne de population (σ connu — intervalle Z)</h3>
 
-<p>Lorsque l'écart-type de la population σ est connu (rare en pratique mais théoriquement important comme cas fondateur), la distribution d'échantillonnage de x̄ est exactement normale par le Théorème Central Limite, et on utilise :</p>
+<p>Lorsque l'écart-type de la population σ est connu (rare en pratique mais théoriquement important comme cas fondateur), la distribution d'échantillonnage de x̄ est exactement normale si la population est normale, et approximativement normale pour n grand grâce au théorème central limite, et on utilise :</p>
 
-<p style="text-align:center; font-size:1.1em;"><strong>x̄ ± z<sub>α/2</sub> · (σ / √n)</strong></p>
+<p class="formula"><strong>x̄ ± z<sub>α/2</sub> · (σ / √n)</strong></p>
 
 <p>où z<sub>α/2</sub> est la valeur critique de la distribution normale standard coupant α/2 dans chaque queue. Cette formule était utilisée dans les contextes de contrôle qualité où σ était établi à partir de décennies de données de processus — par exemple, dans les travaux pionniers de Walter Shewhart sur le contrôle statistique des processus aux Bell Telephone Laboratories dans les années 1920 et 1930 (Shewhart, 1931).</p>
 
@@ -67,7 +79,7 @@
 
 <p>C'est le cheval de bataille de la statistique appliquée — l'IC le plus couramment utilisé en pratique. Lorsque σ est inconnu et doit être estimé par l'écart-type de l'échantillon s, on utilise la <strong>distribution t de Student</strong> avec (n − 1) degrés de liberté :</p>
 
-<p style="text-align:center; font-size:1.1em;"><strong>x̄ ± t<sub>α/2, n−1</sub> · (s / √n)</strong></p>
+<p class="formula"><strong>x̄ ± t<sub>α/2, n−1</sub> · (s / √n)</strong></p>
 
 <p>La distribution t, découverte par William Sealy Gosset travaillant à la brasserie Guinness à Dublin et publiée sous le pseudonyme « Student » en 1908, possède des queues plus lourdes que la distribution normale — produisant des intervalles plus larges comme « pénalité » pour l'incertitude supplémentaire liée à l'estimation de σ à partir de l'échantillon. La pénalité est substantielle pour les petits échantillons (pour n = 5, t*₀,₀₂₅ = 2,776 contre z*₀,₀₂₅ = 1,960) mais diminue rapidement à mesure que n augmente. Pour n ≥ 30, les intervalles t et z sont quasi identiques, bien que l'intervalle t reste techniquement correct et doive toujours être utilisé quand σ est inconnu (Gosset [Student], 1908 ; Lehmann &amp; Romano, 2005).</p>
 
@@ -75,21 +87,31 @@
 
 <p>Pour les données catégorielles (oui/non, succès/échec, infecté/non infecté) où la proportion d'échantillon est p̂ = x/n, l'<strong>intervalle de Wald</strong> standard est :</p>
 
-<p style="text-align:center; font-size:1.1em;"><strong>p̂ ± z<sub>α/2</sub> · √(p̂(1 − p̂) / n)</strong></p>
+<p class="formula"><strong>p̂ ± z<sub>α/2</sub> · √(p̂(1 − p̂) / n)</strong></p>
 
 <p>Cet intervalle fonctionne correctement quand np̂ ≥ 10 et n(1 − p̂) ≥ 10, mais sa couverture réelle peut être sérieusement inadéquate pour les petits échantillons ou les proportions extrêmes (proches de 0 ou 1). Brown, Cai et DasGupta (2001), dans une comparaison exhaustive des méthodes d'intervalles publiée dans <em>Statistical Science</em>, ont démontré que la probabilité de couverture réelle de l'intervalle de Wald peut tomber bien en dessous du niveau nominal. Ils ont recommandé l'<strong>intervalle de score de Wilson</strong> ou l'<strong>intervalle d'Agresti-Coull</strong> plus simple à calculer — qui ajoute simplement deux succès et deux échecs artificiels avant de calculer l'intervalle de Wald (Agresti &amp; Coull, 1998). L'ajustement « ajouter-2 » d'Agresti-Coull est désormais largement enseigné comme méthode par défaut pour les IC de proportions dans les cours d'introduction.</p>
 
 <h3>Cas 4 : IC pour la différence entre deux moyennes indépendantes</h3>
 
-<p style="text-align:center; font-size:1.1em;"><strong>(x̄₁ − x̄₂) ± t<sub>α/2, df</sub> · √(s₁²/n₁ + s₂²/n₂)</strong></p>
+<p class="formula"><strong>(x̄₁ − x̄₂) ± t<sub>α/2, df</sub> · √(s₁²/n₁ + s₂²/n₂)</strong></p>
 
-<p>Les degrés de liberté sont calculés à l'aide de l'<strong>approximation de Welch-Satterthwaite</strong> lorsque les variances des populations sont inégales — la recommandation par défaut depuis que Welch (1947) a démontré que le regroupement des variances lorsqu'elles diffèrent conduit à une couverture incorrecte. La plupart des logiciels statistiques modernes (R, SPSS, Stata, scipy de Python) utilisent la procédure de Welch par défaut.</p>
+<p>Les degrés de liberté sont calculés à l'aide de l'<strong>approximation de Welch-Satterthwaite</strong> qui ne suppose pas l'égalité des variances des populations (Welch, 1947). L'usage systématique de l'intervalle de Welch plutôt que de l'intervalle à variance commune n'est devenu la recommandation dominante que récemment (Ruxton, 2006 ; Delacre et al., 2017). Les options par défaut des logiciels diffèrent : <code>t.test()</code> de R utilise Welch par défaut (<code>var.equal = FALSE</code>) ; <code>scipy.stats.ttest_ind</code> de Python utilise par défaut la variance commune (indiquer <code>equal_var=False</code>) ; <code>ttest y, by(g)</code> de Stata est à variance commune sauf avec l'option <code>unequal</code> ; SPSS affiche les deux lignes (« hypothèse de variances égales / non égales »).</p>
 
 <h3>Cas 5 : IC pour la différence entre deux proportions</h3>
 
-<p style="text-align:center; font-size:1.1em;"><strong>(p̂₁ − p̂₂) ± z<sub>α/2</sub> · √(p̂₁(1−p̂₁)/n₁ + p̂₂(1−p̂₂)/n₂)</strong></p>
+<p class="formula"><strong>(p̂₁ − p̂₂) ± z<sub>α/2</sub> · √(p̂₁(1−p̂₁)/n₁ + p̂₂(1−p̂₂)/n₂)</strong></p>
 
-<p>C'est l'intervalle standard pour comparer deux groupes sur un résultat binaire — par exemple, comparer les taux de guérison entre deux traitements, les préférences électorales entre deux candidats, ou les taux de défauts entre deux lignes de production. Comme pour les proportions simples, la méthode de Newcombe-Wilson offre une meilleure couverture pour les petits échantillons (Newcombe, 1998).</p>
+<p>C'est l'intervalle standard pour comparer deux groupes sur un résultat binaire — par exemple, comparer les taux de guérison entre deux traitements, les préférences électorales entre deux candidats, ou les taux de défauts entre deux lignes de production. Comme pour les proportions simples, la méthode hybride du score de Newcombe, construite à partir de deux intervalles de Wilson, offre une meilleure couverture pour les petits échantillons (Newcombe, 1998).</p>
+
+<h3>Cas 6 : IC pour une variance ou un écart-type</h3>
+
+<p>Lorsque les données proviennent d'une population <strong>normale</strong>, (n − 1)s²/σ² suit une loi du χ² à n − 1 degrés de liberté, ce qui donne :</p>
+
+<p class="formula"><strong>[ (n − 1)s² / χ²<sub>1−α/2, n−1</sub> ; (n − 1)s² / χ²<sub>α/2, n−1</sub> ]</strong></p>
+
+<p>(prendre les racines carrées pour σ). L'intervalle n'est <em>pas</em> symétrique autour de s², et il est très sensible à la non-normalité. <strong>Exemple :</strong> un laboratoire de sols mesure le phosphore assimilable sur n = 20 sous-échantillons d'un même sol homogénéisé et trouve s = 2,5 mg/kg (données fictives). Avec χ²₀,₀₂₅;₁₉ = 8,907 et χ²₀,₉₇₅;₁₉ = 32,852 : σ² ∈ [19 × 6,25 / 32,852 ; 19 × 6,25 / 8,907] = [3,61 ; 13,33], soit σ ∈ [1,90 ; 3,65] mg/kg.</p>
+
+<p><strong>Autres intervalles utiles.</strong> Un intervalle <strong>unilatéral</strong> ne donne qu'une borne inférieure (ou supérieure), par exemple x̄ − t<sub>α, n−1</sub> · s/√n, avec la valeur critique unilatérale ; on l'utilise quand une seule direction compte (rendement minimal garanti, teneur maximale en contaminant). Un IC pour une <strong>médiane</strong> s'obtient à partir des statistiques d'ordre (méthode binomiale) ou par bootstrap (Partie IX).</p>
 
 <table>
   <thead>
@@ -99,22 +121,24 @@
     <tr><td>90 %</td><td>0,10</td><td>1,645</td><td>Études exploratoires, recherche pilote ; intervalle plus étroit, certitude moindre</td></tr>
     <tr><td>95 %</td><td>0,05</td><td>1,960</td><td>Standard dans la plupart des domaines scientifiques — le défaut conventionnel</td></tr>
     <tr><td>99 %</td><td>0,01</td><td>2,576</td><td>Applications à enjeux élevés (sécurité pharmaceutique, ingénierie nucléaire) ; intervalle le plus large, certitude la plus élevée</td></tr>
-    <tr><td>99,7 %</td><td>0,003</td><td>3,000</td><td>Physique des particules — le seuil de preuve « 3-sigma »</td></tr>
-    <tr><td>99,99994 %</td><td>5,7 × 10⁻⁷</td><td>5,000</td><td>Physique des particules — le seuil de découverte « 5-sigma » (utilisé pour le boson de Higgs, 2012)</td></tr>
+    <tr><td>99,73 %</td><td>0,0027</td><td>3,000</td><td>Physique des particules — le seuil de preuve « 3-sigma »</td></tr>
+    <tr><td>99,99994 %</td><td>5,7 × 10⁻⁷</td><td>5,000</td><td>Physique des particules — le seuil de découverte « 5-sigma » (utilisé pour la découverte du boson de Higgs en 2012)</td></tr>
   </tbody>
 </table>
+
+<p>(La correspondance z = 3 ↔ α = 0,0027 est exacte ; la valeur de z pour α = 0,003 serait 2,968. En physique des particules, le critère 5-sigma est habituellement exprimé par une valeur p <em>unilatérale</em>, p ≈ 2,9 × 10⁻⁷ ; la valeur bilatérale du tableau est deux fois plus grande.)</p>
 
 <hr>
 
 <h2>🎯 Partie IV — L'interprétation correcte — et les six idées fausses classiques</h2>
 
-<p>L'interprétation des intervalles de confiance est l'un des sujets les plus persistamment mal compris de toute la statistique — un problème documenté à travers les pays, les disciplines et les niveaux d'expertise. Une étude marquante de Hoekstra, Morey, Rouder et Wagenmakers (2014), publiée dans <em>Psychonomic Bulletin &amp; Review</em>, a sondé 120 chercheurs (professeurs, post-doctorants et doctorants) et 442 étudiants — tous avec une formation statistique formelle — et leur a présenté six énoncés sur un intervalle de confiance à 95 % spécifique. Les résultats furent édifiants : les deux groupes ont endossé, en moyenne, plus de trois des six énoncés <em>faux</em>. Les chercheurs titulaires d'un doctorat n'ont pas fait mieux que les étudiants de première année. Les auteurs ont conclu que « la mauvaise interprétation robuste des intervalles de confiance ne se limite pas aux étudiants — elle s'étend aux chercheurs qui enseignent et appliquent la statistique professionnellement. »</p>
+<p>L'interprétation des intervalles de confiance est l'un des sujets les plus persistamment mal compris de toute la statistique — un problème documenté à travers les pays, les disciplines et les niveaux d'expertise. Une étude marquante de Hoekstra, Morey, Rouder et Wagenmakers (2014), publiée dans <em>Psychonomic Bulletin &amp; Review</em>, a sondé 120 chercheurs (professeurs, post-doctorants et doctorants) et 442 étudiants — tous avec une formation statistique formelle — et leur a présenté six énoncés sur un intervalle de confiance à 95 % spécifique. Les six énoncés étaient faux, et pourtant les deux groupes en ont approuvé en moyenne plus de trois ; les chercheurs n'ont guère fait mieux que les étudiants de première année, et l'expérience déclarée en statistique n'était pas liée à la performance. Autrement dit, la mauvaise interprétation des intervalles de confiance ne se limite pas aux étudiants : elle est répandue aussi chez les chercheurs (Hoekstra et al., 2014).</p>
 
 <h3>✅ L'interprétation fréquentiste correcte</h3>
 
 <p>« Si nous devions répéter l'ensemble de la procédure d'échantillonnage de nombreuses fois, construisant à chaque fois un intervalle de confiance à 95 % avec la même méthode, alors environ 95 % de ces intervalles contiendraient le vrai paramètre de population. »</p>
 
-<p>C'est un énoncé sur la <em>procédure</em> (la méthode de construction des intervalles), pas sur un intervalle <em>particulier</em>. Une fois que vous avez calculé un IC spécifique — disons (124,0 ; 132,0) — le vrai paramètre μ se trouve soit à l'intérieur de cet intervalle, soit à l'extérieur. Il n'y a pas de probabilité à ce sujet ; μ est une constante fixe dans la théorie fréquentiste. La « confiance » se réfère à la fiabilité à long terme de la méthode, pas au contenu d'un seul intervalle. Pensez-y ainsi : une usine qui produit des composants fiables à 95 % ne garantit pas que le prochain composant sortant de la chaîne fonctionnera — elle garantit que 95 % de tous les composants fonctionneront (Neyman, 1937 ; Morey et al., 2016).</p>
+<p>C'est un énoncé sur la <em>procédure</em> (la méthode de construction des intervalles), pas sur un intervalle <em>particulier</em>. Une fois que vous avez calculé un IC spécifique — disons (124,0 ; 132,0) — le vrai paramètre μ se trouve soit à l'intérieur de cet intervalle, soit à l'extérieur. Il n'y a pas de probabilité à ce sujet ; μ est une constante fixe dans la théorie fréquentiste. La « confiance » se réfère à la fiabilité à long terme de la méthode, pas au contenu d'un seul intervalle. Pensez-y ainsi : une usine qui produit des composants fiables à 95 % ne garantit pas que le prochain composant sortant de la chaîne fonctionnera — elle garantit que 95 % de tous les composants fonctionneront (Neyman, 1937 ; Morey et al., 2016b).</p>
 
 <h3>❌ Six idées fausses courantes</h3>
 
@@ -125,14 +149,14 @@
   <tbody>
     <tr><td>1</td><td>« Il y a une probabilité de 95 % que la vraie moyenne se trouve dans cet IC »</td><td>Le paramètre est fixe, pas aléatoire. L'intervalle le couvre ou non. Cela confond la <em>confiance</em> (propriété de la méthode) avec la <em>probabilité a posteriori</em> (concept bayésien nécessitant un a priori). C'est l'idée fausse la plus courante et la plus lourde de conséquences.</td></tr>
     <tr><td>2</td><td>« 95 % des données de l'échantillon se trouvent dans l'IC »</td><td>L'IC concerne le <em>paramètre de population</em> (la moyenne par ex.), pas la distribution des données individuelles. Un IC pour la moyenne sera bien plus étroit que l'étendue des données — il se rétrécit quand n augmente, contrairement à l'étendue des données.</td></tr>
-    <tr><td>3</td><td>« Si nous répétons l'expérience, 95 % des nouvelles moyennes d'échantillon tomberont dans cet IC »</td><td>Les moyennes futures ont leur propre distribution d'échantillonnage centrée sur μ, pas sur x̄. Cet IC est ancré à <em>cet</em> échantillon particulier ; les moyennes futures ne sont pas contraintes d'y tomber.</td></tr>
+    <tr><td>3</td><td>« Si nous répétons l'expérience, 95 % des nouvelles moyennes d'échantillon tomberont dans cet IC »</td><td>Les moyennes futures ont leur propre distribution d'échantillonnage centrée sur μ, pas sur x̄. Cet IC est ancré à <em>cet</em> échantillon particulier ; les moyennes futures ne sont pas contraintes d'y tomber. En moyenne, un IC à 95 % ne contient la moyenne d'une réplication de la même étude qu'environ 83 % du temps (Cumming &amp; Maillardet, 2006).</td></tr>
     <tr><td>4</td><td>« Nous pouvons être sûrs à 95 % que la vraie moyenne est égale à l'estimation ponctuelle »</td><td>L'IC est un <em>ensemble</em> de valeurs plausibles, pas une confirmation de l'estimation ponctuelle. L'estimation ponctuelle est le centre — l'intervalle communique que la vraie valeur pourrait se trouver n'importe où dans l'intervalle.</td></tr>
     <tr><td>5</td><td>« Si l'IC n'inclut pas zéro, le résultat est pratiquement important »</td><td>Significativité statistique ≠ importance pratique. Un IC de (0,001 ; 0,003) exclut zéro mais représente un effet trivialement petit. Inversement, un IC de (−2 ; 12) inclut zéro mais suggère que l'effet <em>pourrait être</em> grand — il est simplement trop imprécis pour trancher. Évaluez toujours les bornes de l'IC par rapport à des <em>seuils significatifs</em>, pas seulement par rapport à zéro.</td></tr>
     <tr><td>6</td><td>« Un IC large signifie que l'étude était mal conçue »</td><td>La largeur dépend de la taille d'échantillon, de la variabilité de la population et du niveau de confiance choisi. Un IC large avec un design correct reflète honnêtement une forte incertitude — peut-être dans une population difficile à étudier. Des IC étroits provenant d'échantillons biaisés ou non représentatifs sont pires que des IC larges mais honnêtes.</td></tr>
   </tbody>
 </table>
 
-<blockquote>⚠️ <strong>Le sophisme fondamental de la confiance :</strong> L'idée fausse n°1 est si courante qu'elle a gagné son propre nom. Hoekstra et al. (2014) ont constaté que 73 % des chercheurs titulaires d'un doctorat l'ont endossée. Même les manuels de statistique ne sont pas immunisés — Morey et al. (2016) ont documenté qu'environ la moitié des manuels d'introduction largement utilisés contiennent des définitions qui promeuvent involontairement ce sophisme. Comprendre pourquoi c'est faux requiert de saisir la distinction subtile entre probabilité <em>fréquentiste</em> et <em>bayésienne</em> : l'IC vit dans le monde fréquentiste où les paramètres sont des constantes fixes, et la « confiance » est une propriété de la <em>procédure</em> d'estimation, non de l'<em>intervalle</em>.</blockquote>
+<blockquote>⚠️ <strong>Le sophisme fondamental de la confiance :</strong> L'idée fausse n°1 est si courante qu'elle a gagné son propre nom : Morey et al. (2016a) l'appellent le « sophisme fondamental de la confiance », et des énoncés de ce type ont été largement approuvés par les étudiants comme par les chercheurs dans l'enquête de Hoekstra et al. (2014). Comprendre pourquoi c'est faux requiert de saisir la distinction subtile entre probabilité <em>fréquentiste</em> et <em>bayésienne</em> : l'IC vit dans le monde fréquentiste où les paramètres sont des constantes fixes, et la « confiance » est une propriété de la <em>procédure</em> d'estimation, non de l'<em>intervalle</em>.</blockquote>
 
 <hr>
 
@@ -156,31 +180,25 @@
 
 <p>Le deuxième facteur le plus important est la <strong>variabilité de la population</strong>. Une étude de la température corporelle (σ ≈ 0,4°C) produira des IC bien plus étroits pour toute taille d'échantillon donnée qu'une étude des revenus des ménages (σ dépassant souvent 50 000 $). Les chercheurs peuvent réduire la variabilité effective par de meilleurs protocoles de mesure, l'échantillonnage stratifié, ou l'étude de sous-populations plus homogènes — mais ne peuvent l'éliminer entièrement.</p>
 
-<blockquote>📐 <strong>Le compromis précision-confiance :</strong> Vous ne pouvez pas simultanément avoir une confiance élevée <em>et</em> un intervalle étroit à moins d'augmenter la taille d'échantillon. Vous voulez une confiance de 99 % avec une précision de ±1 % ? Vous aurez besoin d'un échantillon <em>bien plus grand</em> que pour une confiance de 90 % avec une précision de ±5 %. C'est le compromis fondamental en estimation par intervalles, et le comprendre est la clé d'une conception d'étude intelligente. Comme W. Edwards Deming l'aurait dit : « Sans données, vous n'êtes qu'une personne de plus avec une opinion. Avec des données mais sans quantification de l'incertitude, vous n'êtes qu'une personne de plus avec un chiffre trompeur » (Cochran, 1977).</blockquote>
+<blockquote>📐 <strong>Le compromis précision-confiance :</strong> Vous ne pouvez pas simultanément avoir une confiance élevée <em>et</em> un intervalle étroit à moins d'augmenter la taille d'échantillon. Vous voulez une confiance de 99 % avec une précision de ±1 % ? Vous aurez besoin d'un échantillon <em>bien plus grand</em> que pour une confiance de 90 % avec une précision de ±5 %. C'est le compromis fondamental en estimation par intervalles, et le comprendre est la clé d'une conception d'étude intelligente.</blockquote>
 
 <hr>
 
 <h2>📐 Partie VI — Détermination de la taille d'échantillon : Planifier pour la précision</h2>
 
-<p>L'une des applications les plus pratiques de la théorie des intervalles de confiance est la <strong>détermination de la taille d'échantillon requise avant la collecte des données</strong>. Au lieu de demander « Quelle est la précision de mon estimation ? » après l'étude, vous demandez « Quelle taille d'échantillon ai-je besoin pour atteindre la précision souhaitée ? » Cela inverse la formule de l'IC pour résoudre n — transformant l'intervalle de confiance d'un résumé a posteriori en un outil de planification prospective.</p>
+<p>L'une des applications les plus pratiques de la théorie des intervalles de confiance est la <strong>détermination de la taille d'échantillon requise avant la collecte des données</strong>. Au lieu de demander « Quelle est la précision de mon estimation ? » après l'étude, vous demandez « Quelle taille d'échantillon ai-je besoin pour atteindre la précision souhaitée ? » Cela inverse la formule de l'IC pour résoudre n — transformant l'intervalle de confiance d'un résumé a posteriori en un outil de planification prospective. La planification de la taille d'échantillon est traitée en détail dans le thème <em>Échantillonnage</em> (formule de Cochran, correction pour population finie, non-réponse, effet de plan) ; on ne rappelle ici que les deux formules de base.</p>
 
 <h3>Pour estimer une moyenne :</h3>
 
-<p style="text-align:center; font-size:1.1em;"><strong>n = (z<sub>α/2</sub> · σ / E)²</strong></p>
+<p class="formula"><strong>n = (z<sub>α/2</sub> · σ / E)²</strong></p>
 
 <p>où E est la marge d'erreur souhaitée et σ est l'écart-type de population anticipé (obtenu à partir d'études pilotes, de la littérature antérieure, ou du jugement d'expert).</p>
 
 <h3>Pour estimer une proportion (Formule de Cochran) :</h3>
 
-<p style="text-align:center; font-size:1.1em;"><strong>n₀ = z<sub>α/2</sub>² · p(1−p) / E²</strong></p>
+<p class="formula"><strong>n₀ = z<sub>α/2</sub>² · p(1−p) / E²</strong></p>
 
-<p>Quand p est inconnue, utiliser p = 0,5 pour la variabilité maximale (l'estimation la plus conservatrice, car p(1−p) est maximisé à p = 0,5). Pour une population finie de taille N, appliquer la <strong>correction pour population finie</strong> :</p>
-
-<p style="text-align:center; font-size:1.1em;"><strong>n = n₀ / (1 + (n₀ − 1)/N)</strong></p>
-
-<p><strong>Exemple :</strong> Un chercheur en santé publique veut estimer la proportion d'adultes ayant reçu le vaccin antigrippal la saison dernière dans une ville de N = 80 000 résidents, avec une confiance de 95 % et une marge d'erreur de ±3 %. Aucune donnée antérieure n'existe, donc p = 0,5.</p>
-
-<p>n₀ = (1,96)² × 0,5 × 0,5 / (0,03)² = 3,8416 × 0,25 / 0,0009 = <strong>1 068</strong>. En appliquant la correction pour population finie : n = 1 068 / (1 + 1 067/80 000) = 1 068 / 1,01334 = <strong>1 054 résidents</strong>. La correction n'économise que 14 participants ici car N est grand par rapport à n₀ ; pour les populations plus petites, les économies sont substantielles.</p>
+<p>Quand p est inconnue, utiliser p = 0,5 pour la variabilité maximale (l'estimation la plus conservatrice, car p(1−p) est maximisé à p = 0,5). <strong>Exemple :</strong> pour estimer un taux de vaccination avec 95 % de confiance et une marge d'erreur de ±3 %, n₀ = (1,96)² × 0,5 × 0,5 / (0,03)² = 3,8416 × 0,25 / 0,0009 = <strong>1 068</strong> ; dans une ville de N = 80 000 habitants, la correction pour population finie n = n₀ / (1 + (n₀ − 1)/N) ne le réduit qu'à 1 054.</p>
 
 <table>
   <thead>
@@ -189,10 +207,10 @@
   <tbody>
     <tr><td>90 %</td><td>752</td><td>271</td><td>68</td></tr>
     <tr><td>95 %</td><td>1 068</td><td>385</td><td>97</td></tr>
-    <tr><td>99 %</td><td>1 849</td><td>666</td><td>167</td></tr>
+    <tr><td>99 %</td><td>1 844</td><td>664</td><td>166</td></tr>
   </tbody>
 </table>
-<p><em>Tableau : Tailles d'échantillon requises pour estimer une proportion (p = 0,5, population infinie). Notez le coût dramatique de la précision : réduire la marge d'erreur de ±10 % à ±3 % nécessite environ 11 fois plus de participants à 95 % de confiance.</em></p>
+<p><em>Tableau : Tailles d'échantillon requises pour estimer une proportion (p = 0,5, population infinie ; z = 1,645, 1,960 et 2,576, arrondi à l'unité supérieure). Notez le coût dramatique de la précision : réduire la marge d'erreur de ±10 % à ±3 % nécessite environ 11 fois plus de participants à 95 % de confiance.</em></p>
 
 <hr>
 
@@ -237,7 +255,9 @@
 
 <p>Un sondage national en Allemagne interroge n = 1 200 électeurs probables et trouve que 34 % soutiennent le Parti A. Construire un IC à 95 % pour le vrai niveau de soutien.</p>
 
-<p><strong>Solution :</strong> p̂ = 0,34. SE = √(0,34 × 0,66 / 1 200) = √(0,000187) = 0,01368. z* = 1,96. IC = 0,34 ± 1,96(0,01368) = 0,34 ± 0,027 = <strong>(31,3 % ; 36,7 %)</strong>. Si le Parti B est sondé à 31 %, leurs plages de soutien se chevauchent — et un journaliste responsable rapporterait la course comme compétitive plutôt que de déclarer le Parti A clairement en tête.</p>
+<p><strong>Solution :</strong> p̂ = 0,34. SE = √(0,34 × 0,66 / 1 200) = √(0,000187) = 0,01368. z* = 1,96. IC = 0,34 ± 1,96(0,01368) = 0,34 ± 0,027 = <strong>(31,3 % ; 36,7 %)</strong>.</p>
+
+<p><strong>Le Parti A devance-t-il le Parti B (31 % dans le même sondage) ?</strong> Ne pas juger d'après le chevauchement de deux intervalles séparés (voir l'écueil 5) : calculer l'IC de la <em>différence</em>. Comme les deux parts proviennent des mêmes répondants, elles sont négativement corrélées, et Var(p̂A − p̂B) = [p̂A + p̂B − (p̂A − p̂B)²]/n = (0,34 + 0,31 − 0,03²)/1 200 = 0,000541, d'où SE = 0,0233. IC = 0,03 ± 1,96 × 0,0233 = 0,03 ± 0,046 = <strong>(−1,6 ; +7,6) points</strong>. L'intervalle contient zéro : le sondage n'établit pas que le Parti A est en tête, et un journaliste responsable présenterait la course comme serrée.</p>
 
 <h3>Exemple 3 : Sciences environnementales — Comparaison de la qualité de l'eau</h3>
 
@@ -263,7 +283,7 @@
 
 <h3>Intervalles de confiance bootstrap</h3>
 
-<p>Lorsque la distribution d'échantillonnage est inconnue, les données sont fortement asymétriques, ou le paramètre d'intérêt n'a pas d'erreur standard en forme close, les <strong>méthodes bootstrap</strong> offrent une alternative non paramétrique puissante. Introduites par Bradley Efron de l'Université Stanford en 1979, elles construisent un intervalle de confiance en : (1) rééchantillonnant les données observées des milliers de fois <em>avec remplacement</em>, (2) calculant la statistique d'intérêt pour chaque rééchantillon, et (3) utilisant les percentiles de la distribution empirique résultante comme bornes de confiance. La version la plus simple — le <strong>bootstrap percentile</strong> — prend les 2,5e et 97,5e percentiles de la distribution bootstrap comme bornes d'un IC à 95 %. Les méthodes plus raffinées incluent le <strong>bootstrap BCa</strong> (corrigé pour le biais et accéléré), qui ajuste pour l'asymétrie et le biais dans la distribution bootstrap (Efron &amp; Tibshirani, 1993). Le bootstrap ne requiert aucune hypothèse distributionnelle et fonctionne pour virtuellement toute statistique — médianes, coefficients de corrélation, paramètres de régression ou mesures personnalisées.</p>
+<p>Lorsque la distribution d'échantillonnage est inconnue, les données sont fortement asymétriques, ou le paramètre d'intérêt n'a pas d'erreur standard en forme close, les <strong>méthodes bootstrap</strong> offrent une alternative non paramétrique puissante. Introduites par Bradley Efron de l'Université Stanford en 1979, elles construisent un intervalle de confiance en : (1) rééchantillonnant les données observées des milliers de fois <em>avec remplacement</em>, (2) calculant la statistique d'intérêt pour chaque rééchantillon, et (3) utilisant les percentiles de la distribution empirique résultante comme bornes de confiance. La version la plus simple — le <strong>bootstrap percentile</strong> — prend les 2,5e et 97,5e percentiles de la distribution bootstrap comme bornes d'un IC à 95 %. Les méthodes plus raffinées incluent le <strong>bootstrap BCa</strong> (corrigé pour le biais et accéléré), qui ajuste pour l'asymétrie et le biais dans la distribution bootstrap (Efron &amp; Tibshirani, 1993). Le bootstrap ne requiert pas de modèle paramétrique et fonctionne pour de nombreuses statistiques — médianes, coefficients de corrélation, paramètres de régression ou mesures personnalisées — mais il n'est pas sans hypothèses : il exige des observations indépendantes (ou un schéma de rééchantillonnage respectant la dépendance), un échantillon assez grand pour représenter la population, et il fonctionne mal pour les statistiques qui dépendent des extrêmes, comme le maximum.</p>
 
 <h3>Intervalles crédibles bayésiens</h3>
 
@@ -271,7 +291,7 @@
 
 <h3>Intervalles de confiance basés sur la vraisemblance et intervalles de profil</h3>
 
-<p>Pour l'estimation par maximum de vraisemblance (EMV), les intervalles de confiance peuvent être construits à partir de la <strong>fonction de vraisemblance</strong> plutôt qu'en s'appuyant sur l'approximation normale. L'<strong>IC de vraisemblance profilée</strong> inverse le test du rapport de vraisemblance : il inclut toutes les valeurs du paramètre pour lesquelles le rapport de log-vraisemblance est inférieur à χ²₁,α/2. Ces intervalles sont particulièrement utiles pour les paramètres proches de valeurs limites, les vraisemblances asymétriques et les modèles non linéaires où les intervalles de Wald (basés sur l'ES) peuvent être trompeurs (Pawitan, 2001). Ils sont la méthode par défaut pour les modèles linéaires généralisés dans la fonction <code>confint()</code> de R.</p>
+<p>Pour l'estimation par maximum de vraisemblance (EMV), les intervalles de confiance peuvent être construits à partir de la <strong>fonction de vraisemblance</strong> plutôt qu'en s'appuyant sur l'approximation normale. L'<strong>IC de vraisemblance profilée</strong> inverse le test du rapport de vraisemblance : il inclut toutes les valeurs θ du paramètre pour lesquelles 2[ℓ(θ̂) − ℓ(θ)] ≤ χ²₁,₁₋α — soit 3,84 pour un intervalle à 95 %, c'est-à-dire une baisse d'au plus 1,92 de la log-vraisemblance par rapport à son maximum. Ces intervalles sont particulièrement utiles pour les paramètres proches de valeurs limites, les vraisemblances asymétriques et les modèles non linéaires où les intervalles de Wald (basés sur l'ES) peuvent être trompeurs (Pawitan, 2001). Ils sont la méthode par défaut pour les modèles linéaires généralisés dans la fonction <code>confint()</code> de R.</p>
 
 <h3>Intervalles de confiance simultanés et comparaisons multiples</h3>
 
@@ -303,6 +323,36 @@
 
 <hr>
 
+<h2>🇩🇿 Contexte algérien</h2>
+
+<p>En agronomie algérienne, un intervalle de confiance est nécessaire chaque fois qu'un rendement moyen, une propriété du sol ou un taux d'infestation est estimé à partir d'un échantillon de parcelles ou d'exploitations — par exemple dans les essais variétaux de l'Institut technique des grandes cultures (ITGC) ou dans les enquêtes de terrain de la zone céréalière des Hauts Plateaux, où les rendements du blé dur pluvial varient fortement d'une parcelle à l'autre et d'une année à l'autre. Annoncer « 21 q/ha » seul masque cette variabilité ; annoncer « 21 q/ha, IC à 95 % 19,2–23,0 » la montre.</p>
+
+<h3>Exemple corrigé : rendement du blé dur et incidence de la septoriose autour de Sétif (données fictives)</h3>
+
+<p>Un agronome récolte 16 parcelles d'agriculteurs tirées au hasard dans la région de Sétif et obtient les rendements en grain suivants (q/ha) : 18,5 ; 22,0 ; 15,5 ; 25,0 ; 20,5 ; 19,0 ; 27,5 ; 16,0 ; 21,5 ; 23,0 ; 17,5 ; 24,5 ; 20,0 ; 18,0 ; 26,0 ; 22,5.</p>
+
+<table>
+  <thead>
+    <tr><th>Grandeur</th><th>Calcul</th><th>Résultat</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Moyenne</td><td>x̄ = Σx / n = 337 / 16</td><td>21,06 q/ha</td></tr>
+    <tr><td>Écart-type</td><td>s = √[Σ(x − x̄)² / (n − 1)]</td><td>3,57 q/ha</td></tr>
+    <tr><td>Erreur-type</td><td>SE = s/√n = 3,57/4</td><td>0,892 q/ha</td></tr>
+    <tr><td>Valeur critique (95 %, ddl = 15)</td><td>t₀,₀₂₅;₁₅</td><td>2,131</td></tr>
+    <tr><td>Marge d'erreur</td><td>E = 2,131 × 0,892</td><td>1,90 q/ha</td></tr>
+    <tr><td><strong>IC à 95 % pour μ</strong></td><td>21,06 ± 1,90</td><td><strong>(19,16 ; 22,96) q/ha</strong></td></tr>
+    <tr><td>Borne inférieure unilatérale à 95 %</td><td>21,06 − t₀,₀₅;₁₅ × SE = 21,06 − 1,753 × 0,892</td><td>19,50 q/ha</td></tr>
+    <tr><td>IC à 95 % pour σ (cas 6)</td><td>√[15 × 3,57² / 27,488] ; √[15 × 3,57² / 6,262]</td><td>(2,64 ; 5,52) q/ha</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Interprétation.</strong> La méthode utilisée produit des intervalles qui contiennent le vrai rendement moyen de la région dans 95 % des échantillons ; avec ces données, les valeurs plausibles de la moyenne vont d'environ 19,2 à 23,0 q/ha. Si une coopérative a besoin d'un minimum garanti pour un contrat, c'est la borne unilatérale (19,5 q/ha) qui compte.</p>
+
+<p><strong>Une proportion.</strong> Dans la même enquête, 27 des 120 champs inspectés présentent des symptômes de septoriose : p̂ = 0,225. Intervalle de Wald : 0,225 ± 1,96 × √(0,225 × 0,775 / 120) = 0,225 ± 0,075 = (15,0 % ; 30,0 %). Intervalle de Wilson (recommandé, cas 3) : (15,9 % ; 30,8 %). Ici np̂ = 27 et n(1 − p̂) = 93 dépassent tous deux 10, si bien que les deux méthodes concordent ; avec 3 champs atteints sur 30, ce ne serait pas le cas.</p>
+
+<hr>
+
 <h2>⚠️ Écueils courants en pratique</h2>
 
 <p><strong>1. Confondre intervalles de confiance et intervalles de prédiction.</strong> Un IC à 95 % pour la moyenne estime <em>où se trouve la moyenne de la population</em> ; un intervalle de prédiction à 95 % estime <em>où tombera une nouvelle observation unique</em>. Les intervalles de prédiction sont toujours plus larges car ils tiennent compte à la fois de l'incertitude d'échantillonnage (où est μ ?) <em>et</em> de la variabilité individuelle (à quelle distance une observation est-elle de μ ?). Les confondre peut mener à des conclusions radicalement incorrectes — par exemple, prétendre que 95 % des patients auront une pression artérielle entre 124 et 132 mmHg alors que ce n'est que l'IC pour la <em>moyenne</em>.</p>
@@ -319,9 +369,18 @@
 
 <h2>🧩 Synthèse : Pourquoi les intervalles de confiance comptent</h2>
 
-<p>Les intervalles de confiance représentent l'une des avancées les plus importantes de la statistique appliquée depuis la fondation de la discipline. Ils transforment des nombres bruts en communication scientifique significative en transmettant simultanément une estimation, sa précision et sa relation aux tests d'hypothèses — le tout dans un résumé unique, compact et interprétable. Nés de l'idée de Jerzy Neyman en 1937 selon laquelle l'inférence statistique devrait évaluer la <em>fiabilité des méthodes</em> plutôt qu'assigner des probabilités à des paramètres fixes, les IC sont devenus le standard recommandé pour le reporting des résultats quantitatifs en médecine, psychologie, écologie, ingénierie, économie et sciences sociales.</p>
+<p>Les intervalles de confiance sont l'un des outils centraux de la statistique appliquée. Ils transforment des nombres bruts en communication scientifique significative en transmettant simultanément une estimation, sa précision et sa relation aux tests d'hypothèses — le tout dans un résumé unique, compact et interprétable. Nés de l'idée de Jerzy Neyman en 1937 selon laquelle l'inférence statistique devrait évaluer la <em>fiabilité des méthodes</em> plutôt qu'assigner des probabilités à des paramètres fixes, les IC sont devenus le standard recommandé pour le reporting des résultats quantitatifs en médecine, psychologie, écologie, ingénierie, économie et sciences sociales.</p>
 
-<p>La leçon de la débâcle des sondages américains de 2016 — et d'innombrables essais cliniques, évaluations environnementales et études scientifiques — est que l'incertitude n'est pas une faiblesse à dissimuler mais une caractéristique essentielle de l'investigation honnête. Une estimation ponctuelle sans intervalle de confiance est une histoire incomplète ; un intervalle de confiance sans interprétation substantive est une occasion manquée. Ensemble, ils donnent aux lecteurs l'information dont ils ont véritablement besoin pour évaluer, répliquer et prolonger le travail scientifique. Comme Douglas Altman l'a écrit dans une phrase qui devrait être affichée sur le mur du bureau de chaque statisticien : « Les intervalles de confiance indiquent la force des preuves concernant des quantités d'intérêt direct, telles que les effets de traitement. Ils sont, par conséquent, d'une grande importance pratique » (Altman et al., 2000, p. 3).</p>
+<p>La leçon de la débâcle des sondages américains de 2016 — et d'innombrables essais cliniques, évaluations environnementales et études scientifiques — est que l'incertitude n'est pas une faiblesse à dissimuler mais une caractéristique essentielle de l'investigation honnête. Une estimation ponctuelle sans intervalle de confiance est une histoire incomplète ; un intervalle de confiance sans interprétation substantive est une occasion manquée. Ensemble, ils donnent aux lecteurs l'information dont ils ont véritablement besoin pour évaluer, répliquer et prolonger le travail scientifique (Altman et al., 2000).</p>
+
+<h2>✏️ Auto-évaluation</h2>
+
+<details class="self-check"><summary>1. Une étude rapporte « moyenne = 128 mmHg, IC à 95 % (124 ; 132) ». Peut-on dire qu'il y a 95 % de probabilité que μ soit entre 124 et 132 ?</summary><p>Non. μ est fixe ; cet intervalle-ci le contient ou ne le contient pas. Les 95 % décrivent la méthode : sur des échantillons répétés, environ 95 % des intervalles construits ainsi contiennent μ. L'énoncé probabiliste n'est valable que pour un intervalle de crédibilité bayésien.</p></details>
+<details class="self-check"><summary>2. Calcul : n = 25 parcelles, x̄ = 32,0 q/ha, s = 5,0 q/ha. Donnez l'IC à 95 % du rendement moyen.</summary><p>SE = 5,0/√25 = 1,0 ; t₀,₀₂₅;₂₄ = 2,064 ; IC = 32,0 ± 2,064 × 1,0 = <strong>(29,94 ; 34,06) q/ha</strong>.</p></details>
+<details class="self-check"><summary>3. Par combien faut-il multiplier la taille d'échantillon pour diviser par deux la largeur d'un intervalle de confiance ?</summary><p>Par 4, car la largeur est proportionnelle à 1/√n.</p></details>
+<details class="self-check"><summary>4. Deux traitements donnent des IC à 95 % (10 ; 20) et (18 ; 28) qui se chevauchent. Peut-on conclure que la différence n'est pas significative ?</summary><p>Non. Le chevauchement de deux intervalles individuels n'implique pas la non-significativité ; il faut construire l'IC de la différence (ou faire le test). Seuls des intervalles à 95 % disjoints garantissent une différence significative au seuil de 5 %.</p></details>
+<details class="self-check"><summary>5. Pourquoi préférer l'intervalle de Wilson à celui de Wald pour une proportion comme 2 champs infestés sur 25 ?</summary><p>Avec un petit n et p̂ proche de 0 (np̂ = 2 &lt; 10), l'intervalle de Wald a une couverture bien inférieure à 95 % et peut même descendre sous 0 ; l'intervalle de Wilson garde une couverture proche du niveau nominal (Brown et al., 2001).</p></details>
+<details class="self-check"><summary>6. L'IC à 95 % de la différence de rendement moyen (nouvelle − ancienne variété) est (−0,8 ; 3,4) q/ha. Que concluez-vous pour H₀ : pas de différence, au seuil α = 0,05 ?</summary><p>L'intervalle contient 0 : H₀ n'est pas rejetée au seuil de 5 % (dualité). Les données sont compatibles avec une petite perte comme avec un gain allant jusqu'à 3,4 q/ha : l'étude n'est pas assez précise pour trancher.</p></details>
 
 <hr>
 
@@ -329,11 +388,13 @@
 
 <p>Agresti, A., &amp; Coull, B. A. (1998). Approximate is better than "exact" for interval estimation of binomial proportions. <em>The American Statistician</em>, <em>52</em>(2), 119–126. https://doi.org/10.1080/00031305.1998.10480550</p>
 <p>Altman, D. G., Machin, D., Bryant, T. N., &amp; Gardner, M. J. (2000). <em>Statistics with confidence: Confidence intervals and statistical guidelines</em> (2nd ed.). BMJ Books.</p>
-<p>American Psychological Association. (2010). <em>Publication manual of the American Psychological Association</em> (6th ed.). Author.</p>
+<p>American Psychological Association [APA]. (2010). <em>Publication manual of the American Psychological Association</em> (6th ed.). Author.</p>
 <p>Brown, L. D., Cai, T. T., &amp; DasGupta, A. (2001). Interval estimation for a binomial proportion. <em>Statistical Science</em>, <em>16</em>(2), 101–133. https://doi.org/10.1214/ss/1009213286</p>
 <p>Cochran, W. G. (1977). <em>Sampling techniques</em> (3rd ed.). John Wiley &amp; Sons.</p>
 <p>Cumming, G. (2012). <em>Understanding the new statistics: Effect sizes, confidence intervals, and meta-analysis</em>. Routledge.</p>
 <p>Cumming, G. (2014). The new statistics: Why and how. <em>Psychological Science</em>, <em>25</em>(1), 7–29. https://doi.org/10.1177/0956797613504966</p>
+<p>Cumming, G., &amp; Maillardet, R. (2006). Confidence intervals and replication: Where will the next mean fall? <em>Psychological Methods</em>, <em>11</em>(3), 217–227. https://doi.org/10.1037/1082-989X.11.3.217</p>
+<p>Delacre, M., Lakens, D., &amp; Leys, C. (2017). Why psychologists should by default use Welch's t-test instead of Student's t-test. <em>International Review of Social Psychology</em>, <em>30</em>(1), 92–101. https://doi.org/10.5334/irsp.82</p>
 <p>Efron, B. (1979). Bootstrap methods: Another look at the jackknife. <em>The Annals of Statistics</em>, <em>7</em>(1), 1–26. https://doi.org/10.1214/aos/1176344552</p>
 <p>Efron, B., &amp; Tibshirani, R. J. (1993). <em>An introduction to the bootstrap</em>. Chapman &amp; Hall/CRC.</p>
 <p>Freeman, S., Eddy, S. L., McDonough, M., Smith, M. K., Okoroafor, N., Jordt, H., &amp; Wenderoth, M. P. (2014). Active learning increases student performance in science, engineering, and mathematics. <em>Proceedings of the National Academy of Sciences</em>, <em>111</em>(23), 8410–8415. https://doi.org/10.1073/pnas.1319030111</p>
@@ -346,11 +407,13 @@
 <p>Kruschke, J. K. (2015). <em>Doing Bayesian data analysis: A tutorial with R, JAGS, and Stan</em> (2nd ed.). Academic Press.</p>
 <p>Lehmann, E. L. (1993). The Fisher, Neyman-Pearson theories of testing hypotheses: One theory or two? <em>Journal of the American Statistical Association</em>, <em>88</em>(424), 1242–1249. https://doi.org/10.1080/01621459.1993.10476404</p>
 <p>Lehmann, E. L., &amp; Romano, J. P. (2005). <em>Testing statistical hypotheses</em> (3rd ed.). Springer.</p>
-<p>Morey, R. D., Hoekstra, R., Rouder, J. N., &amp; Wagenmakers, E.-J. (2016). Continued misinterpretation of confidence intervals: Response to Miller and Ulrich. <em>Psychonomic Bulletin &amp; Review</em>, <em>23</em>(1), 131–140. https://doi.org/10.3758/s13423-015-0955-8</p>
-<p>Newcombe, R. G. (1998). Two-sided confidence intervals for the single proportion: Comparison of seven methods. <em>Statistics in Medicine</em>, <em>17</em>(8), 857–872. https://doi.org/10.1002/(SICI)1097-0258(19980430)17:8&lt;857::AID-SIM777&gt;3.0.CO;2-E</p>
+<p>Morey, R. D., Hoekstra, R., Rouder, J. N., Lee, M. D., &amp; Wagenmakers, E.-J. (2016a). The fallacy of placing confidence in confidence intervals. <em>Psychonomic Bulletin &amp; Review</em>, <em>23</em>(1), 103–123. https://doi.org/10.3758/s13423-015-0947-8</p>
+<p>Morey, R. D., Hoekstra, R., Rouder, J. N., &amp; Wagenmakers, E.-J. (2016b). Continued misinterpretation of confidence intervals: Response to Miller and Ulrich. <em>Psychonomic Bulletin &amp; Review</em>, <em>23</em>(1), 131–140. https://doi.org/10.3758/s13423-015-0955-8</p>
+<p>Newcombe, R. G. (1998). Interval estimation for the difference between independent proportions: Comparison of eleven methods. <em>Statistics in Medicine</em>, <em>17</em>(8), 873–890.</p>
 <p>Neyman, J. (1937). Outline of a theory of statistical estimation based on the classical theory of probability. <em>Philosophical Transactions of the Royal Society of London. Series A</em>, <em>236</em>(767), 333–380. https://doi.org/10.1098/rsta.1937.0005</p>
 <p>Pawitan, Y. (2001). <em>In all likelihood: Statistical modelling and inference using likelihood</em>. Oxford University Press.</p>
 <p>Reid, N., &amp; Cox, D. R. (2015). On some principles of statistical inference. <em>International Statistical Review</em>, <em>83</em>(2), 293–308. https://doi.org/10.1111/insr.12067</p>
+<p>Ruxton, G. D. (2006). The unequal variance t-test is an underused alternative to Student's t-test and the Mann–Whitney U test. <em>Behavioral Ecology</em>, <em>17</em>(4), 688–690. https://doi.org/10.1093/beheco/ark016</p>
 <p>Shewhart, W. A. (1931). <em>Economic control of quality of manufactured product</em>. D. Van Nostrand.</p>
 <p>Wasserstein, R. L., &amp; Lazar, N. A. (2016). The ASA statement on p-values: Context, process, and purpose. <em>The American Statistician</em>, <em>70</em>(2), 129–133. https://doi.org/10.1080/00031305.2016.1154108</p>
 <p>Wasserstein, R. L., Schirm, A. L., &amp; Lazar, N. A. (2019). Moving to a world beyond "p &lt; 0.05." <em>The American Statistician</em>, <em>73</em>(sup1), 1–19. https://doi.org/10.1080/00031305.2019.1583913</p>

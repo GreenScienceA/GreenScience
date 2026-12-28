@@ -1,24 +1,36 @@
 <h2>📋 Life Tables & Survivorship: The Accounting Ledger of Death</h2>
 
-<p>In 1939, a young wildlife biologist named <strong>Adolph Murie</strong> walked the alpine ridges of Mount McKinley, Alaska, collecting skulls. Not one or two — <em>six hundred and eight</em> Dall sheep skulls, scattered across the tundra where wolves, wind, and time had deposited them. By aging each skull from its horn growth rings — counting annuli the way a forester reads tree rings — Murie reconstructed the mortality pattern of an entire population spanning decades of death. His data sat largely unanalyzed until 1947, when <strong>Edward Deevey</strong> — in what would become one of ecology's most cited papers — organized Murie's skull collection into a formal <strong>life table</strong> and drew from it one of the first survivorship curves ever constructed for a wild mammal (Deevey, 1947; Murie, 1944).</p>
+<p>At the end of the 1930s, a wildlife biologist named <strong>Adolph Murie</strong> walked the alpine ridges of Mount McKinley, Alaska, collecting skulls. Not one or two — <em>six hundred and eight</em> Dall sheep skulls, scattered across the tundra where wolves, wind, and time had deposited them. By aging each skull from its horn growth rings — counting annuli the way a forester reads tree rings — Murie reconstructed the ages at death of a population over many years and published them in 1944. In 1947, <strong>Edward Deevey</strong>, in a review that is still widely cited, reorganized Murie's skull collection into a formal <strong>life table</strong> and drew from it one of the first survivorship curves constructed for a wild mammal (Deevey, 1947; Murie, 1944).</p>
 
-<p>What emerged was astonishing in its clarity: Dall sheep died overwhelmingly as lambs in their first year and as elderly adults after age 9, but between those two vulnerability windows — across nearly a decade of life — mortality was remarkably low. A curve plotted from this data — high survival in youth and middle age, steep decline in old age — became the textbook <strong>Type I survivorship curve</strong>, one of ecology's most enduring visual icons. But what made Deevey's contribution truly revolutionary was not a single species — it was the demonstration that one analytical framework, borrowed from human demography, could illuminate the mortality architecture of <em>any</em> organism on Earth, from barnacles clinging to Scottish rocks to elephants roaming the East African savanna.</p>
+<p>What emerged was clear: Dall sheep died mostly as lambs in their first year and as elderly adults after age 9, but between those two vulnerability windows — across nearly a decade of life — mortality was remarkably low. A curve plotted from this data — high survival in youth and middle age, steep decline in old age — became the textbook <strong>Type I survivorship curve</strong>. But the real importance of Deevey's contribution was not a single species — it was the demonstration that one analytical framework, borrowed from human demography, could describe the mortality pattern of <em>any</em> organism, from barnacles on the rocky shores of Brittany (Hatton's data) to elephants on the East African savanna.</p>
 
 <p>Life tables and survivorship curves are not academic abstractions. They are the <strong>accounting ledger of death and reproduction</strong> in a population — and from this ledger, ecologists can determine whether a population is growing, shrinking, or stable; which age classes are most vulnerable; where conservation intervention will yield the greatest return; and what the future holds for any species, from loggerhead sea turtles nesting on the beaches of Florida to African wild dogs hunting across Botswana's woodlands. Insurance companies price your premiums using the same mathematics. Fisheries biologists set catch quotas from the same tables. Epidemiologists modeled COVID-19 mortality curves using the same logic Deevey applied to sheep skulls on a cold Alaskan mountainside.</p>
 
 <blockquote>💡 <strong>Core Principle:</strong> A life table is the organized, age-specific record of survival and reproduction in a population. It is the single most powerful tool in population ecology — the foundation upon which population growth models, conservation strategies, harvesting plans, and actuarial tables are all built (Gotelli, 2008; Begon et al., 2006).</blockquote>
 
+<div class="lesson-objectives">
+<h3>🎯 Learning objectives</h3>
+<p>At the end of this lesson, you will be able to:</p>
+<ul>
+<li>Define the columns of a life table (n<sub>x</sub>, l<sub>x</sub>, d<sub>x</sub>, q<sub>x</sub>, p<sub>x</sub>, L<sub>x</sub>, T<sub>x</sub>, e<sub>x</sub>, b<sub>x</sub>).</li>
+<li>Calculate life expectancy, net reproductive rate (R₀), generation time (T) and an approximate intrinsic rate of increase (r) from a life table.</li>
+<li>Classify survivorship curves into Types I, II and III from a plot of log l<sub>x</sub> against age.</li>
+<li>Compare cohort, static and stage-based life tables and state the assumption each one requires.</li>
+<li>Explain how sensitivity analysis of life tables guides conservation decisions.</li>
+</ul>
+</div>
+
 <hr>
 
 <h2>📜 Historical Foundations: From London Plague Bills to Alaskan Sheep Skulls</h2>
 
-<p>Life tables did not originate in ecology. They were invented by human demographers grappling with plague, poverty, and death. In <strong>1662</strong>, <strong>John Graunt</strong> published <em>Natural and Political Observations Made upon the Bills of Mortality</em> — the first systematic analysis of birth and death records in London. Working from parish records compiled during plague years, Graunt tabulated age-specific death rates and made remarkable inferences: he estimated London's population, identified seasonal mortality patterns, and recognized that more males were born than females but adult sex ratios equalized due to higher male mortality. This single publication launched both <strong>demography</strong> and <strong>epidemiology</strong> as quantitative sciences (Krebs, 2009).</p>
+<p>Life tables did not originate in ecology. They were invented by human demographers grappling with plague, poverty, and death. In <strong>1662</strong>, <strong>John Graunt</strong> published <em>Natural and Political Observations Made upon the Bills of Mortality</em> — the first systematic analysis of birth and death records in London. Working from the weekly bills of mortality, which recorded causes of death but not ages, Graunt <em>inferred</em> how many people survived to successive ages and made remarkable deductions: he estimated London's population, identified seasonal mortality patterns, and recognized that more males were born than females. This publication is regarded as a founding work of quantitative <strong>demography</strong> and <strong>epidemiology</strong> (Graunt, 1662; Krebs, 2009).</p>
 
-<p>Three decades later, <strong>Edmond Halley</strong> — astronomer, geophysicist, and the man who predicted the return of his famous comet — constructed the first formal life table in 1693. Using death records from the city of Breslau (now Wrocław, Poland), Halley calculated age-specific probabilities of death and survival, invented the concept of <strong>life expectancy</strong>, and laid the mathematical foundation for the life insurance industry. To this day, every insurance premium in the world is calculated using Halley's essential method.</p>
+<p>Three decades later, <strong>Edmond Halley</strong> — astronomer, and the man who predicted the return of his famous comet — constructed one of the first true life tables in 1693. Using records of births and deaths with ages from the city of Breslau (now Wrocław, Poland), Halley calculated age-specific probabilities of death and survival and used them to price life annuities, laying a mathematical foundation for life insurance (Halley, 1693). He did not invent the idea of life expectancy — the Huygens brothers had already discussed it in their correspondence of 1669 — but his table showed how to compute such quantities from real data.</p>
 
-<p>Ecology adopted this demographic machinery much later. <strong>Raymond Pearl</strong> (1921) was the first to apply life table methods to non-human organisms, studying <em>Drosophila melanogaster</em> fruit flies in laboratory populations at Johns Hopkins University. Pearl discovered that the age-specific mortality patterns of flies could be described using the same mathematical framework that actuaries used for humans. In his 1928 book <em>The Rate of Living</em>, Pearl described three idealized shapes for survivorship curves — an insight that Deevey formalized two decades later into the now-universal <strong>Type I, Type II, and Type III</strong> classification.</p>
+<p>Ecology adopted this demographic machinery much later. <strong>Raymond Pearl</strong> and his colleagues were among the first to apply life table methods to non-human organisms, studying <em>Drosophila melanogaster</em> fruit flies in laboratory populations at Johns Hopkins University (Pearl &amp; Parker, 1921). They showed that the age-specific mortality patterns of flies could be described with the same mathematical framework that actuaries used for humans. In 1935, Pearl and Miner proposed three idealized shapes for survivorship curves — the <strong>Type I, Type II, and Type III</strong> classification that Deevey later adopted for natural populations (Pearl &amp; Miner, 1935).</p>
 
-<p>Deevey's 1947 paper in the <em>Quarterly Review of Biology</em> was the true watershed. He compiled life tables from Murie's Dall sheep, from European bird banding records, from Hatton's intertidal barnacle surveys, from Berkson's oyster data — demonstrating that life table analysis was applicable across the entire animal kingdom, from K-selected mammals to r-selected marine invertebrates. The paper has been cited over 1,500 times and remains a cornerstone of ecology curricula worldwide.</p>
+<p>Deevey's 1947 paper in the <em>Quarterly Review of Biology</em> was the true watershed. He compiled life tables from Murie's Dall sheep, from bird-ringing records, from Hatton's barnacle surveys on the coast of Brittany (Hatton, 1938), and from other published data — demonstrating that life table analysis was applicable across the animal kingdom, from long-lived mammals to marine invertebrates. The paper remains a cornerstone of ecology courses.</p>
 
 <hr>
 
@@ -47,46 +59,80 @@
 
 <h3>The Three Key Relationships</h3>
 
-<p><strong>Net Reproductive Rate (R₀):</strong> The average number of female offspring produced per female over her entire lifetime, accounting for the probability of dying before each reproductive age. R₀ = Σ(l<sub>x</sub> · b<sub>x</sub>). This is the single most important parameter derivable from a life table: if R₀ > 1, the population grows; if R₀ = 1, it exactly replaces itself; if R₀ < 1, it declines toward extinction. For example, R₀ for pre-industrial human populations was typically 2–3; for modern developed nations, R₀ is often near or below 1.0 (Begon et al., 2006).</p>
+<p><strong>Net Reproductive Rate (R₀):</strong> The average number of female offspring produced per female over her entire lifetime, accounting for the probability of dying before each reproductive age. R₀ = Σ(l<sub>x</sub> · b<sub>x</sub>). This is the single most important parameter derivable from a life table: if R₀ &gt; 1, the population grows; if R₀ = 1, it exactly replaces itself; if R₀ &lt; 1, it declines toward extinction. For example, pre-industrial human populations had net reproductive rates close to 1: high fertility (often 5–7 births per woman) was offset by high child mortality, so growth was close to zero. Today the net reproduction rate is about 0.6–0.9 in most developed countries (Begon et al., 2006). Do not confuse R₀ (surviving daughters per female) with total fertility (all births per woman).</p>
 
 <p><strong>Generation Time (T):</strong> The average age at which a female produces offspring, weighted by survival probability. T = Σ(x · l<sub>x</sub> · b<sub>x</sub>) / R₀. Generation time matters because it determines how quickly evolutionary change and population growth can occur — species with short T (insects, bacteria) can evolve and expand far more rapidly than those with long T (elephants, whales).</p>
 
-<p><strong>Intrinsic Rate of Increase (r):</strong> Approximated as r ≈ ln(R₀) / T. This is Lotka's equation — the bridge between individual-level demography (life tables) and population-level dynamics (exponential and logistic growth models). When r > 0, the population grows exponentially; when r = 0, it is stable; when r < 0, it declines. The exact solution requires solving the Euler-Lotka equation: Σ(e<sup>−rx</sup> · l<sub>x</sub> · b<sub>x</sub>) = 1, typically by iterative numerical methods (Gotelli, 2008; Caswell, 2001).</p>
+<p><strong>Intrinsic Rate of Increase (r):</strong> Approximated as r ≈ ln(R₀) / T. This is an approximation to the Euler–Lotka equation — the bridge between individual-level demography (life tables) and population-level dynamics (exponential and logistic growth models). When r &gt; 0, the population grows exponentially; when r = 0, it is stable; when r &lt; 0, it declines. The exact solution requires solving the Euler-Lotka equation: Σ(e<sup>−rx</sup> · l<sub>x</sub> · b<sub>x</sub>) = 1, typically by iterative numerical methods (Gotelli, 2008; Caswell, 2001).</p>
 
 <hr>
 
 <h2>🐑 Worked Example: Dall Sheep Life Table (Murie, 1944; Deevey, 1947)</h2>
 
-<p>The following table uses data derived from Murie's 608 skulls collected at Mount McKinley (now Denali National Park), standardized by Deevey to a cohort of 1,000 individuals. This is one of the most reproduced datasets in ecology textbooks and remains a teaching cornerstone after nearly 80 years:</p>
+<p>The following table uses data derived from Murie's 608 skulls collected at Mount McKinley (now Denali National Park), standardized by Deevey to a cohort of 1,000 individuals. This is one of the most reproduced datasets in ecology textbooks. The L<sub>x</sub>, T<sub>x</sub> and e<sub>x</sub> columns are computed with the formulas explained further below (L<sub>x</sub> = (n<sub>x</sub> + n<sub>x+1</sub>)/2; T<sub>x</sub> = sum of L from x to the last class; e<sub>x</sub> = T<sub>x</sub>/n<sub>x</sub>):</p>
 
 <table>
   <thead>
-    <tr><th>x (Age)</th><th>n<sub>x</sub></th><th>l<sub>x</sub></th><th>d<sub>x</sub></th><th>q<sub>x</sub></th><th>p<sub>x</sub></th></tr>
+    <tr><th>x (Age)</th><th>n<sub>x</sub></th><th>l<sub>x</sub></th><th>d<sub>x</sub></th><th>q<sub>x</sub></th><th>p<sub>x</sub></th><th>L<sub>x</sub></th><th>T<sub>x</sub></th><th>e<sub>x</sub> (yr)</th></tr>
   </thead>
   <tbody>
-    <tr><td>0–1</td><td>1,000</td><td>1.000</td><td>199</td><td>0.199</td><td>0.801</td></tr>
-    <tr><td>1–2</td><td>801</td><td>0.801</td><td>12</td><td>0.015</td><td>0.985</td></tr>
-    <tr><td>2–3</td><td>789</td><td>0.789</td><td>13</td><td>0.016</td><td>0.984</td></tr>
-    <tr><td>3–4</td><td>776</td><td>0.776</td><td>12</td><td>0.015</td><td>0.985</td></tr>
-    <tr><td>4–5</td><td>764</td><td>0.764</td><td>30</td><td>0.039</td><td>0.961</td></tr>
-    <tr><td>5–6</td><td>734</td><td>0.734</td><td>46</td><td>0.063</td><td>0.937</td></tr>
-    <tr><td>6–7</td><td>688</td><td>0.688</td><td>48</td><td>0.070</td><td>0.930</td></tr>
-    <tr><td>7–8</td><td>640</td><td>0.640</td><td>69</td><td>0.108</td><td>0.892</td></tr>
-    <tr><td>8–9</td><td>571</td><td>0.571</td><td>132</td><td>0.231</td><td>0.769</td></tr>
-    <tr><td>9–10</td><td>439</td><td>0.439</td><td>187</td><td>0.426</td><td>0.574</td></tr>
-    <tr><td>10–11</td><td>252</td><td>0.252</td><td>156</td><td>0.619</td><td>0.381</td></tr>
-    <tr><td>11–12</td><td>96</td><td>0.096</td><td>90</td><td>0.938</td><td>0.063</td></tr>
-    <tr><td>12–13</td><td>6</td><td>0.006</td><td>6</td><td>1.000</td><td>0.000</td></tr>
+    <tr><td>0–1</td><td>1,000</td><td>1.000</td><td>199</td><td>0.199</td><td>0.801</td><td>900.5</td><td>7,059.0</td><td>7.06</td></tr>
+    <tr><td>1–2</td><td>801</td><td>0.801</td><td>12</td><td>0.015</td><td>0.985</td><td>795.0</td><td>6,158.5</td><td>7.69</td></tr>
+    <tr><td>2–3</td><td>789</td><td>0.789</td><td>13</td><td>0.016</td><td>0.984</td><td>782.5</td><td>5,363.5</td><td>6.80</td></tr>
+    <tr><td>3–4</td><td>776</td><td>0.776</td><td>12</td><td>0.015</td><td>0.985</td><td>770.0</td><td>4,581.0</td><td>5.90</td></tr>
+    <tr><td>4–5</td><td>764</td><td>0.764</td><td>30</td><td>0.039</td><td>0.961</td><td>749.0</td><td>3,811.0</td><td>4.99</td></tr>
+    <tr><td>5–6</td><td>734</td><td>0.734</td><td>46</td><td>0.063</td><td>0.937</td><td>711.0</td><td>3,062.0</td><td>4.17</td></tr>
+    <tr><td>6–7</td><td>688</td><td>0.688</td><td>48</td><td>0.070</td><td>0.930</td><td>664.0</td><td>2,351.0</td><td>3.42</td></tr>
+    <tr><td>7–8</td><td>640</td><td>0.640</td><td>69</td><td>0.108</td><td>0.892</td><td>605.5</td><td>1,687.0</td><td>2.64</td></tr>
+    <tr><td>8–9</td><td>571</td><td>0.571</td><td>132</td><td>0.231</td><td>0.769</td><td>505.0</td><td>1,081.5</td><td>1.89</td></tr>
+    <tr><td>9–10</td><td>439</td><td>0.439</td><td>187</td><td>0.426</td><td>0.574</td><td>345.5</td><td>576.5</td><td>1.31</td></tr>
+    <tr><td>10–11</td><td>252</td><td>0.252</td><td>156</td><td>0.619</td><td>0.381</td><td>174.0</td><td>231.0</td><td>0.92</td></tr>
+    <tr><td>11–12</td><td>96</td><td>0.096</td><td>90</td><td>0.938</td><td>0.063</td><td>51.0</td><td>57.0</td><td>0.59</td></tr>
+    <tr><td>12–13</td><td>6</td><td>0.006</td><td>3</td><td>0.500</td><td>0.500</td><td>4.5</td><td>6.0</td><td>1.00</td></tr>
+    <tr><td>13–14</td><td>3</td><td>0.003</td><td>3</td><td>1.000</td><td>0.000</td><td>1.5</td><td>1.5</td><td>0.50</td></tr>
   </tbody>
 </table>
 
-<p><strong>Reading the story:</strong> Of 1,000 lambs born, 199 die in the first year (q₀ = 0.199 — almost 20% first-year mortality, driven primarily by harsh Alaskan winters and wolf predation on vulnerable lambs). Between ages 1 and 4, mortality is strikingly low (q<sub>x</sub> ≈ 0.015 — only 1.5% per year), reflecting the « safe harbor » of prime adult life in a K-selected mammal. From age 7 onward, mortality accelerates sharply as senescence, tooth wear, parasite accumulation, and declining escape ability converge. By age 9–10, over 42% of survivors die in a single year (q₉ = 0.426). No individual survives past age 13. This is the classic <strong>Type I</strong> pattern — a signature of species that invest heavily in offspring survival, live long under favorable conditions, and experience concentrated mortality in old age.</p>
+<p><strong>Reading the story:</strong> Of 1,000 lambs born, 199 die in the first year (q₀ = 0.199 — almost 20% first-year mortality, attributed mainly to harsh winters and wolf predation on lambs). Between ages 1 and 4, mortality is strikingly low (q<sub>x</sub> ≈ 0.015 — only 1.5% per year), the « safe » period of prime adult life. From age 7 onward, mortality accelerates sharply as senescence, tooth wear, parasite accumulation, and declining escape ability converge. By age 9–10, over 42% of survivors die in a single year (q₉ = 0.426). The last 3 animals die between ages 13 and 14. This is the classic <strong>Type I</strong> pattern, with a marked first-year dip.</p>
+
+<h3>Completing the Table: L<sub>x</sub>, T<sub>x</sub> and e<sub>x</sub></h3>
+
+<p>Example of the calculation for the first three classes:</p>
+<p class="formula">L₀ = (1,000 + 801) / 2 = 900.5 · L₁ = (801 + 789) / 2 = 795.0 · L₂ = (789 + 776) / 2 = 782.5</p>
+<p class="formula">T₀ = Σ L<sub>x</sub> (x = 0 to 13) = 7,059.0 · T₁ = 7,059.0 − 900.5 = 6,158.5 · T₂ = 6,158.5 − 795.0 = 5,363.5</p>
+<p class="formula">e₀ = 7,059.0 / 1,000 = 7.06 yr · e₁ = 6,158.5 / 801 = 7.69 yr · e₂ = 5,363.5 / 789 = 6.80 yr</p>
+
+<p>Life expectancy is <strong>highest at age 1</strong> (e₁ = 7.69 yr), not at birth: a yearling has already survived the dangerous first winter. From age 2 onward, e<sub>x</sub> falls steadily. (The small rise at age 12 is an artefact of the very small numbers — 6 and 3 animals — in the last classes.)</p>
+
+<h3>Adding Reproduction: R₀, T and r (hypothetical data)</h3>
+
+<p>Murie's skulls give no fecundity data, so the reproductive calculations are shown with a small <strong>hypothetical</strong> table for a short-lived mammal (female offspring per female, b<sub>x</sub>):</p>
+
+<table>
+  <thead>
+    <tr><th>x</th><th>l<sub>x</sub></th><th>b<sub>x</sub></th><th>l<sub>x</sub>b<sub>x</sub></th><th>x·l<sub>x</sub>b<sub>x</sub></th></tr>
+  </thead>
+  <tbody>
+    <tr><td>0</td><td>1.00</td><td>0</td><td>0.00</td><td>0.00</td></tr>
+    <tr><td>1</td><td>0.50</td><td>1.0</td><td>0.50</td><td>0.50</td></tr>
+    <tr><td>2</td><td>0.30</td><td>2.0</td><td>0.60</td><td>1.20</td></tr>
+    <tr><td>3</td><td>0.15</td><td>2.0</td><td>0.30</td><td>0.90</td></tr>
+    <tr><td>4</td><td>0.05</td><td>1.0</td><td>0.05</td><td>0.20</td></tr>
+    <tr><td><strong>Σ</strong></td><td>—</td><td>—</td><td><strong>1.45</strong></td><td><strong>2.80</strong></td></tr>
+  </tbody>
+</table>
+
+<p class="formula">R₀ = Σ l<sub>x</sub>b<sub>x</sub> = 1.45 female offspring per female</p>
+<p class="formula">T = Σ x·l<sub>x</sub>b<sub>x</sub> / R₀ = 2.80 / 1.45 = 1.93 yr</p>
+<p class="formula">r ≈ ln(R₀) / T = ln(1.45) / 1.93 = 0.372 / 1.93 = 0.19 yr⁻¹</p>
+
+<p>Solving the exact Euler–Lotka equation Σ e<sup>−rx</sup> l<sub>x</sub>b<sub>x</sub> = 1 numerically gives r = 0.199 yr⁻¹ (λ = e<sup>r</sup> = 1.22): the approximation is close but slightly low. With R₀ &gt; 1 this population grows by about 20% per year, and doubles in about ln 2 / 0.199 ≈ 3.5 years.</p>
 
 <hr>
 
 <h2>📈 Survivorship Curves: The Three Fundamental Patterns of Death</h2>
 
-<p>When l<sub>x</sub> values are plotted on a <strong>semi-logarithmic scale</strong> (log of l<sub>x</sub> on the y-axis versus age on the x-axis), three idealized patterns emerge. These were first intuited by Pearl (1928) and formally classified by Deevey (1947). They represent not merely statistical shapes but fundamentally different <em>evolutionary strategies</em> for dealing with mortality:</p>
+<p>When l<sub>x</sub> values are plotted on a <strong>semi-logarithmic scale</strong> (log of l<sub>x</sub> on the y-axis versus age on the x-axis), three idealized patterns emerge. They were proposed by Pearl and Miner (1935) and applied to natural populations by Deevey (1947). They represent not merely statistical shapes but fundamentally different <em>evolutionary strategies</em> for dealing with mortality:</p>
 
 <table>
   <thead>
@@ -119,25 +165,25 @@
 
 <p><strong>Disadvantages:</strong> Enormously time-consuming for long-lived species. For African elephants (lifespan 60–70 years), a single cohort life table would require a multi-generational research commitment. For bristlecone pines (lifespan 4,000+ years), it is obviously impossible.</p>
 
-<p><strong>Best suited for:</strong> Short-lived organisms — annual plants, insects, small rodents, barnacles, laboratory populations. <strong>Classic examples:</strong> Connell's (1961) landmark study of <em>Balanus balanoides</em> barnacles in the Scottish intertidal zone — one of the most elegant cohort life tables ever constructed, which simultaneously demonstrated interspecific competition and zone-specific mortality. Also: Lack's (1954) robin studies, and laboratory <em>Drosophila</em> cohorts traced by Pearl and others.</p>
+<p><strong>Best suited for:</strong> Short-lived organisms — annual plants, insects, small rodents, barnacles, laboratory populations. <strong>Classic examples:</strong> Connell's (1961) study of <em>Balanus balanoides</em> barnacles in the Scottish intertidal zone — a cohort life table that also measured the effects of competition and predation on mortality at different shore levels. Also: Lack's (1943) robin studies, and laboratory <em>Drosophila</em> cohorts traced by Pearl and others.</p>
 
 <h3>2. Static (Vertical / Time-Specific) Life Table</h3>
 
-<p><strong>Method:</strong> Take a « snapshot » of the population at a single point in time. Count how many individuals exist in each age class. Use these age-class frequencies <em>as if</em> they represent the survivors of a single cohort progressing through time.</p>
+<p><strong>Method:</strong> Take a « snapshot » of the population. There are two variants: (a) a <strong>census of the living</strong> — count how many individuals exist in each age class at one time and use these frequencies <em>as if</em> they were the survivors (n<sub>x</sub>) of a single cohort; (b) an <strong>age-at-death table</strong> — determine the ages at death of many dead individuals (skulls, carcasses) and use these frequencies <em>as if</em> they were the deaths (d<sub>x</sub>) of a single cohort.</p>
 
-<p><strong>Critical Assumption:</strong> The population has a <strong>stable age distribution</strong> — meaning that age-specific birth and death rates have remained constant long enough for the proportion of individuals in each age class to reach equilibrium. This assumption is frequently violated in nature, particularly after droughts, epidemics, habitat disturbance, or unusually successful recruitment years.</p>
+<p><strong>Critical Assumption:</strong> The population must be <strong>stationary</strong> — it has a stable age distribution <strong>and</strong> does not grow or decline (λ = 1), so that every year the same number of young is produced and age-specific death rates stay constant. Only then is each age class (or each class of deaths) equivalent to a stage of one cohort. A stable age distribution alone is not enough: in a growing population the young are over-represented compared with a cohort. This assumption is frequently violated in nature, particularly after droughts, epidemics, habitat disturbance, or unusually successful recruitment years.</p>
 
 <p><strong>Advantages:</strong> Can be completed rapidly — days or weeks instead of decades. Practical and often the only option for long-lived species where cohort tracking is impossible.</p>
 
-<p><strong>Disadvantages:</strong> If the stable age distribution assumption is violated (e.g., an unusually harsh winter killed disproportionately many lambs three years ago, or a disease selectively killed prime-age adults), the « life table » will contain systematic biases. In extreme cases, static life tables can produce mathematically impossible results such as negative mortality rates.</p>
+<p><strong>Disadvantages:</strong> If the stationarity assumption is violated (e.g., an unusually harsh winter killed disproportionately many lambs three years ago, or a disease selectively killed prime-age adults), the « life table » will contain systematic biases. In extreme cases, a census-of-the-living table can produce impossible results such as negative numbers of deaths (a class larger than the younger class before it).</p>
 
-<p><strong>Classic example:</strong> Murie's Dall sheep skull collection was, in effect, a static life table — he sampled <em>death</em> ages from skulls accumulated over many years, not from a single tracked cohort. The assumption was that environmental conditions had been roughly stable over the accumulation period, making the skull age distribution representative of steady-state mortality patterns.</p>
+<p><strong>Classic example:</strong> Murie's Dall sheep skull collection is a static <strong>age-at-death</strong> table (d<sub>x</sub>-based) — he recorded the ages at death of skulls accumulated over many years, not the ages of living animals and not a single tracked cohort. The table is valid only if the population was roughly stationary over the accumulation period.</p>
 
 <h3>3. Stage-Based (Lefkovitch) Life Tables and Matrix Models</h3>
 
 <p>For organisms where <strong>age is difficult to determine</strong> but <strong>size, stage, or developmental phase</strong> is ecologically more meaningful — plants, insects, corals, many marine invertebrates — ecologists use <strong>stage-based life tables</strong>, formalized by Lefkovitch (1965) and greatly expanded through <strong>matrix population models</strong> (Caswell, 2001). Stages might include: seed → seedling → juvenile → small adult → large reproductive adult. Transitions between stages are not strictly tied to age — a tree seedling may remain in the « juvenile » stage for 5 years or 50 years depending on light availability.</p>
 
-<p>The most famous application: <strong>Crouse, Crowder, and Caswell (1987)</strong> built a stage-based population model for the <strong>loggerhead sea turtle</strong> (<em>Caretta caretta</em>) in the Atlantic Ocean. For decades, conservation efforts had focused on protecting nesting beaches — guarding eggs from poachers and predators, shielding hatchlings during their dash to the sea. This seemed intuitive: protect the eggs, save the species. But the matrix model revealed a stunning finding — population growth rate was most sensitive not to egg or hatchling survival but to <strong>survival of large juveniles and sub-adults in the open ocean</strong>, where thousands drowned annually in shrimp trawl nets. This single study led directly to the mandating of <strong>Turtle Excluder Devices (TEDs)</strong> in the shrimp fishing industry — a technological innovation that has been credited with saving more sea turtles than all beach protection programs in history combined (Crowder et al., 1994). It remains one of the clearest examples of how demographic modeling changed conservation practice.</p>
+<p>The most famous application: <strong>Crouse, Crowder, and Caswell (1987)</strong> built a stage-based population model for the <strong>loggerhead sea turtle</strong> (<em>Caretta caretta</em>) in the Atlantic Ocean. For decades, conservation efforts had focused on protecting nesting beaches — guarding eggs from poachers and predators, shielding hatchlings during their dash to the sea. This seemed intuitive: protect the eggs, save the species. But the sensitivity analysis of the matrix model showed that population growth rate was most sensitive not to egg or hatchling survival but to <strong>survival of large juveniles and sub-adults</strong>, many of which drowned in shrimp trawl nets. <strong>Turtle Excluder Devices (TEDs)</strong> had already been developed by the US National Marine Fisheries Service in 1978–1981; the study strengthened the case for making them mandatory, which US regulations did in 1987–1989. Crowder et al. (1994) then used the model to project that TEDs could reverse the decline of the loggerhead population. It remains one of the clearest examples of how demographic modeling informs conservation practice.</p>
 
 <h3>Comparison of Life Table Types</h3>
 
@@ -146,14 +192,14 @@
     <tr><th>Feature</th><th>Cohort (Dynamic)</th><th>Static (Vertical)</th><th>Stage-Based (Matrix)</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Data collection</strong></td><td>Follow real cohort from birth to death</td><td>Census age structure at one time point</td><td>Classify by developmental stage, not age</td></tr>
+    <tr><td><strong>Data collection</strong></td><td>Follow real cohort from birth to death</td><td>Census of living ages at one time point, or ages at death (skulls, carcasses)</td><td>Classify by developmental stage, not age</td></tr>
     <tr><td><strong>Time required</strong></td><td>Entire lifespan of cohort</td><td>Single sampling period</td><td>Variable — needs stage transition estimates</td></tr>
-    <tr><td><strong>Key assumption</strong></td><td>Cohort representative of population</td><td>Stable age distribution</td><td>Stage transitions measurable and consistent</td></tr>
+    <tr><td><strong>Key assumption</strong></td><td>Cohort representative of population</td><td>Stationary population (stable age distribution and λ = 1)</td><td>Stage transitions measurable and consistent</td></tr>
     <tr><td><strong>Mathematical framework</strong></td><td>Standard life table columns</td><td>Standard life table columns</td><td>Leslie/Lefkovitch matrix algebra (eigenvalues = λ)</td></tr>
     <tr><td><strong>Best for</strong></td><td>Short-lived species (insects, annuals, barnacles)</td><td>Long-lived species (large mammals, trees)</td><td>Organisms where stage matters more than age (plants, turtles, corals)</td></tr>
     <tr><td><strong>Classic example</strong></td><td>Barnacles <em>Balanus</em> (Connell, 1961)</td><td>Dall sheep skulls (Murie, 1944)</td><td>Loggerhead sea turtle (Crouse et al., 1987)</td></tr>
     <tr><td><strong>Key strength</strong></td><td>No stability assumption needed</td><td>Rapid and practical</td><td>Handles size-dependent survival and growth</td></tr>
-    <tr><td><strong>Key weakness</strong></td><td>Impractical for long-lived species</td><td>Biased if age distribution not stable</td><td>Requires detailed transition probability data</td></tr>
+    <tr><td><strong>Key weakness</strong></td><td>Impractical for long-lived species</td><td>Biased if the population is not stationary</td><td>Requires detailed transition probability data</td></tr>
   </tbody>
 </table>
 
@@ -169,13 +215,13 @@
 <p><strong>Step 2:</strong> Compute T<sub>x</sub> — the total number of individual-time-units lived by all individuals from age x onward: T<sub>x</sub> = Σ L<sub>i</sub> (summing from age i = x to the final age class).</p>
 <p><strong>Step 3:</strong> Compute e<sub>x</sub> = T<sub>x</sub> / n<sub>x</sub>.</p>
 
-<p><strong>The life expectancy paradox:</strong> Life expectancy <em>changes with age</em>, and it can <em>increase</em> after surviving a dangerous period. A newborn Dall sheep lamb has e₀ ≈ 7.1 years. But a lamb that survives to age 1 has e₁ ≈ 7.7 years — <em>higher</em> than at birth — because it has already passed through the most dangerous period (the first winter). This phenomenon is universal across the biological world. In pre-industrial human populations, life expectancy at birth was approximately 30–35 years, but this did not mean people died at 30. It meant enormous numbers of infants died — in some historical populations, 30–50% before age 5 — dragging down the average catastrophically. An individual who survived to age 20 in medieval England could expect to live to approximately 55–65 (Carey, 2003). Identical logic applies to sea turtles: life expectancy at the egg stage is measured in weeks, but a turtle that reaches adulthood may live 80+ years. The lesson: <strong>life expectancy at birth is one of the most misunderstood statistics in all of biology</strong>.</p>
+<p><strong>The life expectancy paradox:</strong> Life expectancy <em>changes with age</em>, and it can <em>increase</em> after surviving a dangerous period. A newborn Dall sheep lamb has e₀ ≈ 7.1 years. But a lamb that survives to age 1 has e₁ ≈ 7.7 years — <em>higher</em> than at birth — because it has already passed through the most dangerous period (the first winter). This phenomenon is common wherever early-life mortality is high. In pre-industrial human populations, life expectancy at birth was approximately 30–35 years, but this did not mean people died at 30. It meant enormous numbers of infants died — in some historical populations, 30–50% before age 5 — dragging down the average catastrophically. An individual who survived to age 20 in medieval England could expect to live to approximately 55–65 (Carey, 2003). Identical logic applies to sea turtles: life expectancy at the egg stage is measured in weeks, but a turtle that reaches adulthood may live 80+ years. The lesson: <strong>life expectancy at birth is one of the most misunderstood statistics in all of biology</strong>.</p>
 
 <h3>Net Reproductive Rate (R₀): The Population's Report Card</h3>
 
 <p>R₀ = Σ(l<sub>x</sub> · b<sub>x</sub>) summed across all age classes. This answers the fundamental question: <em>On average, how many female offspring does a female produce over her entire lifetime, accounting for the probability of dying before reaching each reproductive age?</em> R₀ integrates survival (l<sub>x</sub>) with reproduction (b<sub>x</sub>) into a single number:</p>
 
-<p>R₀ > 1 → Population growing (each female more than replaces herself). R₀ = 1 → Population exactly replacing itself (zero growth). R₀ < 1 → Population declining toward extinction.</p>
+<p>R₀ &gt; 1 → Population growing (each female more than replaces herself). R₀ = 1 → Population exactly replacing itself (zero growth). R₀ &lt; 1 → Population declining toward extinction.</p>
 
 <p>Importantly, R₀ measures <em>per-generation</em> growth. A population with R₀ = 2 doubles every generation — but if the generation time T is 2 years (mice) versus 25 years (elephants), the actual annual growth rate differs enormously, which is precisely why calculating r from R₀ and T is essential.</p>
 
@@ -183,7 +229,7 @@
 
 <p><strong>Generation time:</strong> T = Σ(x · l<sub>x</sub> · b<sub>x</sub>) / R₀ — the mean age of mothers at the birth of their offspring, weighted by survival and fecundity. Generation time determines the pace of population dynamics and evolutionary change. <em>Escherichia coli</em> (T ≈ 20 minutes) can evolve resistance to antibiotics in days; blue whales (T ≈ 31 years) require millennia for comparable evolutionary change.</p>
 
-<p><strong>Intrinsic rate of increase:</strong> r ≈ ln(R₀) / T. This Lotka approximation connects the static life table to dynamic population growth: N<sub>t</sub> = N₀ · e<sup>rt</sup>. When r > 0, exponential growth; when r = 0, stability; when r < 0, decline. For precise work, ecologists solve the full <strong>Euler-Lotka equation</strong>: Σ(e<sup>−rx</sup> · l<sub>x</sub> · b<sub>x</sub>) = 1, which accounts for the age distribution's effect on growth rate. This equation, first derived independently by Lotka (1907) and Euler (1760), is one of the most important equations in population biology (Caswell, 2001).</p>
+<p><strong>Intrinsic rate of increase:</strong> r ≈ ln(R₀) / T. This approximation connects the life table to dynamic population growth: N<sub>t</sub> = N₀ · e<sup>rt</sup>. When r &gt; 0, exponential growth; when r = 0, stability; when r &lt; 0, decline. For precise work, ecologists solve the full <strong>Euler-Lotka equation</strong>: Σ(e<sup>−rx</sup> · l<sub>x</sub> · b<sub>x</sub>) = 1, which accounts for the age distribution's effect on growth rate. This equation, first derived independently by Lotka (1907) and Euler (1760), is one of the most important equations in population biology (Caswell, 2001).</p>
 
 <hr>
 
@@ -220,7 +266,7 @@
 
 <p>One of the most powerful applications of life tables and matrix models is <strong>sensitivity analysis</strong> — quantitatively asking: <em>If we could improve survival or fecundity at one specific life stage, which stage would produce the greatest increase in population growth rate (λ)?</em> The answer is rarely intuitive and has repeatedly overturned decades of conservation practice.</p>
 
-<p>The loggerhead sea turtle case (Crouse et al., 1987) described above is the most famous example. But sensitivity analysis has transformed management across taxa: for the North Atlantic right whale (<em>Eubalaena glacialis</em>), Fujiwara and Caswell (2001) demonstrated that λ is most sensitive to <strong>adult female survival</strong> rather than calf production — meaning that preventing ship strikes and fishing gear entanglement of adult females is far more effective than any effort to increase birth rates. For the endangered Helmeted Honeyeater (<em>Lichenostomus melanops cassidix</em>) in Australia, McCarthy et al. (1994) used population viability analysis based on life table data to show that habitat restoration (improving adult territory quality) had a greater impact than captive breeding.</p>
+<p>The loggerhead sea turtle case (Crouse et al., 1987) described above is the most famous example. But sensitivity analysis has transformed management across taxa: for the North Atlantic right whale (<em>Eubalaena glacialis</em>), Fujiwara and Caswell (2001) demonstrated that λ is most sensitive to <strong>adult female survival</strong> rather than calf production — meaning that preventing ship strikes and fishing gear entanglement of adult females is far more effective than any effort to increase birth rates. For the endangered Helmeted Honeyeater (<em>Lichenostomus melanops cassidix</em>) in Australia, McCarthy et al. (1994) used a population viability analysis built on life table data to show how strongly demographic uncertainty in a very small population affects its estimated extinction risk.</p>
 
 <p><strong>Elasticity analysis</strong> — a refinement of sensitivity analysis — measures the <em>proportional</em> contribution of each vital rate to λ. For long-lived species (Type I), elasticity of adult survival is almost always highest. For short-lived species (Type III), elasticity of fecundity dominates. This general pattern, demonstrated by Heppell et al. (2000) across 50+ species, provides a powerful heuristic for conservation prioritization even when detailed demographic data are unavailable.</p>
 
@@ -231,12 +277,12 @@
     <tr><th>Species / System</th><th>Region</th><th>Life Table Insight</th><th>Conservation Action</th><th>Outcome</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Loggerhead sea turtle</strong></td><td>Atlantic Ocean (USA)</td><td>λ most sensitive to large juvenile survival, not egg/hatchling survival</td><td>Mandatory Turtle Excluder Devices (TEDs) in shrimp trawl nets</td><td>Estimated 97% reduction in turtle bycatch mortality (Crowder et al., 1994)</td></tr>
-    <tr><td><strong>North Atlantic right whale</strong></td><td>North Atlantic</td><td>λ most sensitive to adult female survival</td><td>Ship speed restrictions, fishing gear modifications</td><td>Population stabilized at ~350 individuals (Fujiwara &amp; Caswell, 2001)</td></tr>
-    <tr><td><strong>African elephant</strong></td><td>East &amp; Southern Africa</td><td>Poaching of prime-age adults collapses population growth rate disproportionately</td><td>Anti-poaching enforcement, international ivory trade bans</td><td>Recovery in Amboseli, Kenya from 480 (1975) to 1,700+ (2020) (Moss et al., 2011)</td></tr>
-    <tr><td><strong>Greater horseshoe bat</strong></td><td>United Kingdom</td><td>Adult winter survival rate dominates λ</td><td>Legal protection of hibernation roost sites</td><td>Population increase from ~4,000 to ~12,000 over 20 years</td></tr>
+    <tr><td><strong>Loggerhead sea turtle</strong></td><td>Atlantic Ocean (USA)</td><td>λ most sensitive to large juvenile survival, not egg/hatchling survival</td><td>Mandatory Turtle Excluder Devices (TEDs) in shrimp trawl nets (US regulations 1987–1989)</td><td>TEDs must exclude at least 97% of turtles (a gear-efficiency standard, not a population outcome); the model projected that TEDs could reverse the decline (Crowder et al., 1994)</td></tr>
+    <tr><td><strong>North Atlantic right whale</strong></td><td>North Atlantic</td><td>λ most sensitive to adult female survival</td><td>Ship speed restrictions, fishing gear modifications</td><td>Not stabilized: the model projected decline (Fujiwara &amp; Caswell, 2001), and the population has declined since about 2010</td></tr>
+    <tr><td><strong>African elephant</strong></td><td>East &amp; Southern Africa</td><td>Poaching of prime-age adults collapses population growth rate disproportionately</td><td>Anti-poaching enforcement, international ivory trade bans</td><td>Long-term growth of the protected Amboseli population, Kenya (Moss et al., 2011)</td></tr>
+    <tr><td><strong>Greater horseshoe bat</strong></td><td>United Kingdom</td><td>Adult winter survival rate dominates λ</td><td>Legal protection of hibernation roost sites</td><td>Increasing trend reported by national bat monitoring since protection</td></tr>
     <tr><td><strong>Chinook salmon</strong></td><td>Pacific Northwest (USA/Canada)</td><td>Stage-based models reveal dam passage mortality of smolts as critical bottleneck</td><td>Fish ladders, spillway modifications, hatchery supplementation</td><td>Variable — some populations recovering, others still declining</td></tr>
-    <tr><td><strong>Serengeti wildebeest</strong></td><td>Tanzania / Kenya</td><td>Calf survival in first dry season determines year-class strength</td><td>Anti-poaching in calving areas, rinderpest elimination through cattle vaccination</td><td>Population recovered from 250,000 (1960s) to 1.3 million+ (Mduma et al., 1999)</td></tr>
+    <tr><td><strong>Serengeti wildebeest</strong></td><td>Tanzania / Kenya</td><td>Numbers regulated by dry-season adult mortality caused by food shortage (density-dependent)</td><td>Rinderpest elimination through cattle vaccination; anti-poaching</td><td>Increase from about 250,000 (early 1960s) to about 1.3 million, mostly after rinderpest was eliminated; since then food-limited (Mduma et al., 1999)</td></tr>
   </tbody>
 </table>
 
@@ -259,15 +305,40 @@
 
 <hr>
 
+<h2>🇩🇿 Algerian Context</h2>
+
+<p><strong>Forest regeneration as a life-table problem.</strong> In Algerian forests, the key demographic question is often not adult survival but <strong>seedling survival</strong>. Aleppo pine (<em>Pinus halepensis</em>), the most widespread forest tree of the Tell and the main species of the Barrage Vert plantations on the steppe margin, regenerates massively from seed after fire, but most seedlings die in the first summer drought. A cohort table of seedlings followed on permanent plots after a fire is the simplest way to measure this bottleneck. The table below is <strong>hypothetical</strong> (for teaching only):</p>
+
+<table>
+  <thead>
+    <tr><th>Year after fire (x)</th><th>n<sub>x</sub></th><th>l<sub>x</sub></th><th>d<sub>x</sub></th><th>q<sub>x</sub></th></tr>
+  </thead>
+  <tbody>
+    <tr><td>0–1</td><td>1,000</td><td>1.000</td><td>780</td><td>0.780</td></tr>
+    <tr><td>1–2</td><td>220</td><td>0.220</td><td>130</td><td>0.591</td></tr>
+    <tr><td>2–3</td><td>90</td><td>0.090</td><td>30</td><td>0.333</td></tr>
+    <tr><td>3–4</td><td>60</td><td>0.060</td><td>12</td><td>0.200</td></tr>
+    <tr><td>4–5</td><td>48</td><td>0.048</td><td>—</td><td>—</td></tr>
+  </tbody>
+</table>
+
+<p>The mortality rate q<sub>x</sub> <em>falls</em> with age (0.780 → 0.200): the curve of log l<sub>x</sub> is concave, a <strong>Type III</strong> pattern for the seedling stage. Management (protection from grazing, avoiding repeated fires) therefore matters most in the first two years.</p>
+
+<p><strong>Atlas cedar and Barbary deer.</strong> The Atlas cedar (<em>Cedrus atlantica</em>) forests of the Aurès and Belezma have suffered marked dieback since the early 2000s, attributed to repeated drought, and their natural regeneration is weak; a static table of tree ages or diameter classes is the usual first diagnosis (few young classes = poor recruitment). For large mammals such as the Barbary deer (<em>Cervus elaphus barbarus</em>) of the El Kala region, age-at-death tables from carcasses or a census of age classes could be built, but only under the stationarity assumption explained above.</p>
+
+<p><strong>Applied entomology.</strong> Life tables of crop and forest pests (for example the pine processionary moth <em>Thaumetopoea pityocampa</em> on Aleppo pine) are used to identify the stage most exposed to natural enemies or treatment — the same sensitivity logic as for sea turtles.</p>
+
+<hr>
+
 <h2>⚠️ Common Misconceptions</h2>
 
 <p><strong>1. « Life tables show individual fates. »</strong> Life tables describe <em>population-level statistical patterns</em>, not individual destinies. A q<sub>x</sub> of 0.20 means 20% of individuals in that age class will die on average — it cannot tell you which specific individuals will perish. Individual fate is stochastic; life tables capture the underlying probability distribution.</p>
 
-<p><strong>2. « Survivorship type is permanently fixed for a species. »</strong> Survivorship curves describe a <em>population in a specific environment and time period</em>, not a species-level constant. Humans displayed near-Type III survivorship in medieval plague-era populations (with >40% infant mortality) but show classic Type I in modern developed nations. The same fish species may show Type III in a polluted estuary and nearly Type II in a pristine marine reserve. Survivorship is a property of <em>populations in context</em>, not of species in the abstract (Begon et al., 2006).</p>
+<p><strong>2. « Survivorship type is permanently fixed for a species. »</strong> Survivorship curves describe a <em>population in a specific environment and time period</em>, not a species-level constant. Human populations with very high child mortality (above 40% before adulthood) showed a Type I curve with a deep early dip, closer to Type II in its first part, whereas modern developed nations show an almost ideal Type I curve. The same fish species may show Type III in a polluted estuary and nearly Type II in a pristine marine reserve. Survivorship is a property of <em>populations in context</em>, not of species in the abstract (Begon et al., 2006).</p>
 
 <p><strong>3. « High R₀ means a population is thriving. »</strong> R₀ must be interpreted relative to its critical threshold of 1.0. An R₀ of 0.95 — though seemingly close to replacement — means the population loses 5% of its numbers per generation. Over 10 generations, it retains only 0.95<sup>10</sup> = 60% of its original size. Over 50 generations: 0.95<sup>50</sup> ≈ 8%. What looks like « almost stable » is actually a slow-motion march toward extinction.</p>
 
-<p><strong>4. « Life expectancy at birth reflects typical adult lifespan. »</strong> In populations with high early-life mortality, e₀ is profoundly misleading. When medieval European life expectancy is quoted as « 30 years, » this does not mean adults routinely died at 30. It means massive childhood mortality dragged down the average. An adult who survived to age 20 typically lived to 55–65. The same logic applies to wild Dall sheep (e₀ ≈ 7 years, but a 2-year-old has e₂ ≈ 7.5 years), sea turtles (e₀ is measured in weeks, but adult life expectancy spans decades), and oak trees (e₀ approaches zero due to acorn predation, but a mature tree may live 500+ years).</p>
+<p><strong>4. « Life expectancy at birth reflects typical adult lifespan. »</strong> In populations with high early-life mortality, e₀ is profoundly misleading. When medieval European life expectancy is quoted as « 30 years, » this does not mean adults routinely died at 30. It means massive childhood mortality dragged down the average. An adult who survived to age 20 typically lived to 55–65. The same logic applies to wild Dall sheep (e₀ = 7.06 years, but a yearling has e₁ = 7.69 years, the maximum of the table; a 2-year-old still has e₂ = 6.80 years), sea turtles (e₀ is measured in weeks, but adult life expectancy spans decades), and oak trees (e₀ approaches zero due to acorn predation, but a mature tree may live 500+ years).</p>
 
 <p><strong>5. « Producing more offspring always means greater reproductive success. »</strong> Massive offspring production in Type III organisms is not a sign of ecological superiority — it is a <em>response</em> to massive juvenile mortality. An oyster producing 50 million eggs is not « more successful » than an elephant producing one calf every 4–5 years. Each species has evolved the reproductive strategy that maximizes fitness <em>in its specific ecological context</em>. The oyster invests almost nothing per offspring and « expects » nearly all to die; the elephant invests enormously per offspring and « expects » nearly all to survive. These are different solutions to the same evolutionary problem, not better and worse ones (Stearns, 1992).</p>
 
@@ -275,7 +346,7 @@
 
 <h2>🧩 Summary: The Power of Demographic Bookkeeping</h2>
 
-<p>Life tables are ecology's most precise analytical tool — a systematic accounting of who lives, who dies, who reproduces, and when. From Graunt's London death records in 1662 to Halley's Breslau actuarial tables in 1693, from Pearl's fruit flies in 1921 to Murie's sheep skulls in 1939, from Deevey's formalization in 1947 to Caswell's matrix revolution in 2001, the life table has remained fundamentally the same in its logic: <em>track individuals through time, record their fates, and from those fates extract the mathematical laws governing population change</em>.</p>
+<p>Life tables are ecology's most precise analytical tool — a systematic accounting of who lives, who dies, who reproduces, and when. From Graunt's London death records in 1662 to Halley's Breslau actuarial tables in 1693, from Pearl's fruit flies in 1921 to Murie's sheep skulls published in 1944, from Deevey's formalization in 1947 to Caswell's matrix revolution in 2001, the life table has remained fundamentally the same in its logic: <em>track individuals through time, record their fates, and from those fates extract the mathematical laws governing population change</em>.</p>
 
 <p>The three survivorship curves — Type I, II, and III — are not classroom abstractions. They encode the deepest evolutionary trade-offs in biology: between few large, carefully tended offspring and millions of tiny, abandoned ones; between investing in survival and investing in reproduction; between living long and breeding early. And from these curves flow directly the equations of population growth — R₀, T, r — that determine whether a species will persist, expand, or go extinct. These equations are the scientific foundation of modern conservation biology (which ages to protect), wildlife management (which cohorts to harvest), fisheries science (minimum landing sizes), forestry (rotation lengths), epidemiology (which age groups to vaccinate), and even economics (pension systems and retirement age calculations).</p>
 
@@ -283,28 +354,45 @@
 
 <hr>
 
+<h2>✏️ Self-check</h2>
+
+<details class="self-check"><summary>1. What does q<sub>x</sub> measure, and how is it calculated?</summary><p>q<sub>x</sub> is the age-specific mortality rate: the probability that an individual alive at the start of age class x dies during that class. q<sub>x</sub> = d<sub>x</sub> / n<sub>x</sub>. For Dall sheep aged 9–10: q₉ = 187 / 439 = 0.426.</p></details>
+<details class="self-check"><summary>2. Why is life expectancy of Dall sheep higher at age 1 than at birth?</summary><p>Because almost 20% of lambs die in their first year (q₀ = 0.199). A yearling has already passed this dangerous period, so its expected remaining life (e₁ = 6,158.5 / 801 = 7.69 yr) is longer than that of a newborn (e₀ = 7.06 yr).</p></details>
+<details class="self-check"><summary>3. Calculation: a population has l<sub>1</sub>b<sub>1</sub> = 0.4, l<sub>2</sub>b<sub>2</sub> = 0.5 and l<sub>3</sub>b<sub>3</sub> = 0.3 (all other classes 0). Compute R₀, T and r.</summary><p>R₀ = 0.4 + 0.5 + 0.3 = 1.2. T = (1×0.4 + 2×0.5 + 3×0.3) / 1.2 = 2.3 / 1.2 = 1.92 time units. r ≈ ln(1.2) / 1.92 = 0.182 / 1.92 ≈ 0.095 per time unit: the population grows slowly.</p></details>
+<details class="self-check"><summary>4. What assumption does a static life table require, and why is a stable age distribution not enough?</summary><p>The population must be stationary: stable age distribution and λ = 1 (constant numbers of births each year). In a growing population, young classes are over-represented compared with a single cohort, so the table would overestimate juvenile mortality.</p></details>
+<details class="self-check"><summary>5. On a plot of log l<sub>x</sub> against age, a curve falls steeply at first, then flattens. Which type is it, and give an example.</summary><p>Type III (concave): very high juvenile mortality, then low mortality for survivors — e.g. oysters, most marine fish, or Aleppo pine seedlings after fire.</p></details>
+<details class="self-check"><summary>6. Why did the loggerhead turtle model shift conservation effort away from beaches?</summary><p>Sensitivity analysis showed that λ responds most to the survival of large juveniles and sub-adults, so reducing their drowning in shrimp trawls (mandatory TEDs) does more for population growth than protecting eggs alone.</p></details>
+
 <h2>📚 References</h2>
 
 <p>Begon, M., Townsend, C. R., &amp; Harper, J. L. (2006). <em>Ecology: From individuals to ecosystems</em> (4th ed.). Blackwell Publishing.</p>
 <p>Carey, J. R. (2003). <em>Longevity: The biology and demography of life span</em>. Princeton University Press.</p>
 <p>Caswell, H. (2001). <em>Matrix population models: Construction, analysis, and interpretation</em> (2nd ed.). Sinauer Associates.</p>
 <p>Charnov, E. L. (1993). <em>Life history invariants: Some explorations of symmetry in evolutionary ecology</em>. Oxford University Press.</p>
-<p>Connell, J. H. (1961). The influence of interspecific competition and other factors on the distribution of the barnacle <em>Chthamalus stellatus</em>. <em>Ecology</em>, <em>42</em>(4), 710–723.</p>
+<p>Connell, J. H. (1961). Effects of competition, predation by <em>Thais lapillus</em>, and other factors on natural populations of the barnacle <em>Balanus balanoides</em>. <em>Ecological Monographs</em>, <em>31</em>(1), 61–104.</p>
 <p>Crouse, D. T., Crowder, L. B., &amp; Caswell, H. (1987). A stage-based population model for loggerhead sea turtles and implications for conservation. <em>Ecology</em>, <em>68</em>(5), 1412–1423.</p>
 <p>Crowder, L. B., Crouse, D. T., Heppell, S. S., &amp; Martin, T. H. (1994). Predicting the impact of turtle excluder devices on loggerhead sea turtle populations. <em>Ecological Applications</em>, <em>4</em>(3), 437–445.</p>
 <p>Deevey, E. S., Jr. (1947). Life tables for natural populations of animals. <em>Quarterly Review of Biology</em>, <em>22</em>(4), 283–314.</p>
+<p>Euler, L. (1760). Recherches générales sur la mortalité et la multiplication du genre humain. <em>Mémoires de l'Académie Royale des Sciences et Belles-Lettres de Berlin</em>, <em>16</em>, 144–164.</p>
 <p>Fujiwara, M., &amp; Caswell, H. (2001). Demography of the endangered North Atlantic right whale. <em>Nature</em>, <em>414</em>(6863), 537–541.</p>
 <p>Gotelli, N. J. (2008). <em>A primer of ecology</em> (4th ed.). Sinauer Associates.</p>
+<p>Graunt, J. (1662). <em>Natural and political observations made upon the bills of mortality</em>. London.</p>
 <p>Grime, J. P. (1977). Evidence for the existence of three primary strategies in plants and its relevance to ecological and evolutionary theory. <em>The American Naturalist</em>, <em>111</em>(982), 1169–1194.</p>
+<p>Halley, E. (1693). An estimate of the degrees of the mortality of mankind, drawn from curious tables of the births and funerals at the city of Breslaw. <em>Philosophical Transactions of the Royal Society of London</em>, <em>17</em>(196), 596–610.</p>
+<p>Hatton, H. (1938). Essais de bionomie explicative sur quelques espèces intercotidales d'algues et d'animaux. <em>Annales de l'Institut Océanographique</em>, <em>17</em>, 241–348.</p>
 <p>Heppell, S. S., Caswell, H., &amp; Crowder, L. B. (2000). Life histories and elasticity patterns: Perturbation analysis for species with minimal demographic data. <em>Ecology</em>, <em>81</em>(3), 654–665.</p>
 <p>Krebs, C. J. (2009). <em>Ecology: The experimental analysis of distribution and abundance</em> (6th ed.). Benjamin Cummings.</p>
+<p>Lack, D. (1943). <em>The life of the robin</em>. H. F. &amp; G. Witherby.</p>
 <p>Lefkovitch, L. P. (1965). The study of population growth in organisms grouped by stages. <em>Biometrics</em>, <em>21</em>(1), 1–18.</p>
+<p>Lotka, A. J. (1907). Relation between birth rates and death rates. <em>Science</em>, <em>26</em>(653), 21–22.</p>
 <p>MacArthur, R. H., &amp; Wilson, E. O. (1967). <em>The theory of island biogeography</em>. Princeton University Press.</p>
+<p>McCarthy, M. A., Franklin, D. C., &amp; Burgman, M. A. (1994). The importance of demographic uncertainty: An example from the helmeted honeyeater <em>Lichenostomus melanops cassidix</em>. <em>Biological Conservation</em>, <em>67</em>(2), 135–142.</p>
 <p>Mduma, S. A. R., Sinclair, A. R. E., &amp; Hilborn, R. (1999). Food regulates the Serengeti wildebeest: A 40-year record. <em>Journal of Animal Ecology</em>, <em>68</em>(6), 1101–1122.</p>
 <p>Moss, C. J., Croze, H., &amp; Lee, P. C. (Eds.). (2011). <em>The Amboseli elephants: A long-term perspective on a long-lived mammal</em>. University of Chicago Press.</p>
 <p>Murie, A. (1944). <em>The wolves of Mount McKinley</em> (Fauna Series No. 5). U.S. Government Printing Office.</p>
-<p>Pearl, R. (1928). <em>The rate of living</em>. Knopf.</p>
+<p>Pearl, R., &amp; Miner, J. R. (1935). Experimental studies on the duration of life. XIV. The comparative mortality of certain lower organisms. <em>The Quarterly Review of Biology</em>, <em>10</em>(1), 60–79.</p>
+<p>Pearl, R., &amp; Parker, S. L. (1921). Experimental studies on the duration of life. I. Introductory discussion of the duration of life in <em>Drosophila</em>. <em>The American Naturalist</em>, <em>55</em>(641), 481–509.</p>
 <p>Pianka, E. R. (1970). On r- and K-selection. <em>The American Naturalist</em>, <em>104</em>(940), 592–597.</p>
-<p>Pianka, E. R. (2000). <em>Evolutionary ecology</em> (6th ed.). Benjamin Cummings.</p>
 <p>Stearns, S. C. (1992). <em>The evolution of life histories</em>. Oxford University Press.</p>
+<p>Vanclay, J. K. (1994). <em>Modelling forest growth and yield: Applications to mixed tropical forests</em>. CAB International.</p>
 <p>Weimerskirch, H. (2002). Seabird demography and its relationship with the marine environment. In E. A. Schreiber &amp; J. Burger (Eds.), <em>Biology of marine birds</em> (pp. 115–135). CRC Press.</p>

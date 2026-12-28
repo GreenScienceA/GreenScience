@@ -1,10 +1,22 @@
 <h2>📋 Non-Parametric Tests: The Liberation of Statistics from the Normal Curve</h2>
 
-<p>In 1956, at the height of the parametric era — when the normal distribution reigned as the unchallenged sovereign of statistical inference — two mathematicians at the University of California, Berkeley, published a paper that would permanently alter the landscape of applied statistics. <strong>Joseph Hodges Jr.</strong> and <strong>Erich Lehmann</strong> proved a theorem so startling that established statisticians initially refused to believe it: the Wilcoxon rank-sum test — a simple method that discards all information about the actual magnitudes of observations and works only with their ordinal rankings — <em>never loses more than 4.5% efficiency relative to the optimal Student's t-test, even when the t-test's assumptions are perfectly satisfied</em>. And when those assumptions are violated — when data are skewed, contaminated by outliers, or drawn from heavy-tailed distributions — the rank test can be not merely competitive but <em>infinitely more powerful</em> than its parametric rival (Hodges &amp; Lehmann, 1956). This result, which the statistician <strong>Bradley</strong> (1968) called "the most remarkable theorem in nonparametric statistics," shattered the prevailing belief that distribution-free methods were inherently weak substitutes for "proper" parametric analysis. It revealed that the assumption of normality — far from being a source of statistical strength — was often a vulnerability, and that methods which <em>refuse</em> to make distributional assumptions can be more robust, more reliable, and frequently more powerful than those that do.</p>
+<p>In 1956, two mathematicians at the University of California, Berkeley, <strong>Joseph Hodges Jr.</strong> and <strong>Erich Lehmann</strong>, published a result that changed how statisticians judge rank tests (Hodges &amp; Lehmann, 1956). It was already known that the Wilcoxon rank-sum test — a simple method that works only with the ranks of the observations — loses only about 4.5% efficiency relative to Student's t-test when the data are exactly normal (an asymptotic relative efficiency of 3/π ≈ 0.955; Pitman, 1948). Hodges and Lehmann proved that, for <em>any</em> continuous distribution, this efficiency never falls below 0.864 — a loss of at most 13.6% — whereas for heavy-tailed distributions or data contaminated by outliers it can be much higher than that of the t-test, without upper limit. This result challenged the belief that distribution-free methods were inherently weak substitutes for «proper» parametric analysis: normality is not a source of strength in itself, and methods that make fewer distributional assumptions can be more robust and, in many real situations, more powerful.</p>
 
 <p>Non-parametric tests (also called <em>distribution-free tests</em>) are statistical methods that make no assumptions about the shape of the population distribution from which data are drawn. Where parametric tests like the t-test and ANOVA assume that populations are normally distributed with equal variances, non-parametric tests replace raw data values with their <em>ranks</em> — transforming the question from "how different are the means?" to "how different are the ordinal positions?" This deceptively simple substitution achieves something profound: it makes the tests valid for <em>any</em> continuous distribution, applicable to ordinal data that parametric methods cannot handle, and immune to the distortions caused by outliers and skewness that plague real-world datasets (Lehmann &amp; Romano, 2005).</p>
 
-<blockquote>💡 <strong>The Big Idea:</strong> Parametric tests trade assumptions for power — by assuming normality, they extract maximum information from data <em>when that assumption holds</em>. Non-parametric tests make the opposite bargain: by replacing raw values with ranks, they sacrifice a tiny amount of information (at most ~4.5% under ideal conditions) in exchange for <em>universal validity</em>. In a world where perfect normality is a mathematical fiction rather than an empirical reality, this trade-off is overwhelmingly favorable. As the great statistician John Tukey observed: "The best thing about using non-parametric tests is that you do not have to worry about whether your assumptions are met. The worst thing about using parametric tests is that you do."</blockquote>
+<blockquote>💡 <strong>The Big Idea:</strong> Parametric tests trade assumptions for power — by assuming normality, they extract maximum information from data <em>when that assumption holds</em>. Non-parametric tests make the opposite bargain: by replacing raw values with ranks, they give up a little efficiency (about 4.5% under exact normality, at most 13.6% in the worst case) in exchange for validity under much weaker assumptions and robustness to outliers. With small samples and data that are skewed, heavy-tailed or ordinal, this trade-off is usually favourable; with normal data and moderate samples, the classical tests remain slightly more efficient.</blockquote>
+
+<div class="lesson-objectives">
+<h3>🎯 Learning objectives</h3>
+<p>At the end of this lesson, you will be able to:</p>
+<ul>
+<li>explain why rank-based tests are valid under weak assumptions and what the asymptotic relative efficiency (ARE) means;</li>
+<li>carry out by hand the Mann-Whitney, Wilcoxon signed-rank, Kruskal-Wallis and Friedman tests, including ties;</li>
+<li>choose and compute an effect size (rank-biserial r, r = Z/√N, η²<sub>H</sub>, Kendall's W, Cramér's V);</li>
+<li>apply χ² tests to categorical data and check their conditions;</li>
+<li>decide when a rank test, a classical test or a Welch-type test is the appropriate choice.</li>
+</ul>
+</div>
 
 <hr>
 
@@ -14,11 +26,11 @@
 
 <p>To appreciate the revolution that non-parametric methods represent, one must understand the statistical world they challenged. By 1900, the <strong>normal distribution</strong> — discovered independently by <strong>Abraham de Moivre</strong> (1733), <strong>Pierre-Simon Laplace</strong> (1774), and <strong>Carl Friedrich Gauss</strong> (1809) — had achieved an almost theological status in statistical theory. Gauss had shown that the normal distribution arises naturally in the theory of errors; Laplace had proved the Central Limit Theorem establishing that sample means converge to normality regardless of the parent distribution; and <strong>Adolphe Quetelet</strong> (1835) had extended the "bell curve" to human populations, famously proposing the concept of <em>l'homme moyen</em> (the average man). By the time <strong>Francis Galton</strong> (1889) published <em>Natural Inheritance</em>, the normal distribution was so deeply embedded in statistical thinking that he described it in almost mystical terms, writing that the law of frequency of error "would have been personified by the Greeks and deified, if they had known of it."</p>
 
-<p>This "cult of the normal distribution," as the historian <strong>Stephen Stigler</strong> (1986) would later characterize it, created a profound intellectual blind spot. The entire apparatus of classical inference — <strong>Student's t-test</strong> (1908), <strong>Fisher's analysis of variance</strong> (1925), Pearson's product-moment correlation — rested on the assumption that data were drawn from normal populations. When this assumption was satisfied, these methods were provably optimal. But what happened when it was not? The question was rarely asked, because the Central Limit Theorem was believed to provide a universal safety net. Yet as <strong>Geary</strong> (1947) would eventually demonstrate in his devastating critique, the CLT guarantees normality of <em>sample means</em>, not of individual observations — and many common parametric procedures are sensitive not merely to the distribution of means but to the distribution of the raw data themselves.</p>
+<p>This reliance on the normal distribution — which the historian <strong>Stephen Stigler</strong> (1986) traced back to nineteenth-century work on errors of observation — created an intellectual blind spot. The entire apparatus of classical inference — <strong>Student's t-test</strong> (1908), <strong>Fisher's analysis of variance</strong> (1925), Pearson's product-moment correlation — rested on the assumption that data were drawn from normal populations. When this assumption was satisfied, these methods were provably optimal. But what happened when it was not? The question was rarely asked, because the Central Limit Theorem was believed to provide a universal safety net. Yet as <strong>Geary</strong> (1947) pointed out, the CLT guarantees approximate normality of <em>sample means</em>, not of individual observations — and some common parametric procedures (tests on variances, prediction intervals) are sensitive to the distribution of the raw data themselves.</p>
 
 <h3>The First Wave: Karl Pearson and the χ² Test (1900)</h3>
 
-<p>The first genuinely distribution-free statistical test arrived at the very dawn of the 20th century, though its inventor did not think of it in those terms. In 1900, <strong>Karl Pearson</strong> (1857–1936) — the towering founder of mathematical statistics, editor of <em>Biometrika</em>, and occupant of the Galton Chair at University College London — published his landmark paper "On the Criterion That a Given System of Deviations from the Probable..." in the <em>Philosophical Magazine</em>, introducing the <strong>chi-squared (χ²) goodness-of-fit test</strong> (Pearson, 1900). This was the first statistical test that could evaluate whether observed categorical frequencies matched theoretical expectations <em>without assuming any specific distributional form for the underlying data</em>. Pearson's motivation was entirely practical: he wanted to test whether dice were fair, whether Mendelian ratios held in genetic crosses, and whether observed mortality rates matched actuarial predictions. His test required only that observations be independent and that expected cell frequencies be sufficiently large — conditions far weaker than normality.</p>
+<p>The first genuinely distribution-free statistical test arrived at the very dawn of the 20th century, though its inventor did not think of it in those terms. In 1900, <strong>Karl Pearson</strong> (1857–1936) — founder of the biometric school, later editor of <em>Biometrika</em>, and at the time professor of applied mathematics (Goldsmid chair) at University College London (the Galton chair of eugenics came only in 1911) — published his landmark paper «On the Criterion That a Given System of Deviations from the Probable...» in the <em>Philosophical Magazine</em>, introducing the <strong>chi-squared (χ²) goodness-of-fit test</strong> (Pearson, 1900). This was the first statistical test that could evaluate whether observed categorical frequencies matched theoretical expectations <em>without assuming any specific distributional form for the underlying data</em>. Pearson illustrated it with practical examples such as throws of dice and the outcomes of a roulette wheel. His test required only that observations be independent and that expected cell frequencies be sufficiently large — conditions far weaker than normality.</p>
 
 <p>The χ² test's three variants — <strong>goodness-of-fit</strong> (comparing observed frequencies to a theoretical distribution), <strong>test of independence</strong> (assessing association between two categorical variables in a contingency table), and <strong>test of homogeneity</strong> (comparing distributions of a variable across populations) — became among the most widely used statistical procedures in all of science. <strong>Cochran</strong> (1952), in his authoritative review, established the practical validity conditions that are still taught today: all expected frequencies should ideally exceed 5, with no more than 20% of cells falling below this threshold.</p>
 
@@ -32,7 +44,7 @@
 
 <p>The true revolution in non-parametric statistics began not in a university department but in an <strong>industrial chemistry laboratory</strong>. <strong>Frank Wilcoxon</strong> (1892–1965) was a physical chemist at the American Cyanamid Company in Stamford, Connecticut. Born in County Cork, Ireland, raised in the United States, and educated at Rutgers (chemistry) and Cornell (physical chemistry), Wilcoxon spent his career designing and analyzing experiments on insecticides, fungicides, and plant growth regulators. His daily work required him to compare the effectiveness of chemical formulations — and he was perpetually frustrated by the laborious calculations required for t-tests, the dubious normality of his small laboratory samples, and the distorting influence of occasional extreme values caused by experimental contamination or equipment malfunction (Noether, 1992).</p>
 
-<p>In 1945, Wilcoxon published a three-page paper in <em>Biometrics Bulletin</em> — one of the shortest and most consequential papers in the history of statistics — titled "Individual Comparisons by Ranking Methods" (Wilcoxon, 1945). In this deceptively modest paper, he proposed two tests: the <strong>rank-sum test</strong> for comparing two independent samples and the <strong>signed-rank test</strong> for paired samples. Both methods replaced raw data with ranks and computed test statistics from these ranks alone. Wilcoxon's motivation was entirely practical — he wanted tests that were computationally simple, free from distributional assumptions, and resistant to the outliers that plagued his laboratory data. As <strong>Noether</strong> (1992) wrote in his retrospective tribute, Wilcoxon "could not have imagined that these two techniques would become the cornerstones of an entirely new branch of statistics."</p>
+<p>In 1945, Wilcoxon published a four-page paper in <em>Biometrics Bulletin</em> — one of the shortest and most consequential papers in the history of statistics — titled «Individual Comparisons by Ranking Methods» (Wilcoxon, 1945). In this modest paper, he proposed two tests: the <strong>rank-sum test</strong> for comparing two independent samples and the <strong>signed-rank test</strong> for paired samples. Both methods replaced raw data with ranks and computed test statistics from these ranks alone. Wilcoxon's motivation was practical — he wanted tests that were computationally simple, free from distributional assumptions, and resistant to the outliers that plagued his laboratory data. In his introduction to the reprinted paper, <strong>Noether</strong> (1992) noted that these two simple techniques became the starting point of a whole branch of statistics.</p>
 
 <h3>The Expanding Revolution (1947–1956)</h3>
 
@@ -46,7 +58,7 @@
 
 <p>The theoretical capstone arrived with <strong>Hodges and Lehmann's</strong> 1956 paper on <strong>asymptotic relative efficiency (ARE)</strong>, which proved that rank tests pay an astonishingly small price — at most 4.5% under normality — for their freedom from distributional assumptions, while gaining potentially infinite advantages when those assumptions fail (Hodges &amp; Lehmann, 1956). This single theorem transformed non-parametric methods from "second-best alternatives" into legitimate first-choice procedures.</p>
 
-<blockquote>🧠 <strong>A Chemist's Gift to Statistics:</strong> Frank Wilcoxon was not a statistician by training — he was a physical chemist who needed practical tools for analyzing insecticide data. His 1945 paper was only three pages long, contained no formal proofs, and was motivated entirely by the desire for computational simplicity. Yet it catalyzed an entire field. As Noether (1992) reflected: "Seldom has so short a paper had such a profound impact on statistical theory and practice." Wilcoxon never held a faculty position, never received a major statistical award during his lifetime, and published most of his work in applied chemistry journals — yet he is now recognized as one of the most influential figures in 20th-century statistics.</blockquote>
+<blockquote>🧠 <strong>A Chemist's Gift to Statistics:</strong> Frank Wilcoxon was not a statistician by training — he was a physical chemist who needed practical tools for analysing insecticide and fungicide data in industry (American Cyanamid Company). His 1945 paper was only four pages long, contained no formal proofs, and was motivated by the desire for computational simplicity. Yet it catalysed an entire field (Noether, 1992). After retiring from industry, Wilcoxon joined the statistics department of Florida State University (1960–1965), recruited by Ralph Bradley, where he taught and continued his work on rank methods; he is now recognised as one of the founders of applied non-parametric statistics.</blockquote>
 
 <hr>
 
@@ -66,7 +78,7 @@
 
 <h3>Handling Ties</h3>
 
-<p>When two or more observations share the same value, they are assigned the <strong>average</strong> (midrank) of the ranks they would have occupied. For example, if the 3rd and 4th smallest values are equal, both receive rank (3 + 4)/2 = 3.5. Ties reduce the variation among ranks and therefore reduce the discriminating power of rank tests. When ties are extensive, a <strong>continuity correction</strong> should be applied to the test statistic. For the Mann-Whitney and Kruskal-Wallis tests, the corrected variance formula divides by a factor that accounts for the number and size of tied groups (Conover, 1999). In practice, ties are rarely problematic unless the data contain a very small number of distinct values — which is a signal that the measurement scale may be too coarse for the analysis.</p>
+<p>When two or more observations share the same value, they are assigned the <strong>average</strong> (midrank) of the ranks they would have occupied. For example, if the 3rd and 4th smallest values are equal, both receive rank (3 + 4)/2 = 3.5. Ties reduce the variation among ranks and therefore reduce the discriminating power of rank tests. When ties are extensive, a <strong>tie correction</strong> should be applied to the variance of the test statistic — not to be confused with the <em>continuity correction</em>, which adjusts for approximating a discrete statistic by the continuous normal distribution. For the Mann-Whitney and Kruskal-Wallis tests, the tie-corrected variance accounts for the number and size of tied groups (Conover, 1999). In practice, ties are rarely problematic unless the data contain a very small number of distinct values — which is a signal that the measurement scale may be too coarse for the analysis.</p>
 
 <hr>
 
@@ -101,7 +113,7 @@
 
 <p>1. Combine all <em>N</em> = n₁ + n₂ observations from both groups into a single dataset. 2. Rank all observations from smallest (rank 1) to largest (rank <em>N</em>). Assign tied values the average of the ranks they would have occupied. 3. Compute R₁ = sum of ranks assigned to Group 1 observations. 4. Calculate the U statistic:</p>
 
-<p style="text-align:center; font-size:1.1em;"><strong>U₁ = n₁ · n₂ + n₁(n₁ + 1)/2 − R₁</strong></p>
+<p class="formula"><strong>U₁ = n₁ · n₂ + n₁(n₁ + 1)/2 − R₁</strong></p>
 
 <p>5. Similarly, U₂ = n₁ · n₂ − U₁. The test statistic is U = min(U₁, U₂). 6. Compare U to the critical value from the Mann-Whitney table (for small samples) or compute the large-sample Z approximation (for n₁, n₂ ≥ 20).</p>
 
@@ -113,7 +125,7 @@
 
 <p>When both sample sizes exceed approximately 20, the distribution of U is well approximated by the normal distribution:</p>
 
-<p style="text-align:center; font-size:1.1em;"><strong>Z = (U − μ<sub>U</sub>) / σ<sub>U</sub></strong></p>
+<p class="formula"><strong>Z = (U − μ<sub>U</sub>) / σ<sub>U</sub></strong></p>
 
 <p>where μ<sub>U</sub> = n₁n₂/2 and σ<sub>U</sub> = √[n₁n₂(n₁ + n₂ + 1)/12]. When ties are present, the variance formula requires a correction factor (Conover, 1999).</p>
 
@@ -135,9 +147,9 @@
 
 <p><strong>Step 2:</strong> U<sub>A</sub> = 7 × 7 + 7(8)/2 − 72 = 49 + 28 − 72 = <strong>5</strong>. U<sub>B</sub> = 49 − 5 = <strong>44</strong>.</p>
 
-<p><strong>Step 3:</strong> U = min(5, 44) = <strong>5</strong>. From the Mann-Whitney critical value table (n₁ = n₂ = 7, α = 0.05, two-tailed), U<sub>critical</sub> = 8. Since 5 &lt; 8, we <strong>reject H₀</strong> (p = 0.007). Drug B produces significantly lower post-surgical pain scores than Drug A.</p>
+<p><strong>Step 3:</strong> U = min(5, 44) = <strong>5</strong>. From the Mann-Whitney critical value table (n₁ = n₂ = 7, α = 0.05, two-tailed), U<sub>critical</sub> = 8. Since 5 &lt; 8, we <strong>reject H₀</strong> (exact p ≈ 0.011 ignoring ties; normal approximation with tie correction p = 0.012, or 0.014 with continuity correction). Drug B produces significantly lower post-surgical pain scores than Drug A.</p>
 
-<p><strong>Effect size:</strong> r = Z/√N. Using the normal approximation: Z = (5 − 24.5)/√(49 × 15/12) = −19.5/7.83 = −2.49. Thus r = 2.49/√14 = <strong>0.67</strong>, a large effect (Cohen, 1988).</p>
+<p><strong>Effect size:</strong> two indices are in use. The <strong>rank-biserial correlation</strong> r<sub>rb</sub> = 1 − 2U/(n₁n₂) = 1 − 10/49 = <strong>0.80</strong>. The index <strong>r = Z/√N</strong> (N = total number of observations): with the tie-corrected normal approximation, Z = (5 − 24.5)/7.76 = −2.51, so r = 2.51/√14 = <strong>0.67</strong>. Both indicate a large effect (Cohen, 1988).</p>
 
 <hr>
 
@@ -155,7 +167,7 @@
 
 <p>1. Compute the difference D<sub>i</sub> = X<sub>i</sub> − Y<sub>i</sub> for each pair. 2. Discard any pairs where D<sub>i</sub> = 0 (exact ties) and reduce the effective sample size <em>n</em> accordingly. 3. Rank the <em>absolute values</em> |D<sub>i</sub>| from 1 (smallest) to <em>n</em> (largest). Assign tied absolute differences the average of their ranks. 4. Attach to each rank the <em>sign</em> of its corresponding D<sub>i</sub> (positive or negative). 5. Compute W⁺ = sum of positive signed ranks and W⁻ = sum of negative signed ranks. Note that W⁺ + W⁻ = n(n + 1)/2 always. 6. The test statistic is W = min(W⁺, W⁻). Under H₀, E(W⁺) = E(W⁻) = n(n + 1)/4.</p>
 
-<p style="text-align:center; font-size:1.1em;"><strong>W = min(W⁺, W⁻)</strong></p>
+<p class="formula"><strong>W = min(W⁺, W⁻)</strong></p>
 
 <h3>Large-Sample Approximation</h3>
 
@@ -201,7 +213,7 @@
 
 <p>Rank all <em>N</em> = Σn<sub>j</sub> observations from all groups together from 1 to <em>N</em>. Let R<sub>j</sub> = sum of ranks in group <em>j</em>. Then:</p>
 
-<p style="text-align:center; font-size:1.1em;"><strong>H = [12 / N(N + 1)] × Σ (R<sub>j</sub>² / n<sub>j</sub>) − 3(N + 1)</strong></p>
+<p class="formula"><strong>H = [12 / N(N + 1)] × Σ (R<sub>j</sub>² / n<sub>j</sub>) − 3(N + 1)</strong></p>
 
 <p>Under H₀ (all groups drawn from the same distribution), <em>H</em> follows approximately the chi-squared distribution with <em>k</em> − 1 degrees of freedom when each group has at least 5 observations. For smaller samples, exact permutation distributions should be used.</p>
 
@@ -213,27 +225,27 @@
 
 <p>When the Kruskal-Wallis test yields a significant result, it tells us only that <em>at least one pair</em> of groups differs — not which pairs. <strong>Dunn's test</strong> (1964) identifies specific pairwise differences by comparing the mean ranks of all possible pairs while controlling the family-wise error rate. The test statistic for comparing groups <em>i</em> and <em>j</em> is:</p>
 
-<p style="text-align:center; font-size:1.1em;"><strong>Z<sub>ij</sub> = (R̄<sub>i</sub> − R̄<sub>j</sub>) / √{[N(N + 1)/12] × (1/n<sub>i</sub> + 1/n<sub>j</sub>)}</strong></p>
+<p class="formula"><strong>Z<sub>ij</sub> = (R̄<sub>i</sub> − R̄<sub>j</sub>) / √{[N(N + 1)/12] × (1/n<sub>i</sub> + 1/n<sub>j</sub>)}</strong></p>
 
 <p>The resulting p-values are adjusted using the <strong>Bonferroni correction</strong> (multiply by the number of comparisons) or the less conservative <strong>Benjamini-Hochberg</strong> false discovery rate procedure (Dunn, 1964).</p>
 
 <h3>📚 Worked Example: Comparing Three Teaching Methods on Student Performance</h3>
 
-<p>An educational psychologist at the University of Cape Town, South Africa, compares three instructional methods — traditional lecture (n = 8), problem-based learning (n = 8), and flipped classroom (n = 8) — on student exam performance. Exam scores are heavily right-skewed (most students score in the 60–80 range, but a few extremely high performers create a long tail). The Shapiro-Wilk test rejects normality for two of the three groups. The researcher applies the Kruskal-Wallis test.</p>
+<p>An educational psychologist compares three instructional methods — traditional lecture (n = 8), problem-based learning (n = 8), and flipped classroom (n = 8) — on student exam performance (hypothetical data). With only eight students per group and one tie between two scores, the researcher prefers a rank-based test to one-way ANOVA and applies the Kruskal-Wallis test.</p>
 
 <p><strong>Data (exam scores):</strong> Lecture: {58, 62, 55, 70, 64, 59, 61, 66}. Problem-based: {72, 68, 75, 80, 71, 69, 77, 73}. Flipped: {65, 78, 82, 70, 85, 74, 88, 79}.</p>
 
-<p><strong>Step 1:</strong> Rank all 24 observations together. The lowest score (55, Lecture) receives rank 1; the highest (88, Flipped) receives rank 24.</p>
+<p><strong>Step 1:</strong> Rank all 24 observations together. The lowest score (55, Lecture) receives rank 1 and the highest (88, Flipped) rank 24; the two scores of 70 (one Lecture, one Flipped) share ranks 11 and 12 and each receive 11.5.</p>
 
-<p><strong>Step 2:</strong> R<sub>Lecture</sub> = 1 + 3 + 5 + 6 + 7 + 8 + 11 + 14 = 55. R<sub>PBL</sub> = 9 + 10 + 13 + 15 + 16 + 18 + 19 + 22 = 122. R<sub>Flipped</sub> = 2 + 4 + 12 + 17 + 20 + 21 + 23 + 24 = 123.</p>
+<p><strong>Step 2:</strong> R<sub>L</sub> (Lecture) = 1 + 2 + 3 + 4 + 5 + 6 + 8 + 11.5 = 40.5. R<sub>P</sub> (PBL) = 9 + 10 + 13 + 14 + 15 + 17 + 18 + 21 = 117. R<sub>F</sub> (Flipped) = 7 + 11.5 + 16 + 19 + 20 + 22 + 23 + 24 = 142.5. Check: 40.5 + 117 + 142.5 = 300 = N(N + 1)/2.</p>
 
-<p><strong>Step 3:</strong> H = [12/(24 × 25)] × [(55²/8) + (122²/8) + (123²/8)] − 3(25) = 0.02 × [378.1 + 1860.5 + 1890.1] − 75 = 0.02 × 4128.7 − 75 = 82.57 − 75 = <strong>7.57</strong>.</p>
+<p><strong>Step 3:</strong> H = [12/(24 × 25)] × [(40.5²/8) + (117²/8) + (142.5²/8)] − 3(25) = 0.02 × [205.03 + 1711.13 + 2538.28] − 75 = 0.02 × 4454.44 − 75 = 89.09 − 75 = <strong>14.09</strong>. The tie correction (one pair of tied values) divides H by C = 1 − (2³ − 2)/(24³ − 24) = 0.9996, which leaves H = <strong>14.09</strong>.</p>
 
-<p><strong>Step 4:</strong> With df = 3 − 1 = 2 and χ²<sub>0.05, 2</sub> = 5.991, since H = 7.57 > 5.991, we <strong>reject H₀</strong> (p = 0.023). At least one teaching method produces significantly different exam performance.</p>
+<p><strong>Step 4:</strong> With df = 3 − 1 = 2 and χ²<sub>0.05, 2</sub> = 5.991, since H = 14.09 &gt; 5.991, we <strong>reject H₀</strong> (p = 0.0009). At least one teaching method produces significantly different exam performance.</p>
 
-<p><strong>Post-hoc (Dunn's test):</strong> Pairwise comparisons reveal that Lecture vs. PBL (p = 0.012) and Lecture vs. Flipped (p = 0.009) are significant after Bonferroni correction, while PBL vs. Flipped is not (p = 0.94). Both active learning methods outperform traditional lecture.</p>
+<p><strong>Post-hoc (Dunn's test):</strong> With Bonferroni-adjusted p-values, Lecture vs. PBL (p = 0.020) and Lecture vs. Flipped (p = 0.0009) are significant, while PBL vs. Flipped is not (p = 1.00). Both active learning methods outperform the traditional lecture.</p>
 
-<p><strong>Effect size:</strong> η²<sub>H</sub> = (H − k + 1)/(N − k) = (7.57 − 2)/(24 − 3) = 5.57/21 = <strong>0.27</strong>, a large effect (Cohen, 1988).</p>
+<p><strong>Effect size:</strong> η²<sub>H</sub> = (H − k + 1)/(N − k) = (14.09 − 2)/(24 − 3) = 12.09/21 = <strong>0.58</strong>, a large effect. (The related epsilon-squared, ε² = H(N + 1)/(N² − 1) = 0.61, is also used.)</p>
 
 <hr>
 
@@ -243,13 +255,13 @@
 
 <p>The <strong>Friedman test</strong> is the non-parametric alternative to repeated-measures ANOVA. It tests whether <em>k</em> ≥ 3 related conditions (treatments measured on the same subjects, or treatments in a randomized complete block design) produce systematically different responses. The test ranks observations <em>within each block</em> (subject) separately, then analyzes whether the sum of ranks for any treatment departs from the value expected under the null hypothesis of no treatment effect (Friedman, 1937).</p>
 
-<p>A charming historical note: <strong>Milton Friedman</strong> developed this test in 1937 as part of his doctoral work at Columbia University, years before he became the world's most famous economist. The Friedman test and the "Friedman doctrine" of shareholder capitalism are products of the same mind — a fact that never fails to surprise statisticians and economists alike.</p>
+<p>A historical note: <strong>Milton Friedman</strong> published this test in 1937, while working as a statistician for the United States government — some years before his doctoral thesis at Columbia University (1946, on professional incomes) and his career as one of the most famous economists of the century (Friedman, 1937).</p>
 
 <h3>The Procedure</h3>
 
 <p>For <em>b</em> blocks (subjects) and <em>k</em> treatments: 1. Within each block, rank the <em>k</em> observations from 1 to <em>k</em>. 2. For each treatment <em>j</em>, compute R<sub>j</sub> = sum of its ranks across all blocks. 3. Compute the test statistic:</p>
 
-<p style="text-align:center; font-size:1.1em;"><strong>χ²<sub>r</sub> = [12 / bk(k + 1)] × Σ R<sub>j</sub>² − 3b(k + 1)</strong></p>
+<p class="formula"><strong>χ²<sub>r</sub> = [12 / bk(k + 1)] × Σ R<sub>j</sub>² − 3b(k + 1)</strong></p>
 
 <p>Under H₀, χ²<sub>r</sub> follows approximately the chi-squared distribution with <em>k</em> − 1 degrees of freedom. For small samples (b &lt; 10 or k ≤ 4), exact tables should be consulted (Conover, 1999).</p>
 
@@ -257,9 +269,9 @@
 
 <p>When the Friedman test is significant, <strong>Nemenyi's test</strong> (1963) compares all pairs of treatments. Two treatments are significantly different if their mean rank difference exceeds the critical difference:</p>
 
-<p style="text-align:center; font-size:1.1em;"><strong>CD = q<sub>α</sub> × √[k(k + 1) / (6b)]</strong></p>
+<p class="formula"><strong>CD = q<sub>α</sub> × √[k(k + 1) / (6b)]</strong></p>
 
-<p>where q<sub>α</sub> is the critical value from the Studentized range distribution for <em>k</em> treatments at significance level α. An alternative post-hoc procedure — <strong>Conover's test</strong> (1999) — uses the t-distribution and is generally more powerful than Nemenyi's method.</p>
+<p>where q<sub>α</sub> = q<sub>α, k, ∞</sub> / √2 is the critical value of the Studentized range for <em>k</em> treatments and infinite degrees of freedom, divided by √2 (for k = 4 and α = 0.05: q<sub>α</sub> = 3.633/√2 = 2.569) (Demšar, 2006). An alternative post-hoc procedure — <strong>Conover's test</strong> (1999) — uses the t-distribution and is generally more powerful than Nemenyi's method.</p>
 
 <h3>🍷 Worked Example: Wine Quality Ratings by Expert Judges</h3>
 
@@ -285,7 +297,7 @@
 
 <p><strong>Step 3:</strong> χ²<sub>r</sub> = [12/(6 × 4 × 5)] × (11² + 23² + 7² + 19²) − 3 × 6 × 5 = [12/120] × (121 + 529 + 49 + 361) − 90 = 0.1 × 1060 − 90 = 106 − 90 = <strong>16.0</strong>.</p>
 
-<p><strong>Step 4:</strong> With df = 4 − 1 = 3 and χ²<sub>0.001, 3</sub> = 16.266, the result is highly significant (p ≈ 0.001). Wine ratings differ significantly across the four vintages. Post-hoc Nemenyi testing reveals Wine B is rated significantly higher than Wines A and C, and Wine D is rated significantly higher than Wine C.</p>
+<p><strong>Step 4:</strong> With df = 4 − 1 = 3 and χ²<sub>0.001, 3</sub> = 16.266, the result is highly significant (p ≈ 0.001). Wine ratings differ significantly across the four vintages. Post-hoc Nemenyi (CD = 2.569 × √[4 × 5 / (6 × 6)] = 1.91) testing reveals Wine B is rated significantly higher than Wines A and C, and Wine D is rated significantly higher than Wine C.</p>
 
 <hr>
 
@@ -303,13 +315,13 @@
 
 <h3>The Formula (All Three Variants)</h3>
 
-<p style="text-align:center; font-size:1.15em;"><strong>χ² = Σ [(O<sub>i</sub> − E<sub>i</sub>)² / E<sub>i</sub>]</strong></p>
+<p class="formula"><strong>χ² = Σ [(O<sub>i</sub> − E<sub>i</sub>)² / E<sub>i</sub>]</strong></p>
 
 <p>where O<sub>i</sub> = observed frequency and E<sub>i</sub> = expected frequency under the null hypothesis. For the independence test in an r × c contingency table, the expected frequency for cell (<em>i</em>, <em>j</em>) is: E<sub>ij</sub> = (Row Total<sub>i</sub> × Column Total<sub>j</sub>) / Grand Total. The degrees of freedom are: Goodness-of-fit: df = k − 1 − number of estimated parameters; Independence/Homogeneity: df = (r − 1)(c − 1).</p>
 
 <h3>Validity Conditions</h3>
 
-<p>The χ² approximation requires: (1) all expected frequencies E<sub>i</sub> ≥ 5 (Cochran, 1952), or at most 20% of cells below 5 with none below 1; (2) observations are independent (no repeated measures, no clustering). For 2 × 2 tables with small expected frequencies, <strong>Fisher's exact test</strong> is the appropriate alternative — it computes exact probabilities by enumerating all possible 2 × 2 tables with the same marginal totals. For moderate violations, <strong>Yates' continuity correction</strong> provides an intermediate solution: χ²<sub>Yates</sub> = Σ [(|O<sub>i</sub> − E<sub>i</sub>| − 0.5)² / E<sub>i</sub>] (Conover, 1999).</p>
+<p>The χ² approximation requires: (1) all expected frequencies E<sub>i</sub> ≥ 5 (Cochran, 1954), or at most 20% of cells below 5 with none below 1; (2) observations are independent (no repeated measures, no clustering). For 2 × 2 tables with small expected frequencies, <strong>Fisher's exact test</strong> is the appropriate alternative — it computes exact probabilities by enumerating all possible 2 × 2 tables with the same marginal totals. For moderate violations, <strong>Yates' continuity correction</strong> provides an intermediate solution: χ²<sub>Yates</sub> = Σ [(|O<sub>i</sub> − E<sub>i</sub>| − 0.5)² / E<sub>i</sub>] (Conover, 1999).</p>
 
 <h3>🌍 Worked Example: Vaccine Hesitancy Across Three Countries</h3>
 
@@ -339,7 +351,7 @@
 
 <h3>Effect Size: Cramér's V</h3>
 
-<p style="text-align:center; font-size:1.1em;"><strong>V = √(χ² / [N × min(r − 1, c − 1)])</strong></p>
+<p class="formula"><strong>V = √(χ² / [N × min(r − 1, c − 1)])</strong></p>
 
 <p>V = √(15.65 / [600 × min(2, 2)]) = √(15.65/1200) = √0.01304 = <strong>0.114</strong>, indicating a small-to-moderate association (Cohen, 1988). Cohen's (1988) benchmarks for Cramér's V depend on the smaller of (r − 1) and (c − 1): for min = 2, small = 0.07, medium = 0.21, large = 0.35.</p>
 
@@ -355,7 +367,7 @@
 
 <p>Rank both variables separately from 1 to <em>n</em>. When there are no ties, Spearman's ρ<sub>s</sub> reduces to an elegant shortcut formula:</p>
 
-<p style="text-align:center; font-size:1.15em;"><strong>ρ<sub>s</sub> = 1 − [6 Σ d<sub>i</sub>² / n(n² − 1)]</strong></p>
+<p class="formula"><strong>ρ<sub>s</sub> = 1 − [6 Σ d<sub>i</sub>² / n(n² − 1)]</strong></p>
 
 <p>where d<sub>i</sub> = rank(X<sub>i</sub>) − rank(Y<sub>i</sub>) is the difference between the two ranks for the <em>i</em>th observation, and <em>n</em> is the number of pairs. When ties are present, ρ<sub>s</sub> should be computed as the Pearson correlation applied to the ranks — the shortcut formula is only an approximation in the presence of ties.</p>
 
@@ -363,7 +375,7 @@
 
 <p>ρ<sub>s</sub> ranges from −1 (perfect negative monotonic association: as one variable increases, the other always decreases) to +1 (perfect positive monotonic association) with 0 indicating no monotonic relationship. For n ≥ 10, significance can be tested using the t-approximation:</p>
 
-<p style="text-align:center; font-size:1.1em;"><strong>t = ρ<sub>s</sub> × √[(n − 2) / (1 − ρ<sub>s</sub>²)]</strong></p>
+<p class="formula"><strong>t = ρ<sub>s</sub> × √[(n − 2) / (1 − ρ<sub>s</sub>²)]</strong></p>
 
 <p>with df = n − 2. For smaller samples, exact critical values of ρ<sub>s</sub> should be consulted from tables (Conover, 1999).</p>
 
@@ -397,7 +409,7 @@
 
 <p><strong>Calculation:</strong> Σd<sub>i</sub>² = 0 + 0 + 1 + 1 + 0 + 0 + 0 + 0 = 2. ρ<sub>s</sub> = 1 − 6(2)/[8(64 − 1)] = 1 − 12/504 = 1 − 0.024 = <strong>0.976</strong>.</p>
 
-<p><strong>Significance:</strong> t = 0.976 × √[6/(1 − 0.952)] = 0.976 × √(6/0.048) = 0.976 × 11.18 = 10.91. With df = 6, this is highly significant (p &lt; 0.001). There is a very strong positive monotonic association between coral cover and fish species diversity — as coral health improves, fish biodiversity increases substantially.</p>
+<p><strong>Significance:</strong> with n = 8, exact tables of Spearman's ρ should be used (the t approximation is intended for n ≥ 10): the exact p ≈ 3 × 10⁻⁵. For comparison, t = 0.976 × √[6/(1 − 0.9526)] = 0.976 × 11.25 = 10.98 with df = 6, also highly significant. There is a very strong positive monotonic association between coral cover and fish species diversity — as coral health improves, fish biodiversity increases substantially.</p>
 
 <hr>
 
@@ -424,6 +436,7 @@
   <tbody>
     <tr><td>Normal (Gaussian)</td><td>3/π ≈ 0.955</td><td>Wilcoxon loses only 4.5% efficiency — negligible</td></tr>
     <tr><td>Uniform</td><td>1.0</td><td>Both tests equally efficient</td></tr>
+    <tr><td>Light-tailed «parabolic» distribution (worst case)</td><td>108/125 = 0.864</td><td>Wilcoxon loses 13.6% — the Hodges-Lehmann minimum</td></tr>
     <tr><td>Logistic</td><td>π²/9 ≈ 1.097</td><td>Wilcoxon is 10% <em>more</em> efficient</td></tr>
     <tr><td>Double Exponential (Laplace)</td><td>3/2 = 1.500</td><td>Wilcoxon is 50% <em>more</em> efficient</td></tr>
     <tr><td>Cauchy (heavy-tailed)</td><td>∞</td><td>t-test is completely useless; Wilcoxon works perfectly</td></tr>
@@ -434,9 +447,9 @@
 
 <h3>What This Means in Practice</h3>
 
-<p>The implications of the Hodges-Lehmann theorem are profound. Since real-world data are almost never perfectly normal — they are skewed, heavy-tailed, contaminated with outliers, or discretized by measurement limitations — non-parametric tests will frequently be <em>more powerful</em> than parametric tests in practice, not less. <strong>Blair and Higgins</strong> (1980) demonstrated this empirically in a landmark Monte Carlo study: under various non-normal distributions commonly encountered in behavioral and biological research, the Wilcoxon test was consistently more powerful than the t-test, sometimes by factors of 3 to 4. They concluded that "the widespread belief in the superior power of the t-test is not supported by the evidence."</p>
+<p>The implications are important but should not be overstated. Real data are rarely perfectly normal — they are often skewed, heavy-tailed, contaminated with outliers, or discretised by measurement — and in these situations rank tests are often <em>more powerful</em> than the t-test. In a Monte Carlo study under several non-normal distributions, <strong>Blair and Higgins</strong> (1980) found that the Wilcoxon test was often considerably more powerful than the t-test. Two qualifications remain: for light-tailed distributions the ARE is below 1 (down to 0.864), and ARE is an <em>asymptotic</em> measure — with very small samples, exact rank tests are discrete and can be clearly less powerful (with n₁ = n₂ = 3, the Mann-Whitney test can never reach p &lt; 0.05 two-sided).</p>
 
-<blockquote>⚠️ <strong>The Practical Implication:</strong> The traditional advice to "always prefer parametric tests when assumptions are met" should be reconsidered. Under perfect normality, the cost of using Wilcoxon instead of the t-test is only 4.5% efficiency — equivalent to needing 105 observations instead of 100. Under even mild non-normality, the benefit can be enormous. As Conover (1999) argued: "When in doubt, the non-parametric test is the safer choice."</blockquote>
+<blockquote>⚠️ <strong>The Practical Implication:</strong> Under perfect normality, the cost of using Wilcoxon instead of the t-test is only about 4.5% efficiency — roughly 105 observations instead of 100 for the same power. With skewed or heavy-tailed data, the gain can be large. The t-test's Type I error, on the other hand, is fairly robust to non-normality in moderate samples, so the choice should be based on the shape of the data, the sample size and the question asked, not on a rule of thumb.</blockquote>
 
 <hr>
 
@@ -453,7 +466,7 @@
     <tr><td><strong>Skewed distributions</strong></td><td>Normality assumption violated; means distorted</td><td>Income data, hospital length-of-stay, environmental contaminant concentrations</td></tr>
     <tr><td><strong>Outliers present</strong></td><td>Ranks neutralize extreme values</td><td>Clinical lab values with instrument errors, land prices with extreme parcels</td></tr>
     <tr><td><strong>Small samples (n &lt; 15)</strong></td><td>Cannot reliably verify normality; exact rank distributions available</td><td>Pilot studies, rare disease trials, endangered species surveys</td></tr>
-    <tr><td><strong>Heterogeneous variances</strong></td><td>Rank tests are less sensitive to unequal spreads across groups</td><td>Comparing treatment outcomes in populations with different variability</td></tr>
+    <tr><td><strong>Heterogeneous variances</strong></td><td>Rank tests do <em>not</em> solve unequal spreads: with equal medians but different variances, the Mann-Whitney and Kruskal-Wallis tests have an inflated Type I error (Fagerland &amp; Sandvik, 2009). Prefer Welch's t-test or Welch's ANOVA, or the Brunner-Munzel test (Brunner &amp; Munzel, 2000)</td><td>Comparing treatment outcomes in populations with different variability</td></tr>
     <tr><td><strong>Categorical data</strong></td><td>Only χ² and related tests apply to nominal categories</td><td>Disease presence/absence, voting preferences, genotype frequencies</td></tr>
     <tr><td><strong>Robustness desired</strong></td><td>Protection against unknown distributional forms</td><td>Environmental field data, survey data from diverse populations</td></tr>
   </tbody>
@@ -472,10 +485,10 @@
     <tr><th>Test</th><th>Effect Size Measure</th><th>Formula</th><th>Small / Medium / Large</th></tr>
   </thead>
   <tbody>
-    <tr><td>Mann-Whitney U</td><td><em>r</em> (rank-biserial correlation)</td><td>r = Z / √N</td><td>0.10 / 0.30 / 0.50</td></tr>
+    <tr><td>Mann-Whitney U</td><td>r<sub>rb</sub> (rank-biserial correlation) or <em>r</em></td><td>r<sub>rb</sub> = 1 − 2U/(n₁n₂); r = Z / √N (N = total number of observations)</td><td>0.10 / 0.30 / 0.50 (for r)</td></tr>
     <tr><td>Wilcoxon Signed-Rank</td><td><em>r</em></td><td>r = Z / √N</td><td>0.10 / 0.30 / 0.50</td></tr>
-    <tr><td>Kruskal-Wallis</td><td>η²<sub>H</sub> (epsilon-squared)</td><td>η²<sub>H</sub> = (H − k + 1) / (N − k)</td><td>0.01 / 0.06 / 0.14</td></tr>
-    <tr><td>Friedman</td><td>Kendall's <em>W</em></td><td>W = χ²<sub>r</sub> / [b(k − 1)]</td><td>0.10 / 0.30 / 0.50</td></tr>
+    <tr><td>Kruskal-Wallis</td><td>η²<sub>H</sub> (or ε²)</td><td>η²<sub>H</sub> = (H − k + 1) / (N − k); ε² = H(N + 1) / (N² − 1)</td><td>0.01 / 0.06 / 0.14</td></tr>
+    <tr><td>Friedman</td><td>Kendall's <em>W</em></td><td>W = χ²<sub>r</sub> / [b(k − 1)]</td><td>No standard benchmarks: 0 = no agreement, 1 = complete agreement</td></tr>
     <tr><td>Chi-squared</td><td>Cramér's V</td><td>V = √(χ² / [N × min(r−1, c−1)])</td><td>Depends on df*</td></tr>
     <tr><td>Spearman correlation</td><td>ρ<sub>s</sub> (the coefficient itself)</td><td>—</td><td>0.10 / 0.30 / 0.50</td></tr>
   </tbody>
@@ -493,7 +506,7 @@
 
 <p><strong>Wilcoxon Signed-Rank:</strong> "Dissolved oxygen levels increased significantly after the riparian restoration program, <em>W</em> = 1, <em>n</em> = 10, <em>p</em> = .004, <em>r</em> = .60."</p>
 
-<p><strong>Kruskal-Wallis:</strong> "Exam performance differed significantly across teaching methods, <em>H</em>(2) = 7.57, <em>p</em> = .023, η²<sub>H</sub> = .27."</p>
+<p><strong>Kruskal-Wallis:</strong> «Exam performance differed significantly across teaching methods, <em>H</em>(2) = 14.09, <em>p</em> &lt; .001, η²<sub>H</sub> = .58.»</p>
 
 <p><strong>Friedman:</strong> "Wine quality ratings varied significantly across vintages, χ²<sub>r</sub>(3) = 16.0, <em>p</em> = .001, <em>W</em> = .89."</p>
 
@@ -503,17 +516,33 @@
 
 <hr>
 
+<h2>🇩🇿 Algerian Context</h2>
+
+<p>Agronomy and plant-protection work in Algeria produces many <strong>ordinal</strong> variables for which rank tests are the natural choice: disease severity scores of cereals (for example septoria leaf blotch of durum wheat on a 0–9 scale), damage classes of pests, Braun-Blanquet cover–abundance classes in phytosociological relevés of the steppe and forests, soil-structure grades, or sensory scores of dates and olive oil.</p>
+
+<h3>Worked example: septoria scores of three durum wheat varieties (hypothetical data)</h3>
+
+<p>Six plots of each of three durum wheat varieties (V1, V2, V3) are scored for septoria severity on a 0–9 scale in a trial in the north-east of the country. Scores: V1 = {2, 3, 3, 4, 2, 3}; V2 = {5, 6, 5, 7, 6, 4}; V3 = {3, 4, 2, 3, 4, 3}.</p>
+
+<p><strong>Ranks</strong> (N = 18, many ties: score 2 → 2; 3 → 6.5; 4 → 11.5; 5 → 14.5; 6 → 16.5; 7 → 18). Rank sums: R<sub>V1</sub> = 35, R<sub>V2</sub> = 91.5, R<sub>V3</sub> = 44.5 (total 171 = 18 × 19/2 ✔).</p>
+
+<p class="formula">H = [12 / (18 × 19)] × (35²/6 + 91.5²/6 + 44.5²/6) − 3 × 19 = 10.70</p>
+
+<p>The <strong>tie correction</strong> is not negligible here: C = 1 − Σ(t³ − t)/(N³ − N) = 1 − 306/5814 = 0.947, so H<sub>corrected</sub> = 10.70 / 0.947 = <strong>11.30</strong> &gt; χ²<sub>0.05; 2</sub> = 5.99, <em>p</em> = 0.0035. Effect size: η²<sub>H</sub> = (11.30 − 2)/(18 − 3) = 0.62. Dunn's test with Bonferroni correction: V2 differs from V1 (p = 0.005) and from V3 (p = 0.027); V1 and V3 do not differ (p = 1.00). Variety V2 is clearly more susceptible. A one-way ANOVA on such scores would treat the distance between 2 and 3 as equal to that between 6 and 7, which a visual severity scale does not guarantee.</p>
+
+<hr>
+
 <h2>🚫 Common Misconceptions About Non-Parametric Tests</h2>
 
 <p>Non-parametric methods are surrounded by a web of persistent misconceptions, many perpetuated by introductory textbooks that relegate these tests to a brief "also-ran" chapter. Correcting these misconceptions is essential for informed statistical practice:</p>
 
-<p><strong>Misconception 1: "Non-parametric tests are less powerful."</strong> This is true <em>only</em> under perfect normality, where the power loss is a trivial 4.5%. Under any departure from normality — which describes virtually all real-world data — non-parametric tests can be equal or substantially <em>more</em> powerful. The Hodges-Lehmann theorem guarantees a minimum ARE of 0.864, with no upper bound (Hodges &amp; Lehmann, 1956).</p>
+<p><strong>Misconception 1: «Non-parametric tests are less powerful.»</strong> Only partly true. Under normality the loss is small (about 4.5%), and for light-tailed distributions it can reach 13.6% (the Hodges-Lehmann minimum ARE of 0.864); with heavy-tailed or outlier-prone data, rank tests can be much more powerful. With very small samples, however, exact rank tests are discrete and may lose more power (Hodges &amp; Lehmann, 1956).</p>
 
 <p><strong>Misconception 2: "Non-parametric tests are for small samples only."</strong> In fact, non-parametric tests work perfectly well with large samples — and their normal approximations are excellent for n &gt; 20. The confusion arises because textbooks often introduce non-parametric methods as alternatives when samples are "too small to verify normality." But large samples drawn from non-normal distributions still benefit from rank-based analysis.</p>
 
 <p><strong>Misconception 3: "Non-parametric tests cannot compare means."</strong> Correct, but potentially misleading. Non-parametric tests compare medians (Wilcoxon signed-rank) or distributions (Mann-Whitney, Kruskal-Wallis). For symmetric distributions, means and medians coincide, so the distinction is moot. For skewed distributions, the median is usually a more meaningful measure of central tendency than the mean anyway — the "median income" is more informative than the "mean income" in the presence of billionaires.</p>
 
-<p><strong>Misconception 4: "If the data look approximately normal, always use parametric tests."</strong> This ignores the insight of the Hodges-Lehmann theorem: the cost of using a non-parametric test when data <em>are</em> normal is tiny (4.5%), while the cost of using a parametric test when data are <em>not</em> normal can be enormous (inflated Type I error, collapsed power). Risk-benefit analysis strongly favors non-parametric methods as the default for small-to-moderate samples (Conover, 1999).</p>
+<p><strong>Misconception 4: «If the data look approximately normal, always use parametric tests — and otherwise always use rank tests.»</strong> Neither rule is right. The t-test and ANOVA are quite robust to moderate non-normality, especially with balanced designs (their Type I error stays close to α), and they remain slightly more efficient under normality. Rank tests are preferable for ordinal data, for small samples with skewness or outliers, and for heavy-tailed distributions. The choice should follow the type of data, the sample size and the hypothesis tested (Conover, 1999).</p>
 
 <p><strong>Misconception 5: "Non-parametric tests make no assumptions."</strong> They make <em>fewer</em> assumptions, but not zero. The Mann-Whitney U test assumes that the two distributions have the same shape (differing only in location); the Wilcoxon signed-rank test assumes symmetric differences; all rank tests assume independence of observations (unless the test is explicitly designed for dependent data, like the Friedman test); and the χ² test requires adequate expected frequencies. Stating that non-parametric tests are "assumption-free" is an oversimplification (Lehmann &amp; Romano, 2005).</p>
 
@@ -575,27 +604,45 @@
 
 <hr>
 
+<h2>✏️ Self-check</h2>
+
+<details class="self-check"><summary>1. What does an asymptotic relative efficiency of 0.955 for the Wilcoxon test mean, and what is its worst value?</summary><p>Under exact normality, the Wilcoxon test needs about 100/0.955 ≈ 105 observations to match the power of a t-test with 100. Hodges and Lehmann (1956) proved that for any continuous distribution the ARE is never below 0.864 (a loss of at most 13.6%), while for heavy-tailed distributions it can be far above 1.</p></details>
+
+<details class="self-check"><summary>2. Group A = {12, 15, 18}, group B = {20, 22, 25}. Compute U for the Mann-Whitney test. Can the result be significant at α = 0.05 (two-tailed)?</summary><p>All A values are below all B values: R<sub>A</sub> = 1 + 2 + 3 = 6, U<sub>A</sub> = 3 × 3 + 3 × 4/2 − 6 = 9, U<sub>B</sub> = 0, so U = 0. Even this most extreme result has an exact two-tailed p = 2/20 = 0.10: with n₁ = n₂ = 3 the test can never reach significance at 0.05. Small samples need more observations, not just a rank test.</p></details>
+
+<details class="self-check"><summary>3. Why are the Mann-Whitney and Kruskal-Wallis tests not a remedy for unequal variances?</summary><p>They test whether one distribution tends to give larger values than the other. With equal medians but different spreads, their Type I error is inflated (Fagerland &amp; Sandvik, 2009). For unequal variances use Welch's t-test or Welch's ANOVA, or the Brunner-Munzel test.</p></details>
+
+<details class="self-check"><summary>4. In the septoria example, what would H be without the tie correction, and why does it matter?</summary><p>H = 10.70 without correction, 11.30 with it. Ties reduce the variance of the ranks; ignoring them makes the test conservative. With ordinal scales that have few categories, ties are frequent and the correction should always be applied.</p></details>
+
+<details class="self-check"><summary>5. Six judges rank four products; the Friedman statistic is χ²<sub>r</sub> = 16.0. Compute Kendall's W.</summary><p>W = χ²<sub>r</sub> / [b(k − 1)] = 16.0 / (6 × 3) = 0.89: the judges agree strongly on the ranking of the products.</p></details>
+
+<details class="self-check"><summary>6. What is the difference between the tie correction and the continuity correction?</summary><p>The tie correction adjusts the variance of the rank statistic when several observations share the same value. The continuity correction (±0.5) adjusts for approximating a discrete statistic (U, W, χ² on a 2 × 2 table) by a continuous distribution. They correct different problems and may be used together.</p></details>
+
 <h2>📚 References</h2>
 
 <p>American Psychological Association. (2020). <em>Publication manual of the American Psychological Association</em> (7th ed.). APA.</p>
 
 <p>Blair, R. C., &amp; Higgins, J. J. (1980). A comparison of the power of Wilcoxon's rank-sum statistic to that of Student's t statistic under various nonnormal distributions. <em>Journal of Educational Statistics, 5</em>(4), 309–335. https://doi.org/10.2307/1164905</p>
 
-<p>Bradley, J. V. (1968). <em>Distribution-free statistical tests</em>. Prentice-Hall.</p>
+<p>Brunner, E., &amp; Munzel, U. (2000). The nonparametric Behrens-Fisher problem: Asymptotic theory and a small-sample approximation. <em>Biometrical Journal, 42</em>(1), 17–25.</p>
 
 <p>Brunner, E., Domhof, S., &amp; Langer, F. (2002). <em>Nonparametric analysis of longitudinal data in factorial experiments</em>. Wiley.</p>
 
-<p>Cochran, W. G. (1952). The χ² test of goodness of fit. <em>The Annals of Mathematical Statistics, 23</em>(3), 315–345. https://doi.org/10.1214/aoms/1177729380</p>
+<p>Cochran, W. G. (1954). Some methods for strengthening the common χ² tests. <em>Biometrics, 10</em>(4), 417–451.</p>
 
 <p>Cohen, J. (1988). <em>Statistical power analysis for the behavioral sciences</em> (2nd ed.). Lawrence Erlbaum Associates.</p>
 
 <p>Conover, W. J. (1999). <em>Practical nonparametric statistics</em> (3rd ed.). Wiley.</p>
+
+<p>Demšar, J. (2006). Statistical comparisons of classifiers over multiple data sets. <em>Journal of Machine Learning Research, 7</em>, 1–30.</p>
 
 <p>Dunn, O. J. (1964). Multiple comparisons using rank sums. <em>Technometrics, 6</em>(3), 241–252. https://doi.org/10.1080/00401706.1964.10490181</p>
 
 <p>Efron, B. (1979). Bootstrap methods: Another look at the jackknife. <em>The Annals of Statistics, 7</em>(1), 1–26. https://doi.org/10.1214/aos/1176344552</p>
 
 <p>Efron, B., &amp; Tibshirani, R. J. (1993). <em>An introduction to the bootstrap</em>. Chapman &amp; Hall/CRC.</p>
+
+<p>Fagerland, M. W., &amp; Sandvik, L. (2009). The Wilcoxon–Mann–Whitney test under scrutiny. <em>Statistics in Medicine, 28</em>(10), 1487–1497.</p>
 
 <p>Fisher, R. A. (1935). <em>The design of experiments</em>. Oliver &amp; Boyd.</p>
 
@@ -607,6 +654,8 @@
 
 <p>Hodges, J. L., Jr., &amp; Lehmann, E. L. (1956). The efficiency of some nonparametric competitors of the <em>t</em>-test. <em>The Annals of Mathematical Statistics, 27</em>(2), 324–335. https://doi.org/10.1214/aoms/1177728261</p>
 
+<p>Huber, P. J. (1964). Robust estimation of a location parameter. <em>The Annals of Mathematical Statistics, 35</em>(1), 73–101.</p>
+
 <p>Kendall, M. G. (1938). A new measure of rank correlation. <em>Biometrika, 30</em>(1/2), 81–93. https://doi.org/10.2307/2332226</p>
 
 <p>Kruskal, W. H., &amp; Wallis, W. A. (1952). Use of ranks in one-criterion variance analysis. <em>Journal of the American Statistical Association, 47</em>(260), 583–621. https://doi.org/10.1080/01621459.1952.10483441</p>
@@ -615,11 +664,13 @@
 
 <p>Mann, H. B., &amp; Whitney, D. R. (1947). On a test of whether one of two random variables is stochastically larger than the other. <em>The Annals of Mathematical Statistics, 18</em>(1), 50–60. https://doi.org/10.1214/aoms/1177730491</p>
 
+<p>Nemenyi, P. (1963). <em>Distribution-free multiple comparisons</em> (Doctoral dissertation). Princeton University.</p>
+
 <p>Noether, G. E. (1992). Introduction to Wilcoxon (1945) Individual comparisons by ranking methods. In S. Kotz &amp; N. L. Johnson (Eds.), <em>Breakthroughs in statistics</em> (Vol. II, pp. 196–202). Springer.</p>
 
 <p>Pearson, K. (1900). On the criterion that a given system of deviations from the probable in the case of a correlated system of variables is such that it can be reasonably supposed to have arisen from random sampling. <em>Philosophical Magazine, Series 5, 50</em>(302), 157–175.</p>
 
-<p>Siegel, S., &amp; Castellan, N. J., Jr. (1988). <em>Nonparametric statistics for the behavioral sciences</em> (2nd ed.). McGraw-Hill.</p>
+<p>Pitman, E. J. G. (1948). <em>Lecture notes on nonparametric statistical inference</em>. Columbia University.</p>
 
 <p>Spearman, C. (1904). The proof and measurement of association between two things. <em>The American Journal of Psychology, 15</em>(1), 72–101. https://doi.org/10.2307/1412159</p>
 

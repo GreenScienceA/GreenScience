@@ -1,33 +1,45 @@
 <h2>🌊 Soil Water: The Invisible Architecture of Life Underground</h2>
 
-<p>In the summer of 1934, the American Great Plains turned to dust. Years of deep ploughing had destroyed the native prairie grasses whose roots held the soil in place, and when drought struck — rainfall dropping 25% below average for three consecutive years — the exposed topsoil, stripped of its water-holding capacity, simply blew away. On April 14, 1935, « Black Sunday, » a single dust storm carried <strong>300 million tonnes of topsoil</strong> from Oklahoma, Kansas, and Texas into the atmosphere, darkening skies as far as Washington, D.C. The Dust Bowl displaced 2.5 million people, destroyed 40 million hectares of farmland, and prompted President Franklin Roosevelt to declare: « A nation that destroys its soils destroys itself. » What the Dust Bowl ultimately demonstrated was not merely the power of wind erosion, but a fundamental truth about soil physics: <strong>without water, soil ceases to function as a living medium</strong> — it becomes inert mineral dust (Hillel, 2004; Montgomery, 2007).</p>
+<p>In 1907, the American physicist Edgar Buckingham, working at the USDA Bureau of Soils in Washington, published a short bulletin that changed the study of soil water. Instead of asking only <em>how much</em> water a soil contains, he asked <em>how strongly</em> the soil holds it. He called this energy the <strong>capillary potential</strong> and showed that water in an unsaturated soil moves from places where this potential is high to places where it is low — much as heat flows from hot to cold — at a rate governed by a conductivity that falls steeply as the soil dries (Buckingham, 1907; Nimmo, 2005). Matric potential, the pF scale, retention curves and the equations of unsaturated flow presented in this topic all grow from that idea.</p>
 
 <p>Soil water is the single most important physical property governing soil behaviour. Every nutrient a plant absorbs must first dissolve in water. Every chemical reaction in the soil — from mineral weathering to organic matter decomposition to nitrogen transformation — requires water as a solvent, reactant, or medium. Every microorganism in the soil — the billions of bacteria, fungi, and archaea in a single gram — depends on water films coating soil particles for metabolic activity. Water controls soil temperature through its exceptional heat capacity (4,186 J·kg⁻¹·K⁻¹ — five times that of dry mineral soil). It determines whether rainfall infiltrates or runs off, whether slopes remain stable or collapse, whether aquifers recharge or deplete, and whether crops thrive or wilt (Hillel, 2004; Jury &amp; Horton, 2004).</p>
 
 <p>This explanation traces the physics of water in soil — from the molecular forces that hold it against gravity, through the energy concepts that determine its availability to plants, to the laws governing its movement through the pore network — giving you the knowledge to understand the most critical interface in terrestrial ecology: the boundary between water, air, and solid particles in the soil matrix.</p>
 
-<blockquote>💡 <strong>The Seven Roles of Soil Water:</strong> (1) <em>Plant nutrition</em> — solvent for nutrient uptake and transport vehicle from root to leaf; (2) <em>Biological engine</em> — water films sustain microbial activity (optimal at 50–60% pore space filled); (3) <em>Pedogenesis driver</em> — agent of mineral weathering, clay translocation, and soil horizon development; (4) <em>Thermal regulator</em> — buffers soil temperature through high specific heat and latent heat of evaporation (2,260 kJ/kg); (5) <em>Hydrological link</em> — partitions rainfall into infiltration, runoff, percolation, and groundwater recharge; (6) <em>Biogeochemical reactor</em> — medium for carbon, nitrogen, phosphorus, and sulphur cycling; (7) <em>Ecosystem foundation</em> — plant-available water capacity is the single strongest predictor of terrestrial net primary productivity (Lieth, 1975; Brady &amp; Weil, 2017).</blockquote>
+<blockquote>💡 <strong>The Seven Roles of Soil Water:</strong> (1) <em>Plant nutrition</em> — solvent for nutrient uptake and transport vehicle from root to leaf; (2) <em>Biological engine</em> — water films sustain microbial activity (optimal at 50–60% pore space filled); (3) <em>Pedogenesis driver</em> — agent of mineral weathering, clay translocation, and soil horizon development; (4) <em>Thermal regulator</em> — buffers soil temperature through high specific heat and latent heat of evaporation (≈ 2,450 kJ/kg at 20 °C); (5) <em>Hydrological link</em> — partitions rainfall into infiltration, runoff, percolation, and groundwater recharge; (6) <em>Biogeochemical reactor</em> — medium for carbon, nitrogen, phosphorus, and sulphur cycling; (7) <em>Ecosystem foundation</em> — water supply (precipitation, and the actual evapotranspiration it allows), together with temperature, is the strongest climatic predictor of terrestrial net primary productivity (Lieth, 1975; Brady &amp; Weil, 2017).</blockquote>
+
+<div class="lesson-objectives">
+<h3>🎯 Learning objectives</h3>
+<p>At the end of this lesson, you will be able to:</p>
+<ul>
+<li>Define the components of soil water potential and convert between kPa, cm of water and pF.</li>
+<li>Explain the water retention curve and define saturation, field capacity, wilting point and available water capacity.</li>
+<li>Calculate the available water of a root zone (mm) and a saturated Darcy flux.</li>
+<li>Explain how water moves in saturated and unsaturated soil and how roots take it up (soil–plant–atmosphere continuum).</li>
+<li>Choose a measurement method and apply these notions to Algerian contexts (Mitidja, steppe, oases).</li>
+</ul>
+</div>
 
 <hr>
 
 <h2>💧 Part I — The Three Forms of Water in Soil</h2>
 
-<p>Soil is a <strong>three-phase system</strong>: solid particles (minerals and organic matter), liquid (water with dissolved solutes — the soil solution), and gas (soil air — N₂, O₂, CO₂, water vapour). The pore spaces between solid particles — which typically constitute 40–60% of total soil volume — are shared between water and air in proportions that vary constantly with rainfall, drainage, evaporation, and root uptake. The behaviour of water in these pores depends on a fundamental competition between two forces: <strong>gravity</strong> (pulling water downward) and <strong>matric forces</strong> (adhesion and cohesion holding water against gravity). The outcome of this competition creates three distinct categories of soil water (Hillel, 2004; Jury &amp; Horton, 2004):</p>
+<p>Soil is a <strong>three-phase system</strong>: solid particles (minerals and organic matter), liquid (water with dissolved solutes — the soil solution), and gas (soil air — N₂, O₂, CO₂, water vapour). The pore spaces between solid particles — which typically constitute 40–60% of total soil volume — are shared between water and air in proportions that vary constantly with rainfall, drainage, evaporation, and root uptake. The behaviour of water in these pores depends on a fundamental competition between two forces: <strong>gravity</strong> (pulling water downward) and <strong>matric forces</strong> (adhesion and cohesion holding water against gravity). The outcome of this competition creates three distinct categories of soil water (Hillel, 2004; Jury &amp; Horton, 2004). The pore classes are those used throughout this site (Brewer, 1964; Soil Science Society of America, 2008 — see the <strong>Soil porosity</strong> topic): macropores &gt; 75 µm, mesopores 30–75 µm, micropores 5–30 µm, ultramicropores 0.1–5 µm, cryptopores &lt; 0.1 µm.</p>
 
 <table>
   <thead>
     <tr><th>Form</th><th>Pore Type</th><th>Dominant Force</th><th>Drainage Behaviour</th><th>Plant Available?</th><th>Energy Status (pF)</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Gravitational water</strong></td><td>Macropores (&gt;50 µm diameter)</td><td>Gravity &gt; matric forces</td><td>Drains freely: fast flow through pores &gt;50 µm (hours); slow flow through 10–50 µm (days to weeks)</td><td>No — passes through the root zone too rapidly for significant uptake</td><td>pF 0–1.8</td></tr>
-    <tr><td><strong>Capillary water</strong></td><td>Mesopores (0.2–50 µm)</td><td>Matric forces ≈ gravity → water held in concave menisci by adhesion (water-solid attraction) + cohesion (water-water hydrogen bonding)</td><td>Retained against gravity; moves laterally and upward by capillary rise</td><td><strong>Yes — this is the « useful reserve »</strong> directly accessible to root hairs</td><td>pF 1.8–4.2</td></tr>
-    <tr><td><strong>Hygroscopic water</strong></td><td>Micropores (&lt;0.2 µm) and particle surfaces</td><td>Adsorption overwhelmingly dominant — water bound as molecular films (1–15 molecules thick) on mineral surfaces by van der Waals and electrostatic forces</td><td>Cannot drain; remains until evaporated at 105°C</td><td>No — held too tightly (tension &gt;15 bar) for any plant root to extract</td><td>pF &gt;4.2</td></tr>
+    <tr><td><strong>Gravitational water</strong></td><td>Macropores and mesopores (&gt; ≈ 30 µm)</td><td>Gravity &gt; matric forces</td><td>Drains freely: fast through macropores (hours), more slowly through mesopores (hours to a few days), until field capacity is reached</td><td>No — passes through the root zone too rapidly for significant uptake</td><td>pF 0–2.0</td></tr>
+    <tr><td><strong>Capillary (available) water</strong></td><td>Micropores (5–30 µm) and ultramicropores down to ≈ 0.2 µm</td><td>Matric forces &gt; gravity → water held in concave menisci by adhesion (water-solid attraction) + cohesion (water-water hydrogen bonding)</td><td>Retained against gravity; moves laterally and upward by capillary rise</td><td><strong>Yes — this is the « useful reserve »</strong> (<em>réserve utile</em>) directly accessible to roots</td><td>pF ≈ 2.0–4.2</td></tr>
+    <tr><td><strong>Unavailable (tightly held and hygroscopic) water</strong></td><td>Pores &lt; ≈ 0.2 µm (smallest ultramicropores, cryptopores) and particle surfaces</td><td>Adsorption and very strong capillarity — water bound as molecular films on mineral surfaces by van der Waals and electrostatic forces</td><td>Cannot drain; removed only by evaporation (completely at 105 °C)</td><td>No — held too tightly (tension &gt; 15 bar) for crop roots to extract</td><td>pF &gt; 4.2</td></tr>
   </tbody>
 </table>
 
 <p>The distinction between these forms is not arbitrary — it corresponds to <strong>physically measurable energy thresholds</strong> that were first quantified by Edgar Buckingham in his landmark 1907 USDA Bureau of Soils Bulletin, which introduced the concept of capillary potential and established soil water physics as a rigorous scientific discipline. Buckingham demonstrated that the energy status of soil water — not simply its quantity — determines its behaviour, its availability to plants, and its direction of movement (Buckingham, 1907; Nimmo, 2005).</p>
 
-<blockquote>🌱 <strong>The farmer's water:</strong> Of the three forms, only capillary water — trapped in mesopores by the equilibrium between adhesive and cohesive forces — constitutes the <strong>useful reserve</strong> (<em>réserve utile</em>) that sustains plant growth between rainfall events. Understanding how to measure, conserve, and manage this fraction is the central practical challenge of dryland agriculture — particularly in Algeria's semi-arid steppe and Saharan margins where annual rainfall may be as low as 100–300 mm (Halitim, 1988).</blockquote>
+<blockquote>🌱 <strong>The farmer's water:</strong> Of the three forms, only capillary water — held in micropores and the larger ultramicropores by adhesive and cohesive forces — constitutes the <strong>useful reserve</strong> (<em>réserve utile</em>) that sustains plant growth between rainfall events. Understanding how to measure, conserve, and manage this fraction is the central practical challenge of dryland agriculture — particularly in Algeria's semi-arid steppe and Saharan margins where annual rainfall may be as low as 100–300 mm (Halitim, 1988).</blockquote>
 
 <hr>
 
@@ -37,7 +49,7 @@
 
 <h3>The Total Water Potential Equation</h3>
 
-<p style="text-align:center; font-size:1.1em; padding:14px; background:rgba(99,102,241,0.06); border-radius:8px;">
+<p class="formula">
   Ψ<sub>total</sub> = Ψ<sub>g</sub> (gravitational) + Ψ<sub>m</sub> (matric) + Ψ<sub>o</sub> (osmotic) + Ψ<sub>p</sub> (pressure)
 </p>
 
@@ -47,7 +59,7 @@
   </thead>
   <tbody>
     <tr><td><strong>Ψ<sub>g</sub></strong> (gravitational)</td><td>Energy due to position in the gravitational field — the work needed to raise water to a reference elevation</td><td>+ above reference, − below</td><td>At or near saturation; drives vertical drainage</td><td>Proportional to height: 1 cm = 0.098 kPa</td></tr>
-    <tr><td><strong>Ψ<sub>m</sub></strong> (matric)</td><td>Energy reduction due to adsorption on particle surfaces + capillary meniscus curvature (Young-Laplace equation). This is the « suction » or « tension » that roots must overcome</td><td>Always ≤ 0 (water energy is reduced by being held in the matrix)</td><td><strong>Dominant in unsaturated soils</strong> — the component that matters most for agriculture</td><td>0 (saturated) to −10⁷ kPa (oven-dry)</td></tr>
+    <tr><td><strong>Ψ<sub>m</sub></strong> (matric)</td><td>Energy reduction due to adsorption on particle surfaces + capillary meniscus curvature (Young-Laplace equation). This is the « suction » or « tension » that roots must overcome</td><td>Always ≤ 0 (water energy is reduced by being held in the matrix)</td><td><strong>Dominant in unsaturated soils</strong> — the component that matters most for agriculture</td><td>0 (saturated) to ≈ −10⁶ kPa (oven-dry)</td></tr>
     <tr><td><strong>Ψ<sub>o</sub></strong> (osmotic)</td><td>Energy reduction due to dissolved solutes — ions lower the chemical potential of water via colligative effects</td><td>Always ≤ 0</td><td>Saline soils (EC &gt; 4 dS/m), sodic soils; critical in Algeria's chotts and Saharan irrigation</td><td>−100 to −4,000 kPa in severely saline soils</td></tr>
     <tr><td><strong>Ψ<sub>p</sub></strong> (pressure/pneumatic)</td><td>Hydrostatic pressure below the water table; air pressure in entrapped pockets</td><td>+ (positive below water table)</td><td>Saturated zone; confined aquifers; laboratory pressure plate apparatus</td><td>Variable</td></tr>
   </tbody>
@@ -57,7 +69,7 @@
 
 <h3>The pF Scale: A Logarithmic Language for Soil Dryness</h3>
 
-<p>Because matric potential spans an enormous range — from 0 kPa (saturated) to approximately −10⁷ kPa (oven-dry at 105°C) — soil physicists use the <strong>pF scale</strong>, a logarithmic transformation: <strong>pF = log₁₀ |h|</strong>, where h is the matric suction in cm of water column (Schofield, 1935). The pF scale compresses this vast range into a manageable 0–7 scale and reveals that the relationship between water content and energy is approximately linear on a semi-log plot — the water retention curve.</p>
+<p>Because matric potential spans an enormous range — from 0 kPa (saturated) to approximately −10⁶ kPa (≈ −1,000 MPa, oven-dry at 105 °C) — soil physicists use the <strong>pF scale</strong>, a logarithmic transformation: <strong>pF = log₁₀ |h|</strong>, where h is the matric suction in cm of water column (Schofield, 1935). The pF scale compresses this vast range into a manageable 0–7 scale and reveals that the relationship between water content and energy is approximately linear on a semi-log plot — the water retention curve.</p>
 
 <table>
   <thead>
@@ -67,11 +79,11 @@
     <tr><td>0</td><td>1</td><td>0.1</td><td>Complete saturation — all pores filled</td><td>None</td></tr>
     <tr><td>1.0</td><td>10</td><td>1.0</td><td>Near saturation — only largest macropores draining</td><td>&gt;300 µm</td></tr>
     <tr><td><strong>1.8</strong></td><td><strong>63</strong></td><td><strong>6.3</strong></td><td><strong>Air entry point</strong> — macropores begin draining, air enters</td><td>~50 µm</td></tr>
-    <tr><td><strong>2.0</strong></td><td><strong>100</strong></td><td><strong>10</strong></td><td><strong>Field capacity (FC)</strong> — gravitational water has drained; water held in mesopores against gravity. Typically reached 24–72 h after heavy rain</td><td>~30 µm</td></tr>
-    <tr><td>2.54</td><td>347</td><td>34</td><td>Optimal for most crops — maximum root water uptake rate</td><td>~9 µm</td></tr>
-    <tr><td>3.0</td><td>1,000</td><td>100</td><td>Mesopores emptying — plant stress begins in sensitive species</td><td>~3 µm</td></tr>
-    <tr><td><strong>4.2</strong></td><td><strong>15,849</strong></td><td><strong>1,500</strong></td><td><strong>Permanent Wilting Point (PWP)</strong> — root suction of most crop species (~15 bar) can no longer extract water. Defined by Briggs &amp; Shantz (1912) using sunflower bioassay</td><td>~0.2 µm</td></tr>
-    <tr><td>5.5</td><td>316,228</td><td>31,623</td><td>Hygroscopic coefficient — water held as molecular films on surfaces</td><td>Adsorbed only</td></tr>
+    <tr><td><strong>2.0</strong></td><td><strong>100</strong></td><td><strong>10</strong></td><td><strong>Field capacity (FC)</strong> (coarse soils) — gravitational water has drained from macro- and mesopores; water held in pores &lt; ≈ 30 µm against gravity. Typically reached 24–72 h after heavy rain</td><td>~30 µm</td></tr>
+    <tr><td>2.54</td><td>347</td><td>34</td><td>Conventional field capacity for medium and fine textures (−33 kPa)</td><td>~9 µm</td></tr>
+    <tr><td>3.0</td><td>1,000</td><td>100</td><td>Large ultramicropores emptying — plant stress begins in sensitive species</td><td>~3 µm</td></tr>
+    <tr><td><strong>4.2</strong></td><td><strong>15,849</strong></td><td><strong>1,500</strong></td><td><strong>Permanent Wilting Point (PWP)</strong> — conventional lower limit of available water. Briggs &amp; Shantz (1912) introduced the "wilting coefficient", measured with many plant species; the −1.5 MPa (15 bar) convention comes from Richards &amp; Weaver (1943)</td><td>~0.2 µm</td></tr>
+    <tr><td>≈ 4.5</td><td>≈ 31,600</td><td>≈ 3,100</td><td>Hygroscopic coefficient — water held by a soil in equilibrium with air at ≈ 98% relative humidity, as molecular films on surfaces</td><td>Adsorbed films (pores &lt; 0.1 µm)</td></tr>
     <tr><td>7.0</td><td>10⁷</td><td>10⁶</td><td>Oven-dry (105°C) — all water removed except structural OH in clay lattice</td><td>All emptied</td></tr>
   </tbody>
 </table>
@@ -102,7 +114,7 @@
 
 <p><strong>Field Capacity (FC, pF ≈ 2.0, −10 to −33 kPa)</strong> — the water content remaining after gravitational water has drained away, typically 24–72 hours after saturation. Veihmeyer &amp; Hendrickson (1931) at the University of California first defined this operationally. FC represents the upper limit of the plant-available water reservoir. It is not a true physical constant but an <em>operational approximation</em> — drainage is a continuous process that slows but never truly stops. The −10 kPa threshold is used for sandy soils, −33 kPa for finer textures (Romano &amp; Santini, 2002).</p>
 
-<p><strong>Permanent Wilting Point (PWP, pF ≈ 4.2, −1,500 kPa)</strong> — the water content at which plant roots can no longer extract water. Briggs &amp; Shantz (1912) at the USDA established this value using sunflower seedlings (<em>Helianthus annuus</em>) as the bioassay standard — the water content at which sunflowers wilted irreversibly. The −1,500 kPa value is conventional, not absolute: xerophytes (e.g., <em>Artemisia herba-alba</em> on Algeria's steppe) can extract water to −4,000 kPa, while mesophytes wilt at −800 to −1,200 kPa (Hillel, 2004).</p>
+<p><strong>Permanent Wilting Point (PWP, pF ≈ 4.2, −1,500 kPa)</strong> — the water content at which plant roots can no longer extract water. Briggs &amp; Shantz (1912) at the USDA introduced the concept of a "wilting coefficient", determined with many plant species. The −1,500 kPa value was proposed by Richards &amp; Weaver (1943), who showed that the water content retained at 15 atmospheres in a pressure-membrane apparatus approximates the wilting percentage measured with sunflower plants. The −1,500 kPa value is conventional, not absolute: many xerophytes, including steppe species, keep extracting water at lower potentials, while some mesophytes wilt before reaching it (Hillel, 2004).</p>
 
 <p><strong>Available Water Capacity (AWC = FC − PWP)</strong> — the reservoir of water that plants can actually use. Expressed as mm of water per metre of soil depth (mm/m) or as volumetric fraction (m³/m³). AWC is the single most important parameter in <strong>irrigation scheduling</strong>: irrigation should be triggered when approximately 50% of AWC has been depleted (the « management allowable depletion, » MAD), as crop yields typically decline steeply beyond this threshold (Allen et al., 1998).</p>
 
@@ -115,13 +127,13 @@
 <p>Two mathematical models dominate the parameterization of the water retention curve, enabling its use in numerical simulations of water flow and solute transport:</p>
 
 <p><strong>The van Genuchten (1980) model:</strong></p>
-<p style="text-align:center; padding:10px; background:rgba(99,102,241,0.06); border-radius:8px;">
+<p class="formula">
   θ(h) = θ<sub>r</sub> + (θ<sub>s</sub> − θ<sub>r</sub>) / [1 + (α|h|)<sup>n</sup>]<sup>m</sup>
 </p>
-<p>where θ<sub>r</sub> = residual water content, θ<sub>s</sub> = saturated water content, α = inverse of air entry pressure (cm⁻¹), n = pore size distribution parameter (dimensionless), and m = 1 − 1/n. This model, published in the <em>Soil Science Society of America Journal</em>, has become the most widely used SWCC parameterization in the world — cited over 20,000 times — and is the default in major simulation models including HYDRUS, SWAP, and TOUGH2 (van Genuchten, 1980).</p>
+<p>where θ<sub>r</sub> = residual water content, θ<sub>s</sub> = saturated water content, α = inverse of air entry pressure (cm⁻¹), n = pore size distribution parameter (dimensionless), and m = 1 − 1/n. This model, published in the <em>Soil Science Society of America Journal</em>, has become the most widely used SWCC parameterization in the world — one of the most cited papers in soil physics — and is the default in major simulation models including HYDRUS, SWAP, and TOUGH2 (van Genuchten, 1980).</p>
 
 <p><strong>The Brooks &amp; Corey (1964) model:</strong></p>
-<p style="text-align:center; padding:10px; background:rgba(99,102,241,0.06); border-radius:8px;">
+<p class="formula">
   θ(h) = θ<sub>r</sub> + (θ<sub>s</sub> − θ<sub>r</sub>) × (h<sub>b</sub>/h)<sup>λ</sup>  for h &lt; h<sub>b</sub>
 </p>
 <p>where h<sub>b</sub> = air entry (bubbling) pressure and λ = pore size distribution index. Simpler than van Genuchten but less flexible for fine-textured soils.</p>
@@ -134,11 +146,11 @@
 
 <p>Henry Darcy, a French hydraulic engineer working in Dijon, published in 1856 the results of his experiments on water flow through sand filter columns for the city's water supply. His empirical finding — that the volumetric flow rate through a porous medium is proportional to the hydraulic gradient and cross-sectional area — became <strong>Darcy's Law</strong>, the foundation of groundwater hydrology and soil water physics (Darcy, 1856):</p>
 
-<p style="text-align:center; padding:12px; background:rgba(99,102,241,0.06); border-radius:8px; font-size:1.1em;">
+<p class="formula">
   Q = −K<sub>sat</sub> × A × (ΔH/ΔL)
 </p>
 
-<p>where Q = volumetric flow rate (m³/s), K<sub>sat</sub> = saturated hydraulic conductivity (m/s), A = cross-sectional area (m²), ΔH/ΔL = hydraulic gradient (dimensionless — head difference per unit length). The negative sign indicates flow from high to low hydraulic head. K<sub>sat</sub> is a property of both the soil (pore geometry) and the fluid (viscosity, density), varying over <strong>twelve orders of magnitude</strong> across soil types:</p>
+<p>where Q = volumetric flow rate (m³/s), K<sub>sat</sub> = saturated hydraulic conductivity (m/s), A = cross-sectional area (m²), ΔH/ΔL = hydraulic gradient (dimensionless — head difference per unit length). The negative sign indicates flow from high to low hydraulic head. K<sub>sat</sub> is a property of both the soil (pore geometry) and the fluid (viscosity, density), varying over about <strong>ten orders of magnitude</strong> across soil types (class means for agricultural soils from Rawls et al., 1982):</p>
 
 <table>
   <thead>
@@ -148,8 +160,8 @@
     <tr><td>Gravel</td><td>10⁻² – 10⁰</td><td>&gt;3,600</td><td>Very rapid</td></tr>
     <tr><td>Clean sand</td><td>10⁻⁵ – 10⁻³</td><td>3.6 – 360</td><td>Rapid</td></tr>
     <tr><td>Sandy loam</td><td>10⁻⁶ – 10⁻⁵</td><td>0.36 – 3.6</td><td>Moderate</td></tr>
-    <tr><td>Silt loam</td><td>10⁻⁷ – 10⁻⁶</td><td>0.036 – 0.36</td><td>Moderately slow</td></tr>
-    <tr><td>Clay loam</td><td>10⁻⁸ – 10⁻⁷</td><td>0.004 – 0.036</td><td>Slow</td></tr>
+    <tr><td>Silt loam</td><td>≈ 2 × 10⁻⁶ (class mean; range ≈ 10⁻⁷ – 10⁻⁵)</td><td>≈ 0.68 (≈ 0.1 – 3)</td><td>Moderate</td></tr>
+    <tr><td>Clay loam</td><td>≈ 6 × 10⁻⁷ (class mean; range ≈ 10⁻⁸ – 10⁻⁶)</td><td>≈ 0.23 (≈ 0.02 – 1)</td><td>Moderately slow</td></tr>
     <tr><td>Dense clay</td><td>10⁻¹⁰ – 10⁻⁸</td><td>&lt;0.004</td><td>Very slow — aquitard</td></tr>
   </tbody>
 </table>
@@ -158,7 +170,7 @@
 
 <p>Darcy's Law describes flow in saturated media, but agricultural soils are <em>unsaturated</em> most of the time — the pore space is shared between water and air, and both water content and hydraulic conductivity change continuously. Lorenzo A. Richards, in his 1931 PhD thesis at Cornell University (published in <em>Physics</em>, 1931), combined Darcy's Law with the continuity equation to derive the <strong>Richards equation</strong> — the governing partial differential equation for transient water flow in variably saturated porous media (Richards, 1931):</p>
 
-<p style="text-align:center; padding:12px; background:rgba(99,102,241,0.06); border-radius:8px; font-size:1.05em;">
+<p class="formula">
   ∂θ/∂t = ∇ · [K(θ) · ∇H] − S
 </p>
 
@@ -180,21 +192,21 @@
 
 <h2>🌿 Part V — Soil Water and Plant Relations: The Soil-Plant-Atmosphere Continuum</h2>
 
-<p>Water moves through the <strong>Soil-Plant-Atmosphere Continuum (SPAC)</strong> — a concept articulated by Philip (1966) and van den Honert (1948) — driven by a continuous gradient of water potential from soil (Ψ = −10 to −1,500 kPa) through roots, xylem, and leaves to the atmosphere (Ψ = −100,000 kPa at 50% relative humidity). This enormous gradient — spanning five orders of magnitude — drives the transpiration stream that lifts water from root to canopy in the tallest trees (over 100 m in coast redwoods, <em>Sequoia sempervirens</em>) without any metabolic pump.</p>
+<p>Water moves through the <strong>Soil-Plant-Atmosphere Continuum (SPAC)</strong> — a concept articulated by Philip (1966) and van den Honert (1948) — driven by a continuous gradient of water potential from soil (Ψ = −10 to −1,500 kPa) through roots, xylem, and leaves to the atmosphere (Ψ ≈ −94,000 kPa at 50% relative humidity and 20 °C). This enormous gradient — spanning about four orders of magnitude — drives the transpiration stream that lifts water from root to canopy in the tallest trees (over 100 m in coast redwoods, <em>Sequoia sempervirens</em>) without any metabolic pump.</p>
 
 <h3>Root Water Uptake</h3>
 
-<p>Roots do not « suck » water in a mechanical sense — they generate a lower water potential than the surrounding soil through osmotic adjustment (accumulating solutes in root cells), which creates a <strong>potential gradient</strong> that drives water inward by osmosis. The rate of uptake depends on: (1) the <em>potential difference</em> between soil and root (ΔΨ = Ψ<sub>soil</sub> − Ψ<sub>root</sub>); (2) the <em>soil hydraulic conductivity</em> K(θ) — which decreases as the soil dries, creating a feedback: as roots extract water, the soil around them dries, K drops, and uptake slows even though root demand remains high; and (3) the <em>root density and distribution</em> — root length density (cm roots per cm³ soil) determines the average distance water must travel from bulk soil to the nearest root surface (Feddes et al., 1978; Hillel, 2004).</p>
+<p>In a transpiring plant, water uptake is driven mainly by <strong>transpiration</strong>: evaporation from the leaves lowers the water potential of the leaf cells and puts the xylem water under tension; because water is cohesive, this tension propagates down the xylem to the roots, whose water potential falls below that of the surrounding soil (the cohesion–tension mechanism, consistent with the SPAC above). Root osmotic pressure drives uptake only when transpiration is low (root pressure, guttation at night), and <strong>osmotic adjustment</strong> (accumulating solutes in root cells) mainly helps maintain the gradient under drought or salinity. The rate of uptake depends on: (1) the <em>potential difference</em> between soil and root (ΔΨ = Ψ<sub>soil</sub> − Ψ<sub>root</sub>); (2) the <em>soil hydraulic conductivity</em> K(θ) — which decreases as the soil dries, creating a feedback: as roots extract water, the soil around them dries, K drops, and uptake slows even though root demand remains high; and (3) the <em>root density and distribution</em> — root length density (cm roots per cm³ soil) determines the average distance water must travel from bulk soil to the nearest root surface (Feddes et al., 1978; Hillel, 2004).</p>
 
 <h3>Transpiration and Evapotranspiration</h3>
 
 <p>The global standard for estimating evapotranspiration is the <strong>FAO Penman-Monteith equation</strong> (Allen et al., 1998), adopted as the reference method by the Food and Agriculture Organization in FAO Irrigation and Drainage Paper No. 56 — the most cited publication in irrigation science:</p>
 
-<p style="text-align:center; padding:12px; background:rgba(99,102,241,0.06); border-radius:8px;">
+<p class="formula">
   ET₀ = [0.408Δ(R<sub>n</sub>−G) + γ(900/(T+273))u₂(e<sub>s</sub>−e<sub>a</sub>)] / [Δ + γ(1+0.34u₂)]
 </p>
 
-<p>where ET₀ = reference evapotranspiration (mm/day), R<sub>n</sub> = net radiation, G = soil heat flux, T = mean air temperature, u₂ = wind speed at 2 m, e<sub>s</sub>−e<sub>a</sub> = vapour pressure deficit, Δ = slope of the saturation vapour pressure curve, γ = psychrometric constant. Crop ET is obtained by multiplying ET₀ by a crop coefficient K<sub>c</sub> that varies with growth stage. For Algeria, ET₀ ranges from approximately 3 mm/day in winter (coastal Tell) to over 12 mm/day in summer (Saharan stations like Adrar and In Salah) — one of the highest atmospheric evaporative demands on Earth (Allen et al., 1998).</p>
+<p>where ET₀ = reference evapotranspiration (mm/day), R<sub>n</sub> = net radiation, G = soil heat flux, T = mean air temperature, u₂ = wind speed at 2 m, e<sub>s</sub>−e<sub>a</sub> = vapour pressure deficit, Δ = slope of the saturation vapour pressure curve, γ = psychrometric constant. Crop ET is obtained by multiplying ET₀ by a crop coefficient K<sub>c</sub> that varies with growth stage. In Algeria, ET₀ rises from low values in the coastal Tell in winter to very high values in summer at Saharan stations such as Adrar and In Salah, which are among the highest evaporative demands in the world.</p>
 
 <hr>
 
@@ -211,7 +223,8 @@
     <tr><td><strong>Frequency Domain Reflectometry (FDR)/Capacitance</strong></td><td>θ</td><td>Capacitance change of a circuit element embedded in soil — frequency shift proportional to dielectric constant</td><td>±0.02–0.05 m³/m³</td><td>0 to saturation</td><td>Cheaper than TDR; robust sensors (e.g., Decagon 5TE, EnviroScan)</td><td>Soil-specific calibration needed; smaller sensing volume than TDR</td></tr>
     <tr><td><strong>Neutron probe</strong></td><td>θ</td><td>Fast neutrons emitted by Am-241/Be source; thermalized by hydrogen (water); counted by detector (Gardner &amp; Kirkham, 1952)</td><td>±0.005 m³/m³</td><td>0 to saturation</td><td>Depth profiling via access tube; large sensing volume (~30 cm sphere)</td><td>Radioactive source — licensing required; not for near-surface (&lt;15 cm)</td></tr>
     <tr><td><strong>Pressure plate apparatus</strong></td><td>SWCC (θ vs Ψ<sub>m</sub>)</td><td>Laboratory method — soil sample on porous plate, air pressure applied to extract water at known suctions up to −1,500 kPa (Richards, 1941)</td><td>Standard method for FC and PWP determination</td><td>0 to −1,500 kPa</td><td>Definitive SWCC determination</td><td>Lab only; 1–4 weeks per curve; equilibrium assumption</td></tr>
-    <tr><td><strong>Gypsum blocks / Watermark sensors</strong></td><td>Ψ<sub>m</sub></td><td>Electrical resistance of gypsum equilibrated with soil — resistance increases as soil dries</td><td>±10–20 kPa</td><td>−30 to −200 kPa</td><td>Cheap; robust; practical for irrigation scheduling</td><td>Low accuracy; dissolves over time; slow response</td></tr>
+    <tr><td><strong>Gypsum blocks</strong></td><td>Ψ<sub>m</sub></td><td>Electrical resistance of a gypsum block equilibrated with soil — resistance increases as soil dries</td><td>±10–20 kPa</td><td>≈ −50 to −1,500 kPa</td><td>Cheap; covers the drier range</td><td>Low accuracy; insensitive in wet soil; dissolves over time</td></tr>
+    <tr><td><strong>Granular-matrix sensors (e.g. Watermark)</strong></td><td>Ψ<sub>m</sub></td><td>Electrical resistance of a granular matrix (with a gypsum buffer) equilibrated with soil</td><td>±10 kPa</td><td>≈ 0 to −200 kPa</td><td>Cheap; robust; practical for irrigation scheduling</td><td>Needs temperature correction; slow response; not for very dry soil</td></tr>
   </tbody>
 </table>
 
@@ -219,13 +232,13 @@
 
 <h2>🇩🇿 Part VII — Algerian Applications: Water in a Thirsty Land</h2>
 
-<p>Algeria is a country defined by its relationship with water scarcity. With 85% of its 2.38 million km² territory classified as hyper-arid (&lt;100 mm/year), the nation's agriculture — its second-largest employer — depends critically on understanding and managing soil water. Three Algerian contexts illustrate the principles discussed above:</p>
+<p>Algeria is a country defined by its relationship with water scarcity. The Sahara covers more than four-fifths of its 2.38 million km² territory, and agriculture outside the oases depends on rainfall in the narrow Tell and on the semi-arid High Plateaux. Understanding and managing soil water is therefore central. Three Algerian contexts illustrate the principles discussed above:</p>
 
-<p><strong>The Mitidja Plain (600–800 mm/year):</strong> Algeria's most productive agricultural region, stretching 100 km west of Algiers, owes its fertility largely to deep silt loam and clay loam alluvial soils with exceptionally high AWC (~180–220 mm/m). However, urban sprawl has consumed an estimated 40% of this prime farmland since 1962, and the remaining soils face rising water tables and salinization from over-irrigation — osmotic potential becoming a significant constraint where Ψ<sub>o</sub> &lt; −200 kPa in affected zones (Halitim, 1988).</p>
+<p><strong>The Mitidja Plain (600–800 mm/year):</strong> One of Algeria's most productive agricultural regions, a coastal plain of about 100 km running east–west south and south-west of Algiers, owes its fertility largely to deep alluvial soils (loams, silt loams and clay loams) with high AWC (~180–220 mm/m). Urbanization has taken a large share of this farmland, and the plain's aquifer is heavily pumped for irrigation and drinking water: the documented problems are falling water levels and, near the coast, seawater intrusion, which can raise the salinity — and lower the osmotic potential — of irrigation water.</p>
 
-<p><strong>The semi-arid steppe (200–400 mm/year):</strong> Algeria's High Plateaux, stretching from the Tellian Atlas to the Saharan Atlas, receive marginal rainfall. Calcareous soils (Calcisols) with 15–30% calcium carbonate develop a petrocalcic horizon (croûte calcaire) that impedes infiltration and root penetration — effectively reducing available rooting depth and AWC to 50–80 mm. Traditional dryland farming of durum wheat and barley relies on fallow years to recharge soil water — a practice explained by the slow unsaturated redistribution of capillary water in these fine-textured soils. The steppe's native vegetation — <em>Stipa tenacissima</em> (halfa grass) and <em>Artemisia herba-alba</em> — are xerophytic species capable of extracting water to Ψ<sub>m</sub> &lt; −4,000 kPa, well beyond the conventional PWP of −1,500 kPa (Nedjraoui &amp; Bédrani, 2008).</p>
+<p><strong>The semi-arid steppe (200–400 mm/year):</strong> Algeria's High Plateaux, stretching from the Tellian Atlas to the Saharan Atlas, receive marginal rainfall. Calcareous soils (Calcisols) with 15–30% calcium carbonate develop a petrocalcic horizon (croûte calcaire) that impedes infiltration and root penetration — effectively reducing available rooting depth and AWC to 50–80 mm. Traditional dryland farming of durum wheat and barley relies on fallow years to recharge soil water — a practice explained by the slow unsaturated redistribution of capillary water in these fine-textured soils. The steppe's native vegetation — <em>Stipa tenacissima</em> (halfa grass) and <em>Artemisia herba-alba</em> — consists of xerophytic species that can keep extracting water at potentials below the conventional PWP of −1,500 kPa; its degradation by overgrazing and ploughing drives desertification of the steppe (Nedjraoui &amp; Bédrani, 2008).</p>
 
-<p><strong>Saharan oasis agriculture (&lt;50 mm/year):</strong> In the M'zab Valley (Ghardaïa), the Souf (El Oued), and the Touat-Tidikelt-Gourara system, agriculture depends entirely on groundwater irrigation from the Continental Intercalary and Terminal Complex aquifers — fossil water resources dating to Pleistocene pluvial periods. Soil water management here is dominated by the osmotic component: irrigation water with EC of 3–8 dS/m creates severe osmotic stress, requiring leaching fractions of 15–30% to prevent salt accumulation in the root zone. The « ghout » system of the Souf — growing date palms in excavated craters that reach the shallow water table — is an indigenous adaptation that bypasses surface evaporation by accessing capillary rise directly (Côte, 2005).</p>
+<p><strong>Saharan oasis agriculture (&lt;50 mm/year):</strong> In the M'zab Valley (Ghardaïa), the Souf (El Oued), and the Touat-Tidikelt-Gourara system, agriculture depends entirely on groundwater irrigation from the Continental Intercalary and Terminal Complex aquifers — fossil water resources dating to Pleistocene pluvial periods. Soil water management here is dominated by the osmotic component: irrigation waters are often saline (several dS/m), which creates osmotic stress and requires a leaching fraction — extra water applied to wash salts below the root zone — and a working drainage network (Allen et al., 1998). The « ghout » system of the Souf — growing date palms in excavated craters that reach the shallow water table — is an indigenous adaptation that bypasses surface evaporation by accessing capillary rise directly (Côte, 2005).</p>
 
 <hr>
 
@@ -237,7 +250,7 @@
 
 <p><strong>3. « Water always moves downward in soil. »</strong> Water moves along potential gradients, which can be in any direction. Capillary rise moves water upward. Evaporation at the surface creates upward potential gradients. Lateral flow follows hillslope gradients. Water moves toward roots in every direction because roots create local potential sinks.</p>
 
-<p><strong>4. « Dry soil cannot transmit water. »</strong> Even air-dry soil transmits water vapour through gas-phase diffusion — moisture moves along humidity gradients within the pore space. This vapour movement is slow but significant in arid environments and is the mechanism by which desert soils rewet from below following dew and temperature cycling (Hillel, 2004).</p>
+<p><strong>4. « Dry soil cannot transmit water. »</strong> Even air-dry soil transmits water vapour through gas-phase diffusion — moisture moves along humidity gradients within the pore space. This vapour movement is slow but significant in arid environments: at night, desert soils can gain small amounts of water at the surface from dew (from above) and from water vapour moving upward from deeper, warmer layers (from below) (Hillel, 2004).</p>
 
 <p><strong>5. « Sand has higher hydraulic conductivity than clay — always. »</strong> This is true <em>at saturation</em>, but at low water contents, clay may conduct water faster than sand. Sand's large pores drain quickly and become air-filled barriers, while clay's fine pores retain water and maintain hydraulic connectivity. The conductivity curves cross — a phenomenon critical for understanding layered soil profiles.</p>
 
@@ -249,31 +262,54 @@
 
 <p>Soil water is the invisible medium that transforms inert mineral particles into a living system capable of supporting terrestrial life. Its physics — governed by the interplay of gravitational, matric, and osmotic potentials — determines which plants can grow where, how much food an agricultural system can produce, whether slopes remain stable or fail, and how contaminants move through the subsurface. The tools for understanding soil water have evolved dramatically since Buckingham's 1907 capillary potential and Darcy's 1856 flow law — from Richards' 1931 equation governing unsaturated flow, through the van Genuchten 1980 parameterization of the water retention curve, to modern TDR sensors, neutron probes, and numerical simulation software that can model three-dimensional water movement through heterogeneous soil profiles in real time.</p>
 
-<p>For Algeria — a nation where 85% of the territory receives less rainfall than the global average evaporative demand, where agriculture employs a quarter of the workforce, and where climate projections indicate 10–20% rainfall decline by 2050 (IPCC, 2022) — the science of soil water is not academic abstraction. It is the knowledge that determines whether the Mitidja Plain retains its productivity, whether the steppe sustains its pastoral communities, whether Saharan oases manage their fossil water reserves sustainably, and ultimately whether a nation of 46 million people can feed itself in a warming, drying world. Understanding soil water is understanding survival.</p>
+<p>For Algeria — a mostly arid country where climate projections indicate a warmer and drier future for the Mediterranean region (IPCC, 2022) — the science of soil water is not an academic abstraction. It is the knowledge that determines whether the Mitidja Plain retains its productivity, whether the steppe sustains its pastoral communities, whether Saharan oases manage their fossil water reserves sustainably, and how far the country can feed a growing population.</p>
 
 <hr>
+
+<h2>✏️ Self-check</h2>
+<details class="self-check"><summary>1. Convert a matric potential of −33 kPa into cm of water and pF.</summary><p>h = 33 / 0.0981 ≈ 336 cm of water; pF = log₁₀(336) ≈ 2.53.</p></details>
+<details class="self-check"><summary>2. Why is the hygroscopic coefficient at pF ≈ 4.5 and not pF 5.5?</summary><p>It is the water held at ≈ 98% relative humidity, i.e. ≈ −3.1 MPa = −3,100 kPa ≈ 31,600 cm of water, so pF = log₁₀(31,600) ≈ 4.5. pF 5.5 (≈ −31,000 kPa) corresponds to a much drier state.</p></details>
+<details class="self-check"><summary>3. A silt loam has θ<sub>FC</sub> = 0.32 and θ<sub>PWP</sub> = 0.10. How much available water (mm) does a 60 cm root zone hold, and after how many mm of use should it be irrigated (50% allowable depletion)?</summary><p>AWC = (0.32 − 0.10) × 600 mm = <strong>132 mm</strong>; irrigate after ≈ 66 mm have been used.</p></details>
+<details class="self-check"><summary>4. A saturated silt loam with K<sub>sat</sub> = 0.68 cm/h drains under a unit hydraulic gradient. What is the Darcy flux, and how many litres pass through 1 m² in one hour?</summary><p>q = K<sub>sat</sub> × 1 = 0.68 cm/h = 6.8 mm/h; 6.8 mm over 1 m² = 6.8 L per hour.</p></details>
+<details class="self-check"><summary>5. What drives water uptake by the roots of a transpiring wheat plant at midday?</summary><p>Transpiration: evaporation from leaves puts the xylem water under tension, which propagates to the roots and lowers their water potential below that of the soil (cohesion–tension). Osmotic adjustment only helps keep the gradient under drought or salinity.</p></details>
+<details class="self-check"><summary>6. In which pore classes is the available water stored, and why does a clay hold so much unavailable water?</summary><p>In micropores (5–30 µm) and ultramicropores larger than ≈ 0.2 µm, which are full at field capacity and empty before −1,500 kPa. A clay has a large volume of pores smaller than 0.2 µm and large surfaces, where water is held below −1,500 kPa.</p></details>
 
 <h2>📚 References</h2>
 
 <p>Allen, R. G., Pereira, L. S., Raes, D., &amp; Smith, M. (1998). <em>Crop evapotranspiration: Guidelines for computing crop water requirements</em>. FAO Irrigation and Drainage Paper No. 56. Food and Agriculture Organization.</p>
 <p>Brady, N. C., &amp; Weil, R. R. (2017). <em>The nature and properties of soils</em> (15th ed.). Pearson.</p>
+<p>Brewer, R. (1964). <em>Fabric and mineral analysis of soils</em>. John Wiley &amp; Sons.</p>
 <p>Briggs, L. J., &amp; Shantz, H. L. (1912). The wilting coefficient for different plants and its indirect determination. <em>USDA Bureau of Plant Industry Bulletin</em>, <em>230</em>, 1–83.</p>
 <p>Brooks, R. H., &amp; Corey, A. T. (1964). <em>Hydraulic properties of porous media</em>. Hydrology Paper No. 3. Colorado State University.</p>
 <p>Buckingham, E. (1907). <em>Studies on the movement of soil moisture</em>. USDA Bureau of Soils Bulletin No. 38.</p>
 <p>Côte, M. (2005). <em>La ville et le désert : Le Bas-Sahara algérien</em>. Karthala.</p>
 <p>Darcy, H. (1856). <em>Les fontaines publiques de la ville de Dijon</em>. Dalmont.</p>
 <p>Feddes, R. A., Kowalik, P. J., &amp; Zaradny, H. (1978). <em>Simulation of field water use and crop yield</em>. Simulation Monographs. Pudoc.</p>
+<p>Gardner, W., &amp; Kirkham, D. (1952). Determination of soil moisture by neutron scattering. <em>Soil Science</em>, <em>73</em>(5), 391–401.</p>
+<p>Gardner, W. H. (1986). Water content. In A. Klute (Ed.), <em>Methods of soil analysis: Part 1 — Physical and mineralogical methods</em> (2nd ed., pp. 493–544). American Society of Agronomy.</p>
 <p>Green, W. H., &amp; Ampt, G. A. (1911). Studies on soil physics: I. The flow of air and water through soils. <em>Journal of Agricultural Science</em>, <em>4</em>(1), 1–24.</p>
+<p>Haines, W. B. (1930). Studies in the physical properties of soil: V. The hysteresis effect in capillary properties, and the modes of moisture distribution associated therewith. <em>The Journal of Agricultural Science</em>, <em>20</em>(1), 97–116.</p>
 <p>Halitim, A. (1988). <em>Sols des régions arides d'Algérie</em>. Office des Publications Universitaires.</p>
 <p>Hillel, D. (2004). <em>Introduction to environmental soil physics</em>. Academic Press.</p>
 <p>Horton, R. E. (1933). The role of infiltration in the hydrologic cycle. <em>Transactions of the American Geophysical Union</em>, <em>14</em>(1), 446–460.</p>
+<p>IPCC. (2022). <em>Climate change 2022: Impacts, adaptation and vulnerability. Contribution of Working Group II to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change</em>. Cambridge University Press.</p>
 <p>Jury, W. A., &amp; Horton, R. (2004). <em>Soil physics</em> (6th ed.). John Wiley &amp; Sons.</p>
-<p>Montgomery, D. R. (2007). <em>Dirt: The erosion of civilizations</em>. University of California Press.</p>
+<p>Lieth, H. (1975). Modeling the primary productivity of the world. In H. Lieth &amp; R. H. Whittaker (Eds.), <em>Primary productivity of the biosphere</em> (pp. 237–263). Springer.</p>
+<p>Mualem, Y. (1974). A conceptual model of hysteresis. <em>Water Resources Research</em>, <em>10</em>(3), 514–520.</p>
 <p>Nedjraoui, D., &amp; Bédrani, S. (2008). La désertification dans les steppes algériennes. <em>VertigO</em>, <em>8</em>(1). https://doi.org/10.4000/vertigo.5375</p>
 <p>Nimmo, J. R. (2005). Unsaturated zone flow processes. In M. G. Anderson &amp; J. J. McDonnell (Eds.), <em>Encyclopedia of hydrological sciences</em> (pp. 2299–2322). Wiley.</p>
 <p>Philip, J. R. (1957). The theory of infiltration: 1. The infiltration equation and its solution. <em>Soil Science</em>, <em>83</em>(5), 345–357.</p>
+<p>Philip, J. R. (1966). Plant water relations: Some physical aspects. <em>Annual Review of Plant Physiology</em>, <em>17</em>, 245–268.</p>
+<p>Rawls, W. J., Brakensiek, D. L., &amp; Saxton, K. E. (1982). Estimation of soil water properties. <em>Transactions of the ASAE</em>, <em>25</em>(5), 1316–1320.</p>
+<p>Richards, L. A. (1928). The usefulness of capillary potential to soil moisture and plant investigators. <em>Journal of Agricultural Research</em>, <em>37</em>(12), 719–742.</p>
 <p>Richards, L. A. (1931). Capillary conduction of liquids through porous mediums. <em>Physics</em>, <em>1</em>(5), 318–333. https://doi.org/10.1063/1.1745010</p>
+<p>Richards, L. A. (1941). A pressure-membrane extraction apparatus for soil solution. <em>Soil Science</em>, <em>51</em>(5), 377–386.</p>
+<p>Richards, L. A., &amp; Weaver, L. R. (1943). Fifteen-atmosphere percentage as related to the permanent wilting percentage. <em>Soil Science</em>, <em>56</em>(5), 331–340.</p>
+<p>Romano, N., &amp; Santini, A. (2002). Field. In J. H. Dane &amp; G. C. Topp (Eds.), <em>Methods of soil analysis: Part 4 — Physical methods</em> (pp. 721–738). Soil Science Society of America.</p>
+<p>Schofield, R. K. (1935). The pF of the water in soil. <em>Transactions of the Third International Congress of Soil Science</em>, <em>2</em>, 37–48.</p>
 <p>Šimůnek, J., van Genuchten, M. T., &amp; Šejna, M. (2016). Recent developments and applications of the HYDRUS computer software packages. <em>Vadose Zone Journal</em>, <em>15</em>(7). https://doi.org/10.2136/vzj2016.04.0033</p>
+<p>Soil Science Society of America. (2008). <em>Glossary of soil science terms 2008</em>. Soil Science Society of America.</p>
 <p>Topp, G. C., Davis, J. L., &amp; Annan, A. P. (1980). Electromagnetic determination of soil water content: Measurements in coaxial transmission lines. <em>Water Resources Research</em>, <em>16</em>(3), 574–582.</p>
+<p>van den Honert, T. H. (1948). Water transport in plants as a catenary process. <em>Discussions of the Faraday Society</em>, <em>3</em>, 146–153.</p>
 <p>van Genuchten, M. T. (1980). A closed-form equation for predicting the hydraulic conductivity of unsaturated soils. <em>Soil Science Society of America Journal</em>, <em>44</em>(5), 892–898.</p>
 <p>Veihmeyer, F. J., &amp; Hendrickson, A. H. (1931). The moisture equivalent as a measure of the field capacity of soils. <em>Soil Science</em>, <em>32</em>(3), 181–194.</p>

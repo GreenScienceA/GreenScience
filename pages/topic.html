@@ -4,17 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Green Science — Topic</title>
-  <link rel="icon" type="image/svg+xml" href="../SS.svg">
+  <link rel="icon" type="image/png" href="../files/images/logo/logo-192.png">
+  <link rel="apple-touch-icon" href="../files/images/logo/logo-192.png">
   <meta name="theme-color" content="#0a0f0a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta property="og:title" content="Green Science — Topic">
   <meta property="og:description" content="Video lessons, explanations, exercises, quizzes, and books for this topic.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="../SS.svg">
+  <meta property="og:image" content="https://greensciencea.github.io/GreenScience/files/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('gs_theme')||'dark')}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Noto+Kufi+Arabic:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
@@ -24,7 +29,7 @@
 
   <nav class="nav-bar" role="navigation" aria-label="Main navigation"><div class="nav-inner">
     <a href="../index.html" class="nav-brand">
-      <img src="../SS.svg" width="30" height="30" alt="logo">
+      <img class="site-logo" src="../files/images/logo/logo.png" data-anim="../files/images/logo/logo-anim.webp" width="30" height="30" alt="Green Science logo">
       <span data-i18n="siteName">Green Science</span>
     </a>
     <div class="nav-right">
@@ -270,11 +275,15 @@ function render() {
       '</div></div>';
   }
 
-  // ── Video Course (collapsible — always show) ──
-  h += colSec('video', '🎬', 'videoSection', 0, 'vidContent');
+  // ── Video Course (collapsible — only if has a video or playlist) ──
+  if (hasVideo || hasPlaylist) {
+    h += colSec('video', '🎬', 'videoSection', 0, 'vidContent');
+  }
 
-  // ── Course Chapters (collapsible — always show) ──
-  h += colSec('courses', '📚', 'courseSection', hasCF ? topic.courseFiles.length : 0, 'cfContent');
+  // ── Course Chapters (collapsible — only if has data) ──
+  if (hasCF) {
+    h += colSec('courses', '📚', 'courseSection', topic.courseFiles.length, 'cfContent');
+  }
 
   // ── Exercises TD & TP (collapsible — only if has data) ──
   if (hasEx) {
@@ -321,20 +330,18 @@ function render() {
   //    explanation: 'explanations/soil/texture.html'   → OLD: loads texture.html directly (one language)
   //
   function loadExplanation() {
-    if (!hasExplanation) { console.log('[Expl] skipped: no explanation path'); return; }
+    if (!hasExplanation) return;
     var explWrap = document.getElementById('explContent');
-    if (!explWrap) { console.log('[Expl] skipped: no DOM element'); return; }
+    if (!explWrap) return;
     explWrap.innerHTML = '<div class="expl-loading"><span>...</span></div>';
     var base = ROOT + topic.explanation;
-    console.log('[Expl] base:', base, '| lang:', currentLang);
 
     // If path already ends with .html → old format, fetch directly
     if (base.slice(-5) === '.html') {
-      console.log('[Expl] old format → fetch:', base);
       fetch(base)
-        .then(function(res) { console.log('[Expl]', base, '→', res.status); return res.ok ? res.text() : ''; })
+        .then(function(res) { return res.ok ? res.text() : ''; })
         .then(function(html) { showExplanation(explWrap, html); })
-        .catch(function(e) { console.error('[Expl] ERROR:', e); showExplanation(explWrap, ''); });
+        .catch(function() { showExplanation(explWrap, ''); });
       return;
     }
 
@@ -342,25 +349,21 @@ function render() {
     var langUrl = base + '.' + currentLang + '.html';
     var enUrl = base + '.en.html';
     var plainUrl = base + '.html';
-    console.log('[Expl] try:', langUrl);
 
     fetch(langUrl)
       .then(function(res) {
-        console.log('[Expl]', langUrl, '→', res.status);
         if (res.ok) return res.text();
         if (currentLang !== 'en') {
-          console.log('[Expl] fallback:', enUrl);
-          return fetch(enUrl).then(function(r) { console.log('[Expl]', enUrl, '→', r.status); return r.ok ? r.text() : null; });
+          return fetch(enUrl).then(function(r) { return r.ok ? r.text() : null; });
         }
         return null;
       })
       .then(function(html) {
         if (html) return html;
-        console.log('[Expl] fallback:', plainUrl);
-        return fetch(plainUrl).then(function(r) { console.log('[Expl]', plainUrl, '→', r.status); return r.ok ? r.text() : ''; });
+        return fetch(plainUrl).then(function(r) { return r.ok ? r.text() : ''; });
       })
-      .then(function(html) { console.log('[Expl] loaded:', html ? html.length + ' chars' : 'EMPTY'); showExplanation(explWrap, html); })
-      .catch(function(e) { console.error('[Expl] ERROR:', e); showExplanation(explWrap, ''); });
+      .then(function(html) { showExplanation(explWrap, html); })
+      .catch(function() { showExplanation(explWrap, ''); });
   }
 
   function showExplanation(wrap, html) {
@@ -381,28 +384,23 @@ function render() {
   }
   loadExplanation();
 
-  // ── Populate: Video ──
+  // ── Populate: Video — only if section exists ──
   var vidWrap = document.getElementById('vidContent');
-  var vidHtml = '';
-  if (hasVideo) {
-    vidHtml += '<div class="video-wrap"><div class="video-frame">' +
-      '<iframe src="https://www.youtube-nocookie.com/embed/' + topic.videoId + '?rel=0&modestbranding=1" ' +
-      'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" ' +
-      'allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div>';
-  } else {
-    vidHtml += '<div class="video-wrap"><div class="video-placeholder">' +
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>' +
-      '<span>' + tr('videoSoon') + '</span></div></div>';
+  if (vidWrap) {
+    var vidHtml = '';
+    if (hasVideo) {
+      vidHtml += '<div class="video-wrap">' + ytEmbed(topic.videoId) + '</div>';
+    }
+    if (hasPlaylist) {
+      vidHtml += '<a href="' + topic.playlist + '" target="_blank" rel="noopener" class="playlist-link">' +
+        ytSvg + ' ' + tr('watchPlaylist') + '</a>';
+    }
+    vidWrap.innerHTML = vidHtml;
   }
-  if (hasPlaylist) {
-    vidHtml += '<a href="' + topic.playlist + '" target="_blank" rel="noopener" class="playlist-link">' +
-      ytSvg + ' ' + tr('watchPlaylist') + '</a>';
-  }
-  vidWrap.innerHTML = vidHtml;
 
-  // ── Populate: Course files ──
-  var cfWrap = document.getElementById('cfContent');
+  // ── Populate: Course files — only if section exists ──
   if (hasCF) {
+    var cfWrap = document.getElementById('cfContent');
     var cfList = document.createElement('div'); cfList.className = 'row-list';
     sortByTitle(topic.courseFiles).forEach(function(cf) {
       var r = document.createElement('div'); r.className = 'row-item';
@@ -413,8 +411,6 @@ function render() {
       cfList.appendChild(r);
     });
     cfWrap.appendChild(cfList);
-  } else {
-    cfWrap.innerHTML = '<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg><p>' + tr('noContent') + '</p></div>';
   }
 
   // ── Populate: Exercises (TD & TP) — only if section exists ──
@@ -462,7 +458,8 @@ function render() {
     var bkWrap = document.getElementById('bkContent');
     var bkGrid = document.createElement('div'); bkGrid.className = 'book-grid';
     var sortedBooks = sortByTitle(topic.books);
-    var bkToShow = sortedBooks.length > BOOKS_INLINE_LIMIT ? sortedBooks.slice(0, BOOKS_INLINE_LIMIT) : sortedBooks;
+    var bookLimit = inlineBookLimit(bkWrap);
+    var bkToShow = sortedBooks.slice(0, bookLimit);
     bkToShow.forEach(function(bk) {
       var card = document.createElement('div'); card.className = 'book-card';
       var coverHtml = bk.cover
@@ -479,7 +476,7 @@ function render() {
       bkGrid.appendChild(card);
     });
     bkWrap.appendChild(bkGrid);
-    if (topic.books.length > BOOKS_INLINE_LIMIT) {
+    if (topic.books.length > bookLimit) {
       bkWrap.insertAdjacentHTML('beforeend', '<div class="books-view-all"><a href="books.html">' + tr('booksViewAll') + ' (' + topic.books.length + ')</a></div>');
     }
   }
@@ -489,6 +486,7 @@ function render() {
 if (topic) {
   loadCollapseState();
   setLang(initLang());
+  watchInlineBooks(topic.books, 'bkContent', onLangChange);
   // Track this visit for "Recently Visited" on home page
   trackVisit({
     id: topic.id,

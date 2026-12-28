@@ -4,11 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>All Modules — Green Science</title>
-  <link rel="icon" type="image/svg+xml" href="../SS.svg">
+  <link rel="icon" type="image/png" href="../files/images/logo/logo-192.png">
+  <link rel="apple-touch-icon" href="../files/images/logo/logo-192.png">
   <meta name="theme-color" content="#0a0f0a">
+  <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('gs_theme')||'dark')}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Noto+Kufi+Arabic:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
@@ -17,7 +19,7 @@
   <div class="grain"></div>
   <nav class="nav-bar"><div class="nav-inner">
     <a href="../index.html" class="nav-brand">
-      <img src="../SS.svg" width="30" height="30" alt="logo">
+      <img class="site-logo" src="../files/images/logo/logo.png" data-anim="../files/images/logo/logo-anim.webp" width="30" height="30" alt="Green Science logo">
       <span data-i18n="siteName">Green Science</span></a>
     <div class="nav-right">
       <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme"><svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg><svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></button>
@@ -53,10 +55,6 @@ function onLangChange() { render(); }
 
 function render() {
   var el = document.getElementById('main');
-  var limit = typeof MODULES_GRID_LIMIT !== 'undefined' ? MODULES_GRID_LIMIT : 12;
-  var pinned = getPinnedModules();
-  var pinnedCount = pinned ? pinned.length : 0;
-
   var h = '<div class="breadcrumb"><a href="../index.html">' + tr('backHome') + '</a><span class="sep">›</span><span class="current">' + tr('allModulesTitle') + '</span></div>';
   h += '<div class="page-hero"><div class="page-icon" style="background:linear-gradient(135deg,#2ECC71,#27AE60)">📦</div><div><h1 class="page-title">' + tr('allModulesTitle') + '</h1><p class="page-desc">' + modules.length + ' ' + tr('modulesTotal') + '</p></div></div>';
 
@@ -74,7 +72,6 @@ function render() {
   });
   h += '</div>';
 
-  h += '<div class="pin-info">' + tr('pinnedModules') + ': <strong>' + pinnedCount + '/' + limit + '</strong></div>';
   h += '<div id="modResults"></div>';
   h += '<footer><div id="contactSlot"></div><div style="margin-top:16px">&copy; Ouali Abdelouahad - والي عبد الواحد </div></footer>';
   el.innerHTML = h;
@@ -101,8 +98,10 @@ function renderResults() {
     return;
   }
 
-  var pinned = getPinnedModules();
+  // Modules with content first, then "coming soon"
   var sorted = filtered.slice().sort(function(a, b) {
+    var aS = isComingSoon(a) ? 1 : 0, bS = isComingSoon(b) ? 1 : 0;
+    if (aS !== bS) return aS - bS;
     return localText(a.title).localeCompare(localText(b.title), currentLang);
   });
 
@@ -110,33 +109,21 @@ function renderResults() {
   sorted.forEach(function(mod) {
     var grad = catGradients[mod.category] || catGradients.general;
     var subC = mod.subModules ? mod.subModules.length : 0;
-    var topC = mod.subModules ? mod.subModules.reduce(function(s,sm){ return s+(sm.topics?sm.topics.length:0); },0) : 0;
-    var pin = pinned && pinned.indexOf(mod.id) !== -1;
+    var topC = countModuleTopics(mod);
+    var soon = topC === 0;
 
-    h += '<div class="allmod-card' + (pin ? ' pinned' : '') + '">';
+    h += '<div class="allmod-card' + (soon ? ' card-soon' : '') + '">';
     h += '<a href="module.html?id=' + mod.id + '" class="allmod-link">';
     h += '<div class="allmod-icon" style="background:' + grad + '">' + mod.icon + '</div>';
     h += '<div class="allmod-info"><div class="allmod-title">' + localText(mod.title) + '</div>';
     h += '<div class="allmod-desc">' + localText(mod.description) + '</div>';
-    h += '<div class="allmod-stats">' + subC + ' ' + tr('subModulesLabel').toLowerCase() + ' · ' + topC + ' ' + tr('topicsLabel').toLowerCase() + '</div>';
-    h += '</div></a>';
-    h += '<button class="pin-btn' + (pin ? ' active' : '') + '" onclick="doTogglePin(\'' + mod.id + '\')" title="' + tr(pin ? 'unpinModule' : 'pinModule') + '">';
-    h += '<svg viewBox="0 0 24 24" fill="' + (pin ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>';
-    h += '</button></div>';
+    h += '<div class="allmod-stats">' + (soon
+      ? '<span class="soon-badge">⏳ ' + tr('servicesComingSoon') + '</span>'
+      : subC + ' ' + tr('subModulesLabel').toLowerCase() + ' · ' + topC + ' ' + tr('topicsLabel').toLowerCase()) + '</div>';
+    h += '</div></a></div>';
   });
   h += '</div>';
   container.innerHTML = h;
-}
-
-function doTogglePin(modId) {
-  var limit = typeof MODULES_GRID_LIMIT !== 'undefined' ? MODULES_GRID_LIMIT : 12;
-  var ok = togglePin(modId);
-  if (!ok) { alert(tr('pinLimitMsg')); return; }
-  renderResults();
-  // Update pin count
-  var pinned = getPinnedModules();
-  var info = document.querySelector('.pin-info');
-  if (info) info.innerHTML = tr('pinnedModules') + ': <strong>' + (pinned ? pinned.length : 0) + '/' + limit + '</strong>';
 }
 
 setLang(initLang());

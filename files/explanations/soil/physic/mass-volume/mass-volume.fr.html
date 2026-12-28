@@ -1,10 +1,22 @@
 <h2>⚖️ Relations Masse-Volume : L'architecture quantitative du sol</h2>
 
-<p>En 1927, un agronome suédois nommé Albert Atterberg — le même scientifique qui nous donna les limites d'Atterberg pour la consistance des argiles — posa une question d'une simplicité trompeuse : <em>comment décrit-on un sol de manière complète en utilisant uniquement la masse et le volume ?</em> Son intuition, affinée au cours des décennies suivantes par le physicien danois Edgar Buckingham et le physicien du sol israélien Daniel Hillel, était que chaque propriété physique du sol — sa résistance, son drainage, son comportement thermique, sa capacité à sustenter les racines — se réduit en définitive à <strong>la manière dont la masse et le volume sont distribués entre trois phases : solide, liquide et gazeuse</strong>. C'est le cadre masse-volume, et il est à la physique du sol ce que le tableau périodique est à la chimie : la structure organisatrice sur laquelle tout le reste est construit (Hillel, 2004).</p>
+<p>En 1907, le physicien américain Edgar Buckingham, au Bureau of Soils de l'USDA, montra que le mouvement de l'eau dans un sol non saturé dépend de la part de l'espace poral que l'eau occupe (Buckingham, 1907). En 1925, l'ingénieur autrichien Karl Terzaghi publia <em>Erdbaumechanik</em>, l'ouvrage fondateur de la mécanique des sols moderne, et avec lui un schéma simple encore utilisé dans tous les cours de science du sol : une motte de sol décomposée en ses parties solide, eau et air, avec les volumes d'un côté et les masses de l'autre (Terzaghi, 1925). Ces deux idées reposent sur la même observation : de nombreuses propriétés physiques du sol — sa résistance, son drainage, son comportement thermique, sa capacité à alimenter les racines — dépendent de <strong>la manière dont la masse et le volume sont distribués entre trois phases : solide, liquide et gazeuse</strong>. C'est le cadre masse-volume, la structure organisatrice sur laquelle repose l'essentiel de la physique du sol (Hillel, 2004).</p>
 
 <p>Pour comprendre pourquoi cela importe, considérons un problème pratique. Un ingénieur d'irrigation dans la plaine de la Mitidja au sud d'Alger doit décider quelle quantité d'eau appliquer à un champ de blé. Trop peu, et la culture souffre de stress hydrique. Trop, et le sol gorgé d'eau prive les racines d'oxygène, favorisant l'anaérobiose et la pourriture racinaire. La réponse dépend entièrement de la connaissance de l'état masse-volume actuel du sol : quelle proportion du volume du sol est minéral solide, quelle proportion est espace poral, quelle proportion de cet espace poral est déjà remplie d'eau, et quelle proportion reste remplie d'air. Chaque calendrier d'irrigation, chaque conception de drainage, chaque calcul de fondation en géotechnique, et chaque modèle de transport de contaminants en sciences de l'environnement commence ici — par les relations masse-volume du sol (Jury &amp; Horton, 2004).</p>
 
 <blockquote>💡 <strong>Le principe fondamental :</strong> Le sol est un <strong>milieu poreux triphasique</strong> — un mélange de particules solides (minéraux + matière organique), de liquide (eau + solutés dissous) et de gaz (air du sol). Les relations masse-volume sont le cadre mathématique qui quantifie les proportions, les densités et l'état hydrique de ces trois phases. Maîtrisez ces relations, et vous possédez le fondement quantitatif sur lequel toute la physique du sol, la mécanique des sols, l'hydrologie et le génie agricole sont construits (Hillel, 2004 ; Brady &amp; Weil, 2017).</blockquote>
+
+<div class="lesson-objectives">
+<h3>🎯 Objectifs d'apprentissage</h3>
+<p>À la fin de cette leçon, vous serez capable de :</p>
+<ul>
+<li>Décrire le sol comme un système triphasique et tracer son diagramme de phases (volumes d'un côté, masses de l'autre).</li>
+<li>Définir la masse volumique apparente, la masse volumique réelle, la porosité, l'indice des vides, les teneurs en eau et le degré de saturation.</li>
+<li>Calculer tous les paramètres masse-volume à partir d'un prélèvement au cylindre (masse humide, masse sèche, volume).</li>
+<li>Convertir la teneur en eau pondérale en teneur volumique et la porosité en indice des vides.</li>
+<li>Interpréter la masse volumique apparente et la porosité d'aération pour la croissance racinaire et l'aération.</li>
+</ul>
+</div>
 
 <hr>
 
@@ -18,8 +30,8 @@
   </thead>
   <tbody>
     <tr><td>🪨 <strong>Solide</strong></td><td>Particules minérales (quartz, feldspaths, minéraux argileux, carbonates, oxydes de fer) + matière organique (humus, racines, organismes)</td><td>45–65 % du volume total</td><td>Squelette rigide — fournit structure et réactivité chimique</td></tr>
-    <tr><td>💧 <strong>Liquide</strong></td><td>Eau + substances dissoutes (ions, acides organiques, nutriments)</td><td rowspan="2">35–55 % du volume total (partagé entre liquide et gaz — leur rapport change dynamiquement)</td><td>Phase mobile — milieu de transport pour nutriments et contaminants</td></tr>
-    <tr><td>💨 <strong>Gaz</strong></td><td>Air du sol (≈78 % N₂, 20,5 % O₂, 0,5–5 % CO₂, traces de CH₄, N₂O, NH₃)</td><td>Phase compressible — fournit l'O₂ pour la respiration racinaire et les organismes du sol</td></tr>
+    <tr><td>💧 <strong>Liquide</strong></td><td>Eau + substances dissoutes (ions, acides organiques, nutriments)</td><td>Part variable des 35–55 % d'espace poral (souvent ≈ 15–40 % du volume total)</td><td>Phase mobile — milieu de transport pour nutriments et contaminants</td></tr>
+    <tr><td>💨 <strong>Gaz</strong></td><td>Air du sol (≈78 % N₂, 20,5 % O₂, 0,5–5 % CO₂, traces de CH₄, N₂O, NH₃)</td><td>Reste de l'espace poral (souvent ≈ 5–30 % du volume total) ; liquide + gaz = porosité totale</td><td>Phase compressible — fournit l'O₂ pour la respiration racinaire et les organismes du sol</td></tr>
   </tbody>
 </table>
 
@@ -63,9 +75,9 @@
 
 <h3>1. Masse volumique apparente (ρ<sub>b</sub>) — L'indicateur de compaction</h3>
 
-<p>La masse volumique apparente est sans doute la <strong>propriété physique individuelle la plus importante</strong> en science du sol appliquée. C'est la masse du sol séché à l'étuve (séché à 105 °C pendant 24 heures pour éliminer toute l'eau gravitaire et capillaire) divisée par le volume total de l'échantillon non perturbé (solides + pores) :</p>
+<p>La masse volumique apparente est sans doute la <strong>propriété physique individuelle la plus importante</strong> en science du sol appliquée. C'est la masse du sol séché à l'étuve (séché jusqu'à masse constante à 105 °C, en général 24–48 heures, ce qui élimine toute l'eau libre et adsorbée) divisée par le volume total de l'échantillon non perturbé (solides + pores) :</p>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(39,174,96,0.07); border-radius:8px;">
+<p class="formula">
   <strong>ρ<sub>b</sub> = M<sub>s</sub> / V<sub>t</sub></strong> &nbsp;&nbsp;(unités : g/cm³, kg/m³ ou Mg/m³)
 </p>
 
@@ -93,7 +105,7 @@
 
 <p>La masse totale (solides + eau) divisée par le volume total — représentant le sol tel qu'il existe sur le terrain dans son état d'humidité actuel :</p>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(39,174,96,0.07); border-radius:8px;">
+<p class="formula">
   <strong>ρ<sub>t</sub> = (M<sub>s</sub> + M<sub>w</sub>) / V<sub>t</sub> = ρ<sub>b</sub>(1 + w)</strong>
 </p>
 
@@ -103,7 +115,7 @@
 
 <p>La masse volumique des particules solides elles-mêmes, tout espace poral exclu — mesurée en divisant la masse des solides séchés à l'étuve par le volume occupé par la phase solide uniquement :</p>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(39,174,96,0.07); border-radius:8px;">
+<p class="formula">
   <strong>ρ<sub>s</sub> = M<sub>s</sub> / V<sub>s</sub></strong> &nbsp;&nbsp;(unités : g/cm³)
 </p>
 
@@ -134,7 +146,7 @@
 
 <p>Le rapport de la masse volumique des particules à la masse volumique de l'eau à 4 °C (ρ<sub>w</sub> = 1,000 g/cm³ = 1 000 kg/m³) :</p>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(39,174,96,0.07); border-radius:8px;">
+<p class="formula">
   <strong>G<sub>s</sub> = ρ<sub>s</sub> / ρ<sub>w</sub></strong> &nbsp;&nbsp;(adimensionnel ; pour la plupart des sols G<sub>s</sub> ≈ 2,65)
 </p>
 
@@ -142,23 +154,23 @@
 
 <h3>5. Volume spécifique (V<sub>b</sub>) — L'inverse</h3>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(39,174,96,0.07); border-radius:8px;">
+<p class="formula">
   <strong>V<sub>b</sub> = 1 / ρ<sub>b</sub> = V<sub>t</sub> / M<sub>s</sub></strong> &nbsp;&nbsp;(unités : cm³/g)
 </p>
 
-<p>Le volume occupé par un gramme de sol séché à l'étuve, incluant son espace poral associé. Utile pour convertir entre les calculs massiques et volumiques. Plage : 0,45–1,4 cm³/g. Pour un sol agricole typique avec ρ<sub>b</sub> = 1,3 g/cm³, V<sub>b</sub> = 0,77 cm³/g.</p>
+<p>Le volume occupé par un gramme de sol séché à l'étuve, incluant son espace poral associé. Utile pour convertir entre les calculs massiques et volumiques. Plage : ≈ 0,45–1,4 cm³/g pour les sols minéraux (jusqu'à ≈ 10 cm³/g dans la tourbe, où ρ<sub>b</sub> ≈ 0,1). Pour un sol agricole typique avec ρ<sub>b</sub> = 1,3 g/cm³, V<sub>b</sub> = 0,77 cm³/g.</p>
 
 <hr>
 
 <h2>🕳️ Partie III — Porosité : L'architecture du vide</h2>
 
-<p>Si la masse volumique décrit combien de matière solide est compactée dans un volume, la <strong>porosité décrit combien d'espace vide subsiste</strong>. Cet espace vide — le réseau poral — est là où tout se passe : l'eau y circule, l'air y diffuse, les racines y croissent, les micro-organismes le colonisent. Sans porosité adéquate, le sol devient une pierre impénétrable. Le grand physicien du sol L. A. Richards, qui développa l'appareil à plaque de pression en 1941, écrivit : « L'espace poral est l'espace vital du sol — ses poumons, ses vaisseaux sanguins et ses autoroutes » (Richards, 1954).</p>
+<p>Si la masse volumique décrit combien de matière solide est compactée dans un volume, la <strong>porosité décrit combien d'espace vide subsiste</strong>. Cet espace vide — le réseau poral — est là où tout se passe : l'eau y circule, l'air y diffuse, les racines y croissent, les micro-organismes le colonisent. Sans porosité adéquate, ni les racines ni l'eau ne peuvent circuler dans le sol. On peut se représenter le réseau poral comme à la fois les poumons et les voies de circulation du sol. Cette partie ne donne que les formules masse-volume ; les classes de taille des pores, leur lien avec le potentiel matriciel et la gestion de la porosité sont traités dans le thème <strong>Porosité du sol</strong>.</p>
 
 <h3>1. Porosité totale (P ou n) — Le grand total</h3>
 
 <p>La fraction du volume total du sol occupée par les pores (vides) — remplis d'eau et remplis d'air confondus :</p>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(99,102,241,0.07); border-radius:8px;">
+<p class="formula">
   <strong>P = V<sub>p</sub> / V<sub>t</sub> = (V<sub>a</sub> + V<sub>l</sub>) / V<sub>t</sub> = 1 − (ρ<sub>b</sub> / ρ<sub>s</sub>)</strong>
 </p>
 
@@ -178,11 +190,11 @@
   </tbody>
 </table>
 
-<blockquote>🧠 <strong>Le paradoxe de la porosité :</strong> Les sols argileux ont une porosité totale <em>plus élevée</em> que les sols sableux — pourtant ils drainent <em>plus lentement</em>. Pourquoi ? Parce que les pores des argiles sont principalement des <strong>micropores</strong> (&lt; 0,05 mm) qui retiennent l'eau par forces capillaires, tandis que les pores des sables sont principalement des <strong>macropores</strong> (&gt; 0,05 mm) qui se vident librement sous l'effet de la gravité. La porosité totale indique combien d'espace existe ; la <em>distribution de taille des pores</em> indique comment cet espace se comporte (Brady &amp; Weil, 2017).</blockquote>
+<blockquote>🧠 <strong>Le paradoxe de la porosité :</strong> Les sols argileux ont une porosité totale <em>plus élevée</em> que les sols sableux — pourtant ils drainent <em>plus lentement</em>. Pourquoi ? Parce que les pores des argiles sont principalement des pores fins (<strong>micropores</strong> de 5–30 µm et plus petits) qui retiennent l'eau par forces capillaires et d'adsorption, tandis que les sols sableux ont une plus grande part de pores grossiers (<strong>macropores</strong> &gt; 75 µm et mésopores) qui se vident librement sous l'effet de la gravité. La porosité totale indique combien d'espace existe ; la <em>distribution de taille des pores</em> indique comment cet espace se comporte (Brady &amp; Weil, 2017).</blockquote>
 
 <h3>2. Indice des vides (e) — Le standard géotechnique</h3>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(99,102,241,0.07); border-radius:8px;">
+<p class="formula">
   <strong>e = V<sub>p</sub> / V<sub>s</sub> = P / (1 − P) = (ρ<sub>s</sub> / ρ<sub>b</sub>) − 1</strong>
 </p>
 
@@ -192,17 +204,17 @@
 
 <h3>3. Porosité d'aération (F<sub>a</sub> ou n<sub>a</sub>) — La mesure d'aération</h3>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(239,68,68,0.07); border-radius:8px;">
+<p class="formula">
   <strong>F<sub>a</sub> = V<sub>a</sub> / V<sub>t</sub> = P − θ</strong>
 </p>
 
 <p>La porosité d'aération est la fraction du volume total occupée par l'air — elle représente la capacité respiratoire du sol. Ce paramètre porte un <strong>seuil biologique critique</strong> :</p>
 
-<blockquote>⚠️ <strong>La règle des 10 % :</strong> Quand F<sub>a</sub> descend en dessous de <strong>0,10 (10 %)</strong>, la diffusion de l'oxygène devient insuffisante pour la respiration racinaire et l'activité microbienne aérobie. Les racines entrent en <strong>anaérobiose</strong> — passant du métabolisme aérobie à l'anaérobie, qui produit de l'éthanol et de l'acétaldéhyde toxiques, tuant finalement les apex racinaires. Ce seuil explique pourquoi les sols gorgés d'eau tuent la plupart des plantes cultivées en 24–72 heures, pourquoi le riz (<em>Oryza sativa</em>) nécessite un tissu aérenchymateux spécialisé pour survivre dans les rizières inondées, et pourquoi le génie du drainage existe comme discipline entière (Hillel, 2004 ; Jury &amp; Horton, 2004).</blockquote>
+<blockquote>⚠️ <strong>La règle des 10 % :</strong> Quand F<sub>a</sub> descend en dessous de <strong>0,10 (10 %)</strong>, la diffusion de l'oxygène devient insuffisante pour la respiration racinaire et l'activité microbienne aérobie. Les racines entrent en <strong>anaérobiose</strong> — passant du métabolisme aérobie à l'anaérobie, qui produit de l'éthanol et de l'acétaldéhyde toxiques et peut finir par tuer les apex racinaires. Ce seuil explique pourquoi la plupart des plantes cultivées commencent à souffrir après 1–3 jours d'engorgement, pourquoi le riz (<em>Oryza sativa</em>) nécessite un tissu aérenchymateux spécialisé pour survivre dans les rizières inondées, et pourquoi le génie du drainage existe comme discipline entière (Hillel, 2004 ; Jury &amp; Horton, 2004).</blockquote>
 
 <h3>4. Rapport d'air (a<sub>r</sub>)</h3>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(99,102,241,0.07); border-radius:8px;">
+<p class="formula">
   <strong>a<sub>r</sub> = V<sub>a</sub> / V<sub>s</sub></strong>
 </p>
 
@@ -216,17 +228,17 @@
 
 <h3>1. Teneur en eau pondérale (w) — Le standard de laboratoire</h3>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(59,130,246,0.07); border-radius:8px;">
+<p class="formula">
   <strong>w = M<sub>w</sub> / M<sub>s</sub></strong> &nbsp;&nbsp;(rapport adimensionnel, souvent exprimé en % en multipliant × 100)
 </p>
 
 <p>Le rapport de la masse d'eau à la masse de sol séché à l'étuve. Déterminée par la <strong>méthode thermogravimétrique</strong> : peser un échantillon humide (M<sub>hum</sub>), sécher à l'étuve à 105 °C pendant 24 heures, peser à nouveau (M<sub>s</sub>), calculer M<sub>w</sub> = M<sub>hum</sub> − M<sub>s</sub>. C'est la mesure de teneur en eau la plus fondamentale et historiquement la première standardisée — simple, peu coûteuse et universellement acceptée comme référence sur laquelle toutes les autres méthodes sont calibrées (Gardner, 1986).</p>
 
-<p>Plage : 0 (séché à l'étuve) à 0,05–0,10 (sol sableux sec) à 0,20–0,35 (limon humide) à 0,50–1,50 (sol organique saturé). La teneur en eau pondérale <em>peut dépasser 1,0</em> (> 100 %) dans les sols très organiques comme la tourbe, car la masse d'eau dépasse la masse des solides — un fait qui surprend souvent les étudiants.</p>
+<p>Plage : 0 (séché à l'étuve) à 0,05–0,10 (sol sableux sec) à 0,20–0,35 (limon humide) à 0,50–1,50 ou plus (horizons organiques humides), et jusqu'à 5–15 (500–1 500 %) dans la tourbe à sphaignes saturée. La teneur en eau pondérale <em>peut dépasser 1,0</em> (> 100 %) dans les sols très organiques comme la tourbe, car la masse d'eau dépasse la masse des solides — un fait qui surprend souvent les étudiants.</p>
 
 <h3>2. Teneur en eau volumique (θ) — Le standard pratique</h3>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(59,130,246,0.07); border-radius:8px;">
+<p class="formula">
   <strong>θ = V<sub>w</sub> / V<sub>t</sub></strong> &nbsp;&nbsp;(unités : m³/m³ ou cm³/cm³, adimensionnel)
 </p>
 
@@ -238,7 +250,7 @@
 
 <p>Les teneurs en eau pondérale et volumique sont reliées par la <strong>masse volumique apparente</strong> :</p>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(234,179,8,0.08); border-radius:8px;">
+<p class="formula">
   <strong>θ = w × (ρ<sub>b</sub> / ρ<sub>w</sub>)</strong> &nbsp;&nbsp;ou de manière équivalente&nbsp;&nbsp; <strong>w = θ × (ρ<sub>w</sub> / ρ<sub>b</sub>)</strong>
 </p>
 
@@ -246,15 +258,15 @@
 
 <h3>4. Degré de saturation (S) — Le taux de remplissage des pores</h3>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(59,130,246,0.07); border-radius:8px;">
+<p class="formula">
   <strong>S = V<sub>w</sub> / V<sub>p</sub> = θ / P</strong> &nbsp;&nbsp;(plage : 0 à 1, ou 0 % à 100 %)
 </p>
 
-<p>La fraction de l'espace poral occupée par l'eau. S = 0 signifie complètement sec (tous les pores remplis d'air). S = 1 signifie entièrement saturé (tous les pores remplis d'eau — pas d'air — sous la nappe phréatique). Dans la zone non saturée (zone vadose), S varie typiquement de 0,3 à 0,9. Le degré de saturation relie directement la teneur en eau à l'état d'aération : <strong>F<sub>a</sub> = P(1 − S)</strong> — donc quand S &gt; 0,90, la porosité d'aération tombe sous le seuil critique de 10 % (Jury &amp; Horton, 2004).</p>
+<p>La fraction de l'espace poral occupée par l'eau. S = 0 signifie complètement sec (tous les pores remplis d'air). S = 1 signifie entièrement saturé (tous les pores remplis d'eau — pas d'air — sous la nappe phréatique). Dans la zone non saturée (zone vadose), S varie typiquement de 0,3 à 0,9. Le degré de saturation relie directement la teneur en eau à l'état d'aération : <strong>F<sub>a</sub> = P(1 − S)</strong> — donc F<sub>a</sub> passe sous le seuil critique de 0,10 quand <strong>S &gt; 1 − 0,10/P</strong>, soit à S ≈ 0,80 pour un sol de porosité P ≈ 0,50 (Jury &amp; Horton, 2004).</p>
 
 <h3>5. Rapport liquide (ϑ) — La variable retrait-gonflement</h3>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(59,130,246,0.07); border-radius:8px;">
+<p class="formula">
   <strong>ϑ = V<sub>w</sub> / V<sub>s</sub></strong>
 </p>
 
@@ -281,7 +293,8 @@
     <tr><td>Saturation S</td><td>w, e, G<sub>s</sub></td><td>S = w × G<sub>s</sub> / e</td></tr>
     <tr><td>Porosité d'aération F<sub>a</sub></td><td>P, θ</td><td>F<sub>a</sub> = P − θ</td></tr>
     <tr><td>M.V. apparente humide ρ<sub>t</sub></td><td>ρ<sub>b</sub>, w</td><td>ρ<sub>t</sub> = ρ<sub>b</sub>(1 + w)</td></tr>
-    <tr><td>M.V. apparente ρ<sub>b</sub></td><td>G<sub>s</sub>, e, S</td><td>ρ<sub>b</sub> = G<sub>s</sub> × ρ<sub>w</sub> × (1 + w) / (1 + e) où w = S × e / G<sub>s</sub></td></tr>
+    <tr><td>M.V. apparente sèche ρ<sub>b</sub></td><td>G<sub>s</sub>, e</td><td>ρ<sub>b</sub> = G<sub>s</sub> × ρ<sub>w</sub> / (1 + e) — indépendante de S</td></tr>
+    <tr><td>M.V. apparente humide ρ<sub>t</sub></td><td>G<sub>s</sub>, e, S</td><td>ρ<sub>t</sub> = (G<sub>s</sub> + S × e) × ρ<sub>w</sub> / (1 + e)</td></tr>
   </tbody>
 </table>
 
@@ -322,7 +335,7 @@ w = M<sub>w</sub> / M<sub>s</sub> = 35,0 / 140,0 = <strong>0,25 (25 %)</strong><
 P = 1 − (ρ<sub>b</sub> / ρ<sub>s</sub>) = 1 − (1,40 / 2,65) = 1 − 0,528 = <strong>0,472 (47,2 %)</strong></p>
 
 <p><strong>Étape 6 — Indice des vides :</strong><br>
-e = P / (1 − P) = 0,472 / 0,528 = <strong>0,894</strong></p>
+e = (ρ<sub>s</sub> / ρ<sub>b</sub>) − 1 = (2,65 / 1,40) − 1 = <strong>0,893</strong> (identique à P / (1 − P) sans arrondi)</p>
 
 <p><strong>Étape 7 — Degré de saturation :</strong><br>
 S = θ / P = 0,35 / 0,472 = <strong>0,742 (74,2 %)</strong></p>
@@ -330,7 +343,17 @@ S = θ / P = 0,35 / 0,472 = <strong>0,742 (74,2 %)</strong></p>
 <p><strong>Étape 8 — Porosité d'aération :</strong><br>
 F<sub>a</sub> = P − θ = 0,472 − 0,35 = <strong>0,122 (12,2 %)</strong></p>
 
-<p><strong>Étape 9 — Interprétation :</strong> La porosité d'aération (12,2 %) est juste au-dessus du seuil critique de 10 % — le sol est adéquatement mais marginalement aéré. Le degré de saturation (74,2 %) indique que le sol approche de la capacité au champ. Une irrigation supplémentaire sans drainage pousserait F<sub>a</sub> en dessous de 10 %, risquant l'anaérobiose. La masse volumique apparente (1,40 g/cm³) est dans la plage normale pour un limon cultivé mais suggère une certaine compaction — des valeurs inférieures à 1,30 indiqueraient une meilleure structure. C'est exactement le type d'analyse qu'un agronome sur les hauts plateaux de Sétif conduirait pour prendre des décisions d'irrigation.</p>
+<p><strong>Étape 9 — Interprétation :</strong> La porosité d'aération (12,2 %) est juste au-dessus du seuil critique de 10 % — le sol est adéquatement mais marginalement aéré. Avec P = 0,472, F<sub>a</sub> passerait sous 0,10 dès que S dépasse 1 − 0,10/0,472 ≈ 0,79, c'est-à-dire θ &gt; 0,372 : environ 2 points de pourcentage volumique d'eau en plus suffiraient. (On ne peut pas juger à partir de S seul si le sol est à la capacité au champ ; il faut connaître la teneur en eau à la capacité au champ de ce sol.) La masse volumique apparente (1,40 g/cm³) est légèrement au-dessus de la plage 1,1–1,3 g/cm³ d'un limon bien travaillé et suggère une certaine compaction, tout en restant sous les valeurs limitantes pour les racines. C'est exactement le type d'analyse qu'un agronome sur les hauts plateaux de Sétif conduirait pour prendre des décisions d'irrigation.</p>
+
+<hr>
+
+<h2>🇩🇿 Contexte algérien</h2>
+
+<p><strong>La ceinture céréalière des Hautes Plaines.</strong> Sur les hautes plaines de Sétif, Constantine et Tiaret, le blé dur et l'orge sont cultivés sur des sols calcaires, souvent argileux, travaillés et récoltés avec des engins lourds. Le passage sur sol humide compacte le sous-sol ; la masse volumique apparente et la porosité d'aération mesurées au cylindre sont donc les premiers indicateurs qu'utilise l'agronome pour décider d'un sous-solage.</p>
+
+<p><strong>La masse volumique réelle n'est pas toujours 2,65.</strong> Beaucoup de sols algériens contiennent beaucoup de calcite (2,71 g/cm³), et les sols gypseux de la steppe et des marges sahariennes contiennent du gypse (2,32 g/cm³). Dans ces sols, la valeur par défaut ρ<sub>s</sub> = 2,65 g/cm³ fausse la porosité calculée ; ρ<sub>s</sub> doit être mesurée au pycnomètre. Le séchage à 105 °C des échantillons gypseux chasse aussi une partie de l'eau de cristallisation du gypse ; les laboratoires les sèchent donc souvent à plus basse température pour ne pas surestimer la teneur en eau.</p>
+
+<p><strong>Argiles gonflantes et sols caillouteux.</strong> Les Vertisols riches en smectite des plaines (Chélif, région de Constantine) changent de volume avec la teneur en eau : leur masse volumique apparente doit toujours être accompagnée de la teneur en eau au prélèvement. Dans la steppe, les sols caillouteux et les croûtes calcaires rendent la méthode du cylindre difficile ; on préfère alors la méthode de la motte (paraffine) ou du cône de sable.</p>
 
 <hr>
 
@@ -358,15 +381,23 @@ F<sub>a</sub> = P − θ = 0,472 − 0,35 = <strong>0,122 (12,2 %)</strong></p>
 
 <hr>
 
+<h2>✏️ Auto-évaluation</h2>
+<details class="self-check"><summary>1. Laquelle, de la masse volumique apparente et de la masse volumique réelle, change avec le travail du sol ou la compaction, et pourquoi ?</summary><p>La masse volumique apparente (ρ<sub>b</sub> = M<sub>s</sub>/V<sub>t</sub>), car le travail du sol et la compaction modifient le volume des pores inclus dans V<sub>t</sub>. La masse volumique réelle (ρ<sub>s</sub> = M<sub>s</sub>/V<sub>s</sub>) exclut les pores et ne dépend que des minéraux et de la matière organique ; la gestion ne la modifie pratiquement pas.</p></details>
+<details class="self-check"><summary>2. Un cylindre de 100 cm³ contient 130 g de sol sec et w = 0,22. Avec ρ<sub>s</sub> = 2,65 g/cm³, calculez ρ<sub>b</sub>, P, θ, S et F<sub>a</sub>.</summary><p>ρ<sub>b</sub> = 130/100 = 1,30 g/cm³ ; P = 1 − 1,30/2,65 = 0,509 ; θ = 0,22 × 1,30 = 0,286 ; S = 0,286/0,509 = 0,56 ; F<sub>a</sub> = 0,509 − 0,286 = 0,223. Le sol est bien aéré (F<sub>a</sub> nettement au-dessus de 0,10).</p></details>
+<details class="self-check"><summary>3. Comment la teneur en eau pondérale peut-elle dépasser 100 % ?</summary><p>w = M<sub>w</sub>/M<sub>s</sub> est rapportée à la masse sèche, non à la masse totale. Dans la tourbe, la masse solide est très faible et les pores retiennent plusieurs fois cette masse en eau : M<sub>w</sub> &gt; M<sub>s</sub> et w &gt; 1 (jusqu'à 5–15 dans la tourbe à sphaignes).</p></details>
+<details class="self-check"><summary>4. Pour un sol de porosité P = 0,45, au-delà de quel degré de saturation la porosité d'aération passe-t-elle sous 0,10 ?</summary><p>F<sub>a</sub> = P(1 − S) &lt; 0,10 ⇒ S &gt; 1 − 0,10/P = 1 − 0,10/0,45 = 0,78. Au-delà d'environ 78 % de saturation (θ &gt; 0,35), l'aération devient limitante.</p></details>
+<details class="self-check"><summary>5. Un sol a un indice des vides e = 0,80 et G<sub>s</sub> = 2,65. Quelles sont sa porosité et sa masse volumique apparente sèche ? La réponse dépend-elle du degré de saturation ?</summary><p>P = e/(1 + e) = 0,80/1,80 = 0,444 ; ρ<sub>b</sub> = G<sub>s</sub>ρ<sub>w</sub>/(1 + e) = 2,65/1,80 = 1,47 g/cm³. Aucune ne dépend de S : l'eau modifie la masse volumique humide ρ<sub>t</sub>, pas la masse volumique apparente sèche.</p></details>
+
 <h2>📚 Références</h2>
 
 <p>Brady, N. C., &amp; Weil, R. R. (2017). <em>The nature and properties of soils</em> (15th ed.). Pearson.</p>
+<p>Buckingham, E. (1907). <em>Studies on the movement of soil moisture</em> (Bulletin No. 38). USDA Bureau of Soils.</p>
 <p>Flint, A. L., &amp; Flint, L. E. (2002). Particle density. In J. H. Dane &amp; G. C. Topp (Eds.), <em>Methods of soil analysis: Part 4 — Physical methods</em> (pp. 229–240). Soil Science Society of America.</p>
 <p>Fredlund, D. G., &amp; Rahardjo, H. (1993). <em>Soil mechanics for unsaturated soils</em>. John Wiley &amp; Sons.</p>
 <p>Gardner, W. H. (1986). Water content. In A. Klute (Ed.), <em>Methods of soil analysis: Part 1 — Physical and mineralogical methods</em> (2nd ed., pp. 493–544). American Society of Agronomy.</p>
 <p>Hamza, M. A., &amp; Anderson, W. K. (2005). Soil compaction in cropping systems: A review of the nature, causes and possible solutions. <em>Soil &amp; Tillage Research</em>, <em>82</em>(2), 121–145. https://doi.org/10.1016/j.still.2004.08.009</p>
 <p>Hillel, D. (2004). <em>Introduction to environmental soil physics</em>. Academic Press.</p>
 <p>Jury, W. A., &amp; Horton, R. (2004). <em>Soil physics</em> (6th ed.). John Wiley &amp; Sons.</p>
-<p>Richards, L. A. (1954). <em>Diagnosis and improvement of saline and alkali soils</em>. USDA Agriculture Handbook No. 60.</p>
+<p>Terzaghi, K. (1925). <em>Erdbaumechanik auf bodenphysikalischer Grundlage</em>. Franz Deuticke.</p>
 <p>Terzaghi, K., Peck, R. B., &amp; Mesri, G. (1996). <em>Soil mechanics in engineering practice</em> (3rd ed.). John Wiley &amp; Sons.</p>
 <p>Topp, G. C., Davis, J. L., &amp; Annan, A. P. (1980). Electromagnetic determination of soil water content: Measurements in coaxial transmission lines. <em>Water Resources Research</em>, <em>16</em>(3), 574–582. https://doi.org/10.1029/WR016i003p00574</p>

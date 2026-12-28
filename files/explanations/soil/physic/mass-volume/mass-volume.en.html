@@ -1,10 +1,22 @@
 <h2>⚖️ Mass-Volume Relations: The Quantitative Architecture of Soil</h2>
 
-<p>In 1927, a Swedish agronomist named Albert Atterberg — the same scientist who gave us the Atterberg limits for clay consistency — posed a deceptively simple question: <em>how do you describe a soil completely using only mass and volume?</em> His insight, refined over the following decades by the Danish physicist Edgar Buckingham and the Israeli soil physicist Daniel Hillel, was that every physical property of soil — its strength, its drainage, its thermal behaviour, its capacity to sustain roots — ultimately reduces to <strong>how mass and volume are distributed among three phases: solid, liquid, and gas</strong>. This is the mass-volume framework, and it is to soil physics what the periodic table is to chemistry: the organizing structure upon which everything else is built (Hillel, 2004).</p>
+<p>In 1907, the American physicist Edgar Buckingham, working at the USDA Bureau of Soils, showed that the way water moves through an unsaturated soil depends on how much of the pore space the water fills (Buckingham, 1907). In 1925, the Austrian engineer Karl Terzaghi published <em>Erdbaumechanik</em>, the book that founded modern soil mechanics, and with it a simple sketch still used in every soil course: a lump of soil split into its solid, water and air parts, with volumes on one side and masses on the other (Terzaghi, 1925). Both ideas rest on the same observation: many physical properties of soil — its strength, its drainage, its thermal behaviour, its capacity to sustain roots — depend on <strong>how mass and volume are distributed among three phases: solid, liquid, and gas</strong>. This is the mass-volume framework, the organizing structure on which most of soil physics is built (Hillel, 2004).</p>
 
 <p>To understand why this matters, consider a practical problem. An irrigation engineer in the Mitidja Plain south of Algiers must decide how much water to apply to a wheat field. Too little, and the crop suffers drought stress. Too much, and the waterlogged soil deprives roots of oxygen, promoting anaerobiosis and root rot. The answer depends entirely on knowing the current mass-volume state of the soil: how much of the soil volume is solid mineral, how much is pore space, how much of that pore space is already filled with water, and how much remains filled with air. Every irrigation schedule, every drainage design, every foundation calculation in geotechnical engineering, and every contamination transport model in environmental science begins here — with the mass-volume relations of soil (Jury &amp; Horton, 2004).</p>
 
 <blockquote>💡 <strong>The Core Principle:</strong> Soil is a <strong>three-phase porous medium</strong> — a mixture of solid particles (minerals + organic matter), liquid (water + dissolved solutes), and gas (soil air). The mass-volume relations are the mathematical framework that quantifies the proportions, densities, and water status of these three phases. Master these relations, and you possess the quantitative foundation upon which all of soil physics, soil mechanics, hydrology, and agricultural engineering are constructed (Hillel, 2004; Brady &amp; Weil, 2017).</blockquote>
+
+<div class="lesson-objectives">
+<h3>🎯 Learning objectives</h3>
+<p>At the end of this lesson, you will be able to:</p>
+<ul>
+<li>Describe soil as a three-phase system and draw its phase diagram (volumes on one side, masses on the other).</li>
+<li>Define bulk density, particle density, porosity, void ratio, water contents and degree of saturation.</li>
+<li>Calculate all mass-volume parameters from a core sample (wet mass, dry mass, volume).</li>
+<li>Convert gravimetric to volumetric water content and porosity to void ratio.</li>
+<li>Interpret bulk density and air-filled porosity values for root growth and aeration.</li>
+</ul>
+</div>
 
 <hr>
 
@@ -18,8 +30,8 @@
   </thead>
   <tbody>
     <tr><td>🪨 <strong>Solid</strong></td><td>Mineral particles (quartz, feldspars, clay minerals, carbonates, iron oxides) + organic matter (humus, roots, organisms)</td><td>45–65% of total volume</td><td>Rigid framework — provides structure and chemical reactivity</td></tr>
-    <tr><td>💧 <strong>Liquid</strong></td><td>Water + dissolved substances (ions, organic acids, nutrients)</td><td rowspan="2">35–55% of total volume (shared between liquid and gas — their ratio changes dynamically)</td><td>Mobile phase — transport medium for nutrients and contaminants</td></tr>
-    <tr><td>💨 <strong>Gas</strong></td><td>Soil air (≈78% N₂, 20.5% O₂, 0.5–5% CO₂, trace CH₄, N₂O, NH₃)</td><td>Compressible phase — supplies O₂ for root respiration and soil organisms</td></tr>
+    <tr><td>💧 <strong>Liquid</strong></td><td>Water + dissolved substances (ions, organic acids, nutrients)</td><td>Variable share of the 35–55% pore space (often ≈ 15–40% of total volume)</td><td>Mobile phase — transport medium for nutrients and contaminants</td></tr>
+    <tr><td>💨 <strong>Gas</strong></td><td>Soil air (≈78% N₂, 20.5% O₂, 0.5–5% CO₂, trace CH₄, N₂O, NH₃)</td><td>Remainder of the pore space (often ≈ 5–30% of total volume); liquid + gas = total porosity</td><td>Compressible phase — supplies O₂ for root respiration and soil organisms</td></tr>
   </tbody>
 </table>
 
@@ -63,9 +75,9 @@
 
 <h3>1. Bulk Density (ρ<sub>b</sub>) — The Compaction Indicator</h3>
 
-<p>Bulk density is arguably the <strong>single most important physical property</strong> in applied soil science. It is the mass of oven-dry soil (dried at 105°C for 24 hours to remove all gravitational and capillary water) divided by the total volume of the undisturbed sample (solids + pores):</p>
+<p>Bulk density is arguably the <strong>single most important physical property</strong> in applied soil science. It is the mass of oven-dry soil (dried to constant mass at 105 °C, usually 24–48 hours, which removes all free and adsorbed water) divided by the total volume of the undisturbed sample (solids + pores):</p>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(39,174,96,0.07); border-radius:8px;">
+<p class="formula">
   <strong>ρ<sub>b</sub> = M<sub>s</sub> / V<sub>t</sub></strong> &nbsp;&nbsp;(units: g/cm³, kg/m³, or Mg/m³)
 </p>
 
@@ -93,7 +105,7 @@
 
 <p>The total mass (solids + water) divided by total volume — representing the soil as it exists in the field at its current moisture state:</p>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(39,174,96,0.07); border-radius:8px;">
+<p class="formula">
   <strong>ρ<sub>t</sub> = (M<sub>s</sub> + M<sub>w</sub>) / V<sub>t</sub> = ρ<sub>b</sub>(1 + w)</strong>
 </p>
 
@@ -103,7 +115,7 @@
 
 <p>The density of the solid particles themselves, with all pore space excluded — measured by dividing the mass of oven-dry solids by the volume occupied by the solid phase only:</p>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(39,174,96,0.07); border-radius:8px;">
+<p class="formula">
   <strong>ρ<sub>s</sub> = M<sub>s</sub> / V<sub>s</sub></strong> &nbsp;&nbsp;(units: g/cm³)
 </p>
 
@@ -134,7 +146,7 @@
 
 <p>The ratio of particle density to the density of water at 4°C (ρ<sub>w</sub> = 1.000 g/cm³ = 1,000 kg/m³):</p>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(39,174,96,0.07); border-radius:8px;">
+<p class="formula">
   <strong>G<sub>s</sub> = ρ<sub>s</sub> / ρ<sub>w</sub></strong> &nbsp;&nbsp;(dimensionless; for most soils G<sub>s</sub> ≈ 2.65)
 </p>
 
@@ -142,23 +154,23 @@
 
 <h3>5. Specific Volume (V<sub>b</sub>) — The Reciprocal</h3>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(39,174,96,0.07); border-radius:8px;">
+<p class="formula">
   <strong>V<sub>b</sub> = 1 / ρ<sub>b</sub> = V<sub>t</sub> / M<sub>s</sub></strong> &nbsp;&nbsp;(units: cm³/g)
 </p>
 
-<p>The volume occupied by one gram of oven-dry soil, including its associated pore space. Useful for converting between mass-based and volume-based calculations. Range: 0.45–1.4 cm³/g. For a typical agricultural soil with ρ<sub>b</sub> = 1.3 g/cm³, V<sub>b</sub> = 0.77 cm³/g.</p>
+<p>The volume occupied by one gram of oven-dry soil, including its associated pore space. Useful for converting between mass-based and volume-based calculations. Range: ≈ 0.45–1.4 cm³/g for mineral soils (up to ≈ 10 cm³/g in peat, where ρ<sub>b</sub> ≈ 0.1). For a typical agricultural soil with ρ<sub>b</sub> = 1.3 g/cm³, V<sub>b</sub> = 0.77 cm³/g.</p>
 
 <hr>
 
 <h2>🕳️ Part III — Porosity: The Architecture of Empty Space</h2>
 
-<p>If density describes how much solid material is packed into a volume, <strong>porosity describes how much empty space remains</strong>. That empty space — the pore network — is where all the action happens: water flows through it, air circulates in it, roots grow into it, microorganisms colonize it. Without adequate porosity, soil becomes impenetrable stone. The great soil physicist L.A. Richards, who developed the pressure plate apparatus in 1941, wrote: « The pore space is the living space of the soil — its lungs, its blood vessels, and its highways » (Richards, 1954).</p>
+<p>If density describes how much solid material is packed into a volume, <strong>porosity describes how much empty space remains</strong>. That empty space — the pore network — is where all the action happens: water flows through it, air circulates in it, roots grow into it, microorganisms colonize it. Without adequate porosity, roots and water cannot move through the soil. The pore network can be pictured as the soil's lungs and highways at once. This Part gives only the mass-volume formulas; pore-size classes, the link with matric potential and the management of porosity are treated in the <strong>Soil porosity</strong> topic.</p>
 
 <h3>1. Total Porosity (P or n) — The Grand Total</h3>
 
 <p>The fraction of total soil volume occupied by pores (voids) — both water-filled and air-filled:</p>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(99,102,241,0.07); border-radius:8px;">
+<p class="formula">
   <strong>P = V<sub>p</sub> / V<sub>t</sub> = (V<sub>a</sub> + V<sub>l</sub>) / V<sub>t</sub> = 1 − (ρ<sub>b</sub> / ρ<sub>s</sub>)</strong>
 </p>
 
@@ -178,11 +190,11 @@
   </tbody>
 </table>
 
-<blockquote>🧠 <strong>The porosity paradox:</strong> Clay soils have <em>higher</em> total porosity than sandy soils — yet they drain <em>more slowly</em>. Why? Because clay pores are predominantly <strong>micropores</strong> (< 0.05 mm) that hold water by capillary forces, while sandy pores are predominantly <strong>macropores</strong> (> 0.05 mm) that drain freely under gravity. Total porosity tells you how much space exists; <em>pore size distribution</em> tells you how that space behaves (Brady &amp; Weil, 2017).</blockquote>
+<blockquote>🧠 <strong>The porosity paradox:</strong> Clay soils have <em>higher</em> total porosity than sandy soils — yet they drain <em>more slowly</em>. Why? Because clay pores are predominantly fine pores (<strong>micropores</strong> 5–30 µm and smaller) that hold water by capillary and adsorptive forces, while sandy soils have a larger share of coarse pores (<strong>macropores</strong> > 75 µm and mesopores) that drain freely under gravity. Total porosity tells you how much space exists; <em>pore size distribution</em> tells you how that space behaves (Brady &amp; Weil, 2017).</blockquote>
 
 <h3>2. Void Ratio (e) — The Geotechnical Standard</h3>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(99,102,241,0.07); border-radius:8px;">
+<p class="formula">
   <strong>e = V<sub>p</sub> / V<sub>s</sub> = P / (1 − P) = (ρ<sub>s</sub> / ρ<sub>b</sub>) − 1</strong>
 </p>
 
@@ -192,17 +204,17 @@
 
 <h3>3. Air-Filled Porosity (F<sub>a</sub> or n<sub>a</sub>) — The Aeration Measure</h3>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(239,68,68,0.07); border-radius:8px;">
+<p class="formula">
   <strong>F<sub>a</sub> = V<sub>a</sub> / V<sub>t</sub> = P − θ</strong>
 </p>
 
 <p>Air-filled porosity is the fraction of total volume occupied by air — it represents the breathing capacity of the soil. This parameter carries a <strong>critical biological threshold</strong>:</p>
 
-<blockquote>⚠️ <strong>The 10% rule:</strong> When F<sub>a</sub> drops below <strong>0.10 (10%)</strong>, oxygen diffusion becomes insufficient for root respiration and aerobic microbial activity. Roots enter <strong>anaerobiosis</strong> — switching from aerobic to anaerobic metabolism, which produces toxic ethanol and acetaldehyde, eventually killing the root tips. This threshold explains why waterlogged soils kill most crop plants within 24–72 hours, why rice (<em>Oryza sativa</em>) requires specialized aerenchyma tissue to survive in flooded paddies, and why drainage engineering exists as an entire discipline (Hillel, 2004; Jury &amp; Horton, 2004).</blockquote>
+<blockquote>⚠️ <strong>The 10% rule:</strong> When F<sub>a</sub> drops below <strong>0.10 (10%)</strong>, oxygen diffusion becomes insufficient for root respiration and aerobic microbial activity. Roots enter <strong>anaerobiosis</strong> — switching from aerobic to anaerobic metabolism, which produces toxic ethanol and acetaldehyde and can eventually kill the root tips. This threshold explains why most crop plants begin to suffer injury within 1–3 days of waterlogging, why rice (<em>Oryza sativa</em>) requires specialized aerenchyma tissue to survive in flooded paddies, and why drainage engineering exists as an entire discipline (Hillel, 2004; Jury &amp; Horton, 2004).</blockquote>
 
 <h3>4. Air Ratio (a<sub>r</sub>)</h3>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(99,102,241,0.07); border-radius:8px;">
+<p class="formula">
   <strong>a<sub>r</sub> = V<sub>a</sub> / V<sub>s</sub></strong>
 </p>
 
@@ -216,17 +228,17 @@
 
 <h3>1. Gravimetric Water Content (w) — The Laboratory Standard</h3>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(59,130,246,0.07); border-radius:8px;">
+<p class="formula">
   <strong>w = M<sub>w</sub> / M<sub>s</sub></strong> &nbsp;&nbsp;(dimensionless ratio, often expressed as % by multiplying × 100)
 </p>
 
 <p>The ratio of water mass to oven-dry soil mass. Determined by the <strong>thermogravimetric method</strong>: weigh a wet sample (M<sub>wet</sub>), oven-dry at 105°C for 24 hours, weigh again (M<sub>s</sub>), calculate M<sub>w</sub> = M<sub>wet</sub> − M<sub>s</sub>. This is the most fundamental and historically the first standardized water content measurement — simple, inexpensive, and universally accepted as the reference against which all other methods are calibrated (Gardner, 1986).</p>
 
-<p>Range: 0 (oven-dry) to 0.05–0.10 (dry sandy soil) to 0.20–0.35 (moist loam) to 0.50–1.50 (saturated organic soil). Gravimetric water content <em>can exceed 1.0</em> (>100%) in highly organic soils like peat, because the water mass exceeds the solid mass — a fact that often surprises students.</p>
+<p>Range: 0 (oven-dry) to 0.05–0.10 (dry sandy soil) to 0.20–0.35 (moist loam) to 0.50–1.50 or more (wet organic horizons), and up to 5–15 (500–1,500%) in saturated Sphagnum peat. Gravimetric water content <em>can exceed 1.0</em> (>100%) in highly organic soils like peat, because the water mass exceeds the solid mass — a fact that often surprises students.</p>
 
 <h3>2. Volumetric Water Content (θ) — The Practical Standard</h3>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(59,130,246,0.07); border-radius:8px;">
+<p class="formula">
   <strong>θ = V<sub>w</sub> / V<sub>t</sub></strong> &nbsp;&nbsp;(units: m³/m³ or cm³/cm³, dimensionless)
 </p>
 
@@ -238,7 +250,7 @@
 
 <p>Gravimetric and volumetric water contents are related through <strong>bulk density</strong>:</p>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(234,179,8,0.08); border-radius:8px;">
+<p class="formula">
   <strong>θ = w × (ρ<sub>b</sub> / ρ<sub>w</sub>)</strong> &nbsp;&nbsp;or equivalently&nbsp;&nbsp; <strong>w = θ × (ρ<sub>w</sub> / ρ<sub>b</sub>)</strong>
 </p>
 
@@ -246,15 +258,15 @@
 
 <h3>4. Degree of Saturation (S) — The Pore-Filling Ratio</h3>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(59,130,246,0.07); border-radius:8px;">
+<p class="formula">
   <strong>S = V<sub>w</sub> / V<sub>p</sub> = θ / P</strong> &nbsp;&nbsp;(range: 0 to 1, or 0% to 100%)
 </p>
 
-<p>The fraction of pore space occupied by water. S = 0 means bone dry (all pores filled with air). S = 1 means fully saturated (all pores filled with water — no air — below the water table). In the unsaturated zone (vadose zone), S typically ranges from 0.3 to 0.9. Degree of saturation connects the water content directly to the aeration status: <strong>F<sub>a</sub> = P(1 − S)</strong> — so when S > 0.90, the air-filled porosity drops below the critical 10% threshold (Jury &amp; Horton, 2004).</p>
+<p>The fraction of pore space occupied by water. S = 0 means bone dry (all pores filled with air). S = 1 means fully saturated (all pores filled with water — no air — below the water table). In the unsaturated zone (vadose zone), S typically ranges from 0.3 to 0.9. Degree of saturation connects the water content directly to the aeration status: <strong>F<sub>a</sub> = P(1 − S)</strong> — so F<sub>a</sub> falls below the critical 0.10 threshold when <strong>S > 1 − 0.10/P</strong>, i.e. at S ≈ 0.80 for a soil with P ≈ 0.50 (Jury &amp; Horton, 2004).</p>
 
 <h3>5. Liquid Ratio (ϑ) — The Shrink-Swell Variable</h3>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(59,130,246,0.07); border-radius:8px;">
+<p class="formula">
   <strong>ϑ = V<sub>w</sub> / V<sub>s</sub></strong>
 </p>
 
@@ -281,7 +293,8 @@
     <tr><td>Saturation S</td><td>w, e, G<sub>s</sub></td><td>S = w × G<sub>s</sub> / e</td></tr>
     <tr><td>Air-filled porosity F<sub>a</sub></td><td>P, θ</td><td>F<sub>a</sub> = P − θ</td></tr>
     <tr><td>Wet bulk density ρ<sub>t</sub></td><td>ρ<sub>b</sub>, w</td><td>ρ<sub>t</sub> = ρ<sub>b</sub>(1 + w)</td></tr>
-    <tr><td>Bulk density ρ<sub>b</sub></td><td>G<sub>s</sub>, e, S</td><td>ρ<sub>b</sub> = G<sub>s</sub> × ρ<sub>w</sub> × (1 + w) / (1 + e) where w = S × e / G<sub>s</sub></td></tr>
+    <tr><td>Bulk density ρ<sub>b</sub> (dry)</td><td>G<sub>s</sub>, e</td><td>ρ<sub>b</sub> = G<sub>s</sub> × ρ<sub>w</sub> / (1 + e) — independent of S</td></tr>
+    <tr><td>Wet bulk density ρ<sub>t</sub></td><td>G<sub>s</sub>, e, S</td><td>ρ<sub>t</sub> = (G<sub>s</sub> + S × e) × ρ<sub>w</sub> / (1 + e)</td></tr>
   </tbody>
 </table>
 
@@ -322,7 +335,7 @@ w = M<sub>w</sub> / M<sub>s</sub> = 35.0 / 140.0 = <strong>0.25 (25%)</strong></
 P = 1 − (ρ<sub>b</sub> / ρ<sub>s</sub>) = 1 − (1.40 / 2.65) = 1 − 0.528 = <strong>0.472 (47.2%)</strong></p>
 
 <p><strong>Step 6 — Void ratio:</strong><br>
-e = P / (1 − P) = 0.472 / 0.528 = <strong>0.894</strong></p>
+e = (ρ<sub>s</sub> / ρ<sub>b</sub>) − 1 = (2.65 / 1.40) − 1 = <strong>0.893</strong> (the same as P / (1 − P) without rounding)</p>
 
 <p><strong>Step 7 — Degree of saturation:</strong><br>
 S = θ / P = 0.35 / 0.472 = <strong>0.742 (74.2%)</strong></p>
@@ -330,7 +343,17 @@ S = θ / P = 0.35 / 0.472 = <strong>0.742 (74.2%)</strong></p>
 <p><strong>Step 8 — Air-filled porosity:</strong><br>
 F<sub>a</sub> = P − θ = 0.472 − 0.35 = <strong>0.122 (12.2%)</strong></p>
 
-<p><strong>Step 9 — Interpretation:</strong> The air-filled porosity (12.2%) is just above the critical 10% threshold — the soil is adequately but marginally aerated. The degree of saturation (74.2%) indicates the soil is approaching field capacity. Further irrigation without drainage would push F<sub>a</sub> below 10%, risking anaerobiosis. The bulk density (1.40 g/cm³) is within the normal range for cultivated loam but suggests some compaction — values below 1.30 would indicate better structure. This is exactly the kind of analysis an agronomist on the Sétif high plateaus would conduct to make irrigation decisions.</p>
+<p><strong>Step 9 — Interpretation:</strong> The air-filled porosity (12.2%) is just above the critical 10% threshold — the soil is adequately but marginally aerated. With P = 0.472, F<sub>a</sub> would fall below 0.10 as soon as S exceeds 1 − 0.10/0.472 ≈ 0.79, i.e. θ > 0.372: only about 2 more volume-percent of water would be needed. (Whether the soil is at field capacity cannot be judged from S alone; it requires the field-capacity water content of this soil.) The bulk density (1.40 g/cm³) is slightly above the 1.1–1.3 g/cm³ range of a well-tilled loam and suggests some compaction, though it remains below root-limiting values. This is exactly the kind of analysis an agronomist on the Sétif high plateaus would conduct to make irrigation decisions.</p>
+
+<hr>
+
+<h2>🇩🇿 Algerian Context</h2>
+
+<p><strong>Cereal belt of the High Plateaus.</strong> On the Sétif, Constantine and Tiaret high plains, durum wheat and barley are grown on calcareous, often clayey soils that are worked and harvested with heavy machinery. Traffic on wet soil compacts the subsoil, so bulk density and air-filled porosity measured with core samples are the first indicators an agronomist uses to decide whether subsoiling is needed.</p>
+
+<p><strong>Particle density is not always 2.65.</strong> Many Algerian soils contain large amounts of calcite (2.71 g/cm³), and the gypsiferous soils of the steppe and the Sahara margins contain gypsum (2.32 g/cm³). In such soils the default value ρ<sub>s</sub> = 2.65 g/cm³ biases the computed porosity; ρ<sub>s</sub> should be measured with a pycnometer. Oven-drying gypsiferous samples at 105 °C also drives off part of the crystal water of gypsum, so laboratories often dry them at a lower temperature to avoid overestimating the water content.</p>
+
+<p><strong>Shrink-swell clays and stony soils.</strong> The smectite-rich Vertisols of the plains (Chélif, Constantine area) change volume with water content, so their bulk density must always be reported together with the water content at sampling. In the steppe, stony soils and calcareous crusts (croûtes calcaires) make the core method difficult; the clod (paraffin) method or the sand-cone method is then preferred.</p>
 
 <hr>
 
@@ -358,15 +381,23 @@ F<sub>a</sub> = P − θ = 0.472 − 0.35 = <strong>0.122 (12.2%)</strong></p>
 
 <hr>
 
+<h2>✏️ Self-check</h2>
+<details class="self-check"><summary>1. Which of bulk density and particle density changes with tillage or compaction, and why?</summary><p>Bulk density (ρ<sub>b</sub> = M<sub>s</sub>/V<sub>t</sub>) changes, because tillage and compaction change the pore volume included in V<sub>t</sub>. Particle density (ρ<sub>s</sub> = M<sub>s</sub>/V<sub>s</sub>) excludes the pores and depends only on the minerals and organic matter, so management hardly changes it.</p></details>
+<details class="self-check"><summary>2. A 100 cm³ core contains 130 g of oven-dry soil and has w = 0.22. Taking ρ<sub>s</sub> = 2.65 g/cm³, compute ρ<sub>b</sub>, P, θ, S and F<sub>a</sub>.</summary><p>ρ<sub>b</sub> = 130/100 = 1.30 g/cm³; P = 1 − 1.30/2.65 = 0.509; θ = 0.22 × 1.30 = 0.286; S = 0.286/0.509 = 0.56; F<sub>a</sub> = 0.509 − 0.286 = 0.223. The soil is well aerated (F<sub>a</sub> well above 0.10).</p></details>
+<details class="self-check"><summary>3. How can the gravimetric water content exceed 100%?</summary><p>w = M<sub>w</sub>/M<sub>s</sub> is referred to the dry mass, not to the total mass. In peat the solid mass is very small and the pores hold several times that mass of water, so M<sub>w</sub> &gt; M<sub>s</sub> and w &gt; 1 (up to 5–15 in Sphagnum peat).</p></details>
+<details class="self-check"><summary>4. For a soil with P = 0.45, above which degree of saturation does the air-filled porosity fall below 0.10?</summary><p>F<sub>a</sub> = P(1 − S) &lt; 0.10 ⇒ S &gt; 1 − 0.10/P = 1 − 0.10/0.45 = 0.78. Above about 78% saturation (θ &gt; 0.35) aeration becomes limiting.</p></details>
+<details class="self-check"><summary>5. A soil has a void ratio e = 0.80 and G<sub>s</sub> = 2.65. What are its porosity and dry bulk density? Does the answer depend on the degree of saturation?</summary><p>P = e/(1 + e) = 0.80/1.80 = 0.444; ρ<sub>b</sub> = G<sub>s</sub>ρ<sub>w</sub>/(1 + e) = 2.65/1.80 = 1.47 g/cm³. Neither depends on S: water changes the wet density ρ<sub>t</sub>, not the dry bulk density.</p></details>
+
 <h2>📚 References</h2>
 
 <p>Brady, N. C., &amp; Weil, R. R. (2017). <em>The nature and properties of soils</em> (15th ed.). Pearson.</p>
+<p>Buckingham, E. (1907). <em>Studies on the movement of soil moisture</em> (Bulletin No. 38). USDA Bureau of Soils.</p>
 <p>Flint, A. L., &amp; Flint, L. E. (2002). Particle density. In J. H. Dane &amp; G. C. Topp (Eds.), <em>Methods of soil analysis: Part 4 — Physical methods</em> (pp. 229–240). Soil Science Society of America.</p>
 <p>Fredlund, D. G., &amp; Rahardjo, H. (1993). <em>Soil mechanics for unsaturated soils</em>. John Wiley &amp; Sons.</p>
 <p>Gardner, W. H. (1986). Water content. In A. Klute (Ed.), <em>Methods of soil analysis: Part 1 — Physical and mineralogical methods</em> (2nd ed., pp. 493–544). American Society of Agronomy.</p>
 <p>Hamza, M. A., &amp; Anderson, W. K. (2005). Soil compaction in cropping systems: A review of the nature, causes and possible solutions. <em>Soil &amp; Tillage Research</em>, <em>82</em>(2), 121–145. https://doi.org/10.1016/j.still.2004.08.009</p>
 <p>Hillel, D. (2004). <em>Introduction to environmental soil physics</em>. Academic Press.</p>
 <p>Jury, W. A., &amp; Horton, R. (2004). <em>Soil physics</em> (6th ed.). John Wiley &amp; Sons.</p>
-<p>Richards, L. A. (1954). <em>Diagnosis and improvement of saline and alkali soils</em>. USDA Agriculture Handbook No. 60.</p>
+<p>Terzaghi, K. (1925). <em>Erdbaumechanik auf bodenphysikalischer Grundlage</em>. Franz Deuticke.</p>
 <p>Terzaghi, K., Peck, R. B., &amp; Mesri, G. (1996). <em>Soil mechanics in engineering practice</em> (3rd ed.). John Wiley &amp; Sons.</p>
 <p>Topp, G. C., Davis, J. L., &amp; Annan, A. P. (1980). Electromagnetic determination of soil water content: Measurements in coaxial transmission lines. <em>Water Resources Research</em>, <em>16</em>(3), 574–582. https://doi.org/10.1029/WR016i003p00574</p>

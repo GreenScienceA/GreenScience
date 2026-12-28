@@ -1,12 +1,24 @@
 <h2>📋 Variables & Data Types: The DNA of Every Statistical Analysis</h2>
 
-<p>In the summer of 1854, a devastating cholera outbreak ripped through the Broad Street district of Soho, London, killing 616 people in a matter of weeks. The prevailing medical theory — <em>miasma</em>, the belief that disease spread through foul air — offered no actionable remedy. But physician John Snow did something revolutionary: he <strong>collected data</strong>. He recorded the <em>address</em> of each death (a qualitative nominal variable), the <em>number of deaths per household</em> (a quantitative discrete variable), the <em>distance from the nearest water pump</em> (a quantitative continuous variable), and the <em>water source</em> used by each household — the Broad Street pump versus other suppliers (a qualitative nominal variable). By mapping these variables onto a dot-density chart of London's streets, Snow demonstrated that cholera cases clustered tightly around the contaminated Broad Street pump. The handle was removed on 8 September 1854, and the outbreak subsided. Snow did not yet know the bacterium <em>Vibrio cholerae</em> — that would await Robert Koch's microscope three decades later — but his meticulous classification and analysis of variables produced one of the most consequential public health interventions in history (Snow, 1855; Freedman, 2009).</p>
+<p>In late summer 1854 a severe cholera outbreak struck the streets around Broad Street in Soho, London, killing several hundred people within a few weeks. The physician John Snow, who already suspected that cholera spread through contaminated water rather than through « bad air » (miasma), went from house to house and <strong>recorded data</strong>: the <em>address</em> of each death, the <em>number of deaths</em> in each household and the <em>water source</em> each household used. Plotted on a street map, the deaths clustered around the Broad Street pump, and on 8 September 1854 the parish authorities had its handle removed. The outbreak was already declining by then, so the removal alone did not end it; Snow's stronger evidence came from comparing death rates between households supplied by two different water companies (Snow, 1855; Freedman, 2009). In the same year the Italian anatomist Filippo Pacini described the cholera bacterium, although his work went largely unnoticed until Robert Koch's studies in the 1880s.</p>
 
-<p>Snow's triumph was not merely one of courage or intuition. It was, at its core, a triumph of <strong>variable classification</strong>. He understood that addresses are categories, not numbers; that deaths are counts, not measurements; that distances are continuous magnitudes permitting arithmetic; and that water sources are unordered labels demanding frequency analysis rather than averaging. Had he confused these types — had he, for instance, attempted to calculate the <em>mean</em> of water-source labels or treated household addresses as numerical coordinates without spatial reasoning — his analysis would have collapsed into meaninglessness, and the pump handle might have stayed on for weeks longer.</p>
+<p>Snow's records illustrate the first step of every statistical study: deciding what kind of information each column holds. An address and a water source are <strong>categories</strong>: they can be counted, not averaged. A number of deaths is a <strong>count</strong>, on which sums and means make sense. Handling each type correctly is what turned a simple tally into evidence. This lesson applies the same reasoning to the data that soil scientists, ecologists and agronomists collect in the field.</p>
 
-<p>This is the foundational lesson of all statistics: <strong>the type of variable determines everything</strong> — which summary statistics are valid, which graphs are appropriate, which hypothesis tests apply, which models are legitimate, and ultimately, which conclusions can be drawn. This explanation provides a comprehensive, rigorous treatment of variables and data types, building from first principles through Stevens' measurement scales to the practical decision frameworks that working researchers use every day. Master this material, and every subsequent statistical concept — from the mean to the multivariate regression, from the chi-square test to the structural equation model — will rest on a foundation of granite rather than sand.</p>
+<p>The type of a variable determines which summary statistics are valid, which graphs are appropriate and, later in the course, which tests and models can be used. The lesson builds the classification step by step: the vocabulary of a statistical study (population, individual, variable, categories), the qualitative / quantitative tree, Stevens' four measurement scales, and practical rules for classifying every column of a field data sheet.</p>
 
-<blockquote>💡 <strong>The foundation principle:</strong> Every statistical method carries an implicit assumption about the type of data it receives. Apply a method designed for continuous ratio-scale data to ordinal categories, and you get numbers that <em>look</em> precise but are substantively meaningless — what statisticians call <strong>garbage in, garbage out</strong>. As John Tukey warned: « The greatest value of a picture is when it forces us to notice what we never expected to see » — but only if you choose the right picture for your data type. The first skill of any analyst is not computation but <em>classification</em> (Tukey, 1977).</blockquote>
+<blockquote>💡 <strong>The foundation principle:</strong> Every statistical method assumes a particular type of data. Apply a method built for measured quantities to ordered categories or to numerical codes, and you obtain numbers that <em>look</em> precise but mean nothing — <strong>garbage in, garbage out</strong>. Before computing anything, classify each variable: the first skill of a data analyst is classification, not calculation.</blockquote>
+
+<div class="lesson-objectives">
+<h3>🎯 Learning objectives</h3>
+<p>At the end of this lesson, you will be able to:</p>
+<ul>
+<li>Define population, individual (statistical unit), sample, variable and categories (modalities) in a field study.</li>
+<li>Classify any variable as qualitative (nominal or ordinal) or quantitative (discrete or continuous).</li>
+<li>Identify the measurement scale (nominal, ordinal, interval, ratio) of a variable and explain why soil pH is on an interval scale.</li>
+<li>Choose the summary statistics and graphs that are valid for each type of variable.</li>
+<li>Build a data dictionary for a field data sheet and calculate the appropriate summaries for each of its columns.</li>
+</ul>
+</div>
 
 <hr>
 
@@ -14,38 +26,41 @@
 
 <p>A <strong>variable</strong> is any characteristic, property, or attribute that can differ from one observation to another within a study. The term derives from the Latin <em>variabilis</em> — « able to change » — and its defining feature is <em>variation</em>: if every observation in your dataset has the same value for a given attribute, that attribute is a <strong>constant</strong>, not a variable. The distinction matters because statistical analysis exists precisely to describe, explain, and model <em>variation</em> — without it, there is nothing to analyse (Moore et al., 2021).</p>
 
-<p>More formally, a variable is a function that maps each observational unit (person, plot, country, cell, molecule) to a value in some defined set. The nature of that set — whether it consists of names, ordered ranks, integers, or real numbers — determines the variable's <strong>type</strong>, and the type in turn determines the entire analytical toolkit available to the researcher.</p>
+<p>More formally, a variable is a rule that assigns to each <strong>individual</strong> (statistical unit) of a study a value taken from a defined set. The nature of that set — names, ordered ranks, whole numbers or real numbers — determines the variable's <strong>type</strong>, and the type determines which tools can be used. The French-language vocabulary used in Algerian universities is precise and worth learning together with its English equivalents: the <strong>population</strong> (<em>population</em>) is the whole set of individuals studied; an <strong>individual</strong> or statistical unit (<em>individu</em>, <em>unité statistique</em>) is one element of it; the <strong>sample</strong> (<em>échantillon</em>) is the subset of individuals actually observed; the <strong>variable</strong> (<em>caractère</em>) is the characteristic observed on each individual, either <strong>qualitative</strong> or <strong>quantitative</strong> (<em>qualitatif / quantitatif</em>); and the <strong>categories</strong> or modalities (<em>modalités</em>) are the possible values of a qualitative variable.</p>
 
 <table>
   <thead>
-    <tr><th>Term</th><th>Definition</th><th>Example</th></tr>
+    <tr><th>Term</th><th>Definition</th><th>Example from a field survey</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Observational unit</strong></td><td>The entity on which measurements are made — the « who » or « what » of the study</td><td>A patient in a clinical trial; a wheat plot in a field experiment; a country in a cross-national survey; a neuron in a brain scan</td></tr>
-    <tr><td><strong>Variable</strong></td><td>A characteristic that varies across observational units</td><td>Blood pressure (mmHg); crop yield (t/ha); GDP per capita (USD); firing rate (spikes/s)</td></tr>
-    <tr><td><strong>Observation (data point)</strong></td><td>A single recorded value of a variable for one unit</td><td>Patient #47's systolic blood pressure = 138 mmHg</td></tr>
-    <tr><td><strong>Dataset</strong></td><td>The complete collection of observations across all variables and all units</td><td>A spreadsheet with 200 patients × 15 variables = 3,000 data points</td></tr>
-    <tr><td><strong>Constant</strong></td><td>A characteristic that does not change across units within the study</td><td>If all patients in a study are female, then sex is a constant (not a variable) in that study</td></tr>
+    <tr><td><strong>Population</strong> (<em>population</em>)</td><td>The whole set of individuals about which conclusions are drawn</td><td>All cultivated plots of a plain; all cork oaks of a forest</td></tr>
+    <tr><td><strong>Individual / statistical unit</strong> (<em>individu</em>)</td><td>One element of the population, on which the observations are made — the « who » or « what » of the study</td><td>One plot; one soil profile; one 1 m² quadrat; one weather station</td></tr>
+    <tr><td><strong>Sample</strong> (<em>échantillon</em>)</td><td>The subset of individuals actually observed</td><td>40 plots drawn at random among the plots of the plain</td></tr>
+    <tr><td><strong>Variable</strong> (<em>caractère</em>)</td><td>A characteristic that varies from one individual to another</td><td>Soil texture class; slope class; earthworm count; soil pH; annual rainfall (mm)</td></tr>
+    <tr><td><strong>Categories / modalities</strong> (<em>modalités</em>)</td><td>The possible values of a qualitative variable; they must be mutually exclusive and exhaustive</td><td>Land use: cereals, orchard, vegetables, fallow</td></tr>
+    <tr><td><strong>Observation (data point)</strong></td><td>One recorded value of one variable for one individual</td><td>Plot no. 12: pH = 7.8</td></tr>
+    <tr><td><strong>Data table</strong></td><td>All observations, with one row per individual and one column per variable</td><td>40 plots × 8 variables = 320 values</td></tr>
+    <tr><td><strong>Constant</strong></td><td>A characteristic that does not vary within the study</td><td>If all plots lie on the same parent material, parent material is a constant (not a variable) in that study</td></tr>
   </tbody>
 </table>
 
-<blockquote>🧪 <strong>Global research example:</strong> A multinational team studies rice productivity across South and Southeast Asia. For each field, they record: the <em>rice variety</em> (IR64, Basmati 370, Jasmine 105) — a qualitative nominal variable; the <em>grain yield</em> (4.2 t/ha, 5.8 t/ha) — a quantitative continuous variable; the <em>number of panicles per m²</em> (285, 312, 298) — a quantitative discrete variable; the <em>flood damage severity</em> (none, mild, moderate, severe) — a qualitative ordinal variable; and the <em>soil pH</em> (5.4, 6.1, 7.3) — a quantitative continuous variable on a ratio scale. Each variable type demands a fundamentally different analytical treatment — and confusing any two would compromise the entire study.</blockquote>
+<blockquote>🧪 <strong>Field-survey example:</strong> A team surveys cultivated plots in a plain of northern Algeria. For each plot (the individual) it records: the <em>land use</em> (cereals, orchard, vegetables, fallow) — qualitative nominal; the <em>slope class</em> (flat, gentle, moderate, steep) — qualitative ordinal; the <em>number of earthworms</em> in a soil monolith (0, 3, 14, 25…) — quantitative discrete; the <em>soil pH</em> in water (7.3, 7.9, 8.1…) — quantitative continuous on an <strong>interval</strong> scale; and the <em>calcium carbonate content</em> (4.8 %, 12.4 %…) — quantitative continuous on a ratio scale. Each column calls for different summaries and graphs; the 🇩🇿 section below works through such a data sheet completely.</blockquote>
 
 <hr>
 
 <h2>🌳 Part II — The Classification Tree: A Complete Taxonomy of Variables</h2>
 
-<p>Variables divide into two great families — <strong>qualitative</strong> (categorical) and <strong>quantitative</strong> (numerical) — each further subdivided into subtypes with distinct mathematical properties. This taxonomy, formalized by Stevens (1946) in his landmark <em>Science</em> paper « On the theory of scales of measurement, » remains the standard framework taught in every statistics programme worldwide, despite decades of debate about its boundaries. Understanding this tree is the single most important prerequisite for all subsequent statistical learning.</p>
+<p>Variables divide into two families — <strong>qualitative</strong> (categorical; French <em>caractère qualitatif</em>) and <strong>quantitative</strong> (numerical; <em>caractère quantitatif</em>) — each subdivided into two types with different mathematical properties. This qualitative / quantitative tree is the standard classification of introductory statistics courses. It is closely related to, but not the same as, the four <em>measurement scales</em> (nominal, ordinal, interval, ratio) that Stevens (1946) formalised in <em>Science</em> and that are presented in Part V.</p>
 
 <table>
   <thead>
     <tr><th>Level 1</th><th>Level 2</th><th>Definition</th><th>Examples</th><th>Key operations</th></tr>
   </thead>
   <tbody>
-    <tr><td rowspan="2"><strong>Qualitative (Categorical)</strong></td><td><strong>Nominal</strong></td><td>Unordered categories — names, labels, or types with no inherent ranking</td><td>Blood type (A, B, AB, O); country of birth; plant species; eye colour; programming language</td><td>Frequency, mode, chi-square test, bar chart</td></tr>
-    <tr><td><strong>Ordinal</strong></td><td>Ordered categories — ranks where the distance between levels is unknown or unequal</td><td>Education level (primary → secondary → tertiary); pain severity (mild → moderate → severe); Mohs hardness scale; military rank</td><td>Median, percentile, Spearman ρ, Mann-Whitney U, stacked bar chart</td></tr>
-    <tr><td rowspan="2"><strong>Quantitative (Numerical)</strong></td><td><strong>Discrete</strong></td><td>Countable values — typically whole numbers from counting processes</td><td>Number of children; goals scored per match; bacterial colonies per plate; earthquakes per year; defects per batch</td><td>Mean, SD, Poisson/NB models, histogram (integer bins)</td></tr>
-    <tr><td><strong>Continuous</strong></td><td>Any value within a range — limited only by measurement precision</td><td>Height (cm); temperature (°C); reaction time (ms); rainfall (mm); concentration (mg/L); wavelength (nm)</td><td>Mean, SD, t-test, ANOVA, regression, density plot</td></tr>
+    <tr><td rowspan="2"><strong>Qualitative (Categorical)</strong></td><td><strong>Nominal</strong></td><td>Unordered categories — names, labels or types with no inherent ranking</td><td>Land use; soil texture class; plant species; parent material (limestone, marl, alluvium); presence/absence of a species</td><td>Frequencies, proportions, mode; bar chart, pie chart</td></tr>
+    <tr><td><strong>Ordinal</strong></td><td>Ordered categories — ranks where the distance between levels is unknown or unequal</td><td>Slope class (flat → gentle → moderate → steep); erosion severity (none → slight → moderate → severe); soil drainage class; Braun-Blanquet abundance–dominance coefficient</td><td>Frequencies, cumulative frequencies, median, quartiles; ordered bar chart</td></tr>
+    <tr><td rowspan="2"><strong>Quantitative (Numerical)</strong></td><td><strong>Discrete</strong></td><td>Countable values — typically whole numbers from counting processes</td><td>Earthworms per soil monolith; plant species per quadrat; tillers per wheat plant; rainy days per month; germinated seeds out of 50</td><td>Frequency table, mean, median, variance; bar (stick) chart</td></tr>
+    <tr><td><strong>Continuous</strong></td><td>Any value within a range — limited only by measurement precision</td><td>Soil pH; annual rainfall (mm); grain yield (t/ha); clay content (%); bulk density (g/cm³); electrical conductivity (dS/m)</td><td>Mean, median, standard deviation, quartiles; histogram, box plot</td></tr>
   </tbody>
 </table>
 
@@ -55,53 +70,53 @@
 
 <h2>🔵 Part III — Qualitative (Categorical) Variables: The World of Categories</h2>
 
-<p>Qualitative variables describe <em>qualities</em> or <em>attributes</em> rather than quantities. Their values are categories — names, labels, types, or ranks — that classify observations into groups. The fundamental operation on categorical data is <strong>counting</strong>: how many observations fall into each category? Arithmetic operations (addition, subtraction, multiplication, division) on the category labels themselves are meaningless — you cannot add « blood type A » to « blood type B » and obtain « blood type AB. » This constraint defines the boundary between qualitative and quantitative analysis and determines which statistical tools are permissible (Agresti, 2019).</p>
+<p>Qualitative variables describe <em>qualities</em> or <em>attributes</em> rather than quantities. Their values are categories — names, labels, types, or ranks — that classify observations into groups. The fundamental operation on categorical data is <strong>counting</strong>: how many observations fall into each category? Arithmetic operations (addition, subtraction, multiplication, division) on the category labels themselves are meaningless — you cannot add the land use « orchard » to the land use « fallow », nor average « clay » and « sand » to obtain « loam ». This constraint defines the boundary between qualitative and quantitative analysis and determines which statistical tools are permissible (Agresti, 2019).</p>
 
 <h3>🏷️ Nominal Variables — Names Without Order</h3>
 
-<p>A <strong>nominal variable</strong> (from Latin <em>nomen</em>, « name ») assigns each observation to one of several unordered categories. The categories are mutually exclusive (each observation belongs to exactly one) and collectively exhaustive (every observation can be classified), but they carry <strong>no inherent ranking</strong>. Rearranging the categories in any order does not change the information content — listing blood types as « O, A, B, AB » is statistically identical to listing them as « AB, B, A, O. »</p>
+<p>A <strong>nominal variable</strong> (from Latin <em>nomen</em>, « name ») assigns each observation to one of several unordered categories. The categories are mutually exclusive (each observation belongs to exactly one) and collectively exhaustive (every observation can be classified), but they carry <strong>no inherent ranking</strong>. Rearranging the categories in any order does not change the information content — listing land uses as « cereals, orchard, vegetables, fallow » is statistically identical to listing them as « fallow, vegetables, orchard, cereals ».</p>
 
 <table>
   <thead>
     <tr><th>Domain</th><th>Variable</th><th>Categories</th><th>Why nominal?</th></tr>
   </thead>
   <tbody>
-    <tr><td>Medicine</td><td>Blood type</td><td>A, B, AB, O</td><td>No type is « higher » or « more » than another; the categories are biochemically distinct classes</td></tr>
-    <tr><td>Ecology</td><td>Habitat type</td><td>Forest, grassland, wetland, desert, marine</td><td>Habitats are qualitatively distinct ecosystems, not positions on a scale</td></tr>
-    <tr><td>Sociology</td><td>Marital status</td><td>Single, married, divorced, widowed</td><td>Categories describe different legal states with no natural ordering</td></tr>
-    <tr><td>Computing</td><td>Operating system</td><td>Windows, macOS, Linux, ChromeOS</td><td>Labels for different software platforms — no intrinsic rank</td></tr>
+    <tr><td>Agronomy</td><td>Land use</td><td>Cereals, orchard, vegetables, fallow, rangeland</td><td>Different uses of the land; none is « higher » or « more » than another</td></tr>
+    <tr><td>Pedology</td><td>Soil texture class</td><td>Clay, clay loam, loam, sandy loam, sand… (USDA texture triangle)</td><td>Classes are regions of a triangle defined by three percentages; they have no single natural order (they can be ranked by clay content only for a specific purpose)</td></tr>
+    <tr><td>Geology</td><td>Parent material</td><td>Limestone, marl, sandstone, alluvium</td><td>Distinct rock types, not positions on a scale</td></tr>
+    <tr><td>Ecology</td><td>Habitat type</td><td>Forest, matorral, steppe, wetland, cultivated land</td><td>Habitats are qualitatively distinct ecosystems, not positions on a scale</td></tr>
+    <tr><td>Botany</td><td>Plant species</td><td><em>Quercus suber</em>, <em>Pinus halepensis</em>, <em>Stipa tenacissima</em>…</td><td>Names of taxa — no intrinsic rank</td></tr>
     <tr><td>Genetics</td><td>Genotype</td><td>AA, Aa, aa</td><td>Distinct genetic configurations, not a magnitude</td></tr>
-    <tr><td>Geography</td><td>Continent</td><td>Africa, Asia, Europe, Americas, Oceania, Antarctica</td><td>Names of landmasses with no inherent hierarchy</td></tr>
   </tbody>
 </table>
 
-<p><strong>Permissible statistics:</strong> Frequency counts, proportions (percentages), the <strong>mode</strong> (most frequent category), chi-square (χ²) tests for association, Cramér's V for effect size, Fisher's exact test for small samples, and log-linear models for multidimensional contingency tables. <strong>Impermissible:</strong> mean, median, standard deviation, correlation — these require numerical values with at least ordinal properties.</p>
+<p><strong>Valid summaries:</strong> frequencies (counts per category), relative frequencies (proportions, percentages) and the <strong>mode</strong> (most frequent category); graphs: bar chart, pie chart. Later in the course you will meet the chi-square (χ²) test for the association between two qualitative variables. <strong>Not valid:</strong> mean, median, standard deviation — they require numerical values or at least an order.</p>
 
-<p><strong>Special case — dichotomous (binary) variables:</strong> A nominal variable with exactly two categories (yes/no, male/female, alive/dead, pass/fail) is called <strong>dichotomous</strong> or <strong>binary</strong>. When coded as 0/1, binary variables acquire a unique dual identity: they can be treated as nominal <em>or</em> as quantitative. The mean of a 0/1 variable equals the proportion of 1s — a mathematical convenience exploited throughout logistic regression, survival analysis, and machine learning classification (Agresti, 2019).</p>
+<p><strong>Special case — dichotomous (binary) variables:</strong> A nominal variable with exactly two categories (presence/absence of a species, irrigated/rain-fed, salt crust yes/no) is called <strong>dichotomous</strong> or <strong>binary</strong>. Coded 0/1, its mean equals the proportion of 1s: if a species is present (1) in 18 of 40 quadrats, the mean of the 0/1 column is 18/40 = 0.45, its frequency of occurrence. This property is used later in logistic regression (Agresti, 2019).</p>
 
-<blockquote>⚠️ <strong>The numerical disguise trap:</strong> Numbers that serve as labels are <em>still nominal</em>. Postal codes (10001 for Manhattan, SW1A 1AA for Buckingham Palace, 75001 for the Louvre), telephone area codes, student ID numbers, FIFA player jersey numbers, and ISO country codes are all nominal despite being expressed as digits. The critical test is: <strong>does arithmetic make sense?</strong> If adding, subtracting, or averaging the values produces meaningless results (what is the « average » postal code?), the variable is categorical regardless of whether its values look like numbers. This is the most common classification error in applied research — and it leads directly to invalid analyses (Freedman et al., 2007).</blockquote>
+<blockquote>⚠️ <strong>The numerical disguise trap:</strong> Numbers that serve as labels are <em>still nominal</em>. Algerian wilaya codes (16 for Algiers, 19 for Sétif, used on vehicle plates and in postal codes), plot or sample numbers, weather-station codes and student registration numbers are all nominal although they are written with digits. The test is: <strong>does arithmetic make sense?</strong> The « average wilaya code » of a set of plots means nothing, so the variable is qualitative whatever its appearance. Spreadsheets and statistical software will happily average such codes, so declare them as categories (factors) when you enter the data (Freedman et al., 2007).</blockquote>
 
 <h3>📊 Ordinal Variables — Ranked Categories</h3>
 
-<p>An <strong>ordinal variable</strong> (from Latin <em>ordo</em>, « rank ») assigns each observation to a category that occupies a definite position in a hierarchy. The categories possess a <strong>natural ordering</strong> — first is less than second, mild is less than moderate, agree is less than strongly agree — but the <strong>distances between adjacent categories are unknown or unequal</strong>. The gap between « mild pain » and « moderate pain » may be very different from the gap between « moderate pain » and « severe pain, » yet the ordinal scale provides no way to quantify these differences. This distinguishes ordinal from interval/ratio scales, where equal distances are guaranteed (Stevens, 1946).</p>
+<p>An <strong>ordinal variable</strong> (from Latin <em>ordo</em>, « rank ») assigns each observation to a category that occupies a definite position in a hierarchy. The categories possess a <strong>natural ordering</strong> — flat is less steep than gentle, slight erosion is less than moderate erosion — but the <strong>distances between adjacent categories are unknown or unequal</strong>. The step from « slight » to « moderate » erosion need not equal the step from « moderate » to « severe », and the ordinal scale provides no way to measure these differences. This distinguishes ordinal from interval and ratio scales, where equal distances are guaranteed (Stevens, 1946).</p>
 
 <table>
   <thead>
     <tr><th>Domain</th><th>Variable</th><th>Ordered categories</th><th>Why ordinal?</th></tr>
   </thead>
   <tbody>
-    <tr><td>Medicine</td><td>Cancer stage</td><td>Stage I → II → III → IV</td><td>Higher stages indicate greater severity, but the biological difference between I→II is not necessarily equal to III→IV</td></tr>
-    <tr><td>Education</td><td>Degree level</td><td>High school → Bachelor → Master → Doctorate</td><td>Clear hierarchy of educational attainment, but the « distance » between levels is unequal (2 vs. 4 vs. 3+ years)</td></tr>
-    <tr><td>Earth science</td><td>Mohs hardness</td><td>1 (talc) → ... → 10 (diamond)</td><td>Minerals are ordered by scratch resistance, but the increments are wildly unequal — the gap from 9 (corundum) to 10 (diamond) is greater than from 1 to 9 combined</td></tr>
-    <tr><td>Psychology</td><td>Likert rating</td><td>Strongly disagree → Disagree → Neutral → Agree → Strongly agree</td><td>Ordered responses with unknown spacing between levels</td></tr>
-    <tr><td>Military</td><td>Rank</td><td>Private → Corporal → Sergeant → Lieutenant → Captain → Colonel → General</td><td>Strict hierarchy with unequal leaps in authority and responsibility</td></tr>
-    <tr><td>Economics</td><td>Income bracket</td><td>Low → Middle → High</td><td>Ordered bands, but the dollar ranges within each bracket differ and are arbitrarily defined</td></tr>
+    <tr><td>Geomorphology</td><td>Slope class</td><td>Flat (0–2 %) → gentle (2–5 %) → moderate (5–10 %) → steep (&gt; 10 %)</td><td>Classes are ordered but cover unequal ranges of slope (2, 3, 5 % wide…)</td></tr>
+    <tr><td>Soil conservation</td><td>Erosion severity</td><td>None → slight → moderate → severe</td><td>Ordered by intensity, with unknown spacing between levels</td></tr>
+    <tr><td>Pedology</td><td>Drainage class</td><td>Well → moderately well → imperfectly → poorly drained</td><td>Ordered water regimes, not measured distances</td></tr>
+    <tr><td>Phytosociology</td><td>Braun-Blanquet abundance–dominance</td><td>r → + → 1 → 2 → 3 → 4 → 5</td><td>Codes 1–5 correspond to cover ranges of unequal width (e.g. 5–25 % for code 2, 75–100 % for code 5)</td></tr>
+    <tr><td>Earth science</td><td>Mohs hardness</td><td>1 (talc) → ... → 10 (diamond)</td><td>Minerals are ordered by scratch resistance, but the increments are very unequal — the gap from 9 (corundum) to 10 (diamond) is greater than from 1 to 9 combined</td></tr>
+    <tr><td>Agricultural extension</td><td>Farmer survey item (Likert)</td><td>Strongly disagree → Disagree → Neutral → Agree → Strongly agree</td><td>Ordered responses with unknown spacing between levels</td></tr>
   </tbody>
 </table>
 
-<p><strong>Permissible statistics:</strong> Frequency counts, proportions, <strong>median</strong>, <strong>percentiles</strong>, interquartile range, Spearman's rank correlation (ρ), Kendall's tau (τ), Mann-Whitney U test, Wilcoxon signed-rank test, Kruskal-Wallis H test, and ordinal logistic regression. <strong>Impermissible (strictly):</strong> mean and standard deviation, which assume equal spacing between values.</p>
+<p><strong>Valid summaries:</strong> frequencies, cumulative frequencies, the <strong>median</strong>, the <strong>quartiles</strong> and other <strong>percentiles</strong>, and the mode; graph: bar chart with the categories kept in their order. Rank-based methods (Spearman's correlation, Mann-Whitney and Kruskal-Wallis tests) come later in the course. <strong>Not valid (strictly):</strong> mean and standard deviation, which assume equal spacing between categories.</p>
 
-<blockquote>🔬 <strong>The Likert scale debate — a modern resolution:</strong> Can you calculate the mean of a 1–5 satisfaction rating? S.S. Stevens (1946), who formalized the theory of measurement scales, said unequivocally <em>no</em> — Likert responses are ordinal, and the mean requires interval properties. For decades, this generated fierce debate. However, Norman (2010), in a landmark study published in <em>Advances in Health Sciences Education</em>, demonstrated through extensive simulation that parametric tests (t-tests, ANOVA, Pearson's r) applied to Likert data are <strong>remarkably robust</strong> — producing valid conclusions even with small samples (n < 10), non-normal distributions, and unequal variances. Carifio &amp; Perla (2008) reinforced this finding, showing that the central limit theorem protects aggregate Likert scores from individual-level ordinality violations. The modern consensus is pragmatic: treating Likert-type scales as approximately interval is acceptable <em>if</em> the scale has ≥ 5 response categories and scores are aggregated across multiple items — but researchers should always verify conclusions with appropriate non-parametric alternatives as a sensitivity check (Harpe, 2015).</blockquote>
+<blockquote>🔬 <strong>The Likert-scale debate:</strong> Can you calculate the mean of a 1–5 rating — for instance farmers' agreement with a statement about a new irrigation technique? Stevens (1946) answered <em>no</em>: such responses are ordinal, and the mean requires interval properties. Norman (2010), in a short commentary in <em>Advances in Health Sciences Education</em>, reviewed earlier simulation studies and argued that parametric methods (t-test, ANOVA, Pearson's r) are robust enough to be used on Likert-type data, even with small samples and non-normal distributions. Carifio &amp; Perla (2008) made a similar case for scales built by summing several items. A pragmatic position is common today: a <em>sum or mean of several items</em> can be treated as approximately interval, whereas a <em>single item</em> is best summarised by its frequencies and median (Harpe, 2015). In a first descriptive analysis of a single ordinal variable, report frequencies and the median.</blockquote>
 
 <hr>
 
@@ -111,25 +126,25 @@
 
 <h3>🔢 Discrete Variables — Countable, Isolated Values</h3>
 
-<p>A <strong>discrete variable</strong> takes on a finite or countably infinite set of values, typically whole numbers arising from <em>counting</em> processes. Between any two consecutive possible values, there are <strong>no permissible intermediate values</strong> — you can observe 3 children or 4 children but never 3.7 children. The probability distribution for discrete data assigns positive probability to each isolated value, creating a probability mass function (PMF) rather than a probability density function (PDF).</p>
+<p>A <strong>discrete variable</strong> takes on a finite or countably infinite set of values, typically whole numbers arising from <em>counting</em> processes. Between any two consecutive possible values, there are <strong>no permissible intermediate values</strong> — you can find 3 or 4 earthworms in a soil monolith but never 3.7 earthworms. The probability distribution for discrete data assigns positive probability to each isolated value, creating a probability mass function (PMF) rather than a probability density function (PDF).</p>
 
 <table>
   <thead>
     <tr><th>Domain</th><th>Variable</th><th>Possible values</th><th>Typical distribution</th></tr>
   </thead>
   <tbody>
-    <tr><td>Epidemiology</td><td>Number of new COVID cases per day in a city</td><td>0, 1, 2, 3, ..., n</td><td>Poisson or negative binomial</td></tr>
-    <tr><td>Ecology</td><td>Number of species in a quadrat</td><td>0, 1, 2, ..., S</td><td>Poisson (low counts); normal approximation (large S)</td></tr>
-    <tr><td>Manufacturing</td><td>Defective items per batch of 1,000</td><td>0, 1, 2, ..., 1000</td><td>Binomial</td></tr>
-    <tr><td>Seismology</td><td>Earthquakes ≥ 5.0 magnitude per year globally</td><td>0, 1, 2, ..., n</td><td>Poisson</td></tr>
-    <tr><td>Sports</td><td>Goals scored per match</td><td>0, 1, 2, 3, ...</td><td>Poisson (soccer); negative binomial (basketball points)</td></tr>
-    <tr><td>Genomics</td><td>Number of mutations per gene</td><td>0, 1, 2, ..., n</td><td>Poisson or zero-inflated Poisson</td></tr>
+    <tr><td>Soil biology</td><td>Earthworms per soil monolith</td><td>0, 1, 2, 3, ...</td><td>Usually overdispersed (variance &gt; mean): negative binomial</td></tr>
+    <tr><td>Ecology</td><td>Plant species per 1 m² quadrat</td><td>0, 1, 2, ..., S</td><td>Poisson as a first approximation</td></tr>
+    <tr><td>Agronomy</td><td>Germinated seeds out of 50 sown</td><td>0, 1, 2, ..., 50</td><td>Binomial (n = 50)</td></tr>
+    <tr><td>Agronomy</td><td>Fertile tillers per wheat plant</td><td>1, 2, 3, ...</td><td>Few distinct values: best summarised by a frequency table</td></tr>
+    <tr><td>Climatology</td><td>Rainy days per month at a station</td><td>0, 1, 2, ..., 31</td><td>Bounded count: frequency table</td></tr>
+    <tr><td>Entomology</td><td>Insects caught per trap per week</td><td>0, 1, 2, 3, ...</td><td>Poisson or negative binomial; often many zeros</td></tr>
   </tbody>
 </table>
 
-<p><strong>Key probability models:</strong> The <strong>Poisson distribution</strong> models counts of rare events in fixed time/space (λ = mean = variance); the <strong>binomial distribution</strong> models counts of successes in n independent trials; the <strong>negative binomial</strong> relaxes the Poisson's mean=variance constraint to handle <em>overdispersion</em> — when the variance exceeds the mean, common in ecological and genomic count data (McCullagh &amp; Nelder, 1989). Choosing the correct count model is not a cosmetic decision — applying a normal-distribution t-test to count data with many zeros (as often seen in species counts or disease incidence) produces inflated Type I error rates and unreliable confidence intervals.</p>
+<p><strong>Key probability models (for later chapters):</strong> the <strong>Poisson distribution</strong> describes counts of independent events in a fixed area or time (its mean equals its variance, λ); the <strong>binomial distribution</strong> describes the number of successes in n trials (germinated seeds out of 50); the <strong>negative binomial</strong> allows the variance to exceed the mean — <em>overdispersion</em>, very common in ecological counts because organisms are aggregated (McCullagh &amp; Nelder, 1989). At the descriptive stage, a simple check is to compare the variance of the counts with their mean: a ratio well above 1 signals aggregation.</p>
 
-<blockquote>💡 <strong>The « large discrete » exception:</strong> Sometimes a discrete variable can take on so many possible values that it behaves effectively like a continuous variable. Annual household income in US dollars is technically discrete (you cannot earn a fraction of a cent), but because possible values are so numerous and finely spaced relative to the scale of variation, income is routinely treated as continuous. Similarly, a country's total population count is technically discrete but is analysed with continuous methods. This pragmatic approach is standard when the number of possible discrete values is very large relative to the sample size — the discreteness becomes analytically negligible (Freedman et al., 2007).</blockquote>
+<blockquote>💡 <strong>The « large discrete » exception:</strong> When a count can take a very large number of values, it behaves practically like a continuous variable. The number of bacterial colony-forming units per gram of soil, the number of seeds produced by a weed population or the number of inhabitants of a commune are counts, but they are summarised with histograms and continuous methods, because the gaps between possible values are negligible compared with the spread of the data (Freedman et al., 2007).</blockquote>
 
 <h3>📏 Continuous Variables — Any Value Within a Range</h3>
 
@@ -140,18 +155,18 @@
     <tr><th>Domain</th><th>Variable</th><th>Unit</th><th>Typical distribution</th></tr>
   </thead>
   <tbody>
-    <tr><td>Biomedicine</td><td>Systolic blood pressure</td><td>mmHg</td><td>Approximately normal</td></tr>
-    <tr><td>Climatology</td><td>Annual rainfall</td><td>mm</td><td>Gamma or log-normal</td></tr>
-    <tr><td>Physics</td><td>Reaction time</td><td>milliseconds</td><td>Ex-Gaussian (normal + exponential)</td></tr>
-    <tr><td>Agriculture</td><td>Crop yield</td><td>t/ha</td><td>Normal (large trials); beta (proportional data)</td></tr>
-    <tr><td>Finance</td><td>Daily stock return</td><td>% change</td><td>Heavy-tailed (Student's t, not normal)</td></tr>
-    <tr><td>Chemistry</td><td>Solution concentration</td><td>mg/L</td><td>Log-normal (positive, right-skewed)</td></tr>
+    <tr><td>Soil chemistry</td><td>Soil pH (in water)</td><td>pH unit (logarithmic scale)</td><td>Often roughly symmetric within a region; interval scale</td></tr>
+    <tr><td>Climatology</td><td>Annual rainfall at a station</td><td>mm</td><td>Right-skewed (gamma or log-normal)</td></tr>
+    <tr><td>Agronomy</td><td>Grain yield</td><td>t/ha or q/ha</td><td>Often approximately normal within a trial</td></tr>
+    <tr><td>Soil chemistry</td><td>Organic carbon content</td><td>% or g/kg</td><td>Right-skewed (log-normal)</td></tr>
+    <tr><td>Soil salinity</td><td>Electrical conductivity of the saturated paste extract</td><td>dS/m</td><td>Strongly right-skewed (log-normal)</td></tr>
+    <tr><td>Soil physics</td><td>Bulk density</td><td>g/cm³</td><td>Approximately normal</td></tr>
   </tbody>
 </table>
 
-<p><strong>Key probability models:</strong> The <strong>normal (Gaussian) distribution</strong> is the default model for many continuous variables, justified by the central limit theorem when data arise as sums or averages of many independent contributions. However, not all continuous data are normally distributed: reaction times, income, pollutant concentrations, and many biological measurements follow <strong>skewed distributions</strong> (log-normal, gamma, Weibull). Identifying the distributional shape through histograms, Q-Q plots, and formal tests (Shapiro-Wilk, Anderson-Darling) is a critical preliminary step before any inferential analysis (Field, 2018).</p>
+<p><strong>Key probability models:</strong> The <strong>normal (Gaussian) distribution</strong> is the default model for many continuous variables, justified by the central limit theorem when data arise as sums or averages of many independent contributions. However, not all continuous data are normally distributed: rainfall totals, salinity, nutrient concentrations and many biological measurements follow <strong>right-skewed distributions</strong> (log-normal, gamma, Weibull). Looking at a histogram or a box plot (next lessons) is the first step before choosing summaries; formal tests of normality come later (Field, 2018).</p>
 
-<blockquote>🌾 <strong>Agricultural illustration — global context:</strong> A multi-site trial across Brazil, India, and Nigeria compares maize hybrid performance. Counting <em>ears per plant</em> (0, 1, 2, 3) produces discrete data best modelled by a Poisson distribution. Measuring <em>grain moisture at harvest</em> (13.2%, 14.7%, 12.8%) produces continuous data suitable for ANOVA. If the researcher applies a standard t-test to the ear-count data — which contains many zeros and a strong right skew — the resulting p-values may be severely biased. Instead, a generalized linear model with a Poisson link function respects the discrete, non-negative nature of the data and produces valid inference. Choosing the correct model is not a statistical luxury — it is the difference between a defensible conclusion and a retracted paper (McCullagh &amp; Nelder, 1989).</blockquote>
+<blockquote>🌾 <strong>Why the distinction matters — earthworm counts:</strong> In a tillage trial, earthworms are counted in soil monoliths under two tillage systems. The counts are discrete, non-negative and usually aggregated: many monoliths contain few worms and a few contain many, so the variance is much larger than the mean. A summary such as « mean 14 ± SD 8 » can mislead, since it suggests that values below zero would be plausible; the median, the quartiles and a bar chart of the counts describe the data better. When the two tillage systems are compared later in the course, a generalised linear model with a Poisson or negative binomial <em>family</em> and a <em>log link</em> respects the nature of the data (McCullagh &amp; Nelder, 1989). By contrast, <em>grain moisture at harvest</em> (13.2 %, 14.7 %, 12.8 %) is a continuous measurement for which the mean and standard deviation are natural summaries.</blockquote>
 
 <hr>
 
@@ -164,10 +179,10 @@
     <tr><th>Scale</th><th>Property</th><th>Mathematical group</th><th>Permissible statistics</th><th>Examples</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Nominal</strong></td><td>Identity only — categories are distinct and mutually exclusive</td><td>Permutation group (any one-to-one substitution of labels)</td><td>Mode, frequency, χ², contingency coefficient, Cramér's V</td><td>Blood type, nationality, species, language, religion</td></tr>
-    <tr><td><strong>Ordinal</strong></td><td>Identity + order — categories have a meaningful sequence</td><td>Monotonic increasing transformations (any order-preserving function)</td><td>Median, percentile, Spearman ρ, Kendall τ, Mann-Whitney U, Kruskal-Wallis H</td><td>Likert scale, cancer stage, education level, socioeconomic class</td></tr>
-    <tr><td><strong>Interval</strong></td><td>Identity + order + equal intervals — differences between values are meaningful and constant</td><td>Positive linear transformations: y = ax + b (a > 0)</td><td>Mean, SD, Pearson r, t-test, ANOVA, linear regression</td><td>Temperature (°C, °F), calendar year (CE), IQ score, SAT score, pH</td></tr>
-    <tr><td><strong>Ratio</strong></td><td>Identity + order + equal intervals + true zero — zero means complete absence</td><td>Similarity transformations: y = ax (a > 0)</td><td>All of the above + geometric mean, coefficient of variation, ratios (« twice as much »)</td><td>Mass (kg), height (cm), income ($), distance (km), concentration (mol/L), temperature (K), age (years)</td></tr>
+    <tr><td><strong>Nominal</strong></td><td>Identity only — categories are distinct and mutually exclusive</td><td>Permutation group (any one-to-one substitution of labels)</td><td>Mode, frequencies, χ² test</td><td>Land use, texture class, parent material, species, wilaya code</td></tr>
+    <tr><td><strong>Ordinal</strong></td><td>Identity + order — categories have a meaningful sequence</td><td>Monotonic increasing transformations (any order-preserving function)</td><td>All of the above + median, quartiles, percentiles, rank correlation</td><td>Slope class, erosion severity, drainage class, Braun-Blanquet coefficient, Likert item</td></tr>
+    <tr><td><strong>Interval</strong></td><td>Identity + order + equal intervals — differences between values are meaningful and constant</td><td>Positive linear transformations: y = ax + b (a &gt; 0)</td><td>All of the above + mean, standard deviation, differences between values</td><td>Temperature (°C, °F), calendar date and year, soil pH (logarithmic scale — see box below)</td></tr>
+    <tr><td><strong>Ratio</strong></td><td>Identity + order + equal intervals + true zero — zero means complete absence</td><td>Similarity transformations: y = ax (a &gt; 0)</td><td>All of the above + geometric mean, coefficient of variation, ratios (« twice as much »)</td><td>Mass (kg), rainfall (mm), clay content (%), yield (t/ha), concentration (mg/kg), earthworm count, temperature (K), age (years)</td></tr>
   </tbody>
 </table>
 
@@ -175,15 +190,17 @@
 
 <p>The <strong>interval scale</strong> possesses equal spacing between units but its zero point is arbitrary — chosen by convention rather than representing « nothing. » This means <em>differences</em> between values are meaningful (20°C is 10 degrees warmer than 10°C), but <em>ratios</em> are not (20°C is <em>not</em> « twice as hot » as 10°C, because the zero point is arbitrary). Temperature in Celsius and Fahrenheit are the classic examples: 0°C marks the freezing point of water, not the absence of thermal energy. Converting between Celsius and Fahrenheit (F = 1.8C + 32) involves both multiplication <em>and</em> addition — the signature of an interval scale, where the additive constant reflects the arbitrary zero (Stevens, 1946).</p>
 
-<p><strong>Other interval-scale examples:</strong> Calendar year (year 0 CE is an arbitrary historical marker, not « no time »); standardised test scores (IQ, SAT, GRE) where the zero is defined by the standardisation formula, not by absence of ability; pH, where 0 does not mean « no acidity » but rather a specific hydrogen ion concentration (10⁰ mol/L = 1 mol/L); and longitude/latitude degrees (0° longitude is the arbitrary Greenwich meridian).</p>
+<p><strong>Other interval-scale examples:</strong> calendar years (the Common Era starts at year 1 CE — there is no year 0 — and its starting point, the epoch, is a convention, not « the beginning of time »); calendar dates; and <strong>soil pH</strong> (see box). <strong>Circular variables</strong> such as slope aspect (0–360°), wind direction or longitude form a separate case: 360° is the same direction as 0°, so even the ordinary mean misleads (the arithmetic mean of 350° and 10° is 180°, south, whereas both directions are close to north), and special circular statistics are used.</p>
+
+<blockquote>🧪 <strong>Where does soil pH fit?</strong> pH is defined as pH = −log₁₀ a(H⁺), the negative logarithm of the hydrogen-ion activity. It is a <strong>quantitative continuous</strong> variable measured on an <strong>interval</strong> scale: differences have a consistent meaning, but pH 0 does not mean « no acidity », so there is no true zero, and ratios of pH values are meaningless — a soil at pH 8 is not « 1.14 times as alkaline » as a soil at pH 7, and a soil at pH 4 is not « twice as acidic » as one at pH 8 (its H⁺ activity is 10⁴ = 10 000 times higher). Because the scale is <strong>logarithmic</strong>, a difference of 1 pH unit means a tenfold difference in H⁺ activity, and 0.8 unit a 10<sup>0.8</sup> ≈ 6.3-fold difference. In practice, soil scientists report the mean or the median of pH values directly as descriptive summaries; the median is often preferred when the values are spread over several units.</blockquote>
 
 <h3>⚖️ Ratio Scale — The Complete Scale</h3>
 
-<p>The <strong>ratio scale</strong> possesses all interval properties <em>plus</em> a <strong>true (non-arbitrary) zero</strong> indicating complete absence of the measured quantity. This makes ratios meaningful: 80 kg is genuinely twice as heavy as 40 kg because 0 kg means « no mass. » Most physical measurements (mass, length, time, electrical current, temperature in Kelvin) and many social measurements (income, age, number of publications, reaction time) operate on ratio scales. The mathematical consequence: ratio-scale data can be transformed only by multiplication (y = ax), never by addition of a constant — preserving the meaningful zero (Stevens, 1946).</p>
+<p>The <strong>ratio scale</strong> possesses all interval properties <em>plus</em> a <strong>true (non-arbitrary) zero</strong> indicating complete absence of the measured quantity. This makes ratios meaningful: 80 kg is genuinely twice as heavy as 40 kg because 0 kg means « no mass. » Most physical measurements (mass, length, time, temperature in kelvins) and many field measurements (rainfall, yield, clay content, plant height, earthworm counts) are on ratio scales. The mathematical consequence: ratio-scale data can be transformed only by multiplication (y = ax), never by addition of a constant — preserving the meaningful zero (Stevens, 1946).</p>
 
-<p><strong>Ratio-scale privilege:</strong> Only ratio data permit the <strong>geometric mean</strong> (used for growth rates, concentration ratios, and multiplicative processes), the <strong>coefficient of variation</strong> (SD/mean × 100, enabling comparison of variability across variables with different units), and meaningful percentage changes (« GDP grew by 3.2% »). These are the most informative summary statistics available, and they are exclusive to ratio-scale measurements.</p>
+<p><strong>Ratio-scale privilege:</strong> Only ratio data permit the <strong>geometric mean</strong> (used for growth rates, concentration ratios, and multiplicative processes), the <strong>coefficient of variation</strong> (SD/mean × 100, enabling comparison of variability across variables with different units), and meaningful percentage changes (« the yield rose by 15 % »). These summaries are exclusive to ratio-scale measurements: a coefficient of variation of pH values or of temperatures in °C has no meaning.</p>
 
-<blockquote>🔑 <strong>The interval vs. ratio test — one question decides:</strong> Ask yourself: <em>« Does a value of zero mean complete absence? »</em> If <strong>yes → ratio scale</strong>. If <strong>no → interval scale</strong>. Temperature in Celsius: 0°C does not mean « no temperature » (water freezes, but molecules still move) → interval. Temperature in Kelvin: 0 K means absolute zero (no molecular motion whatsoever) → ratio. Mass: 0 kg means no mass → ratio. Calendar year: year 0 CE is an arbitrary historical marker → interval. Bank balance: $0 means no money → ratio. Longitude: 0° is the arbitrary Greenwich meridian → interval. This single question — « <em>is zero truly zero?</em> » — reliably distinguishes the two most powerful measurement scales (Field, 2018).</blockquote>
+<blockquote>🔑 <strong>The interval vs. ratio test — one question decides:</strong> Ask yourself: <em>« Does a value of zero mean complete absence of the quantity? »</em> If <strong>yes → ratio scale</strong>. If <strong>no → interval scale</strong>. Temperature in °C: 0 °C is the freezing point of water, not « no heat » → interval. Temperature in kelvins: 0 K is absolute zero → ratio. Rainfall: 0 mm means no rain → ratio. Earthworm count: 0 means no earthworm → ratio. Soil pH: pH 0 does not mean « no acidity » → interval. Calendar year: the starting year is a convention → interval. This single question — « <em>is zero truly zero?</em> » — reliably distinguishes the two scales (Field, 2018).</blockquote>
 
 <hr>
 
@@ -196,90 +213,131 @@
     <tr><th>Transformation</th><th>Direction</th><th>Example</th><th>Information consequence</th></tr>
   </thead>
   <tbody>
-    <tr><td>Continuous → ordinal</td><td>Downward ↓</td><td>Exact BMI (24.7, 31.2) → categories (underweight, normal, overweight, obese)</td><td><strong>Permanent loss.</strong> Original precision destroyed; cannot recover 24.7 from « normal »</td></tr>
-    <tr><td>Ratio → interval</td><td>Downward ↓</td><td>Temperature in Kelvin → Celsius (adding 273.15 offset)</td><td>Loss of true zero — ratios become meaningless</td></tr>
-    <tr><td>Ordinal → nominal</td><td>Downward ↓</td><td>Pain level (mild → moderate → severe) → pain present (yes/no)</td><td>Order information destroyed; three categories collapsed to two</td></tr>
-    <tr><td>Nominal → ordinal</td><td>Upward ↑</td><td>Religions → ranked by « importance »?</td><td><strong>Impossible without imposing external value judgements</strong></td></tr>
-    <tr><td>Ordinal → interval</td><td>Upward ↑</td><td>Likert (1–5) → treat as equal-interval?</td><td><strong>Assumption required</strong> — validity depends on context (see Likert debate above)</td></tr>
+    <tr><td>Continuous → ordinal</td><td>Downward ↓</td><td>Electrical conductivity (1.8, 5.6, 12.3 dS/m) → salinity class (non-saline, moderately saline, strongly saline)</td><td><strong>Permanent loss.</strong> Original precision destroyed; cannot recover 5.6 dS/m from « moderately saline »</td></tr>
+    <tr><td>Ratio → interval</td><td>Downward ↓</td><td>Temperature in kelvins → °C (subtracting 273.15)</td><td>Loss of true zero — ratios become meaningless</td></tr>
+    <tr><td>Ordinal → nominal</td><td>Downward ↓</td><td>Erosion severity (none → slight → moderate → severe) → erosion present (yes/no)</td><td>Order information destroyed; four categories collapsed to two</td></tr>
+    <tr><td>Nominal → ordinal</td><td>Upward ↑</td><td>Parent material (limestone, marl, alluvium) → ranked by « quality »?</td><td><strong>Impossible without an external criterion</strong> (e.g. a suitability ranking for a given crop, which must be defined and justified)</td></tr>
+    <tr><td>Ordinal → interval</td><td>Upward ↑</td><td>Braun-Blanquet codes (r, +, 1–5) → mean percentage cover?</td><td><strong>Assumption required</strong> — codes are converted to the mid-point of their cover range (e.g. 2 → 15 %), a convention, not a measurement</td></tr>
   </tbody>
 </table>
 
-<blockquote>⚠️ <strong>The irreversibility principle — a warning for all researchers:</strong> Converting a continuous variable to categories (called <strong>discretisation</strong> or <strong>binning</strong>) permanently destroys information. If you convert exact blood pressure readings (127.4, 138.2, 152.1 mmHg) into categories (normal, elevated, hypertensive), you can <em>never</em> recover the original measurements. Altman &amp; Royston (2006), in their influential <em>BMJ</em> paper, demonstrated that dichotomising continuous variables leads to a loss of statistical power equivalent to discarding one-third of the data — and they called the practice « categorisation: a poor epidemiological strategy. » The rule is clear: <strong>always collect data at the highest possible level of measurement</strong>. You can always simplify later, but you can never restore lost precision. In clinical research, recording exact blood glucose values (5.4, 7.8, 11.2 mmol/L) is always preferable to recording categories (normal, pre-diabetic, diabetic). In environmental monitoring, recording exact PM₂.₅ concentrations (μg/m³) is always superior to recording air quality index categories (good, moderate, unhealthy).</blockquote>
+<blockquote>⚠️ <strong>The irreversibility principle:</strong> Converting a continuous variable into classes (<strong>discretisation</strong> or <strong>binning</strong>) permanently destroys information. If you record only the salinity class of each plot, you can never recover the measured EC values, and two plots at 4.1 and 7.9 dS/m become « identical ». Altman &amp; Royston (2006) showed in the <em>BMJ</em> that dichotomising a continuous variable at the median loses statistical power roughly equivalent to discarding one-third of the data. The rule is clear: <strong>record data at the highest level of measurement possible</strong> — measure EC, slope in % and clay content, and create classes afterwards if a report or a map needs them. You can always simplify later, but you can never restore lost precision.</blockquote>
 
 <hr>
 
-<h2>🎯 Part VII — Choosing the Right Analysis: A Decision Framework</h2>
+<h2>🎯 Part VII — Choosing the Right Summaries and Graphs: A Decision Framework</h2>
 
-<p>The variable type determines which statistical methods are appropriate. The following table provides a comprehensive decision framework linking variable types to descriptive summaries, graphical displays, and inferential tests — the reference tool that working researchers consult daily (Moore et al., 2021; Field, 2018).</p>
+<p>The type of variable determines which descriptive summaries and graphs are appropriate. The table below is the reference for the next lessons of this chapter — frequency tables, graphs, central tendency and dispersion (Moore et al., 2021).</p>
 
 <table>
   <thead>
-    <tr><th>Objective</th><th>Variable type(s)</th><th>Descriptive statistics</th><th>Graphical display</th><th>Inferential test(s)</th></tr>
+    <tr><th>Objective</th><th>Variable type(s)</th><th>Valid summaries</th><th>Suitable graphs</th></tr>
   </thead>
   <tbody>
-    <tr><td>Describe one categorical variable</td><td>Nominal</td><td>Frequencies, proportions, mode</td><td>Bar chart, pie chart (with caution)</td><td>Chi-square goodness-of-fit; binomial test (for binary)</td></tr>
-    <tr><td>Describe one ordinal variable</td><td>Ordinal</td><td>Frequencies, median, IQR</td><td>Bar chart (ordered), stacked bar</td><td>Kolmogorov-Smirnov one-sample test</td></tr>
-    <tr><td>Describe one continuous variable</td><td>Continuous</td><td>Mean, SD, median, IQR, skewness, kurtosis</td><td>Histogram, box plot, density plot, Q-Q plot</td><td>One-sample t-test; Wilcoxon signed-rank (non-parametric)</td></tr>
-    <tr><td>Association: 2 categorical variables</td><td>Nominal × Nominal</td><td>Cross-tabulation, conditional proportions</td><td>Grouped bar chart, mosaic plot</td><td>Chi-square test of independence; Fisher's exact test; Cramér's V</td></tr>
-    <tr><td>Association: 2 ordinal variables</td><td>Ordinal × Ordinal</td><td>Cross-tabulation, Spearman ρ, Kendall τ</td><td>Stacked bar chart, heat map</td><td>Spearman rank correlation test; Kendall tau-b</td></tr>
-    <tr><td>Association: 1 categorical + 1 continuous</td><td>Nominal × Continuous</td><td>Group means, SDs, medians</td><td>Side-by-side box plots, violin plots</td><td>Independent t-test (2 groups); ANOVA (3+ groups); Kruskal-Wallis (non-parametric)</td></tr>
-    <tr><td>Association: 2 continuous variables</td><td>Continuous × Continuous</td><td>Pearson r, covariance</td><td>Scatter plot, regression line</td><td>Pearson correlation test; simple linear regression; Spearman (non-parametric)</td></tr>
-    <tr><td>Predict a continuous outcome</td><td>Multiple predictors → Continuous</td><td>R², adjusted R², regression coefficients</td><td>Partial regression plots, residual plots</td><td>Multiple linear regression; ANCOVA</td></tr>
-    <tr><td>Predict a categorical outcome</td><td>Multiple predictors → Nominal</td><td>Odds ratios, classification accuracy</td><td>ROC curve, confusion matrix</td><td>Logistic regression; discriminant analysis</td></tr>
-    <tr><td>Model count data</td><td>Discrete (counts)</td><td>Mean, variance, dispersion index</td><td>Bar chart (integer bins), rootogram</td><td>Poisson regression; negative binomial regression; zero-inflated models</td></tr>
+    <tr><td>Describe one variable</td><td>Nominal</td><td>Frequencies (nᵢ), relative frequencies (fᵢ), mode</td><td>Bar chart, pie chart</td></tr>
+    <tr><td>Describe one variable</td><td>Ordinal</td><td>Frequencies, cumulative frequencies, median, quartiles</td><td>Bar chart with categories in their order; cumulative frequency curve</td></tr>
+    <tr><td>Describe one variable</td><td>Discrete</td><td>Frequency table, mean, median, variance; variance/mean ratio for counts</td><td>Bar (stick) chart with one bar per value; cumulative step curve</td></tr>
+    <tr><td>Describe one variable</td><td>Continuous</td><td>Mean, median, quartiles, standard deviation, interquartile range; coefficient of variation only on a ratio scale</td><td>Histogram (grouped classes), box plot</td></tr>
+    <tr><td>Two variables</td><td>Qualitative × qualitative</td><td>Contingency (cross) table, conditional proportions</td><td>Grouped or stacked bar chart</td></tr>
+    <tr><td>Two variables</td><td>Qualitative × quantitative</td><td>Summaries of the quantitative variable for each category</td><td>Side-by-side box plots</td></tr>
+    <tr><td>Two variables</td><td>Quantitative × quantitative</td><td>Covariance, correlation coefficient</td><td>Scatter plot</td></tr>
   </tbody>
 </table>
 
-<blockquote>🧭 <strong>The three-question decision rule:</strong> When facing any dataset, ask three questions in sequence: <strong>(1)</strong> Are the values categories or numbers? → If categories: qualitative. <strong>(2)</strong> If qualitative, is there a natural order among the categories? → If yes: ordinal; if no: nominal. <strong>(3)</strong> If quantitative, can values theoretically take any number or only whole numbers from counting? → If any value within a range: continuous; if only isolated integers from counting: discrete. These three questions, asked in this exact order, will correctly classify any variable you encounter — from blood type to blood pressure, from earthquake counts to earthquake magnitude (Moore et al., 2021).</blockquote>
+<p>📌 <strong>What comes later:</strong> inferential statistics (later semesters) adds tests and models chosen by the same logic — the χ² test for qualitative variables, t-tests and analysis of variance for comparing means, rank-based tests for ordinal data, correlation and regression for two quantitative variables, and generalised linear models for counts and proportions. You do not need them now, but every one of them starts with the classification learnt here.</p>
+
+<blockquote>🧭 <strong>The three-question decision rule:</strong> When facing any dataset, ask three questions in sequence: <strong>(1)</strong> Are the values categories or numbers? → If categories: qualitative. <strong>(2)</strong> If qualitative, is there a natural order among the categories? → If yes: ordinal; if no: nominal. <strong>(3)</strong> If quantitative, can values theoretically take any number or only whole numbers from counting? → If any value within a range: continuous; if only isolated integers from counting: discrete. These three questions, asked in this order, classify any variable you encounter — from land use to soil pH, from earthworm counts to rainfall depth (Moore et al., 2021).</blockquote>
 
 <hr>
 
 <h2>⚙️ Part VIII — Dependent vs. Independent Variables: Roles in Research Design</h2>
 
-<p>Beyond their <em>type</em> (nominal, ordinal, discrete, continuous), variables also have <em>roles</em> within a research design. The same variable can play different roles in different studies — height is an <em>independent</em> variable when predicting basketball performance but a <em>dependent</em> variable when studying the effect of childhood nutrition on adult stature. Understanding these roles is essential for formulating research questions, selecting appropriate models, and interpreting results correctly (Shadish et al., 2002).</p>
+<p>Beyond their <em>type</em> (nominal, ordinal, discrete, continuous), variables also have <em>roles</em> in a study. The same variable can play different roles in different studies: rainfall is an <em>explanatory</em> (independent) variable when we study its effect on wheat yield, but a <em>response</em> (dependent) variable when we compare rainfall between stations. Classifying role and type separately avoids many errors (Shadish et al., 2002).</p>
 
 <table>
   <thead>
-    <tr><th>Role</th><th>Also called</th><th>Definition</th><th>Position in a model</th></tr>
+    <tr><th>Role</th><th>Also called</th><th>Definition</th><th>Field example</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Independent variable</strong></td><td>Predictor, explanatory, factor, exposure, treatment, regressor, X</td><td>The variable hypothesised to <em>cause</em> or <em>explain</em> variation in the outcome — the variable the researcher manipulates (in experiments) or observes as a potential influence (in observational studies)</td><td>Right-hand side: Y = f(<strong>X₁, X₂, ...</strong>)</td></tr>
-    <tr><td><strong>Dependent variable</strong></td><td>Outcome, response, criterion, endpoint, target, Y</td><td>The variable hypothesised to be <em>affected by</em> or <em>associated with</em> the independent variable(s) — the variable you measure as the result or consequence</td><td>Left-hand side: <strong>Y</strong> = f(X₁, X₂, ...)</td></tr>
-    <tr><td><strong>Confounding variable</strong></td><td>Confounder, lurking variable, third variable</td><td>A variable that is associated with <em>both</em> the independent and dependent variables, potentially creating a spurious association between them if not controlled</td><td>Must be controlled through design (randomisation, matching) or analysis (stratification, regression adjustment)</td></tr>
-    <tr><td><strong>Mediating variable</strong></td><td>Mediator, intervening variable</td><td>A variable that lies on the causal pathway between the independent and dependent variable — X → M → Y</td><td>Intermediate step in the causal chain; analysed through mediation models (Baron &amp; Kenny, 1986)</td></tr>
-    <tr><td><strong>Moderating variable</strong></td><td>Moderator, effect modifier</td><td>A variable that changes the <em>strength or direction</em> of the relationship between the independent and dependent variable</td><td>Interaction term in regression: Y = β₀ + β₁X + β₂Z + β₃(X×Z)</td></tr>
+    <tr><td><strong>Independent variable</strong></td><td>Explanatory variable, factor, predictor, treatment, X</td><td>The variable whose effect or influence is studied — set by the researcher in an experiment, observed in a survey</td><td>Nitrogen dose (0, 60, 120 kg N/ha) in a fertiliser trial</td></tr>
+    <tr><td><strong>Dependent variable</strong></td><td>Response, outcome, Y</td><td>The variable measured to see how it responds</td><td>Grain yield (t/ha)</td></tr>
+    <tr><td><strong>Confounding variable</strong></td><td>Confounder, lurking variable</td><td>A variable associated with <em>both</em> the explanatory and the response variable, which can create a misleading association if it is not controlled</td><td>Soil depth or previous crop differing between plots; controlled by randomisation and blocks</td></tr>
   </tbody>
 </table>
 
-<blockquote>🔬 <strong>Research design example — a global clinical trial:</strong> A Phase III randomised controlled trial (RCT) across 12 countries tests whether a new antihypertensive drug reduces cardiovascular events. The <strong>treatment group</strong> (drug vs. placebo) is the independent variable (qualitative, nominal, binary). The <strong>primary endpoint</strong> — time to first major adverse cardiovascular event (MACE) — is the dependent variable (quantitative, continuous, ratio scale). <strong>Confounders</strong> controlled through randomisation include age, sex, BMI, smoking status, baseline blood pressure, and comorbidities. <strong>Moderators</strong> examined in pre-specified subgroup analyses include ethnicity (nominal) and baseline kidney function (continuous). The variable types dictate the analysis plan: Cox proportional hazards regression for the time-to-event outcome, logistic regression for secondary binary endpoints (death yes/no), and interaction terms for moderator analysis. Every analytical choice flows directly from variable classification (Shadish et al., 2002).</blockquote>
+<p>Later courses introduce two further roles: <strong>mediating</strong> variables, which lie on the causal path between X and Y, and <strong>moderating</strong> variables, which change the strength of the X–Y relationship (Baron &amp; Kenny, 1986).</p>
+
+<blockquote>🔬 <strong>Research design example — a fertiliser trial:</strong> An experimental station compares three nitrogen doses (0, 60 and 120 kg N/ha) on durum wheat in a randomised complete block design with four blocks. The <strong>dose</strong> is the independent variable: quantitative on a ratio scale, but with only three levels it is often analysed as a <em>factor</em> with three categories. The <strong>grain yield</strong> (t/ha) is the dependent variable: quantitative continuous, ratio scale. The <strong>number of ears per m²</strong> is a second, discrete, response. The <strong>block</strong> (1–4) is a nominal variable whose numbers are labels; it absorbs soil differences between parts of the field, which would otherwise be confounded with the effect of the dose. Each of these choices follows from classifying the variables first (Shadish et al., 2002).</blockquote>
 
 <hr>
 
-<h2>🌍 Part IX — Real-World Application: Building a Complete Data Dictionary</h2>
+<h2>🌍 Part IX — Building a Data Dictionary</h2>
 
-<p>Before collecting a single data point, every well-designed study produces a <strong>data dictionary</strong> — a comprehensive document that lists every variable, its type, its scale of measurement, its permissible values, and its intended analytical role. The data dictionary is not bureaucratic overhead; it is the blueprint that prevents the most common and most costly errors in applied research. Below is an example from a hypothetical multi-country study on urban air quality and respiratory health — the kind of data dictionary that would accompany a WHO-funded epidemiological investigation (Moore et al., 2021).</p>
+<p>Before collecting a single value, a well-designed study writes a <strong>data dictionary</strong>: the list of every variable with its type, scale, unit, permissible values and role. It takes an hour and prevents the most frequent and costly errors: codes averaged as if they were numbers, classes recorded instead of measurements, units mixed between field teams. Below is the dictionary of a soil and vegetation survey of the kind carried out during a first field course (Moore et al., 2021).</p>
 
 <table>
   <thead>
-    <tr><th>#</th><th>Variable</th><th>Type</th><th>Scale</th><th>Permissible values</th><th>Role</th></tr>
+    <tr><th>#</th><th>Variable</th><th>Type</th><th>Scale</th><th>Permissible values / unit</th><th>Role</th></tr>
   </thead>
   <tbody>
-    <tr><td>1</td><td>City</td><td>Qualitative — nominal</td><td>Nominal</td><td>São Paulo, Lagos, Delhi, Cairo, Jakarta, Mexico City, Dhaka, Beijing, Lima, Nairobi</td><td>Grouping / stratification</td></tr>
-    <tr><td>2</td><td>Monitoring station ID</td><td>Qualitative — nominal</td><td>Nominal</td><td>Alphanumeric code (e.g., SP-042, LG-017)</td><td>Identifier (not analysed)</td></tr>
-    <tr><td>3</td><td>Date of measurement</td><td>Quantitative — continuous</td><td>Interval (arbitrary zero)</td><td>2020-01-01 to 2024-12-31</td><td>Independent (time trend)</td></tr>
-    <tr><td>4</td><td>PM₂.₅ concentration</td><td>Quantitative — continuous</td><td>Ratio (true zero = no particulate matter)</td><td>0 – 500+ μg/m³</td><td>Independent (exposure)</td></tr>
-    <tr><td>5</td><td>NO₂ concentration</td><td>Quantitative — continuous</td><td>Ratio</td><td>0 – 200+ ppb</td><td>Independent (co-exposure)</td></tr>
-    <tr><td>6</td><td>Air Quality Index (AQI) category</td><td>Qualitative — ordinal</td><td>Ordinal</td><td>Good → Moderate → Unhealthy for sensitive groups → Unhealthy → Very unhealthy → Hazardous</td><td>Derived from PM₂.₅ (discretised)</td></tr>
-    <tr><td>7</td><td>Daily asthma ER visits</td><td>Quantitative — discrete</td><td>Ratio (true zero = no visits)</td><td>0, 1, 2, 3, ..., n</td><td>Dependent (health outcome)</td></tr>
-    <tr><td>8</td><td>Patient age</td><td>Quantitative — continuous</td><td>Ratio</td><td>0 – 120 years</td><td>Confounder</td></tr>
-    <tr><td>9</td><td>Patient sex</td><td>Qualitative — nominal</td><td>Nominal (binary)</td><td>Male, Female</td><td>Confounder</td></tr>
-    <tr><td>10</td><td>Smoking status</td><td>Qualitative — ordinal</td><td>Ordinal</td><td>Never → Former → Current</td><td>Confounder</td></tr>
-    <tr><td>11</td><td>Socioeconomic status</td><td>Qualitative — ordinal</td><td>Ordinal</td><td>Low → Middle → High</td><td>Confounder / moderator</td></tr>
-    <tr><td>12</td><td>Season</td><td>Qualitative — nominal</td><td>Nominal (cyclic)</td><td>Spring, Summer, Autumn, Winter</td><td>Confounder</td></tr>
+    <tr><td>1</td><td>Plot number</td><td>Qualitative — nominal</td><td>Nominal (identifier)</td><td>P01 – P40</td><td>Identifier (not analysed)</td></tr>
+    <tr><td>2</td><td>Date of sampling</td><td>Quantitative — continuous</td><td>Interval (conventional origin)</td><td>dd/mm/yyyy</td><td>Descriptive (season)</td></tr>
+    <tr><td>3</td><td>Land use</td><td>Qualitative — nominal</td><td>Nominal</td><td>Cereals, orchard, vegetables, fallow</td><td>Explanatory</td></tr>
+    <tr><td>4</td><td>Parent material</td><td>Qualitative — nominal</td><td>Nominal</td><td>Limestone, marl, alluvium</td><td>Explanatory / possible confounder</td></tr>
+    <tr><td>5</td><td>Slope class</td><td>Qualitative — ordinal</td><td>Ordinal</td><td>Flat (0–2 %) → gentle (2–5 %) → moderate (5–10 %) → steep (&gt; 10 %)</td><td>Explanatory</td></tr>
+    <tr><td>6</td><td>Soil texture class (by feel)</td><td>Qualitative — nominal</td><td>Nominal</td><td>USDA classes (clay, clay loam, loam, sandy loam…)</td><td>Explanatory</td></tr>
+    <tr><td>7</td><td>Earthworms per monolith</td><td>Quantitative — discrete</td><td>Ratio (0 = no earthworm)</td><td>0, 1, 2, … (monolith 25 × 25 × 25 cm)</td><td>Response</td></tr>
+    <tr><td>8</td><td>Soil pH (water, 1:2.5)</td><td>Quantitative — continuous</td><td>Interval (logarithmic scale)</td><td>0 – 14 (usually 6 – 9)</td><td>Response / descriptive</td></tr>
+    <tr><td>9</td><td>CaCO₃ content</td><td>Quantitative — continuous</td><td>Ratio</td><td>0 – 100 %</td><td>Descriptive</td></tr>
+    <tr><td>10</td><td>Weed cover (Braun-Blanquet)</td><td>Qualitative — ordinal</td><td>Ordinal</td><td>r, +, 1, 2, 3, 4, 5</td><td>Response</td></tr>
+    <tr><td>11</td><td>Annual rainfall at the nearest station</td><td>Quantitative — continuous</td><td>Ratio</td><td>mm</td><td>Explanatory (context)</td></tr>
+    <tr><td>12</td><td>Irrigated</td><td>Qualitative — nominal</td><td>Nominal (binary)</td><td>Yes / No</td><td>Explanatory</td></tr>
   </tbody>
 </table>
 
-<blockquote>📝 <strong>Best practice:</strong> Creating a data dictionary before collecting any data forces you to think clearly about what you are measuring, how you will measure it, and what analyses will be appropriate. This simple discipline prevents the most devastating errors in applied research: using the wrong statistical test, misinterpreting results, and producing irreproducible analyses. As George Box famously observed: « All models are wrong, but some are useful » — and the first step toward a useful model is correctly identifying your variable types <em>before</em> you ever open a statistical software package (Box, 1976).</blockquote>
+<blockquote>📝 <strong>Best practice:</strong> Write the data dictionary before going to the field, print it with the data sheet, and enter codes as categories (factors) in the software. As George Box (1979) put it, « all models are wrong but some are useful » — and a useful analysis starts with variables that are correctly identified <em>before</em> any software is opened.</blockquote>
+
+<hr>
+
+<h2>🇩🇿 Algerian Context: Classifying a Field Data Sheet from the Mitidja</h2>
+
+<p>The Mitidja is the alluvial plain behind Algiers, one of the country's main areas of citrus orchards and vegetable crops; its soils, developed on alluvium, are generally neutral to alkaline and frequently contain calcium carbonate. The data sheet below comes from a <strong>hypothetical survey of eight plots (hypothetical data)</strong> and contains the main types of variables met in this lesson. The task, as in a practical-work session, is to classify every column and to compute only the summaries its type allows.</p>
+
+<table>
+  <thead>
+    <tr><th>Plot</th><th>Land use</th><th>Texture class</th><th>Slope class</th><th>Irrigated</th><th>Earthworms per monolith</th><th>pH (water)</th><th>CaCO₃ (%)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>P1</td><td>Citrus orchard</td><td>Clay loam</td><td>Flat</td><td>Yes</td><td>14</td><td>7.6</td><td>8.5</td></tr>
+    <tr><td>P2</td><td>Vegetables</td><td>Loam</td><td>Flat</td><td>Yes</td><td>22</td><td>7.4</td><td>5.2</td></tr>
+    <tr><td>P3</td><td>Cereals</td><td>Clay</td><td>Gentle</td><td>No</td><td>6</td><td>8.0</td><td>12.4</td></tr>
+    <tr><td>P4</td><td>Citrus orchard</td><td>Clay loam</td><td>Flat</td><td>Yes</td><td>18</td><td>7.7</td><td>9.1</td></tr>
+    <tr><td>P5</td><td>Fallow</td><td>Sandy loam</td><td>Moderate</td><td>No</td><td>3</td><td>8.1</td><td>15.0</td></tr>
+    <tr><td>P6</td><td>Vegetables</td><td>Loam</td><td>Gentle</td><td>Yes</td><td>25</td><td>7.3</td><td>4.8</td></tr>
+    <tr><td>P7</td><td>Cereals</td><td>Clay</td><td>Gentle</td><td>No</td><td>9</td><td>7.9</td><td>11.6</td></tr>
+    <tr><td>P8</td><td>Citrus orchard</td><td>Clay loam</td><td>Gentle</td><td>Yes</td><td>15</td><td>7.5</td><td>7.4</td></tr>
+  </tbody>
+</table>
+
+<table>
+  <thead>
+    <tr><th>Column</th><th>Type</th><th>Scale</th><th>Valid summaries</th><th>Result for the 8 plots</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Plot</td><td>Qualitative nominal (identifier)</td><td>Nominal</td><td>None — it only identifies the individual</td><td>—</td></tr>
+    <tr><td>Land use</td><td>Qualitative nominal</td><td>Nominal</td><td>Frequencies, mode</td><td>Citrus 3, vegetables 2, cereals 2, fallow 1; mode = citrus orchard (3/8 = 37.5 %)</td></tr>
+    <tr><td>Texture class</td><td>Qualitative nominal</td><td>Nominal</td><td>Frequencies, mode</td><td>Clay loam 3, loam 2, clay 2, sandy loam 1; mode = clay loam</td></tr>
+    <tr><td>Slope class</td><td>Qualitative ordinal</td><td>Ordinal</td><td>Frequencies, cumulative frequencies, median</td><td>Flat 3, gentle 4, moderate 1; cumulative 3, 7, 8; median (4th and 5th values) = gentle</td></tr>
+    <tr><td>Irrigated</td><td>Qualitative nominal (binary)</td><td>Nominal</td><td>Proportion</td><td>5/8 = 0.625 (62.5 % of plots irrigated)</td></tr>
+    <tr><td>Earthworms</td><td>Quantitative discrete</td><td>Ratio</td><td>Mean, median, variance, variance/mean ratio</td><td>Mean = 112/8 = 14.0; median = (14 + 15)/2 = 14.5; s² = 58.9 (divisor n − 1); s²/x̄ = 4.2</td></tr>
+    <tr><td>pH</td><td>Quantitative continuous</td><td>Interval</td><td>Mean, median, standard deviation, range (no CV, no ratios)</td><td>Mean = 61.5/8 = 7.69; median = (7.6 + 7.7)/2 = 7.65; s = 0.29; range 7.3 – 8.1</td></tr>
+    <tr><td>CaCO₃</td><td>Quantitative continuous</td><td>Ratio</td><td>Mean, median, standard deviation, CV, ratios</td><td>Mean = 74.0/8 = 9.25 %; median = (8.5 + 9.1)/2 = 8.8 %; s = 3.56 %; CV = 38.5 %</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Reading the results.</strong> (1) The plot numbers and the land-use labels are never averaged: their « mean » would mean nothing. (2) Slope class has an order, so a median class can be given (gentle), but not a mean. (3) For earthworms, the variance is about four times the mean — the usual signature of aggregated soil fauna — so the median (14.5) and the quartiles are safer summaries than mean ± SD; ratios are meaningful: plot P2 (22 worms) has about 3.7 times as many earthworms as P3 (6). (4) For pH, the difference between the extremes (8.1 − 7.3 = 0.8 unit) is meaningful and corresponds to a 10<sup>0.8</sup> ≈ 6.3-fold difference in H⁺ activity, but no CV is computed and no plot is « 1.1 times as alkaline » as another; averaging the H⁺ activities and converting back would give pH 7.61, slightly below the arithmetic mean (7.69) — one more reason to report the median as well. (5) CaCO₃ content is on a ratio scale: P5 (15.0 %) contains about 3.1 times as much carbonate as P6 (4.8 %), and its CV (38.5 %) can be compared with that of other ratio-scale variables.</p>
+
+<p>The same reasoning applies to the data that students and engineers handle in Algeria: rainfall series of the stations of the Office national de la météorologie (ONM) (continuous, ratio), salinity classes of irrigated soils in the oases of Biskra or Ouargla (ordinal, derived from measured EC), land-use maps of the Tell and the steppe (nominal), or plant counts per m² in the cereal fields of the Hauts Plateaux (discrete). Keeping the measured values (EC, slope in %, counts) in the database and deriving classes only for maps and reports preserves all the information.</p>
 
 <hr>
 
@@ -290,12 +348,13 @@
     <tr><th>#</th><th>Mistake</th><th>Why it happens</th><th>Consequence</th><th>Solution</th></tr>
   </thead>
   <tbody>
-    <tr><td>1</td><td>Treating coded nominals as quantitative</td><td>Variables like postal codes (10001), jersey numbers (7), or ICD disease codes (E11.9) look like numbers</td><td>Computing a « mean postal code » or « average disease code » produces nonsensical results; models fit to these « numbers » yield spurious patterns</td><td>Apply the <strong>arithmetic test</strong>: if addition/subtraction of values is meaningless, the variable is nominal. Code with explicit labels in software (factor in R, Categorical in Python/pandas)</td></tr>
-    <tr><td>2</td><td>Computing mean/SD for ordinal data</td><td>Likert scales (1–5) and rating scores tempt researchers into parametric statistics</td><td>The mean of ordinal data implies equal spacing that may not exist — potentially misleading conclusions about group differences</td><td>Report <strong>median and IQR</strong> as primary summaries; use non-parametric tests (Mann-Whitney, Kruskal-Wallis) as primary analysis; if treating as interval, verify with non-parametric sensitivity check (Norman, 2010)</td></tr>
-    <tr><td>3</td><td>Ignoring the discrete nature of count data</td><td>Researchers default to t-tests and ANOVA for all numerical data</td><td>Count data (species counts, disease incidence, defects per batch) violate normality and homoscedasticity assumptions → inflated Type I error, invalid confidence intervals</td><td>Use <strong>Poisson or negative binomial GLMs</strong> for count data; check for overdispersion (variance > mean) and zero-inflation (excess zeros) (McCullagh &amp; Nelder, 1989)</td></tr>
-    <tr><td>4</td><td>Unnecessary discretisation of continuous variables</td><td>Researchers categorise continuous data (e.g., BMI → obese/not obese) to « simplify » analysis</td><td>Permanent <strong>information loss</strong> equivalent to discarding ~33% of data; reduced statistical power; arbitrary cut-point selection biases results</td><td>Keep continuous variables continuous; use regression, ANCOVA, or splines. If categories are needed for clinical decision-making, create them at the reporting stage, not the analysis stage (Altman &amp; Royston, 2006)</td></tr>
-    <tr><td>5</td><td>Confusing the variable's role with its type</td><td>Researchers assume « independent = categorical » and « dependent = continuous »</td><td>Independent variables can be continuous (dose, temperature, age); dependent variables can be categorical (survival yes/no, disease stage). Confusing role and type leads to wrong model selection</td><td>Classify type (nominal/ordinal/discrete/continuous) and role (independent/dependent/confounder) <strong>separately</strong>; the combination of both determines the correct model</td></tr>
-    <tr><td>6</td><td>Treating percentages as if they were unbounded continuous variables</td><td>Proportions (0–100%) are bounded; applying standard linear regression ignores these boundaries</td><td>Models can predict impossible values (< 0% or > 100%); residuals are heteroscedastic; confidence intervals are unreliable</td><td>Use <strong>logistic regression</strong> (for binary outcomes), <strong>beta regression</strong> (for proportions), or <strong>arcsine square-root transformation</strong> for percentage data (Warton &amp; Hui, 2011)</td></tr>
+    <tr><td>1</td><td>Treating coded nominals as quantitative</td><td>Plot numbers, wilaya codes, sample codes or soil-profile numbers look like numbers</td><td>A « mean plot number » or « mean wilaya code » is meaningless; software may even include such codes in a correlation matrix</td><td>Apply the <strong>arithmetic test</strong>; declare codes as categories (factor in R, text or category in a spreadsheet or in Python/pandas)</td></tr>
+    <tr><td>2</td><td>Computing mean/SD for a single ordinal variable</td><td>Classes are often coded 1, 2, 3, 4 (slope class, erosion severity, Likert item)</td><td>The mean assumes equal spacing between classes, which does not exist (slope classes are 2, 3, 5 % wide…)</td><td>Report frequencies, the median class and the quartiles; the mean of a scale made of several Likert items is a separate case (Norman, 2010)</td></tr>
+    <tr><td>3</td><td>Ignoring the discrete nature of counts</td><td>Counts are numbers, so they are treated like measurements</td><td>Aggregated counts (earthworms, insects per trap) have a variance much larger than the mean; mean ± SD can suggest impossible negative values</td><td>Report the median, quartiles and variance/mean ratio; later, use Poisson or negative binomial models (McCullagh &amp; Nelder, 1989)</td></tr>
+    <tr><td>4</td><td>Unnecessary discretisation of continuous variables</td><td>Field teams record only the class (salinity class, slope class) to save time</td><td>Permanent <strong>information loss</strong>; dichotomising at the median loses power roughly equivalent to discarding one-third of the data</td><td>Measure the continuous value (EC, slope in %) and derive classes afterwards (Altman &amp; Royston, 2006)</td></tr>
+    <tr><td>5</td><td>Confusing the variable's role with its type</td><td>Students assume « independent = qualitative » and « dependent = quantitative »</td><td>Explanatory variables can be quantitative (nitrogen dose, rainfall) and responses qualitative (species present/absent)</td><td>Classify type (nominal/ordinal/discrete/continuous) and role (independent/dependent/confounder) <strong>separately</strong></td></tr>
+    <tr><td>6</td><td>Treating proportions as unbounded continuous variables</td><td>Germination rates, percentage of infected plants and percentage cover lie between 0 and 100 %</td><td>Linear models can predict impossible values (&lt; 0 % or &gt; 100 %), and the variance depends on the mean</td><td>For counts out of n (germinated seeds out of 50), use <strong>logistic (binomial) regression</strong>; for continuous proportions (percentage cover), the logit transformation or <strong>beta regression</strong>. Warton &amp; Hui (2011) showed that these approaches outperform the arcsine square-root transformation, which should no longer be used</td></tr>
+    <tr><td>7</td><td>Computing ratios or a CV for pH or °C</td><td>pH and temperature look like ordinary measurements</td><td>« Twice as acidic » or a CV of pH values has no meaning: the zero is arbitrary, and pH is logarithmic</td><td>Use differences, the mean or median and the standard deviation; keep CV and ratios for ratio-scale variables</td></tr>
   </tbody>
 </table>
 
@@ -303,7 +362,7 @@
 
 <h2>📖 Part XI — Summary: The Decision Flowchart</h2>
 
-<p>The entire classification system reduces to a structured sequence of questions. Memorise this flowchart, and you will never misclassify a variable again:</p>
+<p>The whole classification reduces to a short sequence of questions, to be applied to every column of a data sheet:</p>
 
 <table>
   <thead>
@@ -311,13 +370,65 @@
   </thead>
   <tbody>
     <tr><td><strong>1</strong></td><td>Are the values categories (names, labels, groups)?</td><td>→ <strong>QUALITATIVE.</strong> Go to Step 2.</td><td>→ <strong>QUANTITATIVE.</strong> Go to Step 4.</td></tr>
-    <tr><td><strong>2</strong></td><td>Do the categories have a natural, meaningful order?</td><td>→ <strong>ORDINAL</strong> (e.g., education level, pain severity, Likert scale)</td><td>→ <strong>NOMINAL</strong> (e.g., blood type, nationality, habitat type)</td></tr>
-    <tr><td><strong>3</strong></td><td>Does the nominal variable have exactly two categories?</td><td>→ <strong>BINARY / DICHOTOMOUS</strong> (special case: can be coded 0/1 for regression)</td><td>→ <strong>POLYTOMOUS NOMINAL</strong> (3+ unordered categories)</td></tr>
+    <tr><td><strong>2</strong></td><td>Do the categories have a natural, meaningful order?</td><td>→ <strong>ORDINAL</strong> (e.g. slope class, erosion severity, Likert item)</td><td>→ <strong>NOMINAL</strong> (e.g. land use, texture class, species). Go to Step 3.</td></tr>
+    <tr><td><strong>3</strong></td><td>Does the nominal variable have exactly two categories?</td><td>→ <strong>BINARY / DICHOTOMOUS</strong> (e.g. presence/absence; coded 0/1, its mean is a proportion)</td><td>→ <strong>POLYTOMOUS NOMINAL</strong> (3+ unordered categories)</td></tr>
     <tr><td><strong>4</strong></td><td>Can the variable take any value within a range, including decimals?</td><td>→ <strong>CONTINUOUS.</strong> Go to Step 6.</td><td>→ <strong>DISCRETE</strong> (whole numbers from counting). Go to Step 5.</td></tr>
-    <tr><td><strong>5</strong></td><td>Are there so many possible discrete values that the variable behaves like continuous?</td><td>→ Treat as <strong>quasi-continuous</strong> (e.g., income in cents, population count)</td><td>→ Treat as <strong>discrete</strong>; use count models (Poisson, negative binomial)</td></tr>
-    <tr><td><strong>6</strong></td><td>Does a value of zero mean complete absence?</td><td>→ <strong>RATIO SCALE</strong> (e.g., mass, height, income, concentration)</td><td>→ <strong>INTERVAL SCALE</strong> (e.g., temperature in °C, calendar year, pH, IQ score)</td></tr>
+    <tr><td><strong>5</strong></td><td>Are there so many possible discrete values that the variable behaves like a continuous one?</td><td>→ Treat as <strong>quasi-continuous</strong> (e.g. bacterial counts per gram, population of a commune)</td><td>→ Treat as <strong>discrete</strong>: frequency table, bar chart. Then Step 6.</td></tr>
+    <tr><td><strong>6</strong></td><td>Does a value of zero mean complete absence?</td><td>→ <strong>RATIO SCALE</strong> (e.g. rainfall, yield, clay content, earthworm count)</td><td>→ <strong>INTERVAL SCALE</strong> (e.g. temperature in °C, calendar year, soil pH)</td></tr>
   </tbody>
 </table>
+
+<hr>
+
+<h2>✏️ Self-check</h2>
+
+<details class="self-check"><summary>1. In a survey of 40 olive groves in Kabylie, the irrigation method (drip, furrow, none) is recorded for each grove. Identify the population, the individual, the sample, the variable and its modalities.</summary><p>The population is the set of all olive groves about which conclusions are wanted (all groves of the area studied); the individual (statistical unit) is one olive grove; the 40 groves observed form the sample. The variable « irrigation method » is qualitative nominal, and its modalities are drip, furrow and none — mutually exclusive and exhaustive.</p></details>
+<details class="self-check"><summary>2. Why is soil pH classified as an interval-scale variable and not a ratio-scale variable?</summary><p>pH = −log₁₀ a(H⁺). Differences between pH values have a constant meaning (1 unit = a tenfold change in H⁺ activity), so the scale has equal intervals; but pH 0 does not mean « no acidity », so there is no true zero. Ratios such as « pH 8 is 1.14 times pH 7 » and the coefficient of variation are therefore meaningless.</p></details>
+<details class="self-check"><summary>3. A student codes slope classes as 1 = flat, 2 = gentle, 3 = moderate, 4 = steep and reports a « mean slope class of 2.3 ». What is wrong, and what should be reported?</summary><p>Slope class is ordinal: the codes only give the order, and the classes cover unequal ranges (0–2, 2–5, 5–10, &gt; 10 %), so a mean of the codes assumes an equal spacing that does not exist. Report the frequencies of each class and the median class — or, better, measure the slope in % (continuous, ratio scale) and compute its mean.</p></details>
+<details class="self-check"><summary>4. Earthworm counts in 10 monoliths are 0, 2, 3, 3, 5, 6, 8, 12, 20, 31. Classify the variable and compute the mean, the median and the variance/mean ratio. What does the ratio indicate?</summary><p>Quantitative discrete, ratio scale. Mean = 90/10 = 9.0; median = (5 + 6)/2 = 5.5; sum of squared deviations = 842, so s² = 842/9 = 93.6 (divisor n − 1). Ratio s²/x̄ = 93.6/9.0 = 10.4, far above 1: the counts are strongly aggregated (overdispersed). The mean is pulled up by two large counts (20 and 31), so the median (5.5) describes a « typical » monolith better.</p></details>
+<details class="self-check"><summary>5. A germination test records the number of germinated seeds out of 50 in each Petri dish. Classify this variable and state which analysis Warton &amp; Hui (2011) recommend instead of the arcsine square-root transformation.</summary><p>Quantitative discrete, ratio scale (0 to 50): a count of successes out of n = 50, i.e. binomial data; the germination proportion (e.g. 38/50 = 0.76) is bounded between 0 and 1. Warton &amp; Hui (2011) recommend analysing such data with logistic regression (a binomial generalised linear model) rather than transforming the percentages with the arcsine square root; for continuous proportions that are not counts out of n (e.g. percentage cover), the logit transformation or beta regression can be used.</p></details>
+
+<h3>📝 Exercise — Classify these 10 variables</h3>
+
+<p>For each variable recorded during a field survey on the Hauts Plateaux, give its type (qualitative nominal or ordinal; quantitative discrete or continuous) and its measurement scale. Answers in question 6 below.</p>
+
+<table>
+  <thead>
+    <tr><th>#</th><th>Variable</th><th>Example values</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>Wilaya code of the plot</td><td>19, 43, 05</td></tr>
+    <tr><td>2</td><td>Annual rainfall at the station (mm)</td><td>312.4; 455.0</td></tr>
+    <tr><td>3</td><td>Number of wheat ears per m²</td><td>287; 341</td></tr>
+    <tr><td>4</td><td>Soil structure type</td><td>Granular, angular blocky, prismatic, massive</td></tr>
+    <tr><td>5</td><td>Electrical conductivity of the soil extract (dS/m)</td><td>0.8; 4.6</td></tr>
+    <tr><td>6</td><td>Salinity class</td><td>Non-saline, slightly saline, moderately saline</td></tr>
+    <tr><td>7</td><td>Soil pH (water)</td><td>7.9; 8.3</td></tr>
+    <tr><td>8</td><td>Soil temperature at 10 cm (°C)</td><td>14.2; 21.5</td></tr>
+    <tr><td>9</td><td>Presence of the mastic tree (<em>Pistacia lentiscus</em>) in the quadrat</td><td>Yes / No</td></tr>
+    <tr><td>10</td><td>Braun-Blanquet abundance–dominance coefficient</td><td>r, +, 1, 2, 3, 4, 5</td></tr>
+  </tbody>
+</table>
+
+<details class="self-check"><summary>6. Answers to the classification exercise</summary>
+<table>
+  <thead>
+    <tr><th>#</th><th>Type</th><th>Scale</th><th>Justification</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>Qualitative nominal</td><td>Nominal</td><td>The digits are labels (19 = Sétif, 43 = Mila, 05 = Batna); averaging them means nothing</td></tr>
+    <tr><td>2</td><td>Quantitative continuous</td><td>Ratio</td><td>Any value is possible; 0 mm = no rain</td></tr>
+    <tr><td>3</td><td>Quantitative discrete</td><td>Ratio</td><td>A count; with so many possible values it is often treated as quasi-continuous</td></tr>
+    <tr><td>4</td><td>Qualitative nominal</td><td>Nominal</td><td>Different shapes of aggregates, no natural order</td></tr>
+    <tr><td>5</td><td>Quantitative continuous</td><td>Ratio</td><td>Measured value; 0 dS/m = no dissolved salts</td></tr>
+    <tr><td>6</td><td>Qualitative ordinal</td><td>Ordinal</td><td>Ordered classes derived from EC (variable 5): information is lost</td></tr>
+    <tr><td>7</td><td>Quantitative continuous</td><td>Interval</td><td>Equal differences but no true zero; logarithmic scale</td></tr>
+    <tr><td>8</td><td>Quantitative continuous</td><td>Interval</td><td>0 °C is a convention (freezing point of water), not the absence of heat</td></tr>
+    <tr><td>9</td><td>Qualitative nominal (binary)</td><td>Nominal</td><td>Two categories; coded 0/1, its mean is the frequency of occurrence</td></tr>
+    <tr><td>10</td><td>Qualitative ordinal</td><td>Ordinal</td><td>Ordered codes for cover ranges of unequal width</td></tr>
+  </tbody>
+</table>
+</details>
 
 <hr>
 
@@ -325,7 +436,8 @@
 
 <p>Agresti, A. (2019). <em>An introduction to categorical data analysis</em> (3rd ed.). Wiley.</p>
 <p>Altman, D. G., &amp; Royston, P. (2006). The cost of dichotomising continuous variables. <em>BMJ</em>, <em>332</em>(7549), 1080. https://doi.org/10.1136/bmj.332.7549.1080</p>
-<p>Box, G. E. P. (1976). Science and statistics. <em>Journal of the American Statistical Association</em>, <em>71</em>(356), 791–799. https://doi.org/10.1080/01621459.1976.10480949</p>
+<p>Baron, R. M., &amp; Kenny, D. A. (1986). The moderator–mediator variable distinction in social psychological research: Conceptual, strategic, and statistical considerations. <em>Journal of Personality and Social Psychology</em>, <em>51</em>(6), 1173–1182. https://doi.org/10.1037/0022-3514.51.6.1173</p>
+<p>Box, G. E. P. (1979). Robustness in the strategy of scientific model building. In R. L. Launer &amp; G. N. Wilkinson (Eds.), <em>Robustness in statistics</em> (pp. 201–236). Academic Press.</p>
 <p>Carifio, J., &amp; Perla, R. (2008). Resolving the 50-year debate around using and misusing Likert scales. <em>Medical Education</em>, <em>42</em>(12), 1150–1152. https://doi.org/10.1111/j.1365-2923.2008.03172.x</p>
 <p>Field, A. (2018). <em>Discovering statistics using IBM SPSS Statistics</em> (5th ed.). Sage.</p>
 <p>Freedman, D. A. (2009). <em>Statistical models: Theory and practice</em> (2nd ed.). Cambridge University Press.</p>
@@ -337,7 +449,6 @@
 <p>Shadish, W. R., Cook, T. D., &amp; Campbell, D. T. (2002). <em>Experimental and quasi-experimental designs for generalized causal inference</em>. Houghton Mifflin.</p>
 <p>Snow, J. (1855). <em>On the mode of communication of cholera</em> (2nd ed.). John Churchill.</p>
 <p>Stevens, S. S. (1946). On the theory of scales of measurement. <em>Science</em>, <em>103</em>(2684), 677–680. https://doi.org/10.1126/science.103.2684.677</p>
-<p>Tukey, J. W. (1977). <em>Exploratory data analysis</em>. Addison-Wesley.</p>
 <p>Velleman, P. F., &amp; Wilkinson, L. (1993). Nominal, ordinal, interval, and ratio typologies are misleading. <em>The American Statistician</em>, <em>47</em>(1), 65–72. https://doi.org/10.1080/00031305.1993.10475938</p>
 <p>Warton, D. I., &amp; Hui, F. K. C. (2011). The arcsine is asinine: The analysis of proportions in ecology. <em>Ecology</em>, <em>92</em>(1), 3–10. https://doi.org/10.1890/10-0340.1</p>
 <p>Wasserman, L. (2004). <em>All of statistics: A concise course in statistical inference</em>. Springer.</p>

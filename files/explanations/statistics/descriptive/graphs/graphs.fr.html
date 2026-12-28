@@ -1,24 +1,36 @@
 <h2>📈 Représentation Graphique : Quand les nombres apprennent à parler</h2>
 
-<p>Au matin du 28 janvier 1986, la navette spatiale <em>Challenger</em> se désintégra 73 secondes après le décollage, tuant les sept membres de son équipage. La veille au soir, les ingénieurs de Morton Thiokol avaient désespérément plaidé contre le lancement par températures glaciales, présentant treize graphiques aux responsables de la NASA montrant que les joints toriques (O-rings) des propulseurs d'appoint à poudre avaient connu des problèmes à basses températures. La NASA rejeta leurs objections et autorisa le lancement. Après la catastrophe, le physicien Richard Feynman et le designer d'information Edward Tufte analysèrent indépendamment les graphiques présentés avant le lancement et parvinrent à une conclusion dévastatrice : <strong>les données prédisaient clairement la défaillance</strong> — mais les graphiques conçus par les ingénieurs étaient si mal conçus que le schéma était invisible. Si les données avaient été tracées dans un simple diagramme de dispersion — dommages aux joints toriques en fonction de la température — la tendance mortelle aurait été immanquable (Tufte, 1997). Sept personnes sont mortes, en partie, à cause d'un mauvais graphique.</p>
+<p>Au matin du 28 janvier 1986, la navette spatiale <em>Challenger</em> se désintégra 73 secondes après le décollage, tuant les sept membres de son équipage. La veille au soir, les ingénieurs de Morton Thiokol avaient désespérément plaidé contre le lancement par températures glaciales, présentant treize graphiques aux responsables de la NASA montrant que les joints toriques (O-rings) des propulseurs d'appoint à poudre avaient connu des problèmes à basses températures. Les responsables de la NASA et de Thiokol maintinrent le lancement. Pendant l'enquête, le physicien Richard Feynman apporta sa contribution la plus célèbre par une expérience simple : il plongea un morceau de caoutchouc de joint torique dans un verre d'eau glacée et montra qu'il perdait son élasticité au froid. Des années plus tard, le designer d'information Edward Tufte analysa les graphiques eux-mêmes (Tufte, 1997) : les lancements sans aucun dommage aux joints avaient été omis, et les dommages n'avaient jamais été tracés en fonction de la température au lancement. Tracées dans un simple diagramme de dispersion — dommages en fonction de la température, pour tous les vols — les données auraient montré que les dommages se concentraient sur les lancements les plus froids — et la température prévue ce matin-là était bien plus basse que celle de tous les lancements précédents. L'argument de Tufte est qu'un graphique plus clair aurait rendu le danger beaucoup plus difficile à ignorer.</p>
 
-<p>Ce n'est ni exagération ni rhétorique. C'est la leçon la plus lourde de conséquences dans l'histoire de la visualisation de données : <strong>la manière dont vous présentez vos données peut être une question de vie ou de mort</strong>. Un bon graphique ne se contente pas de décorer un article de recherche ou d'égayer une présentation — il <em>révèle</em> des structures que les tableaux de chiffres dissimulent, il <em>persuade</em> les décideurs d'agir, et il <em>expose</em> des vérités que le texte seul ne peut transmettre. Environ 30 % du cortex cérébral humain est consacré au traitement visuel, contre seulement 8 % pour le toucher et 3 % pour l'audition (Ware, 2012). Lorsque nous convertissons une colonne de chiffres en une image bien conçue, nous exploitons le système de traitement de l'information le plus puissant dont dispose le cerveau humain.</p>
+<p>La leçon est sérieuse : <strong>la manière dont vous présentez vos données peut orienter des décisions réelles, parfois lorsque des vies sont en jeu</strong>. Un bon graphique ne se contente pas de décorer un article de recherche ou d'égayer une présentation — il <em>révèle</em> des structures que les tableaux de chiffres dissimulent, il <em>persuade</em> les décideurs d'agir, et il <em>expose</em> des faits que le texte seul transmet mal. La vision humaine détecte les formes, les tendances, les amas et les points inhabituels rapidement et en grande partie en parallèle (Ware, 2012). Lorsque nous convertissons une colonne de chiffres en une image bien conçue, nous confions la détection des structures au système visuel, qui l'accomplit bien mieux que la lecture d'un tableau.</p>
 
 <p>Cette explication est un guide complet des outils graphiques de la statistique descriptive — du modeste diagramme en barres à l'élégante boîte à moustaches — conçu non seulement pour vous apprendre <em>comment</em> construire chaque graphique, mais <em>pourquoi</em> chacun existe, <em>quand</em> l'utiliser, <em>ce qu'</em>il révèle et cache, et <em>comment</em> éviter les pièges qui transforment la visualisation de données d'illumination en tromperie.</p>
 
 <blockquote>💡 <strong>L'intuition fondatrice :</strong> « La plus grande valeur d'une image est lorsqu'elle nous force à remarquer ce que nous ne nous attendions jamais à voir. » — John Tukey (1977, p. vi). Chaque graphique est un argument visuel. Comme tout argument, il peut être brillant, trompeur ou incompréhensible selon la manière dont il est construit. L'objectif de cette explication est que les vôtres soient toujours du premier type.</blockquote>
 
+<div class="lesson-objectives">
+<h3>🎯 Objectifs d'apprentissage</h3>
+<p>À la fin de cette leçon, vous serez capable de :</p>
+<ul>
+<li><strong>choisir</strong> le graphique adapté selon la nature du caractère (qualitatif, quantitatif discret, quantitatif continu) et la question posée ;</li>
+<li><strong>construire</strong> un diagramme en barres, un diagramme circulaire (angles fᵢ × 360°), un histogramme, un polygone de fréquences et une ogive à partir d'un tableau statistique ;</li>
+<li><strong>calculer</strong> les quartiles par interpolation sur l'ogive et construire une boîte à moustaches avec les barrières de Tukey ;</li>
+<li><strong>interpréter</strong> la forme d'une distribution et un nuage de points, y compris l'effet d'une valeur aberrante sur le coefficient de corrélation ;</li>
+<li><strong>repérer</strong> les graphiques trompeurs (axe tronqué, effets 3D, facteur de mensonge).</li>
+</ul>
+</div>
+
 <hr>
 
 <h2>🏛️ Partie I — Brève histoire : L'invention des graphiques statistiques</h2>
 
-<p>Les graphiques statistiques sont si omniprésents aujourd'hui qu'il est facile d'oublier à quel point ils ont été inventés <strong>récemment</strong>. Pendant la majeure partie de l'histoire humaine — des milliers d'années de commerce, de fiscalité, de recensement et de mesure scientifique — les données numériques étaient communiquées exclusivement par des tableaux et de la prose. L'affichage visuel de l'information quantitative a à peine 250 ans, et son histoire est indissociable des parcours d'une poignée d'individus extraordinaires (Friendly, 2008).</p>
+<p>Les graphiques statistiques sont si omniprésents aujourd'hui qu'il est facile d'oublier à quel point ils ont été inventés <strong>récemment</strong>. Pendant la majeure partie de l'histoire humaine — des milliers d'années de commerce, de fiscalité, de recensement et de mesure scientifique — les données numériques étaient communiquées exclusivement par des tableaux et de la prose. L'affichage visuel de l'information quantitative a à peine 250 ans, et son histoire est indissociable des parcours d'une poignée d'individus (Friendly, 2008).</p>
 
-<p><strong>William Playfair</strong> (1759–1823), ingénieur et économiste politique écossais sans formation mathématique formelle, inventa à lui seul pratiquement tous les types de graphiques majeurs que nous utilisons aujourd'hui. Dans son <em>Commercial and Political Atlas</em> (1786), il introduisit le <strong>graphique linéaire</strong> — 43 graphiques de séries temporelles suivant les balances commerciales de l'Angleterre — et le <strong>diagramme en barres</strong> (un seul exemple montrant les importations et exportations de l'Écosse). Dans son <em>Statistical Breviary</em> (1801), il publia le premier <strong>diagramme circulaire</strong> (montrant les proportions des territoires de l'Empire ottoman en Europe, Asie et Afrique) et le premier <strong>graphique en cercles</strong> (comparant les superficies, populations et revenus des nations européennes). Avant Playfair, pratiquement personne n'avait pensé à représenter des nombres sous forme de formes. Ses innovations furent initialement rejetées — ses contemporains considéraient les tableaux comme supérieurs — mais le vocabulaire visuel de Playfair devint finalement universel (Spence, 2005).</p>
+<p><strong>William Playfair</strong> (1759–1823), ingénieur et économiste politique écossais sans formation mathématique formelle, inventa plusieurs des types de graphiques que nous utilisons encore chaque jour — le graphique linéaire, le diagramme en barres et le diagramme circulaire — mais pas tous (le diagramme de dispersion, par exemple, est venu plus tard et d'autres auteurs). Dans son <em>Commercial and Political Atlas</em> (1786), il introduisit le <strong>graphique linéaire</strong> — 43 graphiques de séries temporelles suivant les balances commerciales de l'Angleterre — et le <strong>diagramme en barres</strong> (un seul exemple montrant les importations et exportations de l'Écosse). Dans son <em>Statistical Breviary</em> (1801), il publia le premier <strong>diagramme circulaire</strong> (montrant les proportions des territoires de l'Empire ottoman en Europe, Asie et Afrique) et le premier <strong>graphique en cercles</strong> (comparant les superficies, populations et revenus des nations européennes). Avant Playfair, pratiquement personne n'avait pensé à représenter des nombres sous forme de formes. Ses innovations furent initialement rejetées — ses contemporains considéraient les tableaux comme supérieurs — mais le vocabulaire visuel de Playfair devint finalement universel (Spence, 2005).</p>
 
-<p>Un demi-siècle plus tard, <strong>Florence Nightingale</strong> (1858) démontra le pouvoir <em>persuasif</em> des graphiques lorsqu'elle présenta son célèbre <strong>diagramme à aires polaires</strong> — souvent appelé le « coxcomb » — aux membres du Parlement britannique. Le diagramme montrait que pendant la guerre de Crimée, <strong>bien plus de soldats britanniques mouraient de maladies évitables</strong> (typhus, choléra, dysenterie) que de blessures au combat — un schéma invisible dans les tableaux numériques mais immanquable dans sa visualisation. Son graphique impulsa une réforme sanitaire dans l'ensemble du système médical militaire britannique et sauva d'innombrables vies, prouvant qu'un graphique bien conçu peut littéralement changer le cours des politiques publiques (Magnello, 2012). Nightingale fut élue première femme membre de la Royal Statistical Society en 1859, en reconnaissance de ses contributions.</p>
+<p>Un demi-siècle plus tard, <strong>Florence Nightingale</strong> (1858) démontra le pouvoir <em>persuasif</em> des graphiques avec son <strong>diagramme à aires polaires</strong> — souvent appelé le « coxcomb » — dont elle se servit pour pousser le gouvernement et l'opinion à la réforme. Le diagramme montrait que pendant la guerre de Crimée, <strong>bien plus de soldats britanniques mouraient de maladies évitables</strong> (typhus, choléra, dysenterie) que de blessures au combat — un schéma difficile à voir dans les tableaux numériques mais évident dans sa visualisation. Ses statistiques appuyèrent la réforme sanitaire du système médical militaire britannique, montrant qu'un graphique bien conçu peut influencer les politiques publiques (Magnello, 2012). Nightingale fut élue, en 1858, première femme membre de la Statistical Society of London (l'actuelle Royal Statistical Society), en reconnaissance de son travail statistique.</p>
 
-<p>La plus grande visualisation de données unique de l'histoire apparut peut-être en 1869, lorsque l'ingénieur civil français <strong>Charles Joseph Minard</strong> publia sa carte de la campagne de Russie de Napoléon en 1812. Sur une seule page, Minard afficha six variables simultanément — la taille de l'armée, sa localisation géographique, la direction du mouvement, la température, la latitude et la longitude, et les dates — créant une image si puissante que Tufte la qualifia de « probablement le meilleur graphique statistique jamais dessiné » (Tufte, 1983, p. 40). La largeur de la bande fluide se réduit de 422 000 soldats au départ à seulement 10 000 au retour — une élégie visuelle du coût catastrophique de la guerre.</p>
+<p>L'une des visualisations de données les plus célèbres parut en 1869, lorsque l'ingénieur civil français <strong>Charles Joseph Minard</strong> publia sa carte de la campagne de Russie menée par Napoléon en 1812. Sur une seule page, Minard afficha six variables simultanément — la taille de l'armée, sa position (latitude et longitude, deux variables), la direction du mouvement, la température pendant la retraite, et les dates — créant une image dont Tufte écrivit : « It may well be the best statistical graphic ever drawn » (« c'est peut-être le meilleur graphique statistique jamais dessiné ») (Tufte, 1983, p. 40). La largeur de la bande fluide se réduit de 422 000 soldats au départ à seulement 10 000 au retour — une élégie visuelle du coût catastrophique de la guerre.</p>
 
 <p>Au XXe siècle, <strong>John Tukey</strong> (1977) révolutionna le domaine avec son concept d'<em>Analyse Exploratoire des Données</em> (EDA) — la philosophie selon laquelle les statisticiens devraient <em>regarder</em> leurs données avant de tester des hypothèses, en utilisant des outils visuels pour découvrir des structures, des anomalies et des surprises. Tukey inventa le <strong>diagramme tige-feuille</strong> et la <strong>boîte à moustaches</strong>, tous deux restés des piliers de la statistique moderne. Et <strong>Edward Tufte</strong> (1983) établit les principes théoriques de l'excellence graphique dans son ouvrage phare <em>The Visual Display of Quantitative Information</em> — un livre qui a influencé chaque visualisation de données sérieuse depuis sa publication, des revues scientifiques au New York Times.</p>
 
@@ -26,11 +38,11 @@
 
 <h2>🔬 Partie II — Pourquoi les graphiques comptent : Le Quatuor d'Anscombe</h2>
 
-<p>En 1973, le statisticien <strong>Francis Anscombe</strong> publia un article qui changea définitivement la façon dont les statisticiens pensent la visualisation de données. Il construisit quatre petits jeux de données — chacun contenant 11 paires (x, y) — partageant des statistiques descriptives <strong>identiques</strong> : la même moyenne de x (9,0), la même moyenne de y (~7,5), la même variance de x (11,0), la même variance de y (~4,12), la même corrélation (0,816), et la même droite de régression (y ≈ 3,0 + 0,5x). Selon toute mesure numérique, les quatre jeux de données sont indiscernables (Anscombe, 1973).</p>
+<p>Le statisticien <strong>Francis Anscombe</strong> publia en 1973 un article qui changea définitivement la façon dont les statisticiens pensent la visualisation de données. Il construisit quatre petits jeux de données — chacun contenant 11 paires (x, y) — partageant des statistiques descriptives <strong>identiques</strong> : la même moyenne de x (9,0), la même moyenne de y (~7,5), la même variance de x (11,0), la même variance de y (~4,12), la même corrélation (0,816), et la même droite de régression (y ≈ 3,0 + 0,5x). Selon toute mesure numérique, les quatre jeux de données sont indiscernables (Anscombe, 1973).</p>
 
 <p>Pourtant, lorsque vous les <em>tracez</em>, les quatre jeux de données racontent des histoires radicalement différentes. Le jeu I montre une relation linéaire classique. Le jeu II révèle une structure curvilinéaire (quadratique) parfaite — le modèle linéaire est complètement faux. Le jeu III contient une tendance linéaire parfaite avec un seul point influent aberrant qui déforme la droite de régression. Le jeu IV montre un amas vertical avec un seul point extrême qui crée à lui seul l'illusion de corrélation. Aucun tableau de statistiques descriptives ne pourrait révéler ces différences — seul un graphique le peut.</p>
 
-<p>Le Quatuor d'Anscombe délivre un message que tout étudiant en statistique doit intérioriser : <strong>ne faites jamais confiance aux statistiques descriptives seules</strong>. Tracez toujours vos données d'abord. Comme Anscombe lui-même l'écrivit : « Les graphiques sont essentiels à une bonne analyse statistique... les calculs et les graphiques doivent être étudiés ensemble ; aucun ne suffit seul » (Anscombe, 1973, p. 17). Plus récemment, Matejka et Fitzmaurice (2017) étendirent cette idée avec le « Datasaurus Dozen » — treize jeux de données partageant les mêmes propriétés statistiques mais formant des formes allant d'une étoile à un dinosaure lorsqu'elles sont tracées, une reformulation vivante du principe d'Anscombe au XXIe siècle.</p>
+<p>Le Quatuor d'Anscombe délivre un message que tout étudiant en statistique doit intérioriser : <strong>ne faites jamais confiance aux statistiques descriptives seules</strong>. Tracez toujours vos données d'abord. Anscombe lui-même soutenait qu'un ordinateur doit produire à la fois des calculs et des graphiques, et que les deux types de résultats doivent être étudiés, car chacun contribue à la compréhension (Anscombe, 1973, p. 17). Plus récemment, Matejka et Fitzmaurice (2017) étendirent cette idée avec le « Datasaurus Dozen » — treize jeux de données partageant les mêmes propriétés statistiques mais formant des formes allant d'une étoile à un dinosaure lorsqu'elles sont tracées, une reformulation vivante du principe d'Anscombe au XXIe siècle.</p>
 
 <blockquote>🧪 <strong>Le principe d'Anscombe :</strong> Si quelqu'un vous présente une moyenne, un écart-type et un coefficient de corrélation mais aucun graphique, vous ne savez pratiquement rien des données. Les statistiques descriptives sont une compression — elles éliminent la forme, les valeurs aberrantes, les amas, les lacunes et les structures. Les graphiques restaurent ce que les chiffres effacent.</blockquote>
 
@@ -63,7 +75,7 @@
 
 <h3>Ce qu'ils sont</h3>
 
-<p>Un <strong>diagramme en barres</strong> (ou graphique à barres) utilise des barres rectangulaires de largeur égale pour représenter la fréquence (ou la fréquence relative, ou le pourcentage) de chaque catégorie. La hauteur (ou la longueur, dans les diagrammes horizontaux) de chaque barre est proportionnelle à la valeur qu'elle représente. Les barres sont <strong>séparées par des espaces</strong> — c'est l'indice visuel critique qui distingue les diagrammes en barres des histogrammes et signale que les catégories sont discrètes et indépendantes. L'ordre des barres est généralement arbitraire pour les données nominales mais fixe pour les données ordinales (Agresti &amp; Franklin, 2018).</p>
+<p>Un <strong>diagramme en barres</strong> (ou graphique à barres) utilise des barres rectangulaires de largeur égale pour représenter l'effectif nᵢ (ou la fréquence fᵢ, ou le pourcentage) de chaque catégorie. La hauteur (ou la longueur, dans les diagrammes horizontaux) de chaque barre est proportionnelle à la valeur qu'elle représente. Les barres sont <strong>séparées par des espaces</strong> — c'est l'indice visuel critique qui distingue les diagrammes en barres des histogrammes et signale que les catégories sont discrètes et indépendantes. L'ordre des barres est généralement arbitraire pour les données nominales mais fixe pour les données ordinales (Agresti &amp; Franklin, 2018).</p>
 
 <h3>Quand les utiliser</h3>
 
@@ -71,11 +83,11 @@
 
 <h3>Exemple appliqué</h3>
 
-<p><strong>Scénario :</strong> Une enquête mondiale de santé classe la cause principale de décès dans un échantillon de 500 adultes à travers cinq pays (Brésil, Inde, Japon, Nigeria, Allemagne). Les résultats :</p>
+<p><strong>Scénario :</strong> Une enquête mondiale de santé classe la cause principale de décès dans un échantillon de 500 adultes à travers cinq pays (Brésil, Inde, Japon, Nigeria, Allemagne). Les résultats (données fictives) :</p>
 
 <table>
   <thead>
-    <tr><th>Cause de décès</th><th>Fréquence (nᵢ)</th><th>Fréq. relative (%)</th></tr>
+    <tr><th>Cause de décès</th><th>Effectif (nᵢ)</th><th>Fréquence (%)</th></tr>
   </thead>
   <tbody>
     <tr><td>Maladies cardiovasculaires</td><td>165</td><td>33,0 %</td></tr>
@@ -88,7 +100,7 @@
   </tbody>
 </table>
 
-<p><strong>Règles de construction :</strong> ① Tracez l'axe horizontal (catégories) et l'axe vertical (fréquence ou %). ② Chaque barre a la <strong>même largeur</strong>. ③ Laissez des <strong>espaces égaux</strong> entre les barres — signalant des catégories discrètes. ④ Hauteur de la barre = fréquence (ou fréquence relative) de cette catégorie. ⑤ Étiquetez clairement les deux axes et ajoutez un titre informatif.</p>
+<p><strong>Règles de construction :</strong> ① Tracez l'axe horizontal (catégories) et l'axe vertical (effectif ou %). ② Chaque barre a la <strong>même largeur</strong>. ③ Laissez des <strong>espaces égaux</strong> entre les barres — signalant des catégories discrètes. ④ Hauteur de la barre = effectif (ou fréquence) de cette modalité. ⑤ Étiquetez clairement les deux axes et ajoutez un titre informatif.</p>
 
 <p><strong>Variantes clés :</strong> Les <strong>diagrammes en barres groupées</strong> placent les barres côte à côte au sein de chaque catégorie pour comparer des sous-groupes (par exemple, cause de décès par pays). Les <strong>diagrammes en barres empilées</strong> empilent les segments au sein de chaque barre pour montrer la composition tout en préservant le total. Les <strong>diagrammes de Pareto</strong> — nommés d'après l'économiste italien Vilfredo Pareto et popularisés par l'ingénieur qualité Joseph Juran (1951) — trient les barres par ordre décroissant de fréquence et superposent une ligne de pourcentage cumulé, incarnant le « principe 80/20 » selon lequel quelques catégories représentent souvent l'essentiel du total.</p>
 
@@ -106,7 +118,7 @@
 
 <p>Les diagrammes circulaires sont efficaces pour montrer des <strong>relations partie-tout</strong> lorsque le nombre de catégories est restreint (idéalement 2–6) et que le message principal concerne les <em>proportions</em> plutôt que les comparaisons précises. Ils répondent à : <em>Quelle part du total chaque catégorie représente-t-elle ?</em></p>
 
-<p>Cependant, les diagrammes circulaires sont <strong>largement critiqués</strong> par les statisticiens et les chercheurs en visualisation. Edward Tufte (1983) argumenta que les diagrammes circulaires sont « une méthode de comparaison médiocre en raison de la difficulté à juger les surfaces et les angles. » Cleveland et McGill (1984) démontrèrent expérimentalement que les gens estiment les quantités bien plus précisément à partir de la <strong>position sur une échelle commune</strong> (diagrammes en barres) qu'à partir de l'<strong>angle ou de la surface</strong> (diagrammes circulaires) — un résultat reproduit dans de nombreuses études perceptives. Heer et Bostock (2010) confirmèrent en outre que les jugements de longueur d'arc dans les diagrammes circulaires sont systématiquement biaisés, particulièrement pour les tranches proches de 50 %.</p>
+<p>Cependant, les diagrammes circulaires sont <strong>largement critiqués</strong> par les statisticiens et les chercheurs en visualisation. Edward Tufte l'écrivit sans détour : « A table is nearly always better than a dumb pie chart » (« un tableau vaut presque toujours mieux qu'un stupide diagramme circulaire ») (Tufte, 1983, p. 178). Cleveland et McGill (1984) démontrèrent expérimentalement que l'on estime les quantités plus précisément à partir de la <strong>position sur une échelle commune</strong> (diagrammes en barres) qu'à partir de l'<strong>angle ou de la surface</strong> (diagrammes circulaires). Heer et Bostock (2010) reproduisirent ces expériences de perception graphique avec des participants recrutés en ligne (Amazon Mechanical Turk, « crowdsourcing ») et obtinrent le même classement : les jugements de position étaient plus précis que ceux d'angle et de surface.</p>
 
 <h3>Exemple appliqué</h3>
 
@@ -114,7 +126,7 @@
 
 <table>
   <thead>
-    <tr><th>Cause</th><th>Fréq.</th><th>Fréq. relative</th><th>Angle (°)</th></tr>
+    <tr><th>Cause</th><th>Effectif (nᵢ)</th><th>Fréquence (fᵢ)</th><th>Angle (°)</th></tr>
   </thead>
   <tbody>
     <tr><td>Cardiovasculaire</td><td>165</td><td>0,330</td><td>118,8°</td></tr>
@@ -127,7 +139,7 @@
   </tbody>
 </table>
 
-<blockquote>⚠️ <strong>Le débat du diagramme circulaire :</strong> Tufte (1983) écrivit que les diagrammes circulaires devraient être remplacés par des tableaux ou des diagrammes en barres dans presque tous les cas. Cleveland (1985) abonda dans ce sens. Pourtant, les diagrammes circulaires restent extrêmement populaires dans les tableaux de bord de direction, les rapports médiatiques et la communication en santé publique parce qu'ils transmettent puissamment l'idée intuitive de « parts d'un tout ». Le compromis : utilisez-les avec parcimonie, limitez-vous à 2–6 tranches, étiquetez toujours avec des pourcentages, et <strong>n'utilisez jamais</strong> de diagrammes circulaires en 3D — la perspective inclinée déforme les angles et rend la comparaison précise impossible. Un diagramme en anneau (circulaire avec un centre évidé) performe tout aussi faiblement en précision perceptive mais peut accueillir un libellé central.</blockquote>
+<blockquote>⚠️ <strong>Le débat du diagramme circulaire :</strong> Tufte (1983) estimait qu'un tableau (ou un diagramme en barres) est préférable à un diagramme circulaire dans presque tous les cas. Cleveland (1985) abonda dans ce sens. Pourtant, les diagrammes circulaires restent extrêmement populaires dans les tableaux de bord de direction, les rapports médiatiques et la communication en santé publique parce qu'ils transmettent puissamment l'idée intuitive de « parts d'un tout ». Le compromis : utilisez-les avec parcimonie, limitez-vous à 2–6 tranches, étiquetez toujours avec des pourcentages, et <strong>n'utilisez jamais</strong> de diagrammes circulaires en 3D — la perspective inclinée déforme les angles et rend la comparaison précise impossible. Un diagramme en anneau (circulaire avec un centre évidé) performe tout aussi faiblement en précision perceptive mais peut accueillir un libellé central.</blockquote>
 
 <hr>
 
@@ -135,7 +147,7 @@
 
 <h3>Ce qu'ils sont</h3>
 
-<p>L'<strong>histogramme</strong> est l'outil graphique le plus important de la statistique descriptive. Il affiche la distribution de fréquences d'une <strong>variable quantitative continue</strong> à l'aide de barres rectangulaires adjacentes, où chaque barre couvre un intervalle de classe (bin) et sa hauteur représente la fréquence (ou la fréquence relative, ou la densité de fréquence) des observations tombant dans cet intervalle. De façon cruciale, les barres <strong>se touchent</strong> — il n'y a pas d'espaces — car les données sont continues et les intervalles de classe sont contigus. L'histogramme rend la <em>forme</em> d'une distribution visible : sa symétrie ou son asymétrie, sa modalité (unimodale, bimodale, multimodale), son étendue, et la présence de lacunes ou de valeurs aberrantes (Wackerly et al., 2014).</p>
+<p>L'<strong>histogramme</strong> est l'outil graphique le plus important de la statistique descriptive. Il affiche la distribution de fréquences d'une <strong>variable quantitative continue</strong> à l'aide de barres rectangulaires adjacentes, où chaque barre couvre un intervalle de classe (bin) et sa hauteur représente l'effectif (ou la fréquence, ou la densité d'effectif) des observations tombant dans cet intervalle. De façon cruciale, les barres <strong>se touchent</strong> — il n'y a pas d'espaces — car les données sont continues et les intervalles de classe sont contigus. L'histogramme rend la <em>forme</em> d'une distribution visible : sa symétrie ou son asymétrie, sa modalité (unimodale, bimodale, multimodale), son étendue, et la présence de lacunes ou de valeurs aberrantes (Wackerly et al., 2014).</p>
 
 <h3>Histogramme vs. Diagramme en barres : La différence critique</h3>
 
@@ -157,11 +169,11 @@
 
 <h3>Exemple appliqué</h3>
 
-<p><strong>Scénario :</strong> Un biologiste marin mesure la longueur corporelle (en cm) de 50 poissons collectés lors d'un chalutage en mer du Nord. Le tableau de fréquences groupées :</p>
+<p><strong>Scénario :</strong> Un biologiste marin mesure la longueur corporelle (en cm) de 50 poissons collectés lors d'un chalutage au large des côtes algériennes. Le tableau statistique groupé en classes (données fictives) :</p>
 
 <table>
   <thead>
-    <tr><th>Intervalle de classe [cm)</th><th>Centre (xᵢ)</th><th>Fréquence (nᵢ)</th><th>Fréq. rel.</th></tr>
+    <tr><th>Classe [a, b[ (cm)</th><th>Centre de classe (cᵢ)</th><th>Effectif (nᵢ)</th><th>Fréquence (fᵢ)</th></tr>
   </thead>
   <tbody>
     <tr><td>[10, 15[</td><td>12,5</td><td>4</td><td>0,08</td></tr>
@@ -174,13 +186,13 @@
   </tbody>
 </table>
 
-<p><strong>Règles de construction :</strong> ① Axe des x : échelle numérique avec les limites de classe clairement marquées (10, 15, 20, ..., 40). ② Axe des y : fréquence (ou fréquence relative, ou densité de fréquence). ③ Tracez des barres <strong>sans espaces</strong> entre elles — chaque barre couvre exactement un intervalle de classe. ④ Hauteur de la barre = fréquence de cette classe. ⑤ Pour des classes de largeur égale, la hauteur et la surface sont toutes deux proportionnelles à la fréquence.</p>
+<p><strong>Règles de construction :</strong> ① Axe des x : échelle numérique avec les limites de classe clairement marquées (10, 15, 20, ..., 40). ② Axe des y : effectif (ou fréquence, ou densité d'effectif). ③ Tracez des barres <strong>sans espaces</strong> entre elles — chaque barre couvre exactement un intervalle de classe. ④ Hauteur de la barre = effectif de cette classe. ⑤ Pour des classes de largeur égale, la hauteur et la surface sont toutes deux proportionnelles à la fréquence.</p>
 
-<blockquote>🔍 <strong>Lecture de l'histogramme :</strong> De cet histogramme, vous pouvez instantanément voir que la distribution est <strong>unimodale</strong> (un seul pic clair), le pic se situe à [20, 25[ cm (la <strong>classe modale</strong>), la distribution est légèrement <strong>asymétrique à droite</strong> (la queue s'étend plus loin vers la droite que vers la gauche), et la plupart des poissons mesurent entre 15 et 30 cm. Aucune de ces structures n'est aussi immédiatement visible dans le tableau seul — c'est précisément la raison d'être des histogrammes.</blockquote>
+<blockquote>🔍 <strong>Lecture de l'histogramme :</strong> De cet histogramme, vous pouvez instantanément voir que la distribution est <strong>unimodale</strong> (un seul pic clair), le pic se situe à [20, 25[ cm (la <strong>classe modale</strong>), la distribution est légèrement <strong>asymétrique à droite</strong> (la queue s'étend plus loin vers la droite que vers la gauche ; la moyenne calculée sur les centres de classe, 24,1 cm, est légèrement supérieure au centre de la classe modale, et le coefficient d'asymétrie des moments vaut +0,18), et la plupart des poissons mesurent entre 15 et 30 cm. Aucune de ces structures n'est aussi immédiatement visible dans le tableau seul — c'est précisément la raison d'être des histogrammes.</blockquote>
 
 <h3>Combien de classes ? Le problème du découpage</h3>
 
-<p>L'apparence d'un histogramme dépend de façon critique du nombre d'intervalles de classe (bins). Trop peu de classes produisent une image sur-lissée qui masque des caractéristiques ; trop de classes produisent une image hérissée et bruitée où la variation aléatoire obscurcit la structure sous-jacente. Plusieurs règles existent : la <strong>règle de Sturges</strong> (1926) : k = 1 + 3,322 log₁₀(n) ; la <strong>règle de la racine carrée</strong> : k ≈ √n ; et la <strong>règle de Freedman-Diaconis</strong> (1981) : largeur de classe = 2 × IQR × n⁻¹/³, qui s'adapte à la dispersion des données. Pour n = 50, la règle de Sturges donne k ≈ 7 classes, la règle de la racine carrée k ≈ 7, et la règle de Freedman-Diaconis s'adapte à l'IQR réel. En pratique, essayez plusieurs largeurs de classes et choisissez celle qui révèle le mieux la forme de la distribution sans bruit excessif (Freedman &amp; Diaconis, 1981 ; Scott, 1979).</p>
+<p>L'apparence d'un histogramme dépend de façon critique du nombre d'intervalles de classe (bins). Trop peu de classes produisent une image sur-lissée qui masque des caractéristiques ; trop de classes produisent une image hérissée et bruitée où la variation aléatoire obscurcit la structure sous-jacente. Plusieurs règles existent : la <strong>règle de Sturges</strong> (Sturges, 1926) : k = 1 + 3,322 log₁₀(n) ; la <strong>règle de la racine carrée</strong> : k ≈ √n ; et la <strong>règle de Freedman-Diaconis</strong> (1981) : amplitude de classe = 2 × EIQ × n⁻¹/³ (EIQ = écart interquartile), qui s'adapte à la dispersion des données. Pour n = 50, la règle de Sturges donne k = 1 + 3,322 × 1,699 ≈ 6,6 → 7 classes, la règle de la racine carrée √50 ≈ 7,1 → 7, et la règle de Freedman-Diaconis s'adapte à l'EIQ réel. En pratique, essayez plusieurs largeurs de classes et choisissez celle qui révèle le mieux la forme de la distribution sans bruit excessif (Freedman &amp; Diaconis, 1981 ; Scott, 1979).</p>
 
 <h3>⚠️ Cas spécial : Largeurs de classe inégales</h3>
 
@@ -210,17 +222,17 @@
 
 <h3>Ce qu'elle est</h3>
 
-<p>Une <strong>ogive</strong> (prononcée o-JIVE, du terme architectural désignant un arc brisé) est un graphique de la <strong>fréquence cumulée</strong> (ou fréquence relative cumulée) tracée en fonction de la <strong>limite supérieure</strong> de chaque intervalle de classe. La courbe en S résultante croît de façon monotone de zéro à N (ou de 0 % à 100 %). Elle se construit en : ① commençant à la limite inférieure de la première classe avec une fréquence cumulée = 0 ; ② traçant un point à chaque limite supérieure de classe montrant le total cumulé de toutes les observations jusqu'à cette classe incluse ; ③ reliant les points par des segments de droite ou une courbe lisse (Gravetter &amp; Wallnau, 2017).</p>
+<p>Une <strong>ogive</strong> (prononcée o-JIVE, du terme architectural désignant un arc brisé) est un graphique des <strong>effectifs cumulés croissants</strong> (ou des fréquences cumulées) tracés en fonction de la <strong>borne supérieure</strong> de chaque intervalle de classe. La courbe en S résultante croît de façon monotone de zéro à N (ou de 0 % à 100 %). Elle se construit en : ① commençant à la limite inférieure de la première classe avec un effectif cumulé = 0 ; ② traçant un point à chaque limite supérieure de classe montrant le total cumulé de toutes les observations jusqu'à cette classe incluse ; ③ reliant les points par des segments de droite ou une courbe lisse (Gravetter &amp; Wallnau, 2017).</p>
 
 <h3>Ce qu'elle révèle</h3>
 
-<p>L'ogive est d'une puissance unique pour répondre aux <strong>questions cumulatives</strong> — questions sur les proportions au-dessus, en dessous ou entre des valeurs spécifiques : « Quel pourcentage de poissons mesure moins de 25 cm ? » — lisez horizontalement de x = 25 jusqu'à la courbe, puis verticalement jusqu'à l'axe des y. « Quelle longueur n'est dépassée que par 25 % des poissons ? » — c'est Q₃ : lisez de y = 75 % jusqu'à la courbe, puis descendez jusqu'à l'axe des x. La <strong>médiane</strong> est où la courbe croise la ligne des 50 %. Les <strong>quartiles Q₁ et Q₃</strong> sont où elle croise les lignes des 25 % et 75 %. L'<strong>intervalle interquartile (IQR)</strong> est la distance horizontale entre Q₁ et Q₃ sur l'axe des x. Tout <strong>percentile</strong> peut être lu par la même méthode. La pente de l'ogive en tout point indique la densité des observations — les sections raides signifient une forte concentration, les sections plates des données éparses.</p>
+<p>L'ogive est d'une puissance unique pour répondre aux <strong>questions cumulatives</strong> — questions sur les proportions au-dessus, en dessous ou entre des valeurs spécifiques : « Quel pourcentage de poissons mesure moins de 25 cm ? » — lisez horizontalement de x = 25 jusqu'à la courbe, puis verticalement jusqu'à l'axe des y. « Quelle longueur n'est dépassée que par 25 % des poissons ? » — c'est Q₃ : lisez de y = 75 % jusqu'à la courbe, puis descendez jusqu'à l'axe des x. La <strong>médiane</strong> est où la courbe croise la ligne des 50 %. Les <strong>quartiles Q₁ et Q₃</strong> sont où elle croise les lignes des 25 % et 75 %. L'<strong>écart interquartile (EIQ)</strong> est la distance horizontale entre Q₁ et Q₃ sur l'axe des x. Tout <strong>percentile</strong> peut être lu par la même méthode. La pente de l'ogive en tout point indique la densité des observations — les sections raides signifient une forte concentration, les sections plates des données éparses.</p>
 
 <h3>Construction à partir des données sur les poissons</h3>
 
 <table>
   <thead>
-    <tr><th>Limite supérieure</th><th>Fréq. cumulée (Nᵢ)</th><th>Fréq. rel. cumulée</th></tr>
+    <tr><th>Borne supérieure</th><th>Effectif cumulé croissant (Nᵢ)</th><th>Fréquence cumulée (Fᵢ)</th></tr>
   </thead>
   <tbody>
     <tr><td>10</td><td>0</td><td>0,00</td></tr>
@@ -233,7 +245,19 @@
   </tbody>
 </table>
 
-<blockquote>🔍 <strong>Lecture de l'ogive :</strong> La médiane ≈ 23 cm (où la courbe croise 25 sur l'axe des y, soit 50 % de N = 50). Q₁ ≈ 18,5 cm (croise à 12,5 sur l'axe des y) et Q₃ ≈ 28,5 cm (croise à 37,5). La section raide entre 20 et 25 cm confirme visuellement que c'est là que se situe la plus grande concentration d'observations. L'ogive est un outil visuel direct pour extraire les statistiques de position — médiane, quartiles, déciles, percentiles — sans calcul.</blockquote>
+<p>Comme l'ogive relie les points par des segments de droite, la lire revient à faire une <strong>interpolation linéaire</strong> dans la classe qui contient le rang pN :</p>
+
+<p class="formula">Q = L + (pN − Nᵢ₋₁) / nᵢ × h</p>
+
+<p>où L est la borne inférieure de la classe contenant le rang pN, Nᵢ₋₁ l'effectif cumulé croissant avant cette classe, nᵢ son effectif et h son amplitude (ici h = 5 cm, N = 50) :</p>
+
+<ul>
+<li><strong>Q₁</strong> (p = 0,25, pN = 12,5 → classe [15, 20[) : Q₁ = 15 + (12,5 − 4)/9 × 5 = <strong>19,7 cm</strong></li>
+<li><strong>Médiane</strong> (p = 0,50, pN = 25 → classe [20, 25[) : Me = 20 + (25 − 13)/16 × 5 = <strong>23,75 cm</strong></li>
+<li><strong>Q₃</strong> (p = 0,75, pN = 37,5 → classe [25, 30[) : Q₃ = 25 + (37,5 − 29)/12 × 5 = <strong>28,5 cm</strong></li>
+</ul>
+
+<blockquote>🔍 <strong>Lecture de l'ogive :</strong> La médiane ≈ 23,75 cm (où la courbe croise 25 sur l'axe des y, soit 50 % de N = 50). Q₁ ≈ 19,7 cm (croise à 12,5) et Q₃ ≈ 28,5 cm (croise à 37,5), d'où un écart interquartile ≈ 28,5 − 19,7 = 8,8 cm. La section raide entre 20 et 25 cm confirme visuellement que c'est là que se situe la plus grande concentration d'observations. L'ogive est un outil visuel direct pour extraire les statistiques de position — médiane, quartiles, déciles, percentiles — et la formule d'interpolation donne exactement les mêmes valeurs.</blockquote>
 
 <hr>
 
@@ -245,13 +269,13 @@
 
 <h3>Exemple appliqué</h3>
 
-<p><strong>Scénario :</strong> Notes d'examen final (sur 100) pour 30 étudiants d'un cours d'introduction à la statistique dans une université de São Paulo, Brésil :</p>
+<p><strong>Scénario :</strong> Notes d'examen final (sur 100) pour 30 étudiants d'un cours d'introduction à la statistique (données fictives) :</p>
 
 <p>42, 48, 51, 53, 55, 58, 59, 61, 63, 64, 65, 67, 68, 70, 71, 72, 73, 74, 75, 76, 78, 80, 82, 84, 85, 87, 88, 91, 93, 96</p>
 
 <table>
   <thead>
-    <tr><th>Tige</th><th>Feuilles</th><th>Fréquence</th></tr>
+    <tr><th>Tige</th><th>Feuilles</th><th>Effectif</th></tr>
   </thead>
   <tbody>
     <tr><td>4</td><td>2 8</td><td>2</td></tr>
@@ -265,7 +289,7 @@
 
 <p><strong>Règles de construction :</strong> ① Choisissez l'unité de tige (ici : chiffre des dizaines) et l'unité de feuille (chiffre des unités). ② Listez les tiges verticalement de la plus petite à la plus grande. ③ Écrivez chaque feuille à côté de sa tige, en ordre croissant. ④ Incluez une clé : « Tige 7 | Feuille 3 = 73. » ⑤ Optionnellement, ajoutez une colonne de fréquence.</p>
 
-<blockquote>🔑 <strong>Ce que vous voyez instantanément :</strong> La distribution est approximativement <strong>symétrique et en forme de cloche</strong>, avec la plus forte concentration dans les 70 (8 étudiants). La note la plus basse est 42, la plus haute 96. La médiane (moyenne des 15e et 16e valeurs) = (71 + 72)/2 = 71,5. Vous pouvez lire <strong>chaque note individuelle</strong> depuis l'affichage — ce qu'aucun histogramme ne peut offrir. C'est pourquoi Tukey qualifiait les diagrammes tige-feuille d'outil pour le « travail de détective » sur les données.</blockquote>
+<blockquote>🔑 <strong>Ce que vous voyez instantanément :</strong> La distribution est approximativement <strong>symétrique et en forme de cloche</strong>, avec la plus forte concentration dans les 70 (8 étudiants). La note la plus basse est 42, la plus haute 96. La médiane (moyenne des 15e et 16e valeurs) = (71 + 72)/2 = 71,5. Vous pouvez lire <strong>chaque note individuelle</strong> depuis l'affichage — ce qu'aucun histogramme ne peut offrir. Tukey (1977) comparait l'analyse exploratoire des données à un travail de détective, et le diagramme tige-feuille en est l'un des outils de base.</blockquote>
 
 <h3>Variantes et extensions</h3>
 
@@ -277,7 +301,7 @@
 
 <h3>Ce qu'elles sont</h3>
 
-<p>La <strong>boîte à moustaches</strong> (ou box plot), inventée par <strong>John Tukey</strong> (1977) et affinée par McGill, Tukey et Larsen (1978), est l'un des outils graphiques les plus denses en information de toute la statistique. En une seule figure compacte, elle affiche simultanément cinq statistiques clés — le <strong>minimum</strong> (ou borne inférieure), le <strong>premier quartile (Q₁)</strong>, la <strong>médiane (Q₂)</strong>, le <strong>troisième quartile (Q₃)</strong>, et le <strong>maximum</strong> (ou borne supérieure) — plus toute <strong>valeur aberrante</strong> tracée comme point individuel. De cet affichage, vous pouvez lire le centre (médiane), la dispersion (IQR et étendue), l'asymétrie (dissymétrie de la boîte et des moustaches), et la présence d'observations inhabituelles — le tout d'un seul regard (McGill et al., 1978).</p>
+<p>La <strong>boîte à moustaches</strong> (ou box plot), inventée par <strong>John Tukey</strong> (1977) et affinée par McGill, Tukey et Larsen (1978), est l'un des outils graphiques les plus denses en information de toute la statistique. En une seule figure compacte, elle affiche simultanément cinq statistiques clés — le <strong>minimum</strong>, le <strong>premier quartile (Q₁)</strong>, la <strong>médiane (Q₂)</strong>, le <strong>troisième quartile (Q₃)</strong>, et le <strong>maximum</strong> (en présence de valeurs aberrantes, les moustaches s'arrêtent aux valeurs les plus extrêmes situées à l'intérieur des barrières) — plus toute <strong>valeur aberrante</strong> tracée comme point individuel. De cet affichage, vous pouvez lire le centre (médiane), la dispersion (EIQ et étendue), l'asymétrie (dissymétrie de la boîte et des moustaches), et la présence d'observations inhabituelles — le tout d'un seul regard (McGill et al., 1978).</p>
 
 <h3>Anatomie d'une boîte à moustaches</h3>
 
@@ -286,27 +310,34 @@
     <tr><th>Composant</th><th>Représente</th><th>Ce qu'il vous dit</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Boîte</strong></td><td>Intervalle interquartile (IQR = Q₃ − Q₁)</td><td>Où se situent les 50 % centraux des données</td></tr>
+    <tr><td><strong>Boîte</strong></td><td>Écart interquartile (EIQ = Q₃ − Q₁)</td><td>Où se situent les 50 % centraux des données</td></tr>
     <tr><td><strong>Ligne dans la boîte</strong></td><td>Médiane (Q₂)</td><td>Le centre de la distribution</td></tr>
-    <tr><td><strong>Moustache inférieure</strong></td><td>Plus petite valeur ≥ Q₁ − 1,5 × IQR</td><td>Borne inférieure des données « typiques »</td></tr>
-    <tr><td><strong>Moustache supérieure</strong></td><td>Plus grande valeur ≤ Q₃ + 1,5 × IQR</td><td>Borne supérieure des données « typiques »</td></tr>
+    <tr><td><strong>Moustache inférieure</strong></td><td>Plus petite valeur ≥ Q₁ − 1,5 × EIQ</td><td>Borne inférieure des données « typiques »</td></tr>
+    <tr><td><strong>Moustache supérieure</strong></td><td>Plus grande valeur ≤ Q₃ + 1,5 × EIQ</td><td>Borne supérieure des données « typiques »</td></tr>
     <tr><td><strong>Points individuels (●)</strong></td><td>Observations au-delà des barrières</td><td>Valeurs aberrantes — observations inhabituelles nécessitant investigation</td></tr>
   </tbody>
 </table>
 
-<p>La règle des 1,5 × IQR pour définir les valeurs aberrantes fut proposée par Tukey (1977) et est devenue la convention standard. Les points au-delà de 3 × IQR de la boîte sont parfois appelés <strong>valeurs aberrantes extrêmes</strong>, distinguées des valeurs aberrantes « modérées » entre 1,5 et 3 × IQR. Le choix de 1,5 n'était pas arbitraire — pour une distribution parfaitement normale, les barrières intérieures capturent environ 99,3 % des données, ce qui signifie qu'environ 0,7 % seront signalées comme valeurs potentiellement aberrantes (Hoaglin et al., 1986).</p>
+<p>La règle des 1,5 × EIQ pour définir les valeurs aberrantes fut proposée par Tukey (1977) et est devenue la convention standard. Les points au-delà de 3 × EIQ de la boîte sont parfois appelés <strong>valeurs aberrantes extrêmes</strong>, distinguées des valeurs aberrantes « modérées » entre 1,5 et 3 × EIQ. Tukey présenta le facteur 1,5 comme un choix pragmatique qui fonctionne bien en pratique, et non comme le résultat d'une démonstration. Une conséquence se vérifie facilement : pour une loi normale, Q₃ + 1,5 × EIQ se situe à environ 2,698 σ de la moyenne, de sorte que les barrières intérieures contiennent environ 99,3 % des données et qu'environ 0,7 % des observations seraient signalées comme valeurs potentiellement aberrantes (Hoaglin et al., 1986).</p>
 
 <h3>Exemple appliqué</h3>
 
-<p>En utilisant les 30 notes d'examen : Min = 42, Q₁ = 58,5, Médiane = 71,5, Q₃ = 84,5, Max = 96.</p>
+<p>Avec les 30 notes d'examen de la Partie IX (déjà ordonnées). <strong>Méthode des quartiles :</strong> médiane des moitiés (charnières de Tukey) — Q₁ est la médiane de la moitié inférieure (les 15 plus petites valeurs), Q₃ la médiane de la moitié supérieure (les 15 plus grandes). Les logiciels statistiques utilisent d'autres conventions et peuvent donner des valeurs légèrement différentes (ici 61,5 et 81,5, ou 60,5 et 82,5, selon la méthode).</p>
 
-<p>IQR = 84,5 − 58,5 = 26. Barrière inférieure = 58,5 − 1,5(26) = 19,5 → puisque Min = 42 > 19,5, la moustache inférieure s'étend jusqu'à 42. Barrière supérieure = 84,5 + 1,5(26) = 123,5 → puisque Max = 96 < 123,5, la moustache supérieure s'étend jusqu'à 96. <strong>Aucune valeur aberrante</strong> dans ce jeu de données.</p>
+<ul>
+<li>Médiane = (15e + 16e valeurs)/2 = (71 + 72)/2 = <strong>71,5</strong></li>
+<li>Moitié inférieure : 42 … 71 (15 valeurs) → Q₁ = 8e valeur = <strong>61</strong></li>
+<li>Moitié supérieure : 72 … 96 (15 valeurs) → Q₃ = 8e valeur de cette moitié (23e au total) = <strong>82</strong></li>
+<li>Résumé à cinq nombres : Min = 42, Q₁ = 61, Médiane = 71,5, Q₃ = 82, Max = 96</li>
+</ul>
 
-<blockquote>🔍 <strong>Lecture de la boîte à moustaches :</strong> La ligne médiane se situe légèrement en dessous du centre dans la boîte, et la moustache inférieure (42 à 58,5 = 16,5 unités) est légèrement plus courte que la moustache supérieure (84,5 à 96 = 11,5 unités). La boîte elle-même est relativement large (IQR = 26), indiquant une variabilité substantielle. L'ensemble suggère une distribution approximativement symétrique avec une légère asymétrie à droite.</blockquote>
+<p>EIQ = 82 − 61 = 21. Barrière inférieure = 61 − 1,5 × 21 = 29,5 → la plus petite valeur à l'intérieur de la barrière est 42, la moustache inférieure s'étend donc jusqu'à 42. Barrière supérieure = 82 + 1,5 × 21 = 113,5 → la plus grande valeur à l'intérieur de la barrière est 96, la moustache supérieure s'étend donc jusqu'à 96. <strong>Aucune valeur aberrante</strong> dans ce jeu de données.</p>
+
+<blockquote>🔍 <strong>Lecture de la boîte à moustaches :</strong> La ligne médiane se situe exactement au centre de la boîte (71,5 − 61 = 10,5 et 82 − 71,5 = 10,5). La moustache inférieure (42 à 61 = 19 points) est légèrement <strong>plus longue</strong> que la moustache supérieure (82 à 96 = 14 points). L'ensemble décrit une distribution <strong>approximativement symétrique</strong> avec une queue inférieure un peu plus longue, c'est-à-dire une très légère <strong>asymétrie à gauche</strong> — ce que confirment le coefficient d'asymétrie des moments des 30 notes, −0,12, et une moyenne (71,0) juste inférieure à la médiane (71,5).</blockquote>
 
 <h3>Boîtes à moustaches côte à côte : La vraie puissance</h3>
 
-<p>La plus grande force de la boîte à moustaches émerge dans la <strong>comparaison</strong>. Placer des boîtes à moustaches côte à côte — par exemple, comparer les temps de rétablissement de patients dans quatre hôpitaux, ou les rendements céréaliers sous cinq traitements d'engrais, ou la performance des étudiants selon trois méthodes d'enseignement — permet une comparaison visuelle immédiate de la position, de la dispersion, de l'asymétrie et des valeurs aberrantes entre les groupes. C'est pourquoi les boîtes à moustaches sont la visualisation par défaut en biologie expérimentale, en essais cliniques et en recherche agronomique. Krzywinski et Altman (2014), écrivant dans <em>Nature Methods</em>, recommandèrent que « les boîtes à moustaches devraient être la norme pour l'affichage de données continues groupées » dans les publications scientifiques car elles révèlent des informations distributionnelles que les diagrammes en barres de moyennes avec barres d'erreur dissimulent systématiquement.</p>
+<p>La plus grande force de la boîte à moustaches émerge dans la <strong>comparaison</strong>. Placer des boîtes à moustaches côte à côte — par exemple, comparer les temps de rétablissement de patients dans quatre hôpitaux, ou les rendements céréaliers sous cinq traitements d'engrais, ou la performance des étudiants selon trois méthodes d'enseignement — permet une comparaison visuelle immédiate de la position, de la dispersion, de l'asymétrie et des valeurs aberrantes entre les groupes. C'est pourquoi les boîtes à moustaches sont largement utilisées en biologie expérimentale, en essais cliniques et en recherche agronomique. Krzywinski et Altman (2014), dans <em>Nature Methods</em>, encourageaient les chercheurs à représenter leurs échantillons par des boîtes à moustaches, qui montrent la médiane, la dispersion et les valeurs aberrantes de chaque groupe, plutôt que par de simples diagrammes en barres de moyennes avec barres d'erreur, qui masquent cette information sur la distribution.</p>
 
 <hr>
 
@@ -322,11 +353,11 @@
 
 <h3>Principes de construction</h3>
 
-<p><strong>Scénario :</strong> Température mensuelle moyenne (°C) à Reykjavík, Islande, sur une année : Jan −0,5, Fév −0,2, Mar 0,9, Avr 3,4, Mai 7,1, Jun 9,8, Jul 11,2, Aoû 10,8, Sep 7,4, Oct 3,9, Nov 1,2, Déc −0,1.</p>
+<p><strong>Scénario :</strong> Température mensuelle moyenne (°C) à Reykjavík, Islande, sur une année (valeurs approximatives, à titre d'illustration) : Jan −0,5, Fév −0,2, Mar 0,9, Avr 3,4, Mai 7,1, Jun 9,8, Jul 11,2, Aoû 10,8, Sep 7,4, Oct 3,9, Nov 1,2, Déc −0,1.</p>
 
 <p>① Axe des x : temps (mois) avec espacement régulier. ② Axe des y : température en °C, commençant à une valeur incluant le minimum. ③ Placez chaque point à l'intersection du mois et de la température. ④ Reliez les points consécutifs par des segments de droite. ⑤ La ligne résultante révèle immédiatement le cycle saisonnier — la montée sinusoïdale de l'hiver à l'été et le retour.</p>
 
-<blockquote>💡 <strong>Principe de design :</strong> Évitez les « graphiques spaghetti » — des graphiques linéaires avec tant de lignes superposées qu'aucune tendance individuelle n'est discernable. Si vous avez plus de 5–6 groupes, envisagez les petits multiples (panneaux individuels pour chaque groupe avec des échelles identiques) plutôt qu'un seul graphique encombré. Tufte (1983) qualifia les petits multiples de « meilleure solution de design pour un large éventail de problèmes de présentation de données. »</blockquote>
+<blockquote>💡 <strong>Principe de design :</strong> Évitez les « graphiques spaghetti » — des graphiques linéaires avec tant de lignes superposées qu'aucune tendance individuelle n'est discernable. Si vous avez plus de 5–6 groupes, envisagez les petits multiples (panneaux individuels pour chaque groupe avec des échelles identiques) plutôt qu'un seul graphique encombré. Tufte (1983) recommandait vivement les petits multiples comme solution simple et efficace à de nombreux problèmes de présentation des données.</blockquote>
 
 <hr>
 
@@ -338,7 +369,19 @@
 
 <h3>Exemple appliqué</h3>
 
-<p><strong>Scénario :</strong> Un chercheur enregistre les heures d'étude (x) et la note d'examen (y) pour 15 étudiants universitaires à Séoul, Corée du Sud. Le tracé des 15 points révèle une tendance linéaire positive modérément forte — les étudiants qui ont plus étudié tendaient à obtenir de meilleures notes — avec une valeur aberrante notable : un étudiant ayant étudié 12 heures mais n'obtenant que 55, bien en dessous de la tendance, suggérant une circonstance inhabituelle (maladie, anxiété d'examen ou erreur de mesure) nécessitant investigation.</p>
+<p><strong>Scénario :</strong> Un enseignant d'une université algérienne relève le nombre d'heures de révision pendant la semaine précédant l'examen (x) et la note d'examen sur 20 (y) de 15 étudiants de première année (données fictives) :</p>
+
+<table>
+  <thead>
+    <tr><th>Étudiant</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Heures (x)</strong></td><td>2</td><td>3</td><td>4</td><td>5</td><td>5</td><td>6</td><td>7</td><td>7</td><td>8</td><td>9</td><td>10</td><td>10</td><td>11</td><td>12</td><td>12</td></tr>
+    <tr><td><strong>Note /20 (y)</strong></td><td>6,5</td><td>9</td><td>8</td><td>11</td><td>8,5</td><td>10</td><td>13</td><td>11</td><td>12,5</td><td>12</td><td>14,5</td><td>12,5</td><td>13,5</td><td>16</td><td>5,5</td></tr>
+  </tbody>
+</table>
+
+<p>Le tracé des 15 points révèle une tendance linéaire positive — les étudiants qui ont davantage révisé tendaient à obtenir de meilleures notes — avec une valeur aberrante notable : l'étudiant 15, qui a révisé 12 heures mais n'a obtenu que 5,5/20. La droite ajustée sur les 14 autres étudiants (ŷ = 5,61 + 0,80x) prévoit environ 15,2/20 pour 12 heures : cette note se situe donc près de 10 points sous la tendance, ce qui suggère une circonstance inhabituelle (maladie, anxiété d'examen ou erreur de saisie) à examiner. Calculé sur les 15 étudiants, x̄ = 7,4 h, ȳ = 10,9 et le coefficient de corrélation vaut <strong>r = 0,54</strong> (modéré) ; sans l'étudiant 15, il monte à <strong>r = 0,93</strong> (fort). Un seul point suffit à modifier fortement l'indicateur numérique — ce que seul le graphique rend visible.</p>
 
 <p><strong>Ce qu'il faut chercher dans un diagramme de dispersion :</strong> ① <strong>Direction :</strong> tendance ascendante (positive), descendante (négative), ou aucun pattern. ② <strong>Forme :</strong> le nuage suit-il une ligne droite (linéaire) ou une courbe (quadratique, exponentielle, logarithmique) ? ③ <strong>Force :</strong> à quel point les points se regroupent-ils autour de la forme sous-jacente ? Un nuage serré signifie une relation forte. ④ <strong>Valeurs aberrantes :</strong> tout point qui s'écarte nettement du schéma général.</p>
 
@@ -348,7 +391,7 @@
 
 <h2>🎨 Partie XIII — Les principes d'excellence graphique de Tufte</h2>
 
-<p>En 1983, Edward Tufte publia <em>The Visual Display of Quantitative Information</em> — un ouvrage qui établit les fondements théoriques de l'évaluation des graphiques statistiques. Ses principes restent l'étalon-or à l'aune duquel toutes les visualisations de données sont jugées :</p>
+<p>Edward Tufte publia en 1983 <em>The Visual Display of Quantitative Information</em> — un ouvrage qui établit les fondements théoriques de l'évaluation des graphiques statistiques. Ses principes restent l'étalon-or à l'aune duquel toutes les visualisations de données sont jugées :</p>
 
 <table>
   <thead>
@@ -366,7 +409,7 @@
 
 <h3>Le facteur de mensonge</h3>
 
-<p>Tufte définit le <strong>facteur de mensonge</strong> (Lie Factor) comme : Facteur de mensonge = (taille de l'effet montré dans le graphique) / (taille de l'effet dans les données). Un facteur de mensonge de 1,0 représente une parfaite honnêteté. Des valeurs supérieures à 1,05 ou inférieures à 0,95 indiquent une distorsion — qu'elle soit intentionnelle ou accidentelle. Tufte documenta de nombreux exemples réels où le facteur de mensonge dépassait 2,0 ou 3,0, particulièrement dans les rapports gouvernementaux et les graphiques journalistiques où les effets 3D, les axes tronqués et les encodages surfaciques gonflaient de petites différences en effets visuels spectaculaires (Tufte, 1983).</p>
+<p>Tufte définit le <strong>facteur de mensonge</strong> (Lie Factor) comme : Facteur de mensonge = (taille de l'effet montré dans le graphique) / (taille de l'effet dans les données). Un facteur de mensonge de 1,0 représente une parfaite honnêteté. Des valeurs supérieures à 1,05 ou inférieures à 0,95 indiquent une distorsion — qu'elle soit intentionnelle ou accidentelle. Tufte documenta des exemples réels de facteurs de mensonge très supérieurs à 1 (son exemple le plus connu, un graphique de presse sur les normes de consommation des voitures, atteint 14,8), particulièrement dans les rapports gouvernementaux et les graphiques journalistiques où les effets 3D, les axes tronqués et les encodages surfaciques gonflaient de petites différences en effets visuels spectaculaires (Tufte, 1983).</p>
 
 <blockquote>🎯 <strong>La synthèse de Tufte :</strong> « L'excellence graphique est la présentation bien conçue de données intéressantes — une affaire de substance, de statistique et de design... L'excellence graphique consiste en des idées complexes communiquées avec clarté, précision et efficacité » (Tufte, 1983, p. 51). Le meilleur graphique n'est pas le plus joli — c'est celui qui révèle le plus honnêtement et efficacement ce que les données ont à dire.</blockquote>
 
@@ -391,6 +434,41 @@
 </table>
 
 <blockquote>⚠️ <strong>La liste de vérification du consommateur critique :</strong> En lisant n'importe quel graphique, demandez-vous : ① L'axe des y commence-t-il à zéro ? Sinon, la rupture est-elle clairement marquée ? ② Les axes sont-ils étiquetés avec des unités ? ③ La période ou l'échantillon est-il approprié ? ④ Les effets 3D déforment-ils les proportions ? ⑤ Le facteur de mensonge est-il proche de 1,0 ? Un citoyen statistiquement cultivé est un citoyen graphiquement cultivé — et la culture graphique est une forme d'autodéfense contre la manipulation (Cairo, 2019).</blockquote>
+
+<hr>
+
+<h2>🇩🇿 Contexte algérien : choisir un graphique pour la pluviométrie du Tell et de la steppe</h2>
+
+<p>Dans le nord de l'Algérie, les précipitations diminuent fortement du Tell littoral vers la steppe des Hauts Plateaux, puis vers le Sahara. Le tableau donne la pluviométrie mensuelle moyenne (mm) de deux stations, l'une dans le Tell subhumide, l'autre dans la steppe, dans l'ordre de l'année agricole, de septembre à août (données fictives, construites pour reproduire le contraste régional).</p>
+
+<table>
+  <thead>
+    <tr><th>Station</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Déc</th><th>Jan</th><th>Fév</th><th>Mar</th><th>Avr</th><th>Mai</th><th>Juin</th><th>Juil</th><th>Aoû</th><th>Année</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Tell</strong></td><td>30</td><td>65</td><td>95</td><td>110</td><td>95</td><td>80</td><td>65</td><td>55</td><td>40</td><td>12</td><td>3</td><td>6</td><td><strong>656</strong></td></tr>
+    <tr><td><strong>Steppe</strong></td><td>28</td><td>30</td><td>28</td><td>25</td><td>27</td><td>24</td><td>30</td><td>32</td><td>30</td><td>15</td><td>6</td><td>12</td><td><strong>287</strong></td></tr>
+  </tbody>
+</table>
+
+<p><strong>Quel graphique ?</strong> La pluviométrie mensuelle est une quantité cumulée sur chaque mois, avec des mois dans un ordre fixe : le choix habituel est un <strong>diagramme en barres groupées</strong> (12 paires de barres, une couleur par station) sur un axe des y commun qui <strong>commence à 0 mm</strong>. C'est aussi la convention du diagramme ombrothermique utilisé en écologie et en agronomie en Algérie, où les précipitations sont tracées en barres et la température moyenne en ligne, sur une échelle P = 2T (Bagnouls &amp; Gaussen, 1953). Un graphique linéaire est acceptable puisque les mois sont ordonnés, mais pas un histogramme (les mois ne sont pas les classes d'un caractère continu), et des diagrammes circulaires à douze secteurs seraient illisibles.</p>
+
+<p><strong>Parts saisonnières.</strong> En regroupant les mois par saison (automne = sept.–nov., hiver = déc.–fév., printemps = mars–mai, été = juin–août), on obtient pour chaque station la fréquence fᵢ = total de la saison / total annuel et l'angle du secteur fᵢ × 360° :</p>
+
+<table>
+  <thead>
+    <tr><th>Saison</th><th>Tell (mm)</th><th>Tell (%)</th><th>Angle Tell</th><th>Steppe (mm)</th><th>Steppe (%)</th><th>Angle steppe</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Automne</td><td>190</td><td>29,0</td><td>104,3°</td><td>86</td><td>30,0</td><td>107,9°</td></tr>
+    <tr><td>Hiver</td><td>285</td><td>43,4</td><td>156,4°</td><td>76</td><td>26,5</td><td>95,3°</td></tr>
+    <tr><td>Printemps</td><td>160</td><td>24,4</td><td>87,8°</td><td>92</td><td>32,1</td><td>115,4°</td></tr>
+    <tr><td>Été</td><td>21</td><td>3,2</td><td>11,5°</td><td>33</td><td>11,5</td><td>41,4°</td></tr>
+    <tr><td><strong>Total</strong></td><td><strong>656</strong></td><td><strong>100,0</strong></td><td><strong>360,0°</strong></td><td><strong>287</strong></td><td><strong>100,1*</strong></td><td><strong>360,0°</strong></td></tr>
+  </tbody>
+</table>
+
+<p>(* arrondis.) <strong>Lecture :</strong> la station du Tell reçoit 656/287 ≈ 2,3 fois plus de pluie que la station steppique ; son régime présente un net <strong>maximum d'hiver</strong> (43,4 % de décembre à février, mois le plus pluvieux : décembre, 110 mm) et un été presque sec (3,2 %). La station steppique a une répartition beaucoup plus plate (valeurs mensuelles de 6 à 32 mm), un léger <strong>maximum de printemps</strong> (32,1 %, mois le plus pluvieux : avril) et une part estivale plus importante (11,5 %, surtout due aux orages). Deux diagrammes circulaires montrent ces parts, mais comparer des angles entre deux cercles est difficile (Cleveland &amp; McGill, 1984) : un <strong>diagramme en barres empilées à 100 %</strong> (une barre par station, quatre segments) ou simplement le tableau facilite la comparaison — la même leçon que dans la Partie V.</p>
 
 <hr>
 
@@ -440,10 +518,27 @@
 
 <hr>
 
+<h2>✏️ Auto-évaluation</h2>
+
+<details class="self-check"><summary>1. Pourquoi les barres d'un histogramme se touchent-elles, alors que celles d'un diagramme en barres sont séparées ?</summary><p>Un histogramme représente un caractère quantitatif continu découpé en classes contiguës [a, b[ : la fin d'une classe est le début de la suivante, les barres sont donc adjacentes et leur surface est proportionnelle à l'effectif. Un diagramme en barres représente des modalités séparées (caractère qualitatif ou discret) : les espaces signalent qu'il n'existe rien entre deux modalités.</p></details>
+
+<details class="self-check"><summary>2. Une classe texturale représente 18 % de 200 échantillons de sol. Quel angle occupe-t-elle dans un diagramme circulaire ?</summary><p>Angle = fᵢ × 360° = 0,18 × 360° = <strong>64,8°</strong>. (L'effectif total, 200, n'est pas nécessaire : seule la fréquence compte.)</p></details>
+
+<details class="self-check"><summary>3. À partir de l'ogive des poissons (Partie VIII), estimez le 90e percentile de la longueur.</summary><p>Rang pN = 0,90 × 50 = 45. L'effectif cumulé dépasse 45 dans la classe [30, 35[ (N = 41 avant elle, nᵢ = 6). P₉₀ = 30 + (45 − 41)/6 × 5 = <strong>33,3 cm</strong> : 90 % des poissons mesurent moins d'environ 33,3 cm.</p></details>
+
+<details class="self-check"><summary>4. Avec la boîte à moustaches de la Partie X (Q₁ = 61, Q₃ = 82), une note de 25 serait-elle signalée comme aberrante ? Modérée ou extrême ?</summary><p>EIQ = 21 ; barrière intérieure basse = 61 − 1,5 × 21 = 29,5 ; barrière extérieure basse = 61 − 3 × 21 = −2. Comme 25 &lt; 29,5, la note est une <strong>valeur aberrante</strong> ; comme 25 &gt; −2, elle est <strong>modérée</strong> et non extrême. Elle serait tracée comme un point isolé, et la moustache inférieure s'arrêterait toujours à 42.</p></details>
+
+<details class="self-check"><summary>5. Un diagramme en barres compare deux rendements, 50 et 52 q/ha, avec un axe des y qui commence à 48 q/ha. Quel est le facteur de mensonge ?</summary><p>Hauteurs dessinées : 50 − 48 = 2 et 52 − 48 = 4, le graphique montre donc une hausse de (4 − 2)/2 = 100 %. Les données montrent une hausse de (52 − 50)/50 = 4 %. Facteur de mensonge = 100/4 = <strong>25</strong> — une forte distorsion ; l'axe devrait commencer à 0 (ou la rupture être clairement marquée).</p></details>
+
+<details class="self-check"><summary>6. Pourquoi un diagramme en barres groupées est-il préférable à deux diagrammes circulaires pour comparer la pluviométrie du Tell et de la steppe dans l'exemple algérien ?</summary><p>Le diagramme en barres compare des positions sur une échelle commune, que l'œil juge avec précision, et il conserve à la fois l'ordre des mois et les quantités absolues (656 contre 287 mm). Deux diagrammes circulaires ne montrent que des parts relatives, masquent l'écart de 2,3 fois entre les totaux et obligent à comparer des angles entre deux cercles distincts, ce qui est beaucoup moins précis (Cleveland &amp; McGill, 1984).</p></details>
+
+<hr>
+
 <h2>📚 Références</h2>
 
 <p>Agresti, A., &amp; Franklin, C. (2018). <em>Statistics: The art and science of learning from data</em> (4th ed.). Pearson.</p>
 <p>Anscombe, F. J. (1973). Graphs in statistical analysis. <em>The American Statistician</em>, <em>27</em>(1), 17–21. https://doi.org/10.1080/00031305.1973.10478966</p>
+<p>Bagnouls, F., &amp; Gaussen, H. (1953). Saison sèche et indice xérothermique. <em>Bulletin de la Société d'Histoire Naturelle de Toulouse</em>, <em>88</em>, 193–239.</p>
 <p>Cairo, A. (2019). <em>How charts lie: Getting smarter about visual information</em>. W. W. Norton.</p>
 <p>Cleveland, W. S. (1985). <em>The elements of graphing data</em>. Wadsworth.</p>
 <p>Cleveland, W. S., &amp; McGill, R. (1984). Graphical perception: Theory, experimentation, and application to the development of graphical methods. <em>Journal of the American Statistical Association</em>, <em>79</em>(387), 531–554. https://doi.org/10.1080/01621459.1984.10478080</p>
@@ -464,6 +559,7 @@
 <p>Playfair, W. (1801). <em>The statistical breviary</em>. T. Bensley.</p>
 <p>Scott, D. W. (1979). On optimal and data-based histograms. <em>Biometrika</em>, <em>66</em>(3), 605–610. https://doi.org/10.1093/biomet/66.3.605</p>
 <p>Spence, I. (2005). No humble pie: The origins and usage of a statistical chart. <em>Journal of Educational and Behavioral Statistics</em>, <em>30</em>(4), 353–368. https://doi.org/10.3102/10769986030004353</p>
+<p>Sturges, H. A. (1926). The choice of a class interval. <em>Journal of the American Statistical Association</em>, <em>21</em>(153), 65–66.</p>
 <p>Tufte, E. R. (1983). <em>The visual display of quantitative information</em>. Graphics Press.</p>
 <p>Tufte, E. R. (1997). <em>Visual explanations: Images and quantities, evidence and narrative</em>. Graphics Press.</p>
 <p>Tukey, J. W. (1977). <em>Exploratory data analysis</em>. Addison-Wesley.</p>

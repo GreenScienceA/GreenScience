@@ -1,12 +1,24 @@
 <h2>↔️ Dispersion : Mesurer l'étendue de vos données</h2>
 
-<p>En février 1953, l'ingénieur néerlandais Johan van Veen fixa un marégraphe et fit un calcul qui allait le hanter. La marée haute moyenne à Hoek van Holland était bien dans les limites de sécurité — les digues avaient été construites pour résister aux ondes de tempête moyennes avec une marge confortable. Mais van Veen ne s'intéressait pas à la moyenne. Il était obsédé par la <em>variabilité</em> — la queue extrême de la distribution où se tapissaient les ondes centenaires. Il avertit que les digues étaient dangereusement inadéquates face à la <em>dispersion</em> des hauteurs d'onde possibles. Ses avertissements furent largement ignorés. Dans la nuit du 31 janvier 1953, une onde de tempête en mer du Nord atteignant <strong>3,85 mètres au-dessus du niveau moyen de la mer</strong> frappa la côte néerlandaise, perçant les digues en plus de 150 points, inondant 200 000 hectares et tuant <strong>1 836 personnes</strong>. La moyenne était sûre. La variabilité fut meurtrière. Les Pays-Bas répondirent par le Plan Delta — l'un des plus grands projets d'ingénierie de l'histoire humaine — conçu non autour des moyennes mais autour des queues extrêmes des distributions de probabilité (Gerritsen, 2005 ; Deltacommissie, 2008).</p>
+<p>Lors de la grande inondation de la mer du Nord de 1953 (nuit du 31 janvier au 1er février), une onde de tempête coïncidant avec une marée de vives-eaux submergea les défenses côtières du sud-ouest des Pays-Bas. Aux Pays-Bas seulement, <strong>1 836 personnes</strong> périrent et de vastes surfaces de polders furent inondées (Gerritsen, 2005). Le danger avait été signalé bien avant : dès la fin des années 1930 et pendant les années 1940, l'ingénieur du Rijkswaterstaat Johan van Veen avait averti que de nombreuses digues étaient trop basses — non pour les marées ordinaires, mais pour les ondes de tempête rares et extrêmes que la mer peut produire. Des défenses adaptées aux conditions habituelles protégeaient mal contre la queue de la distribution. Les Pays-Bas répondirent par le Plan Delta (Deltawerken), l'un des plus grands systèmes de protection contre les inondations au monde, dont les normes de sécurité sont exprimées en probabilités de niveaux d'eau extrêmes — pour la partie la plus peuplée du pays, un niveau atteint en moyenne moins d'une fois en 10 000 ans — plutôt qu'en moyennes (Gerritsen, 2005 ; Deltacommissie, 2008).</p>
 
-<p>Voici la leçon fondamentale de la dispersion : <strong>la moyenne peut mentir</strong>. Deux jeux de données peuvent partager des moyennes, des médianes et des modes identiques — tout en racontant des histoires fondamentalement différentes. Une ville où chaque ménage gagne 50 000 $ et une ville où la moitié ne gagne rien et l'autre moitié gagne 100 000 $ affichent toutes deux un revenu moyen de 50 000 $, mais seule l'une fait face à une crise sociale. Une entreprise pharmaceutique dont le médicament abaisse la tension artérielle de 10 mmHg en moyenne semble efficace — jusqu'à ce que vous appreniez que l'écart-type est de 25 mmHg, signifiant que le médicament <em>augmente</em> la tension chez une proportion substantielle de patients. Comme Freedman et al. (2007) l'ont averti, rapporter une moyenne sans mesure de dispersion revient à annoncer une destination sans mentionner l'état de la route.</p>
+<p>Voici la leçon fondamentale de la dispersion : <strong>la moyenne peut mentir</strong>. Deux jeux de données peuvent partager des moyennes, des médianes et des modes identiques — tout en racontant des histoires fondamentalement différentes. Une ville où chaque ménage gagne 50 000 $ et une ville où la moitié ne gagne rien et l'autre moitié gagne 100 000 $ affichent toutes deux un revenu moyen de 50 000 $, mais seule l'une fait face à une crise sociale. Une entreprise pharmaceutique dont le médicament abaisse la tension artérielle de 10 mmHg en moyenne semble efficace — jusqu'à ce que vous appreniez que l'écart-type est de 25 mmHg, signifiant que le médicament <em>augmente</em> la tension chez une proportion substantielle de patients. Les manuels d'introduction (p. ex. Freedman et al., 2007) insistent : une moyenne ne doit jamais être rapportée sans mesure de dispersion — ce serait annoncer une destination sans dire si la route est cahoteuse.</p>
 
 <p>La dispersion — aussi appelée variabilité, étendue ou éparpillement — quantifie le degré auquel les valeurs des données diffèrent les unes des autres et du centre. Si la tendance centrale vous dit <em>où</em> se trouvent les données, la dispersion vous dit <em>dans quelle mesure vous pouvez faire confiance à ce centre</em>. Weisberg (1992) argumenta que tendance centrale et variabilité sont des partenaires inséparables : ni l'une ni l'autre n'a de sens sans l'autre. Cette explication vous guidera à travers chaque mesure majeure de dispersion — du cliché le plus simple à l'outil inférentiel le plus puissant — montrant non seulement comment calculer chacune mais <em>pourquoi</em> elle existe, <em>quand</em> l'utiliser, et <em>ce qu'</em>elle révèle que les autres ne peuvent révéler.</p>
 
-<blockquote>💡 <strong>L'idée fondamentale :</strong> Deux jeux de données peuvent avoir la même moyenne, la même médiane et le même mode — tout en étant fondamentalement différents en caractère. Les mesures de dispersion capturent ce que la tendance centrale manque : <strong>le degré d'incertitude, de risque et de variabilité</strong> caché dans les données. Dans des domaines allant de l'hydrologie à la finance, de la médecine à l'agriculture, comprendre la dispersion est souvent plus important que connaître la moyenne. L'inondation de la mer du Nord en 1953 tua près de deux mille personnes non parce que la marée <em>moyenne</em> était dangereuse, mais parce que la <em>variabilité</em> avait été sous-estimée.</blockquote>
+<blockquote>💡 <strong>L'idée fondamentale :</strong> Deux jeux de données peuvent avoir la même moyenne, la même médiane et le même mode — tout en étant fondamentalement différents en caractère. Les mesures de dispersion capturent ce que la tendance centrale manque : <strong>le degré d'incertitude, de risque et de variabilité</strong> caché dans les données. Dans des domaines allant de l'hydrologie à la finance, de la médecine à l'agriculture, comprendre la dispersion est souvent plus important que connaître la moyenne. L'inondation de la mer du Nord de 1953 rappelle que des défenses conçues pour les conditions <em>ordinaires</em> cèdent face aux <em>extrêmes</em> : gérer un risque, c'est connaître la dispersion, pas seulement la moyenne.</blockquote>
+
+<div class="lesson-objectives">
+<h3>🎯 Objectifs d'apprentissage</h3>
+<p>À la fin de cette leçon, vous serez capable de :</p>
+<ul>
+<li><strong>calculer</strong> l'étendue, l'écart interquartile, l'écart absolu moyen, la variance, l'écart-type et le coefficient de variation d'une série statistique ;</li>
+<li><strong>distinguer</strong> la variance descriptive V(X) (division par N) de la variance d'échantillon s² (division par n − 1) et justifier le choix de l'une ou de l'autre ;</li>
+<li><strong>appliquer</strong> la formule de König–Huygens à des données brutes et à un tableau groupé en classes ;</li>
+<li><strong>choisir</strong> la mesure de dispersion adaptée à la forme de la distribution et interpréter la règle empirique et l'inégalité de Bienaymé–Tchebychev ;</li>
+<li><strong>comparer</strong> la variabilité de deux séries avec le CV et interpréter le rapport variance/moyenne de comptages en quadrats.</li>
+</ul>
+</div>
 
 <hr>
 
@@ -22,13 +34,13 @@
     <tr><td>🎯 <strong>Évaluation de la précision</strong></td><td>Évaluer à quel point les mesures se regroupent autour du centre</td><td>Une pipette de laboratoire avec σ = 0,01 mL vs. une avec σ = 0,5 mL — la première est de qualité recherche, la seconde est inutilisable pour un travail précis</td></tr>
     <tr><td>⚖️ <strong>Comparaison de groupes</strong></td><td>Déterminer si deux groupes diffèrent réellement ou se chevauchent simplement</td><td>Un essai clinique trouve que les médicaments A et B réduisent le cholestérol de 20 mg/dL en moyenne — mais A a un ET = 5 tandis que B a un ET = 30. Le médicament A est fiable ; B est un pari</td></tr>
     <tr><td>🔔 <strong>Forme de la distribution</strong></td><td>L'écart-type définit la largeur des courbes en cloche et les bornes des intervalles de confiance</td><td>La règle empirique 68–95–99,7 % exige la connaissance de σ pour identifier où le « normal » se termine et l'« extrême » commence</td></tr>
-    <tr><td>🧪 <strong>Contrôle de qualité</strong></td><td>Surveiller la constance des processus dans la fabrication, la santé et la recherche</td><td>La méthodologie Six Sigma chez Motorola (1986) définit la qualité comme ±6σ par rapport à la cible, n'autorisant que 3,4 défauts par million — toute la philosophie repose sur le contrôle de la dispersion (Harry &amp; Schroeder, 2000)</td></tr>
+    <tr><td>🧪 <strong>Contrôle de qualité</strong></td><td>Surveiller la constance des processus dans la fabrication, la santé et la recherche</td><td>La méthode Six Sigma, développée chez Motorola au milieu des années 1980, place les limites de spécification à 6σ de la cible ; compte tenu d'une dérive conventionnelle de la moyenne de 1,5σ à long terme, cela correspond à environ 3,4 défauts par million d'opportunités — toute l'approche repose sur le contrôle de la dispersion (Harry &amp; Schroeder, 2000)</td></tr>
     <tr><td>📈 <strong>Risque et décision</strong></td><td>Variabilité plus élevée = incertitude plus grande = risque plus élevé</td><td>Harry Markowitz reçut le Prix Nobel d'économie 1990 pour avoir montré que la sélection optimale de portefeuille dépend non de la maximisation du rendement mais de la minimisation de la <em>variance</em> des rendements à rendement espéré donné — la Théorie Moderne du Portefeuille est une <em>théorie de la variance</em> (Markowitz, 1952)</td></tr>
     <tr><td>🧱 <strong>Fondation de l'inférence</strong></td><td>La variance est le moteur de tout test inférentiel : tests t, ANOVA, régression, intervalles de confiance</td><td>Erreur standard = s/√n — le pont entre statistique descriptive et inférentielle. Sans mesure de dispersion, aucun test d'hypothèse, aucun intervalle de confiance, aucun coefficient de régression n'est possible</td></tr>
   </tbody>
 </table>
 
-<blockquote>🌊 <strong>Aperçu des sciences climatiques :</strong> Le Groupe d'experts intergouvernemental sur l'évolution du climat (GIEC) ne rapporte pas simplement les augmentations moyennes projetées de la température mondiale — il rapporte des <em>fourchettes</em> et des <em>intervalles de confiance</em>. La différence entre « un réchauffement moyen de 2°C » et « 2°C ± 1,5°C » est la différence entre une adaptation gérable et une incertitude catastrophique. Chaque projection du Sixième Rapport d'Évaluation du GIEC (2021) est encadrée par sa dispersion — parce que les décideurs doivent planifier non pour le scénario moyen mais pour les extrêmes plausibles.</blockquote>
+<blockquote>🌊 <strong>Aperçu des sciences climatiques :</strong> Le Groupe d'experts intergouvernemental sur l'évolution du climat (GIEC) ne rapporte pas simplement les augmentations moyennes projetées de la température mondiale — il rapporte des <em>fourchettes</em> assorties de leur vraisemblance. La différence entre « un réchauffement moyen de 2 °C » et « 2 °C ± 1,5 °C » est la différence entre une adaptation gérable et une incertitude bien plus grande. Chaque projection du sixième rapport d'évaluation est encadrée par sa dispersion — par exemple, la fourchette probable de la sensibilité climatique à l'équilibre est de 2,5 à 4,0 °C (GIEC, 2021) — parce que les décideurs doivent planifier non pour le scénario moyen mais pour les extrêmes plausibles.</blockquote>
 
 <hr>
 
@@ -41,7 +53,7 @@
     <tr><th>Type</th><th>Mesures</th><th>Utilise les unités originales ?</th><th>Comparable entre jeux de données différents ?</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Mesures absolues</strong></td><td>Étendue, EIQ, Écart moyen absolu, Variance, Écart-type</td><td>✅ (sauf la Variance, qui élève les unités au carré)</td><td>❌ Seulement si mêmes unités et moyennes similaires</td></tr>
+    <tr><td><strong>Mesures absolues</strong></td><td>Étendue, EIQ, Écart absolu moyen, Variance, Écart-type</td><td>✅ (sauf la Variance, qui élève les unités au carré)</td><td>❌ Seulement si mêmes unités et moyennes similaires</td></tr>
     <tr><td><strong>Mesures relatives</strong></td><td>Coefficient de Variation (CV)</td><td>❌ Sans dimension (généralement exprimé en %)</td><td>✅ Peut comparer entre unités, échelles et ordres de grandeur différents</td></tr>
   </tbody>
 </table>
@@ -54,10 +66,10 @@
 
 <p>L'<strong>étendue</strong> est la différence entre la valeur maximale et la valeur minimale d'un jeu de données. C'est la mesure de dispersion la plus rapide et la plus intuitive — une simple soustraction qui vous donne l'envergure totale de vos données (Triola, 2018) :</p>
 
-<p style="text-align:center;"><strong>R = X<sub>max</sub> − X<sub>min</sub></strong></p>
+<p class="formula"><strong>R = X<sub>max</sub> − X<sub>min</sub></strong></p>
 
-<p><strong>Exemple résolu :</strong> Températures maximales journalières (°C) enregistrées pendant une semaine à São Paulo, Brésil : 28, 31, 35, 29, 32, 27, 33.</p>
-<p style="text-align:center;"><strong>R = 35 − 27 = 8°C</strong></p>
+<p><strong>Exemple résolu :</strong> Températures maximales journalières (°C) enregistrées pendant une semaine à São Paulo, Brésil (données fictives) : 28, 31, 35, 29, 32, 27, 33.</p>
+<p class="formula"><strong>R = 35 − 27 = 8°C</strong></p>
 
 <h3>Propriétés de l'étendue</h3>
 
@@ -84,16 +96,16 @@
 
 <p>L'<strong>écart interquartile</strong> mesure la dispersion des 50 % centraux des données. Il est défini comme la différence entre le troisième quartile (Q₃, le 75e percentile) et le premier quartile (Q₁, le 25e percentile) :</p>
 
-<p style="text-align:center;"><strong>EIQ = Q₃ − Q₁</strong></p>
+<p class="formula"><strong>EIQ = Q₃ − Q₁</strong></p>
 
 <p>L'EIQ est le partenaire naturel de la <strong>médiane</strong> — tout comme l'écart-type s'associe à la moyenne. Parce qu'il élimine les 25 % inférieurs et les 25 % supérieurs des valeurs, il est <strong>résistant aux valeurs aberrantes</strong>, ce qui en fait la mesure de dispersion préférée pour les distributions asymétriques ou les données avec des valeurs extrêmes (Moore et al., 2021).</p>
 
 <h3>Exemple résolu</h3>
 
-<p><strong>Précipitations mensuelles (mm) dans 9 villes à travers le monde :</strong> données triées {12, 15, 18, 22, 25, 30, 35, 42, 50}.</p>
+<p><strong>Précipitations mensuelles (mm) dans 9 villes à travers le monde (données fictives) :</strong> données triées {12, 15, 18, 22, 25, 30, 35, 42, 50}. Les quartiles sont calculés ici par la <strong>méthode des médianes des moitiés (charnières de Tukey)</strong> : Q₁ est la médiane de la moitié inférieure et Q₃ la médiane de la moitié supérieure, la médiane globale (25) étant exclue car n est impair. Les logiciels (tableurs, R) utilisent d'autres conventions et peuvent donner des valeurs légèrement différentes.</p>
 <p>Q₁ = médiane de la moitié inférieure {12, 15, 18, 22} = (15 + 18)/2 = 16,5</p>
 <p>Q₃ = médiane de la moitié supérieure {30, 35, 42, 50} = (35 + 42)/2 = 38,5</p>
-<p style="text-align:center;"><strong>EIQ = 38,5 − 16,5 = 22 mm</strong></p>
+<p class="formula"><strong>EIQ = 38,5 − 16,5 = 22 mm</strong></p>
 
 <p>Cela nous dit que la moitié centrale des villes reçoit des précipitations couvrant une étendue de 22 mm — indépendamment de si la ville la plus sèche reçoit 0 mm ou la plus humide 200 mm. L'EIQ est immunisé contre ces extrêmes.</p>
 
@@ -105,27 +117,27 @@
 
 <hr>
 
-<h2>3️⃣ Écart moyen absolu (EMA) — L'alternative intuitive</h2>
+<h2>3️⃣ Écart absolu moyen (EAM) — L'alternative intuitive</h2>
 
 <h3>Définition</h3>
 
-<p>L'<strong>écart moyen absolu</strong> est la moyenne des différences absolues entre chaque point de données et la moyenne. Il répond à une question d'une belle simplicité : <em>« En moyenne, à quelle distance les points de données se trouvent-ils du centre ? »</em></p>
+<p>L'<strong>écart absolu moyen</strong> est la moyenne des différences absolues entre chaque point de données et la moyenne. Il répond à une question simple : <em>« En moyenne, à quelle distance les points de données se trouvent-ils du centre ? »</em></p>
 
-<p style="text-align:center;"><strong>EMA = (1/n) × Σ|xᵢ − x̄|</strong></p>
+<p class="formula"><strong>EAM = (1/n) × Σ|xᵢ − x̄|</strong></p>
 
 <h3>Exemple résolu</h3>
 
 <p><strong>Données :</strong> Notes de 5 étudiants : {2, 4, 6, 8, 10}.</p>
 <p>Moyenne = 6. Écarts par rapport à la moyenne : |2−6| + |4−6| + |6−6| + |8−6| + |10−6| = 4 + 2 + 0 + 2 + 4 = 12.</p>
-<p style="text-align:center;"><strong>EMA = 12/5 = 2,4</strong></p>
+<p class="formula"><strong>EAM = 12/5 = 2,4</strong></p>
 
 <p>Cela signifie : en moyenne, chaque note s'écarte de 2,4 unités de la moyenne de 6. Pas de mise au carré, pas de racine carrée — juste la distance brute et interprétable.</p>
 
-<h3>Pourquoi l'EMA a-t-il perdu face à l'écart-type ?</h3>
+<h3>Pourquoi l'EAM a-t-il perdu face à l'écart-type ?</h3>
 
-<p>L'EMA est sans doute plus intuitif que la variance ou l'écart-type — il n'élève rien au carré, il moyenne simplement les distances brutes. Pourtant il tomba en disgrâce au début du XXe siècle pour des raisons mathématiques profondes : <strong>les valeurs absolues sont mathématiquement intractables</strong>. La fonction |x| possède un coin aigu (un « point anguleux ») à zéro, ce qui signifie qu'elle n'y est pas dérivable. On ne peut pas effectuer d'optimisation par le calcul infinitésimal de manière fluide, et elle ne se décompose pas algébriquement comme le font les écarts au carré. C'est pourquoi Karl Pearson, Ronald Fisher et les architectes de la statistique paramétrique moderne choisirent la variance et l'écart-type — ils avaient besoin de mesures fonctionnant harmonieusement avec le calcul infinitésimal, l'algèbre matricielle et la théorie des probabilités (Gorard, 2005).</p>
+<p>L'EAM est sans doute plus intuitif que la variance ou l'écart-type — il n'élève rien au carré, il moyenne simplement les distances brutes. Pourtant il tomba en disgrâce au début du XXe siècle, pour deux raisons. D'abord, <strong>les valeurs absolues sont peu commodes mathématiquement</strong> : la fonction |x| possède un point anguleux en zéro, où elle n'est pas dérivable ; elle se prête mal à l'optimisation par le calcul différentiel et ne se décompose pas algébriquement comme les écarts au carré. Ensuite, et surtout, Ronald Fisher montra en 1920 — dans un débat avec l'astronome Arthur Eddington, partisan de l'écart moyen — que, pour des données normales, l'écart-type estime la dispersion de la population de façon plus <em>efficace</em> (avec une erreur d'échantillonnage plus faible) que l'écart absolu moyen. Pearson, Fisher et les architectes de la statistique paramétrique moderne adoptèrent donc la variance et l'écart-type, qui s'accordent aussi parfaitement avec l'algèbre matricielle et la théorie des probabilités. Gorard (2005), qui retrace ce débat, soutient que l'écart absolu moyen reste préférable dans bien des situations pratiques où les données ne sont pas parfaitement normales.</p>
 
-<blockquote>🔬 <strong>Une renaissance :</strong> Malgré son abandon précoce, l'EMA a connu une renaissance remarquable. Les travaux fondateurs de Peter Huber sur la statistique robuste ont montré que l'<em>écart absolu médian</em> (une variante utilisant la médiane au lieu de la moyenne comme point central) est extraordinairement résistant aux valeurs aberrantes — il peut tolérer jusqu'à 50 % de données contaminées sans s'effondrer. Ce « point de rupture » de 50 % est le maximum théorique, faisant de l'EMA basé sur la médiane l'un des estimateurs statistiques les plus robustes connus. C'est désormais un outil standard dans des domaines allant du traitement du signal à l'astrophysique (Huber &amp; Ronchetti, 2009).</blockquote>
+<blockquote>🔬 <strong>Ne pas confondre écart absolu moyen et écart absolu médian :</strong> l'<em>écart absolu médian</em> (MedAD), <strong>MedAD = médiane des |xᵢ − Me|</strong>, utilise la médiane (Me) à la fois comme centre et comme opérateur de résumé. La statistique robuste a montré qu'il est très résistant aux valeurs aberrantes : il tolère jusqu'à 50 % d'observations contaminées sans s'effondrer — le « point de rupture » le plus élevé possible — alors qu'une seule valeur extrême peut fausser l'écart absolu moyen, la variance ou l'écart-type (Huber &amp; Ronchetti, 2009). Pour les notes {2, 4, 6, 8, 10} : Me = 6, écarts absolus {4, 2, 0, 2, 4}, triés {0, 2, 2, 4, 4}, donc MedAD = 2. Le MedAD est aujourd'hui un outil standard de repérage des valeurs aberrantes, du traitement du signal à la chimie analytique.</blockquote>
 
 <hr>
 
@@ -133,7 +145,7 @@
 
 <h3>Pourquoi le carré ? La motivation mathématique</h3>
 
-<p>Si nous faisions simplement la moyenne des écarts par rapport à la moyenne sans valeurs absolues, les écarts positifs et négatifs s'annuleraient, donnant zéro à chaque fois — un résultat mathématiquement élégant mais inutile (rappel : Σ(xᵢ − x̄) = 0 est une propriété algébrique fondamentale de la moyenne arithmétique). Nous avons besoin d'un moyen de rendre tous les écarts positifs. Deux options existent : prendre les valeurs absolues (donnant l'EMA) ou <strong>élever les écarts au carré</strong> (donnant la variance). Le monde statistique a choisi la mise au carré, et pour cinq raisons profondes (Wackerly et al., 2014 ; Devore &amp; Berk, 2012) :</p>
+<p>Si nous faisions simplement la moyenne des écarts par rapport à la moyenne sans valeurs absolues, les écarts positifs et négatifs s'annuleraient, donnant zéro à chaque fois — un résultat mathématiquement élégant mais inutile (rappel : Σ(xᵢ − x̄) = 0 est une propriété algébrique fondamentale de la moyenne arithmétique). Nous avons besoin d'un moyen de rendre tous les écarts positifs. Deux options existent : prendre les valeurs absolues (donnant l'EAM) ou <strong>élever les écarts au carré</strong> (donnant la variance). Le monde statistique a choisi la mise au carré, et pour cinq raisons (Wackerly et al., 2014 ; Devore &amp; Berk, 2012) :</p>
 
 <table>
   <thead>
@@ -148,23 +160,37 @@
   </tbody>
 </table>
 
-<h3>Variance de population vs. variance d'échantillon</h3>
+<h3>Deux conventions : variance descriptive (÷ N) et variance d'échantillon (÷ (n − 1))</h3>
 
-<p>Il existe deux versions de la formule de variance, et la distinction entre elles est l'une des plus critiques de toute la statistique (Triola, 2018 ; Moore et al., 2021) :</p>
+<p>Il existe deux versions de la formule de variance. Elles ne répondent pas à la même question ; il faut donc toujours préciser celle que l'on utilise (Triola, 2018 ; Moore et al., 2021) :</p>
+
+<ul>
+<li><strong>Décrire la série observée elle-même.</strong> Les N valeurs dont on dispose sont tout ce que l'on veut décrire (une population entière, ou une série considérée pour elle-même). On fait la moyenne des carrés des écarts en divisant par <strong>N</strong>. C'est la <strong>variance descriptive</strong> enseignée en première année (L1) dans les cours francophones et algériens, V(X) = (1/N) Σnᵢ(xᵢ − x̄)², avec l'écart-type σ = √V(X). Lorsque les N valeurs d'une population sont toutes mesurées, c'est la variance de la population σ².</li>
+<li><strong>Estimer la variance d'une population plus large à partir d'un échantillon</strong> (inférence). On divise la somme des carrés par <strong>n − 1</strong> : s² = Σ(xᵢ − x̄)² / (n − 1), la variance d'échantillon (ou variance « corrigée »), estimateur sans biais de la variance de la population. Les calculatrices la notent σₙ₋₁ ou s ; les tableurs utilisent VAR.S / ECARTYPE.STANDARD pour ÷ (n − 1) et VAR.P.N / ECARTYPE.PEARSON pour ÷ N.</li>
+</ul>
 
 <table>
   <thead>
     <tr><th>Contexte</th><th>Formule</th><th>Symbole</th><th>Dénominateur</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Variance de population</strong></td><td>σ² = Σ(xᵢ − μ)² / N</td><td>σ² (sigma au carré)</td><td>N (taille totale de la population)</td></tr>
-    <tr><td><strong>Variance d'échantillon</strong></td><td>s² = Σ(xᵢ − x̄)² / (n − 1)</td><td>s²</td><td>n − 1 (correction de Bessel)</td></tr>
+    <tr><td><strong>Variance descriptive d'une série observée</strong> (définition de L1)</td><td>V(X) = (1/N) Σnᵢ(xᵢ − x̄)² = (1/N) Σnᵢxᵢ² − x̄²</td><td>V(X), σ = √V(X)</td><td>N (toutes les observations décrites)</td></tr>
+    <tr><td><strong>Variance de population</strong> (les N valeurs connues)</td><td>σ² = Σ(xᵢ − μ)² / N</td><td>σ² (sigma au carré)</td><td>N (taille totale de la population)</td></tr>
+    <tr><td><strong>Variance d'échantillon</strong> (estimation)</td><td>s² = Σ(xᵢ − x̄)² / (n − 1)</td><td>s²</td><td>n − 1 (correction de Bessel)</td></tr>
   </tbody>
 </table>
 
+<p>Les deux conventions sont liées par <strong>s² = V × n/(n − 1)</strong> : pour n = 5 le facteur vaut 1,25, pour n = 100 seulement 1,01 ; la différence ne compte donc vraiment que pour les petits échantillons.</p>
+
+<p><strong>La formule de König–Huygens.</strong> En développant le carré, on obtient une forme équivalente beaucoup plus rapide à la main, car elle n'exige que la somme des valeurs et la somme de leurs carrés — « la moyenne des carrés moins le carré de la moyenne » :</p>
+
+<p class="formula"><strong>V(X) = (1/N) Σnᵢxᵢ² − x̄²</strong></p>
+
+<p>Pour des données non groupées, nᵢ = 1 pour chaque valeur. On multiplie V par N/(N − 1) pour obtenir s². Garder assez de décimales dans x̄ et dans la moyenne des carrés : la soustraction de deux nombres proches amplifie les erreurs d'arrondi.</p>
+
 <h3>🔑 La correction de Bessel : Pourquoi n − 1 ?</h3>
 
-<p>C'est l'une des questions les plus fréquemment posées en statistique introductive, et la comprendre en profondeur distingue les apprenants superficiels de ceux qui saisissent véritablement l'inférence statistique. Lorsque nous calculons la variance d'échantillon, nous divisons par <strong>n − 1</strong> au lieu de n. Cet ajustement est appelé la <strong>correction de Bessel</strong>, du nom de l'astronome allemand Friedrich Bessel qui appliqua des techniques similaires de correction du biais dans son analyse de 1818 des observations astronomiques à l'Observatoire de Königsberg (Reichel, 2025).</p>
+<p>C'est l'une des questions les plus fréquemment posées en statistique introductive, et la comprendre en profondeur distingue les apprenants superficiels de ceux qui saisissent véritablement l'inférence statistique. Lorsque nous calculons la variance d'échantillon, nous divisons par <strong>n − 1</strong> au lieu de n. Cet ajustement est appelé la <strong>correction de Bessel</strong>, du nom de l'astronome allemand Friedrich Wilhelm Bessel ; le résultat lui-même — diviser par n − 1 plutôt que par n donne une estimation sans biais de la variance — est généralement attribué à Carl Friedrich Gauss, qui l'établit en 1823 dans ses travaux sur la théorie des erreurs d'observation (Stigler, 1986).</p>
 
 <p><strong>L'intuition :</strong> La moyenne d'échantillon x̄ est toujours positionnée au centre exact des données de l'échantillon (par définition, elle minimise la somme des écarts au carré par rapport à elle-même). Mais la vraie moyenne de population μ pourrait se trouver n'importe où — elle n'est pas contrainte de se situer au centre de l'échantillon. Parce que x̄ est <em>garantie</em> d'être plus proche des points de l'échantillon que μ ne l'est typiquement, utiliser la moyenne d'échantillon au lieu de la moyenne de population dans la formule de variance crée un <strong>biais systématique vers le bas</strong>. Diviser par n − 1 au lieu de n augmente l'estimation juste assez pour compenser, produisant un <strong>estimateur sans biais</strong> de la variance de population.</p>
 
@@ -174,7 +200,7 @@
 
 <h3>Exemple résolu pas à pas</h3>
 
-<p><strong>Données :</strong> Concentration de mercure (μg/L) dans cinq échantillons d'eau du Danube : {0,42 ; 0,58 ; 0,71 ; 0,35 ; 0,94}.</p>
+<p><strong>Données :</strong> Concentration de mercure (μg/L) dans cinq échantillons d'eau du Danube (données fictives) : {0,42 ; 0,58 ; 0,71 ; 0,35 ; 0,94}. Les cinq prélèvements doivent représenter tout le tronçon de fleuve : la variance d'échantillon (÷ (n − 1)) est donc le bon choix.</p>
 
 <table>
   <thead>
@@ -186,6 +212,7 @@
     <tr><td>3</td><td>Élever chaque écart au carré : (xᵢ − x̄)²</td><td>0,0324 ; 0,0004 ; 0,0121 ; 0,0625 ; 0,1156</td></tr>
     <tr><td>4</td><td>Somme des carrés : Σ(xᵢ − x̄)²</td><td><strong>0,2230</strong></td></tr>
     <tr><td>5</td><td>Diviser par (n − 1) = 4</td><td>s² = 0,2230 / 4 = <strong>0,05575</strong></td></tr>
+    <tr><td>6</td><td>Pour comparaison, la variance descriptive : diviser par n = 5</td><td>V = 0,2230 / 5 = 0,0446</td></tr>
   </tbody>
 </table>
 
@@ -193,11 +220,39 @@
 
 <h3>Variance pour données groupées</h3>
 
-<p>Lorsque les données proviennent d'un tableau de fréquences plutôt que d'observations brutes, la formule s'adapte pour utiliser les centres de classes et les fréquences :</p>
+<p>Lorsque les données proviennent d'un tableau statistique groupé en classes (effectifs nᵢ) plutôt que d'observations brutes, chaque observation est remplacée par le centre cᵢ de sa classe, et chaque carré d'écart est pondéré par l'effectif nᵢ de la classe :</p>
 
-<p style="text-align:center;"><strong>s² = [Σfᵢ(mᵢ − x̄)²] / (n − 1)</strong></p>
+<p class="formula"><strong>x̄ = (1/N) Σnᵢcᵢ &nbsp;;&nbsp; V(X) = (1/N) Σnᵢ(cᵢ − x̄)² = (1/N) Σnᵢcᵢ² − x̄² &nbsp;;&nbsp; s² = Σnᵢ(cᵢ − x̄)² / (N − 1) = V × N/(N − 1)</strong></p>
 
-<p>où mᵢ est le centre de chaque classe, fᵢ est la fréquence de classe, x̄ = Σfᵢmᵢ / n, et n = Σfᵢ est le nombre total d'observations.</p>
+<p>où cᵢ est le centre de la classe i, nᵢ son effectif et N = Σnᵢ l'effectif total. Le groupement suppose que toutes les valeurs d'une classe sont situées en son centre : les résultats groupés sont donc des approximations des résultats sur données brutes.</p>
+
+<h3>Exemple résolu sur données groupées : pH de 40 échantillons de sol</h3>
+
+<p>Nous reprenons le tableau du pH du sol de la leçon <em>Tableaux de fréquences</em> (40 échantillons de sol, données fictives ; classes [a, b[ d'amplitude h = 0,4) et ajoutons les deux colonnes nécessaires à la formule de König–Huygens, nᵢcᵢ et nᵢcᵢ² :</p>
+
+<table>
+  <thead>
+    <tr><th>Classe (pH)</th><th>Centre cᵢ</th><th>Effectif nᵢ</th><th>nᵢcᵢ</th><th>nᵢcᵢ²</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>[5,4 ; 5,8[</td><td>5,6</td><td>5</td><td>28,0</td><td>156,80</td></tr>
+    <tr><td>[5,8 ; 6,2[</td><td>6,0</td><td>7</td><td>42,0</td><td>252,00</td></tr>
+    <tr><td>[6,2 ; 6,6[</td><td>6,4</td><td>7</td><td>44,8</td><td>286,72</td></tr>
+    <tr><td>[6,6 ; 7,0[</td><td>6,8</td><td>7</td><td>47,6</td><td>323,68</td></tr>
+    <tr><td>[7,0 ; 7,4[</td><td>7,2</td><td>8</td><td>57,6</td><td>414,72</td></tr>
+    <tr><td>[7,4 ; 7,8[</td><td>7,6</td><td>5</td><td>38,0</td><td>288,80</td></tr>
+    <tr><td>[7,8 ; 8,2[</td><td>8,0</td><td>1</td><td>8,0</td><td>64,00</td></tr>
+    <tr><td><strong>Total</strong></td><td>—</td><td><strong>N = 40</strong></td><td><strong>266,0</strong></td><td><strong>1 786,72</strong></td></tr>
+  </tbody>
+</table>
+
+<p><strong>Étape 1 — moyenne :</strong> x̄ = Σnᵢcᵢ / N = 266,0 / 40 = <strong>6,65</strong>.</p>
+<p><strong>Étape 2 — moyenne des carrés :</strong> Σnᵢcᵢ² / N = 1 786,72 / 40 = 44,668.</p>
+<p><strong>Étape 3 — variance descriptive (König–Huygens) :</strong> V(X) = 44,668 − 6,65² = 44,668 − 44,2225 = <strong>0,4455</strong> ; σ = √0,4455 = <strong>0,667</strong> unité pH.</p>
+<p><strong>Étape 4 — vérification par la définition :</strong> SC = Σnᵢ(cᵢ − x̄)² = 5(−1,05)² + 7(−0,65)² + 7(−0,25)² + 7(0,15)² + 8(0,55)² + 5(0,95)² + 1(1,35)² = 5,5125 + 2,9575 + 0,4375 + 0,1575 + 2,4200 + 4,5125 + 1,8225 = 17,82, et 17,82 / 40 = 0,4455 ✓.</p>
+<p><strong>Étape 5 — variance d'échantillon</strong> (si les 40 prélèvements servent à estimer la variance du pH sur toute la zone) : s² = 17,82 / 39 = <strong>0,4569</strong> (= 0,4455 × 40/39) ; s = <strong>0,676</strong>.</p>
+
+<p><strong>Interprétation :</strong> le pH du sol s'écarte typiquement d'environ 0,67 unité de la moyenne 6,65 ; CV = 0,667 / 6,65 ≈ 10,0 % (10,2 % avec s), une variabilité relative modérée. La moyenne groupée (6,65) diffère légèrement de la moyenne des données brutes (6,60) : c'est l'<em>erreur de groupement</em>, faible lorsque les classes sont étroites.</p>
 
 <hr>
 
@@ -212,7 +267,7 @@
     <tr><th>Contexte</th><th>Formule</th><th>Symbole</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Population</strong></td><td>σ = √[Σ(xᵢ − μ)² / N]</td><td>σ (sigma minuscule grec)</td></tr>
+    <tr><td><strong>Population / descriptif (÷ N)</strong></td><td>σ = √V(X) = √[Σ(xᵢ − x̄)² / N] (= √[Σ(xᵢ − μ)² / N] pour une population entière)</td><td>σ (sigma minuscule grec)</td></tr>
     <tr><td><strong>Échantillon</strong></td><td>s = √[Σ(xᵢ − x̄)² / (n − 1)]</td><td>s</td></tr>
   </tbody>
 </table>
@@ -234,13 +289,13 @@
   </tbody>
 </table>
 
-<blockquote>📊 <strong>Puissance pratique :</strong> Le poids de naissance humain dans les populations bien nourries suit approximativement une distribution normale avec μ ≈ 3 400 g et σ ≈ 500 g (OMS, 2006). La règle empirique nous dit : ~68 % des nouveau-nés pèsent entre 2 900 et 3 900 g, ~95 % pèsent entre 2 400 et 4 400 g, et virtuellement aucun ne pèse en dessous de 1 900 g ou au-dessus de 4 900 g dans une population saine. Les néonatologistes utilisent précisément ces seuils basés sur σ pour identifier les nourrissons de faible poids de naissance et les macrosomes nécessitant des soins spéciaux.</blockquote>
+<blockquote>📊 <strong>Puissance pratique — et une limite :</strong> Le poids de naissance des bébés dans les populations bien nourries a une distribution à peu près en cloche ; prenons, comme valeurs rondes illustratives, μ ≈ 3 400 g et σ ≈ 500 g. La règle empirique prévoit alors que ~68 % des nouveau-nés pèsent entre 2 900 et 3 900 g, ~95 % entre 2 400 et 4 400 g, et seulement 0,3 % environ moins de 1 900 g ou plus de 4 900 g. Les cliniciens ne définissent pourtant pas un poids de naissance anormal par μ ± 2σ : ils utilisent des <strong>seuils fixes</strong> — le <strong>faible poids de naissance</strong> est un poids inférieur à <strong>2 500 g</strong> (définition de l'OMS ; World Health Organization, 2014) et la <strong>macrosomie</strong> correspond en général à un poids supérieur à <strong>4 000 g</strong>. Des seuils fixes permettent de comparer pays et années, alors que des limites fondées sur σ varieraient avec chaque population.</blockquote>
 
 <h3>Le théorème de Tchebychev — Pour toute distribution</h3>
 
-<p>Que faire si les données ne sont <em>pas</em> distribuées normalement ? Le mathématicien russe Pafnouti Tchebychev prouva en 1867 une borne universelle qui s'applique à <strong>absolument toute distribution</strong>, quelle que soit sa forme — symétrique, asymétrique, bimodale ou autre (Wackerly et al., 2014) :</p>
+<p>Que faire si les données ne sont <em>pas</em> distribuées normalement ? Une borne universelle s'applique à <strong>absolument toute distribution</strong>, quelle que soit sa forme — symétrique, asymétrique, bimodale ou autre. Elle fut énoncée d'abord par le mathématicien français Irénée-Jules Bienaymé en 1853, puis démontrée indépendamment par le mathématicien russe Pafnouti Tchebychev en 1867 : c'est l'<strong>inégalité de Bienaymé–Tchebychev</strong> (Wackerly et al., 2014) :</p>
 
-<p style="text-align:center;"><strong>Au moins (1 − 1/k²) × 100 % des données se trouvent dans k écarts-types de la moyenne</strong></p>
+<p class="formula"><strong>Au moins (1 − 1/k²) × 100 % des données se trouvent dans k écarts-types de la moyenne</strong></p>
 
 <table>
   <thead>
@@ -276,13 +331,13 @@
 
 <h3>Le problème que le CV résout</h3>
 
-<p>Imaginez un biologiste de la faune sauvage étudiant les éléphants d'Afrique (masse corporelle moyenne = 5 000 kg, ET = 800 kg) et les musaraignes étrusques (masse corporelle moyenne = 1,8 g, ET = 0,3 g). Quelle espèce montre plus de variabilité dans la masse corporelle ? Comparer les écarts-types directement est absurde — 800 kg vs. 0,3 g — parce que les mesures existent sur des échelles entièrement différentes. C'est le problème que le <strong>coefficient de variation</strong> résout.</p>
+<p>Imaginez un biologiste de la faune sauvage étudiant les éléphants d'Afrique (masse corporelle moyenne = 5 000 kg, ET = 800 kg) et les musaraignes étrusques (masse corporelle moyenne = 1,8 g, ET = 0,3 g) — valeurs rondes illustratives. Quelle espèce montre plus de variabilité dans la masse corporelle ? Comparer les écarts-types directement est absurde — 800 kg vs. 0,3 g — parce que les mesures existent sur des échelles entièrement différentes. C'est le problème que le <strong>coefficient de variation</strong> résout.</p>
 
 <h3>Définition et origine</h3>
 
 <p>Le <strong>coefficient de variation</strong>, introduit par Karl Pearson en 1896 dans son article fondateur sur la régression et l'hérédité, exprime l'écart-type en pourcentage de la moyenne. C'est une mesure <strong>adimensionnelle, sans unité</strong> qui permet de comparer la variabilité entre des jeux de données complètement différents, des unités différentes et des ordres de grandeur différents (Pearson, 1896) :</p>
 
-<p style="text-align:center;"><strong>CV = (s / x̄) × 100 %</strong></p>
+<p class="formula"><strong>CV = (s / x̄) × 100 %</strong> &nbsp;(ou (σ / x̄) × 100 % avec la convention ÷ N)</p>
 
 <p><strong>Retour à notre exemple de la faune :</strong></p>
 
@@ -296,9 +351,11 @@
   </tbody>
 </table>
 
-<p>Un résultat frappant : malgré un écart-type de 800 kg pour les éléphants contre 0,3 g pour les musaraignes — un facteur de près de 3 milliards en termes absolus — les deux espèces montrent une variabilité relative <em>quasi identique</em> de la masse corporelle (~16 %). Le CV révèle une régularité biologique que l'écart-type brut masque complètement.</p>
+<p>Un résultat frappant : malgré un écart-type de 800 kg pour les éléphants contre 0,3 g pour les musaraignes — un facteur d'environ 2,7 millions en termes absolus (800 kg = 800 000 g, et 800 000 / 0,3 ≈ 2,7 × 10⁶) — les deux espèces montrent une variabilité relative <em>quasi identique</em> de la masse corporelle (~16 %). Le CV révèle ce que les écarts-types bruts cachent.</p>
 
 <h3>Interprétation du CV</h3>
+
+<p>Les plages ci-dessous ne sont qu'indicatives : ce qui constitue un CV « faible » ou « élevé » dépend de la variable, du domaine et de la méthode de mesure.</p>
 
 <table>
   <thead>
@@ -327,7 +384,7 @@
   </tbody>
 </table>
 
-<blockquote>🌾 <strong>Standard agronomique :</strong> Dans les expérimentations au champ à travers le monde, le CV est l'indicateur standard de qualité pour la précision expérimentale. Gomez &amp; Gomez (1984), dans leur ouvrage de référence classique <em>Statistical Procedures for Agricultural Research</em>, suggèrent qu'un CV inférieur à 12 % indique un bon contrôle expérimental pour la plupart des caractères des cultures, tandis que des CV supérieurs à 20 % suggèrent une variation incontrôlée excessive pouvant nécessiter de repenser l'expérience, d'augmenter les répétitions ou d'ajuster la structure des blocs. Les tableaux d'ANOVA dans les revues de recherche agronomique rapportent systématiquement le CV aux côtés des statistiques F et des valeurs P comme mesure de la qualité des données.</blockquote>
+<blockquote>🌾 <strong>Pratique agronomique :</strong> Dans les expérimentations au champ, le CV est couramment rapporté comme indicateur de la précision expérimentale, à côté des statistiques F et des valeurs P de l'ANOVA. Gomez &amp; Gomez (1984), dans leur ouvrage de référence <em>Statistical Procedures for Agricultural Research</em>, soulignent que le CV acceptable dépend du type d'essai, de la culture, du caractère mesuré et du milieu — les essais de rendement, par exemple, présentent en général des CV plus élevés que les mesures de hauteur des plantes. Un CV anormalement élevé par rapport à des essais comparables signale un mauvais contrôle expérimental, qui peut exiger plus de répétitions ou un meilleur dispositif en blocs.</blockquote>
 
 <hr>
 
@@ -340,8 +397,8 @@
   <tbody>
     <tr><td><strong>Étendue</strong></td><td>X<sub>max</sub> − X<sub>min</sub></td><td>Mêmes que les données</td><td>❌ Seulement les extrêmes</td><td>❌ Extrêmement sensible</td><td>Aperçu rapide, inspection préliminaire</td></tr>
     <tr><td><strong>EIQ</strong></td><td>Q₃ − Q₁</td><td>Mêmes que les données</td><td>❌ Seulement les 50 % centraux</td><td>✅ Très robuste</td><td>Médiane, diagrammes en boîte, données asymétriques</td></tr>
-    <tr><td><strong>EMA</strong></td><td>Σ|xᵢ − x̄| / n</td><td>Mêmes que les données</td><td>✅</td><td>Modéré (basé sur la moyenne) à Très robuste (basé sur la médiane)</td><td>Analyse robuste, données contaminées</td></tr>
-    <tr><td><strong>Variance</strong></td><td>Σ(xᵢ − x̄)² / (n−1)</td><td>Unités au carré</td><td>✅</td><td>❌ Sensible</td><td>ANOVA, régression, dérivations théoriques</td></tr>
+    <tr><td><strong>EAM</strong> (MedAD)</td><td>Σ|xᵢ − x̄| / n (MedAD = médiane des |xᵢ − Me|)</td><td>Mêmes que les données</td><td>✅</td><td>Modérée (EAM) ; très robuste (MedAD)</td><td>Description simple ; MedAD pour données contaminées</td></tr>
+    <tr><td><strong>Variance</strong></td><td>Σ(xᵢ − x̄)² / N (V) ou / (n − 1) (s²)</td><td>Unités au carré</td><td>✅</td><td>❌ Sensible</td><td>ANOVA, régression, dérivations théoriques</td></tr>
     <tr><td><strong>Écart-type</strong></td><td>√Variance</td><td>Mêmes que les données</td><td>✅</td><td>❌ Sensible</td><td>Moyenne, distribution normale, intervalles de confiance</td></tr>
     <tr><td><strong>CV</strong></td><td>(s / x̄) × 100 %</td><td>Sans dimension %</td><td>✅</td><td>❌ Sensible</td><td>Comparaison inter-groupes/inter-variables</td></tr>
   </tbody>
@@ -353,7 +410,7 @@
 
 <p>Pour le calcul à la main, la <strong>formule de calcul</strong> (aussi appelée « formule en scores bruts ») évite de calculer les écarts individuels et réduit les erreurs d'arrondi cumulatives. Elle est algébriquement équivalente à la formule de définition mais plus efficace en calcul (Triola, 2018) :</p>
 
-<p style="text-align:center;"><strong>s² = [n(Σxᵢ²) − (Σxᵢ)²] / [n(n − 1)]</strong></p>
+<p class="formula"><strong>s² = [n(Σxᵢ²) − (Σxᵢ)²] / [n(n − 1)]</strong></p>
 
 <p><strong>Vérification avec nos données de mercure du Danube :</strong></p>
 
@@ -371,15 +428,17 @@
   </tbody>
 </table>
 
-<p style="text-align:center;">s² = [5(2,0230) − (3,00)²] / [5(4)] = [10,1150 − 9,0000] / 20 = 1,1150 / 20 = <strong>0,05575</strong> ✓</p>
+<p class="formula">s² = [5(2,0230) − (3,00)²] / [5(4)] = [10,1150 − 9,0000] / 20 = 1,1150 / 20 = <strong>0,05575</strong> ✓</p>
 
 <p>Le résultat correspond exactement à notre calcul pas à pas, confirmant l'équivalence algébrique des deux formules.</p>
+
+<p><strong>Mêmes données avec la formule de König–Huygens (÷ N) :</strong> moyenne des carrés = 2,0230 / 5 = 0,4046 ; V = 0,4046 − 0,600² = 0,4046 − 0,3600 = <strong>0,0446</strong> (σ = 0,211 μg/L), et s² = 0,0446 × 5/4 = 0,05575 ✓. La formule de calcul rapide ci-dessus n'est autre que la formule de König–Huygens multipliée par n/(n − 1).</p>
 
 <hr>
 
 <h2>🔬 Exemple complet résolu : Comparaison de deux méthodes d'irrigation</h2>
 
-<p>Une équipe de recherche du Centre International de Recherche Agricole dans les Zones Arides (ICARDA) teste deux méthodes d'irrigation sur l'orge dans un essai en zone semi-aride. Dix parcelles reçoivent chacune l'irrigation goutte à goutte (Méthode A) ou l'irrigation par sillons (Méthode B), et les rendements (en q/ha) sont enregistrés :</p>
+<p>Dans un essai sur l'orge en zone semi-aride (données fictives), dix parcelles reçoivent l'irrigation goutte à goutte (Méthode A) et dix autres l'irrigation à la raie (Méthode B) ; les rendements en grain (en q/ha) sont enregistrés :</p>
 
 <table>
   <thead>
@@ -397,13 +456,17 @@
   <tbody>
     <tr><td><strong>Moyenne (x̄)</strong></td><td>30,0 q/ha</td><td>30,0 q/ha</td></tr>
     <tr><td><strong>Étendue</strong></td><td>33 − 27 = 6</td><td>42 − 18 = 24</td></tr>
-    <tr><td><strong>Variance (s²)</strong></td><td>3,11</td><td>72,22</td></tr>
-    <tr><td><strong>Écart-type (s)</strong></td><td>1,76 q/ha</td><td>8,50 q/ha</td></tr>
-    <tr><td><strong>CV</strong></td><td>5,87 %</td><td>28,33 %</td></tr>
+    <tr><td><strong>Écarts (xᵢ − x̄)</strong></td><td>−2, 0, +2, −1, +1, +3, 0, +1, −1, −3</td><td>−10, +5, −5, +10, −8, +8, −2, +12, −12, +2</td></tr>
+    <tr><td><strong>Somme des carrés SC = Σ(xᵢ − x̄)²</strong></td><td>4 + 0 + 4 + 1 + 1 + 9 + 0 + 1 + 1 + 9 = <strong>30</strong></td><td>100 + 25 + 25 + 100 + 64 + 64 + 4 + 144 + 144 + 4 = <strong>674</strong></td></tr>
+    <tr><td><strong>Variance s² = SC / (n − 1)</strong></td><td>30 / 9 = 3,33 (q/ha)²</td><td>674 / 9 = 74,89 (q/ha)²</td></tr>
+    <tr><td><strong>Écart-type (s)</strong></td><td>√3,33 = 1,83 q/ha</td><td>√74,89 = 8,65 q/ha</td></tr>
+    <tr><td><strong>CV = s / x̄ × 100</strong></td><td>6,09 %</td><td>28,85 %</td></tr>
   </tbody>
 </table>
 
-<p><strong>Interprétation :</strong> Les deux méthodes d'irrigation produisent le même rendement moyen — mais l'histoire sous la moyenne est radicalement différente. La Méthode A (goutte à goutte) fournit des résultats consistants et prévisibles avec un CV d'environ 6 %, indiquant une excellente uniformité. La Méthode B (sillons) est un pari : certaines parcelles donnent des rendements spectaculaires (42 q/ha) tandis que d'autres échouent lourdement (18 q/ha), avec un CV approchant 28 % — une variabilité très élevée. Pour un agriculteur gérant des terres pauvres en eau, la Méthode A est clairement supérieure malgré la moyenne identique. C'est la puissance de l'analyse de dispersion — la moyenne seule aurait déclaré ces méthodes d'irrigation équivalentes, alors que l'une est un outil fiable et l'autre un coup de dés.</p>
+<p>On utilise ici s (÷ (n − 1)) car les dix parcelles sont un échantillon destiné à juger chaque méthode en général. Avec la convention descriptive (÷ N), on obtiendrait V = 3,00 et 67,40, σ = 1,73 et 8,21 q/ha — la conclusion est la même.</p>
+
+<p><strong>Interprétation :</strong> Les deux méthodes d'irrigation produisent le même rendement moyen — mais l'histoire sous la moyenne est très différente. La Méthode A (goutte à goutte) fournit des résultats réguliers et prévisibles avec un CV d'environ 6 %, signe d'une bonne homogénéité. La Méthode B (raie) est un pari : certaines parcelles donnent de bons rendements (42 q/ha) tandis que d'autres échouent lourdement (18 q/ha), avec un CV de près de 29 % — une variabilité élevée. Pour un agriculteur disposant de peu d'eau, la Méthode A est préférable malgré la moyenne identique (une comparaison formelle des deux variances utiliserait un test F, voir la statistique inférentielle). La moyenne seule aurait déclaré ces méthodes équivalentes, alors que l'une est fiable et l'autre un coup de dés.</p>
 
 <hr>
 
@@ -418,7 +481,7 @@
   <tbody>
     <tr><td><strong>Symétrique (normale)</strong></td><td>Moyenne</td><td>Écart-type</td><td>Moyenne et ET ensemble caractérisent pleinement la distribution normale — ce sont des statistiques suffisantes</td></tr>
     <tr><td><strong>Asymétrique</strong></td><td>Médiane</td><td>EIQ</td><td>Tous deux résistent à l'attraction de la queue longue. Rapporter moyenne ± ET pour des données de revenus, par exemple, peut produire des bornes inférieures négatives — une impossibilité logique</td></tr>
-    <tr><td><strong>Contaminée par des valeurs aberrantes</strong></td><td>Moyenne tronquée ou Médiane</td><td>Écart absolu médian</td><td>Les mesures robustes résistent à l'influence des valeurs extrêmes — l'EMA basé sur la médiane a un point de rupture de 50 %</td></tr>
+    <tr><td><strong>Contaminée par des valeurs aberrantes</strong></td><td>Moyenne tronquée ou Médiane</td><td>Écart absolu médian (MedAD)</td><td>Les mesures robustes résistent à l'influence des valeurs extrêmes — le MedAD a un point de rupture de 50 %</td></tr>
     <tr><td><strong>Comparaison d'échelles différentes</strong></td><td>Moyenne</td><td>Coefficient de Variation</td><td>Le CV normalise la dispersion par rapport au centre, permettant la comparaison entre variables mesurées en unités différentes</td></tr>
   </tbody>
 </table>
@@ -432,15 +495,57 @@
     <tr><th>Domaine</th><th>La dispersion en action</th></tr>
   </thead>
   <tbody>
-    <tr><td>🌾 <strong>Agriculture</strong></td><td>Le CV des rendements des cultures évalue la stabilité des cultivars à travers les environnements ; une faible s² dans les essais de fertilisation indique des recommandations de traitement fiables. Gomez &amp; Gomez (1984) ont établi le CV comme critère standard de qualité pour les expérimentations au champ dans le monde entier</td></tr>
-    <tr><td>🔬 <strong>Sciences de laboratoire</strong></td><td>La répétabilité se mesure par le CV des mesures répliquées. La validation des méthodes analytiques exige typiquement un CV &lt; 10 % pour la précision, selon les lignes directrices ICH Q2(R1) utilisées mondialement dans les laboratoires pharmaceutiques</td></tr>
+    <tr><td>🌾 <strong>Agriculture</strong></td><td>Le CV des rendements des cultures évalue la stabilité des cultivars à travers les environnements ; une faible s² dans les essais de fertilisation indique des recommandations de traitement fiables. Le CV est couramment rapporté comme indicateur de la précision des expérimentations au champ (Gomez &amp; Gomez, 1984)</td></tr>
+    <tr><td>🔬 <strong>Sciences de laboratoire</strong></td><td>La répétabilité s'exprime par l'écart-type relatif (RSD, c'est-à-dire le CV) de mesures répétées. La ligne directrice ICH Q2 sur la validation des procédures analytiques exige d'évaluer et de rapporter la fidélité, mais ne fixe aucune limite numérique universelle de CV : les critères d'acceptation sont fixés pour chaque méthode et chaque analyte</td></tr>
     <tr><td>💊 <strong>Médecine</strong></td><td>La variabilité de la pression artérielle (ET des mesures de visite en visite) est désormais reconnue comme un prédicteur <em>indépendant</em> du risque cardiovasculaire — pas seulement le niveau moyen. Rothwell et al. (2010) ont montré dans <em>The Lancet</em> que les patients présentant une haute variabilité de la PA systolique avaient un risque d'AVC significativement accru, même lorsque la PA moyenne était contrôlée</td></tr>
-    <tr><td>💰 <strong>Finance</strong></td><td>Risque du portefeuille = écart-type des rendements. Le ratio de Sharpe = (rendement − taux sans risque) / σ, faisant de σ le dénominateur de la performance ajustée au risque. La Théorie Moderne du Portefeuille de Markowitz (1952) est fondamentalement une théorie de la minimisation de la variance</td></tr>
-    <tr><td>🏭 <strong>Industrie</strong></td><td>La méthodologie Six Sigma, développée chez Motorola en 1986, vise une variation de processus si faible que 99,99966 % des produits tombent dans les limites de spécification (±6σ de la moyenne cible), n'autorisant que 3,4 défauts par million d'opportunités (Harry &amp; Schroeder, 2000)</td></tr>
-    <tr><td>🌿 <strong>Écologie</strong></td><td>Les indices de diversité spécifique (Simpson, Shannon-Wiener) intègrent la variance de l'abondance entre espèces pour distinguer les communautés à distributions équitables de celles dominées par une seule espèce — la variance de l'abondance est écologiquement plus informative que la moyenne</td></tr>
-    <tr><td>🌡️ <strong>Sciences climatiques</strong></td><td>Les projections de température mondiale sont dénuées de sens sans bornes d'incertitude. Le GIEC rapporte les scénarios de réchauffement sous forme de fourchettes (ex. 1,5–4,5°C pour la sensibilité climatique), et les décideurs planifient pour les queues de la distribution, pas pour le centre</td></tr>
+    <tr><td>💰 <strong>Finance</strong></td><td>Risque du portefeuille = écart-type des rendements. Le ratio de Sharpe = (rendement − taux sans risque) / σ, faisant de σ le dénominateur de la performance ajustée au risque. La théorie moderne du portefeuille (Markowitz, 1952) est fondamentalement une théorie de la minimisation de la variance</td></tr>
+    <tr><td>🏭 <strong>Industrie</strong></td><td>La méthode Six Sigma, développée chez Motorola au milieu des années 1980, vise une variation de processus si faible que les limites de spécification se trouvent à 6σ de la cible. Le chiffre célèbre de 3,4 défauts par million d'opportunités (99,99966 % dans les spécifications) suppose que la moyenne du processus dérive de 1,5σ à long terme, ce qui laisse 4,5σ jusqu'à la limite la plus proche ; un processus parfaitement centré à ±6σ ne donnerait qu'environ 0,002 défaut par million (Harry &amp; Schroeder, 2000)</td></tr>
+    <tr><td>🌿 <strong>Écologie</strong></td><td>Répartition spatiale des organismes : pour des comptages d'individus par quadrat, le <strong>rapport variance/moyenne</strong> (indice de dispersion, s²/x̄) vaut ≈ 1 pour une répartition aléatoire (loi de Poisson), &lt; 1 pour une répartition régulière et &gt; 1 pour une répartition agrégative (en agrégats). Les indices de diversité sont un autre outil : ceux de Simpson (Σpᵢ²) et de Shannon (−Σpᵢ ln pᵢ) sont des fonctions des abondances relatives pᵢ des espèces et mesurent leur équitabilité, non une variance</td></tr>
+    <tr><td>🌡️ <strong>Sciences climatiques</strong></td><td>Les projections de température mondiale sont dénuées de sens sans bornes d'incertitude. Le GIEC présente ses résultats sous forme de fourchettes — par exemple, une fourchette probable de 2,5 à 4,0 °C pour la sensibilité climatique à l'équilibre dans son sixième rapport d'évaluation (GIEC, 2021), plus étroite que les 1,5–4,5 °C des rapports antérieurs — et les décideurs planifient pour les queues de la distribution, pas seulement pour le centre</td></tr>
   </tbody>
 </table>
+
+<hr>
+
+<h2>🇩🇿 Contexte algérien : stabilité des rendements du blé dur pluvial et irrigué sur les Hauts Plateaux</h2>
+
+<p>Sur les Hauts Plateaux de l'Est algérien (Sétif, Bordj Bou Arréridj), le blé dur est cultivé surtout en pluvial, sous un climat semi-aride où la quantité et la répartition des pluies de printemps varient fortement d'une année et d'un lieu à l'autre. L'irrigation d'appoint — quelques apports d'eau aux stades critiques comme l'épiaison et le remplissage du grain — est encouragée pour augmenter et surtout stabiliser les rendements. Les mesures de dispersion sont l'outil naturel pour quantifier cet effet stabilisateur.</p>
+
+<p><strong>Données (données fictives) :</strong> rendements en grain (q/ha) de 8 parcelles en pluvial et de 8 parcelles recevant une irrigation d'appoint, dans la même commune et la même campagne. Les carrés sont donnés pour la formule de König–Huygens.</p>
+
+<table>
+  <thead>
+    <tr><th>Parcelle</th><th>Pluvial xᵢ</th><th>xᵢ²</th><th>Irrigué yᵢ</th><th>yᵢ²</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>11</td><td>121</td><td>44</td><td>1 936</td></tr>
+    <tr><td>2</td><td>15</td><td>225</td><td>47</td><td>2 209</td></tr>
+    <tr><td>3</td><td>24</td><td>576</td><td>42</td><td>1 764</td></tr>
+    <tr><td>4</td><td>19</td><td>361</td><td>49</td><td>2 401</td></tr>
+    <tr><td>5</td><td>13</td><td>169</td><td>45</td><td>2 025</td></tr>
+    <tr><td>6</td><td>27</td><td>729</td><td>43</td><td>1 849</td></tr>
+    <tr><td>7</td><td>17</td><td>289</td><td>46</td><td>2 116</td></tr>
+    <tr><td>8</td><td>18</td><td>324</td><td>44</td><td>1 936</td></tr>
+    <tr><td><strong>Σ</strong></td><td><strong>144</strong></td><td><strong>2 794</strong></td><td><strong>360</strong></td><td><strong>16 236</strong></td></tr>
+  </tbody>
+</table>
+
+<table>
+  <thead>
+    <tr><th>Paramètre</th><th>Pluvial</th><th>Irrigation d'appoint</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Moyenne x̄ = Σxᵢ / N</td><td>144 / 8 = <strong>18,0 q/ha</strong></td><td>360 / 8 = <strong>45,0 q/ha</strong></td></tr>
+    <tr><td>Étendue</td><td>27 − 11 = 16 q/ha</td><td>49 − 42 = 7 q/ha</td></tr>
+    <tr><td>Moyenne des carrés Σxᵢ² / N</td><td>2 794 / 8 = 349,25</td><td>16 236 / 8 = 2 029,50</td></tr>
+    <tr><td>V (König–Huygens) = moyenne des carrés − x̄²</td><td>349,25 − 18,0² = <strong>25,25</strong> (q/ha)²</td><td>2 029,50 − 45,0² = <strong>4,50</strong> (q/ha)²</td></tr>
+    <tr><td>σ = √V</td><td><strong>5,02 q/ha</strong></td><td><strong>2,12 q/ha</strong></td></tr>
+    <tr><td>s = √(V × N / (N − 1))</td><td>√28,86 = 5,37 q/ha</td><td>√5,14 = 2,27 q/ha</td></tr>
+    <tr><td>CV = σ / x̄ × 100</td><td><strong>27,9 %</strong></td><td><strong>4,7 %</strong></td></tr>
+  </tbody>
+</table>
+
+<p><strong>Interprétation :</strong> l'irrigation d'appoint multiplie le rendement moyen par 2,5 et divise la dispersion absolue (σ) par environ 2,4 ; la variabilité relative passe de 27,9 % à 4,7 % (29,8 % et 5,0 % avec s — la conclusion est la même). Comme les deux moyennes sont très différentes, c'est le CV, et non σ, qui permet de comparer la stabilité. Dans une étude réelle, le même calcul appliqué aux rendements des mêmes parcelles sur plusieurs campagnes mesurerait la stabilité interannuelle, celle qui compte le plus pour les agriculteurs des Hauts Plateaux.</p>
 
 <hr>
 
@@ -454,7 +559,7 @@
     <tr><td>❌ <strong>Rapporter la moyenne sans dispersion</strong></td><td>« Le score moyen était de 72 » — sans ET, ES ou IC rapportés</td><td>Toujours accompagner la moyenne d'une mesure de dispersion (ET pour la description, ES pour l'inférence) et indiquer la taille n. Le Manuel de publication de l'American Psychological Association (APA) l'exige explicitement</td></tr>
     <tr><td>❌ <strong>Comparer les ET entre échelles différentes</strong></td><td>Conclure que la taille (ET = 12 cm) est « moins variable » que le poids (ET = 8 kg)</td><td>Utiliser le CV pour les comparaisons inter-variables — il normalise par la moyenne, rendant les comparaisons significatives quelle que soit l'unité</td></tr>
     <tr><td>❌ <strong>Utiliser l'ET pour des données asymétriques</strong></td><td>Rapporter moyenne ± ET pour les revenus des ménages (fortement asymétrique à droite), donnant une borne inférieure de −5 000 $</td><td>Utiliser médiane et EIQ pour les distributions asymétriques — ils résistent à l'attraction de la longue queue et ne produisent jamais de valeurs impossibles</td></tr>
-    <tr><td>❌ <strong>Confondre σ et s</strong></td><td>Utiliser la formule de population (÷ n) sur des données d'échantillon, sous-estimant systématiquement la variance de population</td><td>Toujours utiliser n − 1 pour les échantillons (correction de Bessel) ; réserver n aux populations connues et complètes. La plupart des données réelles sont des échantillons</td></tr>
+    <tr><td>❌ <strong>Confondre V (÷ N) et s² (÷ (n − 1))</strong></td><td>Diviser par n lorsqu'on veut estimer la variance d'une population plus large à partir d'un échantillon (on la sous-estime) — ou, à l'inverse, déclarer la formule ÷ N « fausse » dans un cours de statistique descriptive</td><td>Préciser la convention. ÷ N (V, σ) décrit la série observée elle-même — c'est la définition standard en statistique descriptive de L1 ; ÷ (n − 1) (s², s) estime la variance de la population à partir d'un échantillon (correction de Bessel) et s'impose en inférence (intervalles de confiance, tests). Comme s² = V × n/(n − 1), la différence ne compte vraiment que pour les petits échantillons</td></tr>
     <tr><td>❌ <strong>Interpréter la variance directement</strong></td><td>« La variance est de 25 cm² » — que signifie physiquement « centimètres carrés » ?</td><td>Rapporter l'écart-type (5 cm) pour l'interprétabilité et la communication ; utiliser la variance pour le travail computationnel et théorique (ANOVA, régression)</td></tr>
     <tr><td>❌ <strong>Ignorer la dispersion dans la prise de décision</strong></td><td>Choisir le Traitement B plutôt que A parce que sa moyenne est 1 unité plus haute, ignorant que son ET est 10× plus grand</td><td>Toujours considérer le <em>compromis risque-rendement</em> : une moyenne légèrement plus basse avec une variabilité bien moindre est souvent préférable, surtout dans les contextes averses au risque comme la médecine, l'agriculture et l'ingénierie</td></tr>
   </tbody>
@@ -478,6 +583,20 @@
 </table>
 
 <hr>
+
+<h2>✏️ Auto-évaluation</h2>
+
+<details class="self-check"><summary>1. Deux méthodes d'irrigation donnent toutes deux un rendement moyen de 30 q/ha. Pourquoi la moyenne seule ne suffit-elle pas pour choisir ?</summary><p>La moyenne ne dit rien de la répartition des parcelles autour d'elle. Dans l'exemple de l'irrigation, le goutte-à-goutte donne s = 1,83 q/ha (CV 6,09 %) et l'irrigation à la raie s = 8,65 q/ha (CV 28,85 %) : avec la raie, un agriculteur peut récolter 18 q/ha comme 42 q/ha. Une mesure de dispersion doit toujours accompagner la moyenne.</p></details>
+
+<details class="self-check"><summary>2. Quand divise-t-on la somme des carrés par N, et quand par n − 1 ?</summary><p>Par <strong>N</strong> (variance descriptive V, σ) lorsqu'on décrit la série observée elle-même — c'est la définition de L1, V(X) = (1/N) Σnᵢ(xᵢ − x̄)². Par <strong>n − 1</strong> (variance d'échantillon s², s) lorsque les observations forment un échantillon servant à estimer la variance d'une population plus large, car x̄ est plus proche des données que la moyenne inconnue μ et ÷ n la sous-estimerait. Les deux sont liées par s² = V × n/(n − 1).</p></details>
+
+<details class="self-check"><summary>3. Quatre parcelles donnent 20, 24, 28 et 32 q/ha. Avec la formule de König–Huygens, calculez V et σ, puis déduisez s².</summary><p>x̄ = 104 / 4 = 26 ; Σxᵢ² = 400 + 576 + 784 + 1 024 = 2 784 ; moyenne des carrés = 2 784 / 4 = 696. V = 696 − 26² = 696 − 676 = <strong>20 (q/ha)²</strong> ; σ = √20 = <strong>4,47 q/ha</strong>. Vérification : SC = 36 + 4 + 4 + 36 = 80 et 80 / 4 = 20 ✓. s² = 20 × 4/3 = <strong>26,67</strong> (s = 5,16 q/ha).</p></details>
+
+<details class="self-check"><summary>4. L'essai 1 rapporte une moyenne de 2,5 t/ha avec s = 0,5 t/ha ; l'essai 2 une moyenne de 25 q/ha avec s = 5 q/ha. Lequel est le plus variable ?</summary><p>CV₁ = 0,5 / 2,5 × 100 = 20 % ; CV₂ = 5 / 25 × 100 = 20 %. La variabilité relative est identique — et comme 1 t/ha = 10 q/ha, les deux résultats sont en fait les mêmes, exprimés dans des unités différentes. Le CV ne dépend pas de l'unité.</p></details>
+
+<details class="self-check"><summary>5. Une espèce végétale est comptée dans 5 quadrats : 0, 0, 1, 9, 0. Calculez le rapport variance/moyenne et interprétez-le.</summary><p>x̄ = 10 / 5 = 2 ; SC = 4 + 4 + 1 + 49 + 4 = 62 ; s² = 62 / 4 = 15,5. Rapport s²/x̄ = 15,5 / 2 = <strong>7,75</strong>, très supérieur à 1 : les individus sont <strong>agrégés</strong>, ni répartis au hasard (rapport ≈ 1) ni régulièrement espacés (rapport &lt; 1).</p></details>
+
+<details class="self-check"><summary>6. Quelle que soit la forme d'une distribution, quel pourcentage minimal des données se trouve dans x̄ ± 2,5s ? Comparez avec une loi normale.</summary><p>Bienaymé–Tchebychev : au moins 1 − 1/2,5² = 1 − 1/6,25 = 0,84, soit <strong>84 %</strong>. Pour une loi normale, la proportion est d'environ 98,8 % : l'inégalité est prudente mais valable pour toute distribution.</p></details>
 
 <h2>📚 Références</h2>
 
@@ -503,13 +622,13 @@
 
 <p>Huber, P. J., &amp; Ronchetti, E. M. (2009). <em>Robust statistics</em> (2nd ed.). Wiley.</p>
 
+<p>IPCC [GIEC]. (2021). <em>Climate change 2021: The physical science basis. Contribution of Working Group I to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change</em> (V. Masson-Delmotte et al., Eds.). Cambridge University Press. https://doi.org/10.1017/9781009157896</p>
+
 <p>Markowitz, H. (1952). Portfolio selection. <em>The Journal of Finance</em>, <em>7</em>(1), 77–91. https://doi.org/10.2307/2975974</p>
 
 <p>Moore, D. S., McCabe, G. P., &amp; Craig, B. A. (2021). <em>Introduction to the practice of statistics</em> (10th ed.). W. H. Freeman.</p>
 
 <p>Pearson, K. (1896). Mathematical contributions to the theory of evolution. III. Regression, heredity, and panmixia. <em>Philosophical Transactions of the Royal Society of London, Series A</em>, <em>187</em>, 253–318.</p>
-
-<p>Reichel, F. (2025). On Bessel's correction: Unbiased sample variance, the bariance, and a novel runtime-optimized estimator. <em>arXiv preprint</em> arXiv:2503.22333.</p>
 
 <p>Rothwell, P. M., Howard, S. C., Dolan, E., O'Brien, E., Dobson, J. E., Dahlöf, B., Sever, P. S., &amp; Poulter, N. R. (2010). Prognostic significance of visit-to-visit variability, maximum systolic blood pressure, and episodic hypertension. <em>The Lancet</em>, <em>375</em>(9718), 895–905. https://doi.org/10.1016/S0140-6736(10)60308-X</p>
 
@@ -522,3 +641,5 @@
 <p>Wackerly, D. D., Mendenhall, W., &amp; Scheaffer, R. L. (2014). <em>Mathematical statistics with applications</em> (7th ed.). Cengage Learning.</p>
 
 <p>Weisberg, H. F. (1992). <em>Central tendency and variability</em>. Sage Publications.</p>
+
+<p>World Health Organization. (2014). <em>Global nutrition targets 2025: Low birth weight policy brief</em>. World Health Organization.</p>

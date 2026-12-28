@@ -21,13 +21,13 @@ modules.push({
     { icon: '📕',
       title:  { en: "L'analyse du sol: échantillonnage, instrumentation et contrôle", fr: "L'analyse du sol: échantillonnage, instrumentation et contrôle", ar: "L'analyse du sol: échantillonnage, instrumentation et contrôle" },
       author: { en: 'Marc Pansu et al - 1997', fr: 'Marc Pansu et al - 1997', ar: 'Marc Pansu et al - 1997' },
-      langs: ['fr'], cover:  'files/images/books/soil/AEIC.jpg',
+      langs: ['fr'], cover:  'files/images/books/soil/AEIC.webp',
       file:   'https://drive.google.com/file/d/1nzz07UtqwjS4HTcaAjCi4tBREHAuotIr/view?usp=drive_link' },
     
       { icon: '📕',
       title:  { en: 'Fundamentals of Soil Science: 8th Edition', fr: 'Fundamentals of Soil Science: 8th Edition', ar: 'Fundamentals of Soil Science: 8th Edition' },
       author: { en: 'Henry D. Foth - 1990', fr: 'Henry D. Foth - 1990', ar: 'Henry D. Foth - 1990' },
-      langs: ['en'], cover:  'files/images/books/soil/FOSS8E.jpg',
+      langs: ['en'], cover:  'files/images/books/soil/FOSS8E.webp',
       file:   'https://drive.google.com/file/d/1pSi9uIePdH0t3SlF9F3gVGZS2cV7WDzk/view?usp=drive_link' },
     
   ],
@@ -143,17 +143,17 @@ modules.push({
         { icon: '📕',
       title:  { en: 'La Faune des Sols, son écologie et son action', fr: 'La Faune des Sols, son écologie et son action', ar: 'La Faune des Sols, son écologie et son action' },
       author: { en: 'Georges Bachelier - 1978', fr: 'Georges Bachelier - 1978', ar: 'Georges Bachelier - 1978' },
-      langs: ['fr'], cover:  'files/images/books/soil/FSEA.jpg',
+      langs: ['fr'], cover:  'files/images/books/soil/FSEA.webp',
       file:   'https://drive.google.com/file/d/1lV8BaZNpgq0-AjTjXQugvivrIKv-8Kux/view?usp=sharing' },
       { icon: '📕',
       title:  { en: 'Biology of Soil Science', fr: 'Biology of Soil Science', ar: 'Biology of Soil Science' },
       author: { en: ' Charlotte Jhonson - 2009', fr: 'Charlotte Jhonson - 2009', ar: 'Charlotte Jhonson - 2009' },
-      langs: ['en'], cover:  'files/images/books/soil/BoSS.jpg',
+      langs: ['en'], cover:  'files/images/books/soil/BoSS.webp',
       file:   'https://drive.google.com/file/d/1YvkngNxxGpJg1mGsIjvuyjggszhAOcDj/view?usp=drive_link' },
       { icon: '📕',
       title:  { en: 'Soil Microbiology, Ecology and Biochemistry: 4th Edition', fr: 'Soil Microbiology, Ecology and Biochemistry: 4th Edition', ar: 'Soil Microbiology, Ecology and Biochemistry: 4th Edition' },
       author: { en: ' Eldor Paul - 2015', fr: 'Eldor Paul - 2015', ar: 'Eldor Paul - 2015' },
-      langs: ['en'], cover:  'files/images/books/soil/SMEaB.jpg',
+      langs: ['en'], cover:  'files/images/books/soil/SMEaB.webp',
       file:   'https://drive.google.com/file/d/1KaPXQAXxzd9xcJHnxHZCS5TfQowwmToh/view?usp=drive_link' },
       
       ], courseFiles: [], exercises: [],
@@ -186,11 +186,11 @@ modules.push({
       books: [
         { icon: '📕', title: { en: 'Plant Nutrition and Soil Fertility', fr: 'Plant Nutrition and Soil Fertility', ar: 'Plant Nutrition and Soil Fertility' },
               author: { en: 'OUALI Abdelouahad', fr: 'OUALI Abdelouahad', ar: 'والي عبد الواحد' },
-              langs: ['en'], cover: 'files/images/books/soil/PNSF.jpg', file: 'https://drive.google.com/file/d/1dVsn_mfVA7oAh-X0QmRO8RY-Iswuz6Zu/view?usp=drive_link' },
+              langs: ['en'], cover: 'files/images/books/soil/PNSF.webp', file: 'https://drive.google.com/file/d/1dVsn_mfVA7oAh-X0QmRO8RY-Iswuz6Zu/view?usp=drive_link' },
         { icon: '📕',
               title:  { en: 'Fertilisation et Amendements: dossier d\’autoformation', fr: 'Fertilisation et Amendements: dossier d\’autoformation', ar: 'Fertilisation et Amendements: dossier d\’autoformation' },
               author: { en: 'ENESAD (Madeleine Asdrubal) - 2006', fr: 'ENESAD (Madeleine Asdrubal) - 2006', ar: 'ENESAD (Madeleine Asdrubal) - 2006' },
-              langs: ['fr'], cover:  'files/images/books/soil/FeA.jpg', file:   'https://drive.google.com/file/d/1_SyIuwAxuLTHxjCffsklZkXc0hc5b4rZ/view?usp=drive_link' },
+              langs: ['fr'], cover:  'files/images/books/soil/FeA.webp', file:   'https://drive.google.com/file/d/1_SyIuwAxuLTHxjCffsklZkXc0hc5b4rZ/view?usp=drive_link' },
       ], exercises: [],
       courseFiles: [
         { icon: '📄', title: { en: 'Soil Fertility - University of Biskra', fr: 'Fertilité du Sol - Université de Biskra', ar: 'خصوبة التربة - جامعة بسكرة' },
@@ -221,14 +221,14 @@ modules.push({
 
     // ── Sub:  Pedology (Soil Formation & Classification) ────────────────────
     {
-      id: ' Pedology', icon: '🗺️', category: ' soil',
-      title:       { en: ' Pedology',     fr: 'Pedologie',   ar: 'علم التربة' },
+      id: 'pedology', icon: '🗺️', category: 'soil',
+      title:       { en: 'Pedology',     fr: 'Pédologie',   ar: 'علم التربة' },
       description: { en: "Soil Formation & Classification.", fr: "Formation et classification des sols.", ar: 'تكوين التربة وتصنيفها' },
       books: [
          { icon: '📕',
       title:  { en: 'Soil Formation', fr: 'Soil Formation', ar: 'Soil Formation' },
       author: { en: 'Nico Van Breemen, Peter Buurman - 2002', fr: 'Nico Van Breemen, Peter Buurman - 2002', ar: 'Nico Van Breemen, Peter Buurman - 2002' },
-      langs: ['en'], cover:  'files/images/books/soil/SF2E.jpg',
+      langs: ['en'], cover:  'files/images/books/soil/SF2E.webp',
       file:   'https://drive.google.com/file/d/1lV8BaZNpgq0-AjTjXQugvivrIKv-8Kux/view?usp=sharing' },
       
       ], exercises: [], courseFiles: [],
@@ -245,8 +245,8 @@ modules.push({
           explanation: 'files/explanations/soil/pedology/weathering/weathering', videoId: '', playlist: '',
           courseFiles: [], books: [], exercises: [], quizzes: [],
         },
-        { id: 'Pedogenic Processes', icon: '🥀', order: 3,
-          title:       { en: 'Pedogenic Processes',    fr: 'Processus pédogéniques',     ar: 'العمليات التربة' },
+        { id: 'pedogenic-processes', icon: '🥀', order: 3,
+          title:       { en: 'Pedogenic Processes',    fr: 'Processus pédogéniques',     ar: 'عمليات تكوين التربة' },
           description: { en: 'Eluviation/illuviation, podzolization, laterization, calcification, gleization, salinization', fr: 'Éluviation/Illuviation, Podzolisation, Latérisation, Calcification, Gélisation, Salinisation', ar: ' التحلل/الترسب، التبولد، الترسب، التكلس، الترسب، التملح' },
           explanation: 'files/explanations/soil/pedology/pedogenic-processes/pedogenic-processes', videoId: '', playlist: '',
           courseFiles: [], books: [], exercises: [], quizzes: [],
@@ -268,7 +268,7 @@ modules.push({
         { icon: '📕',
       title:  { en: 'Soil Erosion and Conservation: 3rd Edition', fr: 'Soil Erosion and Conservation: 3rd Edition', ar: 'Soil Erosion and Conservation: 3rd Edition' },
       author: { en: 'R. P. C. Morgan - 2005', fr: 'R. P. C. Morgan - 2005', ar: 'R. P. C. Morgan - 2005' },
-      langs: ['en'], cover:  'files/images/books/soil/SEaC.jpg',
+      langs: ['en'], cover:  'files/images/books/soil/SEaC.webp',
       file:   'https://drive.google.com/file/d/1VVNQwup9KJB2eqSHiAlx7uSov08SMU2G/view?usp=drive_link' },
       ], exercises: [], courseFiles: [],
       topics: [

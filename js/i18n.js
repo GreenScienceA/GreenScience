@@ -176,11 +176,6 @@ const i18n = {
 
     // ── Module Pinning ──
     viewAllModules:    'View All Modules',
-    pinnedModules:     'Pinned Modules',
-    moreModules:       'More Modules',
-    pinModule:         'Pin to homepage',
-    unpinModule:       'Unpin from homepage',
-    pinLimitMsg:       'You can pin up to 12 modules. Unpin one first.',
     allModulesTitle:   'All Modules',
     allModulesSearch:  'Search modules...',
     noModulesFound:    'No modules matching your search.',
@@ -191,6 +186,20 @@ const i18n = {
     // ── Theme ──
     themeLight:        'Light mode',
     themeDark:         'Dark mode',
+
+    // ── Apps page ──
+    viewAllApps:       'View all apps',
+    allAppsTitle:      'All Apps',
+    allAppsDesc:       'Free tools to help you study and research.',
+
+    // ── Coming soon ──
+    comingSoonTitle:   'Coming soon',
+    comingSoonDesc:    'We are preparing this content. Follow us on YouTube and Facebook to be notified when it is published.',
+
+    // ── Contact form ──
+    contactFormSending:  'Sending…',
+    contactFormInvalid:  'Please fill in your name, a valid email and your message.',
+    contactFormFallback: 'Could not send automatically — your email app has been opened. You can also write to us directly:',
   },
 
 
@@ -354,11 +363,6 @@ const i18n = {
 
     // ── Module Pinning ──
     viewAllModules:    'Voir tous les modules',
-    pinnedModules:     'Modules épinglés',
-    moreModules:       'Plus de modules',
-    pinModule:         'Épingler à l\'accueil',
-    unpinModule:       'Détacher de l\'accueil',
-    pinLimitMsg:       'Maximum 12 modules épinglés. Détachez-en un d\'abord.',
     allModulesTitle:   'Tous les modules',
     allModulesSearch:  'Rechercher des modules...',
     noModulesFound:    'Aucun module correspondant.',
@@ -369,6 +373,20 @@ const i18n = {
     // ── Theme ──
     themeLight:        'Mode clair',
     themeDark:         'Mode sombre',
+
+    // ── Apps page ──
+    viewAllApps:       'Voir toutes les applications',
+    allAppsTitle:      'Toutes les applications',
+    allAppsDesc:       'Des outils gratuits pour vous aider à étudier et à faire de la recherche.',
+
+    // ── Coming soon ──
+    comingSoonTitle:   'Bientôt disponible',
+    comingSoonDesc:    'Nous préparons ce contenu. Suivez-nous sur YouTube et Facebook pour être informé de sa publication.',
+
+    // ── Contact form ──
+    contactFormSending:  'Envoi en cours…',
+    contactFormInvalid:  'Veuillez indiquer votre nom, un email valide et votre message.',
+    contactFormFallback: 'Envoi automatique impossible — votre application de messagerie a été ouverte. Vous pouvez aussi nous écrire directement :',
   },
 
 
@@ -532,11 +550,6 @@ const i18n = {
 
     // ── Module Pinning ──
     viewAllModules:    'عرض جميع الوحدات',
-    pinnedModules:     'الوحدات المثبتة',
-    moreModules:       'المزيد من الوحدات',
-    pinModule:         'تثبيت في الصفحة الرئيسية',
-    unpinModule:       'إلغاء التثبيت',
-    pinLimitMsg:       'يمكنك تثبيت 12 وحدة كحد أقصى. أزل واحدة أولاً.',
     allModulesTitle:   'جميع الوحدات',
     allModulesSearch:  'البحث في الوحدات...',
     noModulesFound:    'لا توجد وحدات مطابقة لبحثك.',
@@ -547,5 +560,19 @@ const i18n = {
     // ── Theme ──
     themeLight:        'الوضع الفاتح',
     themeDark:         'الوضع الداكن',
+
+    // ── Apps page ──
+    viewAllApps:       'عرض جميع التطبيقات',
+    allAppsTitle:      'جميع التطبيقات',
+    allAppsDesc:       'أدوات مجانية تساعدك في الدراسة والبحث.',
+
+    // ── Coming soon ──
+    comingSoonTitle:   'قريباً',
+    comingSoonDesc:    'نحن نُحضّر هذا المحتوى. تابعنا على يوتيوب وفيسبوك ليصلك إشعار عند نشره.',
+
+    // ── Contact form ──
+    contactFormSending:  'جارٍ الإرسال…',
+    contactFormInvalid:  'يرجى إدخال اسمك وبريد إلكتروني صحيح ورسالتك.',
+    contactFormFallback: 'تعذّر الإرسال التلقائي — تم فتح تطبيق البريد لديك. يمكنك أيضاً مراسلتنا مباشرة:',
   },
 };

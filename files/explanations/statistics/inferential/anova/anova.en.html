@@ -1,10 +1,22 @@
 <h2>📈 ANOVA: Dissecting Variance to Discover Truth</h2>
 
-<p>It is 1919 in Harpenden, England. A young mathematician named <strong>Ronald Aylmer Fisher</strong> — just 29 years old, with no formal academic position and a young family to feed — accepts a temporary post at the <strong>Rothamsted Experimental Station</strong>, the world's oldest agricultural research centre. His task seems unglamorous: to make sense of 70 years of accumulated crop data that nobody has been able to properly analyze. The station's director, Sir John Russell, later recalled that he quickly realized Fisher was "more than a man of great ability; he was in fact a genius who must be retained" (Russell, 1966, p. 327). Within five years, this quiet, bespectacled man working among wheat fields would invent the most widely used statistical method in all of experimental science — the <strong>Analysis of Variance</strong>, or <strong>ANOVA</strong>.</p>
+<p>It is 1919 in Harpenden, England. A young mathematician named <strong>Ronald Aylmer Fisher</strong> — just 29 years old, with no formal academic position and a young family to feed — accepts a temporary post at the <strong>Rothamsted Experimental Station</strong>, one of the oldest agricultural research stations in the world. His task seems unglamorous: to make sense of some seventy years of accumulated crop data. The station's director, Sir John Russell, later recalled that he soon recognised Fisher as a genius whom the station had to keep (Russell, 1966). Within a few years, this quiet, bespectacled man working among wheat fields had created one of the most widely used statistical methods in experimental science — the <strong>Analysis of Variance</strong>, or <strong>ANOVA</strong>.</p>
 
-<p>What Fisher created was not merely a formula. It was a <em>way of thinking</em> about evidence — a framework for asking whether the patterns we observe in data reflect real effects or merely the noise of chance. Today, over a century later, ANOVA remains the backbone of experimental analysis in medicine, psychology, agriculture, ecology, engineering, and virtually every empirical discipline. A 2005 review found that ANOVA and its variants appeared in over 50% of all research articles in leading psychology journals (Keselman et al., 1998), and its dominance extends across every field that conducts controlled experiments.</p>
+<p>What Fisher created was not merely a formula. It was a <em>way of thinking</em> about evidence — a framework for asking whether the patterns we observe in data reflect real effects or merely the noise of chance. Today, over a century later, ANOVA remains the backbone of experimental analysis in agronomy, ecology, medicine, psychology and engineering. In a survey of educational research journals, Keselman et al. (1998) found that ANOVA-family methods (ANOVA, MANOVA, ANCOVA) were the dominant analyses, and the same holds in agricultural field-trial research, where Fisher designed it.</p>
 
 <blockquote>💡 <strong>The Big Idea:</strong> ANOVA does not compare means directly — it compares <em>variances</em>. If the variance <em>between</em> groups is much larger than the variance <em>within</em> groups, then the group means must be truly different. This elegant variance-ratio approach — the F-test — is the beating heart of ANOVA and the foundation of virtually all experimental design in science.</blockquote>
+
+<div class="lesson-objectives">
+<h3>🎯 Learning objectives</h3>
+<p>At the end of this lesson, you will be able to:</p>
+<ul>
+<li>explain why ANOVA compares variances and why multiple t-tests inflate the family-wise error rate;</li>
+<li>calculate SS, df, MS, F, η² and ω² for a one-way design and check that SS<sub>Total</sub> = SS<sub>Between</sub> + SS<sub>Within</sub>;</li>
+<li>choose and apply a post-hoc procedure (Tukey HSD, Fisher's LSD, Dunnett, Games-Howell) and explain which ones need a significant F;</li>
+<li>analyse a randomised complete block design (RCBD) and explain how blocking reduces the error term;</li>
+<li>check the assumptions (independence, normality of residuals, homogeneity of variances) and choose between classical ANOVA, Welch's ANOVA and Kruskal-Wallis.</li>
+</ul>
+</div>
 
 <hr>
 
@@ -16,11 +28,11 @@
 
 <p>Fisher's first major breakthrough came in a 1923 paper with Winifred Mackenzie, "Studies in Crop Variation II," analyzing potato yields across different varieties and manure treatments. In this paper, he introduced the <strong>partition of sums of squares</strong> — the core mathematical operation of ANOVA — showing how the total variation in crop yield could be decomposed into components attributable to variety, treatment, and residual error (Fisher &amp; Mackenzie, 1923). This seemingly simple idea — that total variability equals explained variability plus unexplained variability — would transform science.</p>
 
-<p>Fisher formalized this partition into the now-familiar <strong>ANOVA table</strong> and published it systematically in his landmark book <em>Statistical Methods for Research Workers</em> (1925), which went through 14 editions and became arguably the most influential statistics textbook ever written. In it, he introduced not only ANOVA but also the concepts of degrees of freedom, the F-distribution (named after him by George Snedecor), and the foundational logic of null hypothesis significance testing.</p>
+<p>Fisher formalized this partition into the now-familiar <strong>ANOVA table</strong> and published it systematically in his landmark book <em>Statistical Methods for Research Workers</em> (1925), which went through 14 editions and became one of the most influential statistics textbooks ever written. It made the ANOVA table, significance testing with tabulated critical values and the use of degrees of freedom (a concept Fisher had introduced in 1922 for the χ² test) part of everyday practice; the variance-ratio distribution was later named F in his honour by George Snedecor (Fisher, 1922, 1925).</p>
 
-<p>In 1935, Fisher published <em>The Design of Experiments</em>, which introduced the three foundational principles of experimental design — <strong>randomization</strong>, <strong>replication</strong>, and <strong>blocking</strong> — alongside factorial experiments and the famous "Lady Tasting Tea" thought experiment, the first formal statement of an exact test of a null hypothesis (Fisher, 1935). Together, ANOVA and experimental design revolutionized not only agriculture but every field of empirical science. Medicine, psychology, education, engineering, ecology, and economics all adopted Fisher's framework within decades.</p>
+<p>In 1935, Fisher published <em>The Design of Experiments</em>, which set out the three foundational principles of experimental design — <strong>randomization</strong>, <strong>replication</strong>, and <strong>blocking</strong> (local control) — alongside factorial experiments and the famous "lady tasting tea" example of a randomisation (exact) test of a null hypothesis (Fisher, 1935). Together, ANOVA and experimental design revolutionized not only agriculture but every field of empirical science. Medicine, psychology, education, engineering, ecology, and economics all adopted Fisher's framework within decades.</p>
 
-<blockquote>🧠 <strong>A Statistician's Humility:</strong> Fisher himself described ANOVA as merely "a simple method of arranging arithmetical facts so as to isolate and display the essential features of a body of data with the utmost simplicity." Richard Mead of Rothamsted called it "probably the most important thing that's ever come out of Rothamsted from a statistics perspective, because it's the day-to-day tool of most scientists" (Langkjær-Bain, 2018). The humility of the description belies the magnitude of the revolution: ANOVA gave scientists, for the first time, a rigorous mathematical language for separating signal from noise in experiments with multiple conditions.</blockquote>
+<blockquote>🧠 <strong>A Statistician's Humility:</strong> Fisher himself presented the analysis of variance not as a mathematical theorem but as a convenient way of arranging the arithmetic (Fisher, in the discussion of Wishart, 1934). The Rothamsted statistician Richard Mead regarded it as probably the most important statistical product of Rothamsted, precisely because it became the everyday tool of most scientists (Langkjær-Bain, 2018). The humility of the description belies the magnitude of the revolution: ANOVA gave scientists, for the first time, a rigorous mathematical language for separating signal from noise in experiments with multiple conditions.</blockquote>
 
 <h3>The Intellectual Context: Why ANOVA Was Needed</h3>
 
@@ -36,13 +48,13 @@
 
 <p>This is not a theoretical abstraction. In clinical trials, a false positive could mean approving an ineffective or dangerous drug. In food science, it could mean declaring a preservative safe when it is not. In educational research, it could lead to adopting a teaching method that actually offers no advantage. The inflation of Type I error across multiple comparisons is one of the most dangerous traps in applied statistics.</p>
 
-<p>ANOVA solves this problem by performing a single <strong>omnibus test</strong> that evaluates all group means simultaneously while maintaining the Type I error rate at the chosen α level (typically 0.05). Only if the omnibus test is significant do you proceed to investigate <em>which</em> specific groups differ, using carefully controlled post-hoc procedures that maintain the FWER.</p>
+<p>ANOVA solves this problem by performing a single <strong>omnibus test</strong> that evaluates all group means simultaneously while maintaining the Type I error rate at the chosen α level (typically 0.05). To find out <em>which</em> groups differ, you then use a multiple-comparison procedure that controls the FWER itself (Tukey HSD, Dunnett, Holm, Games-Howell). Only Fisher's LSD relies on a significant F-test for its protection (see the post-hoc section).</p>
 
 <h3>The Partition of Variance: Fisher's Stroke of Genius</h3>
 
 <p>ANOVA's genius lies in decomposing the total variability in the data into additive components. Consider <em>N</em> total observations distributed across <em>k</em> groups. The <strong>total sum of squares</strong> (SS<sub>Total</sub>) measures the overall variability of all observations around the grand mean. ANOVA partitions this total into exactly two components:</p>
 
-<p style="text-align:center; font-size:1.15em;"><strong>SS<sub>Total</sub> = SS<sub>Between</sub> + SS<sub>Within</sub></strong></p>
+<p class="formula"><strong>SS<sub>Total</sub> = SS<sub>Between</sub> + SS<sub>Within</sub></strong></p>
 
 <p><strong>SS<sub>Between</sub></strong> (also called SS<sub>Treatment</sub> or SS<sub>Model</sub>) captures how much the <em>group means</em> deviate from the grand mean. This is the variability <em>explained</em> by the grouping factor — the signal we hope to detect.</p>
 
@@ -59,7 +71,7 @@
     <tr><th>Source</th><th>SS</th><th>df</th><th>MS</th><th>F</th></tr>
   </thead>
   <tbody>
-    <tr><td>Between groups</td><td>SS<sub>B</sub></td><td>k − 1</td><td>SS<sub>B</sub> / (k − 1)</td><td rowspan="2" style="vertical-align:middle"><strong>MS<sub>B</sub> / MS<sub>W</sub></strong></td></tr>
+    <tr><td>Between groups</td><td>SS<sub>B</sub></td><td>k − 1</td><td>SS<sub>B</sub> / (k − 1)</td><td rowspan="2"><strong>MS<sub>B</sub> / MS<sub>W</sub></strong></td></tr>
     <tr><td>Within groups (Error)</td><td>SS<sub>W</sub></td><td>N − k</td><td>SS<sub>W</sub> / (N − k)</td></tr>
     <tr><td>Total</td><td>SS<sub>T</sub></td><td>N − 1</td><td>—</td><td>—</td></tr>
   </tbody>
@@ -81,7 +93,7 @@
 
 <h3>🧪 Scenario: Comparing Three Teaching Methods for Statistics Performance</h3>
 
-<p>An educational psychologist at a large university wants to determine whether teaching method affects student performance in introductory statistics. Three methods are compared: <strong>Traditional lecture</strong>, <strong>Flipped classroom</strong> (video lectures at home, problem-solving in class), and <strong>Simulation-based</strong> (interactive computer simulations). Twenty-four students are randomly assigned to one of the three methods (n = 8 per group, N = 24 total). After 10 weeks, all students take the same standardized exam (scored 0–100):</p>
+<p>An educational psychologist at a large university wants to determine whether teaching method affects student performance in introductory statistics. Three methods are compared: <strong>Traditional lecture</strong>, <strong>Flipped classroom</strong> (video lectures at home, problem-solving in class), and <strong>Simulation-based</strong> (interactive computer simulations). Twenty-four students are randomly assigned to one of the three methods (n = 8 per group, N = 24 total). After 10 weeks, all students take the same standardized exam (scored 0–100) (hypothetical data):</p>
 
 <table>
   <thead>
@@ -111,23 +123,24 @@ H₁: At least one population mean differs from the others</p>
 
 <p><strong>Step 3: Compute sums of squares.</strong></p>
 <p><em>SS<sub>Between</sub></em> = n × Σ(X̄<sub>j</sub> − X̄<sub>Grand</sub>)² = 8 × [(67.50 − 77.042)² + (78.00 − 77.042)² + (85.625 − 77.042)²]</p>
-<p>= 8 × [91.065 + 0.918 + 73.635] = 8 × 165.618 = <strong>1324.95</strong></p>
-<p><em>SS<sub>Within</sub></em> = Σ(each observation − its group mean)² = <strong>329.375</strong></p>
-<p>(Computed by summing squared deviations within each group: Traditional = 152.00, Flipped = 114.00, Simulation = 63.375 → total = 329.375)</p>
-<p><em>SS<sub>Total</sub></em> = 1324.95 + 329.375 = <strong>1654.33</strong></p>
+<p>= 8 × [91.043 + 0.918 + 73.674] = 8 × 165.635 = <strong>1325.08</strong></p>
+<p><em>SS<sub>Within</sub></em> = Σ(each observation − its group mean)² = <strong>385.875</strong></p>
+<p>(Computed by summing squared deviations within each group: Traditional = 158.000, Flipped = 108.000, Simulation = 119.875 → total = 385.875. For example, Traditional: (65 − 67.5)² + (72 − 67.5)² + … + (63 − 67.5)² = 6.25 + 20.25 + 0.25 + 56.25 + 42.25 + 0.25 + 12.25 + 20.25 = 158.0)</p>
+<p><em>SS<sub>Total</sub></em> = Σ(each observation − 77.042)², computed <em>directly</em> from the 24 scores = <strong>1710.96</strong></p>
+<p>Check: SS<sub>Between</sub> + SS<sub>Within</sub> = 1325.08 + 385.875 = 1710.96 ✔. Always compute SS<sub>Total</sub> directly and use the sum as a check — never obtain one sum of squares by subtraction or addition alone, or an arithmetic error goes unnoticed.</p>
 
 <p><strong>Step 4: Compute mean squares.</strong></p>
-<p>MS<sub>Between</sub> = 1324.95 / (3 − 1) = 1324.95 / 2 = <strong>662.48</strong></p>
-<p>MS<sub>Within</sub> = 329.375 / (24 − 3) = 329.375 / 21 = <strong>15.685</strong></p>
+<p>MS<sub>Between</sub> = 1325.08 / (3 − 1) = 1325.08 / 2 = <strong>662.54</strong></p>
+<p>MS<sub>Within</sub> = 385.875 / (24 − 3) = 385.875 / 21 = <strong>18.375</strong></p>
 
 <p><strong>Step 5: Compute the F-ratio.</strong></p>
-<p style="text-align:center; font-size:1.15em;"><strong>F(2, 21) = 662.48 / 15.685 = 42.24</strong></p>
+<p class="formula"><strong>F(2, 21) = 662.54 / 18.375 = 36.06</strong></p>
 
-<p><strong>Step 6: Decision.</strong> The critical F-value at α = 0.05 with df = (2, 21) is 3.47. Since 42.24 ≫ 3.47, we reject H₀. The exact <em>p</em>-value is <em>p</em> &lt; .001.</p>
+<p><strong>Step 6: Decision.</strong> The critical F-value at α = 0.05 with df = (2, 21) is 3.47. Since 36.06 ≫ 3.47, we reject H₀. The exact <em>p</em>-value is 1.6 × 10⁻⁷, reported as <em>p</em> &lt; .001.</p>
 
 <p><strong>Step 7: Effect size.</strong></p>
-<p>η² = SS<sub>Between</sub> / SS<sub>Total</sub> = 1324.95 / 1654.33 = <strong>0.801</strong> — meaning 80.1% of the total variance in exam scores is explained by teaching method. This is a very large effect by Cohen's (1988) benchmarks (small = .01, medium = .06, large = .14).</p>
-<p>ω² = (SS<sub>B</sub> − (k−1) × MS<sub>W</sub>) / (SS<sub>T</sub> + MS<sub>W</sub>) = (1324.95 − 2 × 15.685) / (1654.33 + 15.685) = 1293.58 / 1670.01 = <strong>0.774</strong> — the less biased estimator confirms a very large effect.</p>
+<p>η² = SS<sub>Between</sub> / SS<sub>Total</sub> = 1325.08 / 1710.96 = <strong>0.774</strong> — meaning 77.4% of the total variance in exam scores is explained by teaching method. This is a very large effect by Cohen (1988) benchmarks (small = .01, medium = .06, large = .14).</p>
+<p>ω² = (SS<sub>B</sub> − (k−1) × MS<sub>W</sub>) / (SS<sub>T</sub> + MS<sub>W</sub>) = (1325.08 − 2 × 18.375) / (1710.96 + 18.375) = 1288.33 / 1729.33 = <strong>0.745</strong> — the less biased estimator confirms a very large effect.</p>
 
 <p><strong>Complete ANOVA Table:</strong></p>
 
@@ -136,43 +149,49 @@ H₁: At least one population mean differs from the others</p>
     <tr><th>Source</th><th>SS</th><th>df</th><th>MS</th><th>F</th><th><em>p</em></th><th>η²</th></tr>
   </thead>
   <tbody>
-    <tr><td>Between (Method)</td><td>1324.95</td><td>2</td><td>662.48</td><td>42.24</td><td>&lt; .001</td><td>.801</td></tr>
-    <tr><td>Within (Error)</td><td>329.375</td><td>21</td><td>15.685</td><td>—</td><td>—</td><td>—</td></tr>
-    <tr><td>Total</td><td>1654.33</td><td>23</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><td>Between (Method)</td><td>1325.08</td><td>2</td><td>662.54</td><td>36.06</td><td>&lt; .001</td><td>.774</td></tr>
+    <tr><td>Within (Error)</td><td>385.875</td><td>21</td><td>18.375</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><td>Total</td><td>1710.96</td><td>23</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
   </tbody>
 </table>
 
-<p><strong>Conclusion:</strong> There is a statistically significant difference in exam scores across the three teaching methods, <em>F</em>(2, 21) = 42.24, <em>p</em> &lt; .001, η² = .80. But the omnibus test tells us only that <em>at least one</em> group differs — not <em>which</em> groups differ. For that, we need post-hoc tests.</p>
+<p><strong>Assumption checks on these data:</strong> group standard deviations 4.75 / 3.93 / 4.14 (largest/smallest variance ratio 22.57 / 15.43 = 1.46); Levene's test F(2, 21) = 0.21, <em>p</em> = .81; Shapiro-Wilk on the 24 residuals W = 0.978, <em>p</em> = .85. Neither assumption is in doubt.</p>
+
+<p><strong>Conclusion:</strong> There is a statistically significant difference in exam scores across the three teaching methods, <em>F</em>(2, 21) = 36.06, <em>p</em> &lt; .001, η² = .77. But the omnibus test tells us only that <em>at least one</em> group differs — not <em>which</em> groups differ. For that, we need post-hoc tests.</p>
 
 <hr>
 
 <h2>🎯 Post-Hoc Multiple Comparisons: Where Is the Difference?</h2>
 
-<p>A significant omnibus ANOVA tells you that at least one group mean differs from the others — but it does not tell you <em>which</em> specific pairs differ. Post-hoc tests make all pairwise comparisons while controlling the family-wise Type I error rate, ensuring that the overall probability of even one false positive remains at α (Lee &amp; Lee, 2018).</p>
+<p>A significant omnibus ANOVA tells you that at least one group mean differs from the others — but it does not tell you <em>which</em> specific pairs differ. Multiple-comparison procedures make the pairwise (or treatment-versus-control) comparisons while controlling the family-wise Type I error rate, so that the overall probability of even one false positive remains at α (Lee &amp; Lee, 2018). Tukey HSD, Bonferroni, Holm, Dunnett, Scheffé and Games-Howell control the FWER <em>by themselves</em>: they are valid whether or not the F-test is significant, and requiring a significant F first actually makes them more conservative than intended (Hsu, 1996). Only Fisher's LSD needs the "protection" of a significant F.</p>
 
 <h3>Tukey's Honestly Significant Difference (HSD)</h3>
 
-<p>Developed by <strong>John W. Tukey</strong> in his monumental 1953 unpublished manuscript "The Problem of Multiple Comparisons" at Princeton University, the HSD method uses the <strong>Studentized range distribution</strong> (q-distribution) to simultaneously test all pairwise differences while maintaining the family-wise error rate at exactly α (Tukey, 1953). It is the most widely recommended method when all pairwise comparisons are of interest and group sizes are equal.</p>
+<p>Developed by <strong>John W. Tukey</strong> in an influential 1953 manuscript, "The Problem of Multiple Comparisons", circulated at Princeton University (published only decades later), the HSD method uses the <strong>Studentized range distribution</strong> (q-distribution) to test all pairwise differences simultaneously while keeping the family-wise error rate at exactly α when group sizes are equal (Tukey, 1953). It is the most widely recommended method when all pairwise comparisons are of interest.</p>
 
 <p>The critical difference (HSD) is calculated as:</p>
-<p style="text-align:center; font-size:1.1em;"><strong>HSD = q<sub>α, k, df<sub>W</sub></sub> × √(MS<sub>Within</sub> / n)</strong></p>
+<p class="formula"><strong>HSD = q<sub>α, k, df<sub>W</sub></sub> × √(MS<sub>Within</sub> / n)</strong></p>
 
-<p>For our teaching methods example: q<sub>0.05, 3, 21</sub> = 3.57 (from the Studentized range table), so:</p>
-<p>HSD = 3.57 × √(15.685 / 8) = 3.57 × √1.961 = 3.57 × 1.400 = <strong>5.00</strong></p>
-<p>Any pair of group means differing by more than 5.00 points is significantly different at α = 0.05.</p>
+<p>For our teaching methods example: q<sub>0.05, 3, 21</sub> = 3.565 (from the Studentized range table), so:</p>
+<p>HSD = 3.565 × √(18.375 / 8) = 3.565 × √2.297 = 3.565 × 1.516 = <strong>5.40</strong></p>
+<p>Any pair of group means differing by more than 5.40 points is significantly different at α = 0.05.</p>
 
 <table>
   <thead>
-    <tr><th>Comparison</th><th>|Mean Difference|</th><th>&gt; HSD (5.00)?</th><th>Significant?</th></tr>
+    <tr><th>Comparison</th><th>|Mean Difference|</th><th>&gt; HSD (5.40)?</th><th>Significant?</th></tr>
   </thead>
   <tbody>
     <tr><td>Simulation − Traditional</td><td>18.125</td><td>Yes</td><td>✅ <em>p</em> &lt; .001</td></tr>
     <tr><td>Flipped − Traditional</td><td>10.500</td><td>Yes</td><td>✅ <em>p</em> &lt; .001</td></tr>
-    <tr><td>Simulation − Flipped</td><td>7.625</td><td>Yes</td><td>✅ <em>p</em> &lt; .001</td></tr>
+    <tr><td>Simulation − Flipped</td><td>7.625</td><td>Yes</td><td>✅ <em>p</em> = .005</td></tr>
   </tbody>
 </table>
 
-<p><strong>Result:</strong> All three methods differ significantly from each other. The simulation-based method produces the highest scores (M = 85.63), followed by the flipped classroom (M = 78.00), with the traditional lecture yielding the lowest scores (M = 67.50). All pairwise differences exceed the HSD threshold.</p>
+<p><strong>Result:</strong> All three methods differ significantly from each other. The simulation-based method produces the highest scores (M = 85.63), followed by the flipped classroom (M = 78.00), with the traditional lecture yielding the lowest scores (M = 67.50). All pairwise differences exceed the HSD threshold of 5.40 points; the smallest one (Simulation − Flipped, 7.625) has a Tukey-adjusted <em>p</em> = .005.</p>
+
+<h3>Fisher's LSD, and Why Duncan and SNK Should Be Avoided</h3>
+
+<p>Fisher's <strong>least significant difference</strong> is the critical value of an ordinary t-test using the pooled error term: LSD = t<sub>α/2, df<sub>W</sub></sub> × √(2 MS<sub>W</sub> / n). In our example, LSD = 2.080 × √(2 × 18.375 / 8) = 2.080 × 2.143 = <strong>4.46</strong> points. The LSD does <em>not</em> adjust for multiplicity: it controls the FWER only when used as a "protected" test after a significant F, and even then only for k = 3 groups. With 4 or more groups it is too liberal and is best replaced by Tukey HSD. Duncan's multiple range test and the Student-Newman-Keuls (SNK) procedure, still very common in agronomy theses and in some software outputs (letter groupings "a, ab, b"), do not control the FWER at α either; most statisticians advise against them (Hsu, 1996; Maxwell &amp; Delaney, 2004). Prefer Tukey HSD for all pairs and Dunnett for comparisons with a control.</p>
 
 <h3>Other Major Post-Hoc Methods</h3>
 
@@ -203,7 +222,7 @@ H₁: At least one population mean differs from the others</p>
 
 <p>In a two-way design, the total variability is partitioned into four components:</p>
 
-<p style="text-align:center; font-size:1.05em;"><strong>SS<sub>Total</sub> = SS<sub>A</sub> + SS<sub>B</sub> + SS<sub>A×B</sub> + SS<sub>Error</sub></strong></p>
+<p class="formula"><strong>SS<sub>Total</sub> = SS<sub>A</sub> + SS<sub>B</sub> + SS<sub>A×B</sub> + SS<sub>Error</sub></strong></p>
 
 <p><strong>SS<sub>A</sub></strong> = main effect of Factor A (e.g., drug dose). This captures how much group means differ across levels of Factor A, averaging over all levels of Factor B.</p>
 
@@ -219,7 +238,7 @@ H₁: At least one population mean differs from the others</p>
 
 <p>Interactions can take several forms. In an <strong>ordinal interaction</strong>, the effect of one factor is larger at one level of the other factor but does not reverse direction — for example, both drugs work better at high dose, but Drug A's improvement is steeper. In a <strong>disordinal (crossover) interaction</strong>, the effect actually reverses — Drug A outperforms Drug B at low dose, but Drug B outperforms Drug A at high dose. Disordinal interactions are especially dangerous to miss, because reporting only main effects would be actively misleading.</p>
 
-<blockquote>💡 <strong>Fisher's Efficiency Argument:</strong> Before Fisher, researchers tested one variable at a time — requiring separate experiments for each factor and unable to detect interactions at all. Fisher proved mathematically that factorial designs are not only more informative (they reveal interactions) but actually more <em>efficient</em> than one-factor-at-a-time experiments because every single observation contributes information about every factor simultaneously. A 2×2 factorial design with 10 subjects per cell (N = 40) gives you as much information about each main effect as two separate one-way experiments with 20 subjects each — plus the interaction, which separate experiments cannot detect at all (Fisher, 1935).</blockquote>
+<blockquote>💡 <strong>Fisher's Efficiency Argument:</strong> Before Fisher, researchers tested one variable at a time — requiring separate experiments for each factor and unable to detect interactions at all. Fisher proved mathematically that factorial designs are not only more informative (they reveal interactions) but actually more <em>efficient</em> than one-factor-at-a-time experiments because every single observation contributes information about every factor simultaneously. In a 2×2 factorial design with 10 subjects per cell (N = 40), each main effect is estimated by comparing 20 subjects with 20 subjects, so the 40 subjects give as much information on each main effect as two separate one-factor experiments of 40 subjects each (N = 80) — plus the interaction, which separate experiments cannot detect at all (Fisher, 1935).</blockquote>
 
 <h3>Interpretation Rule: Always Examine the Interaction First</h3>
 
@@ -231,7 +250,7 @@ H₁: At least one population mean differs from the others</p>
 
 <p>When the <em>same subjects</em> are measured under multiple conditions or at multiple time points (e.g., patients' blood pressure measured at baseline, 4 weeks, and 12 weeks), the observations within each subject are correlated. Standard one-way ANOVA assumes independence of all observations and would be invalid here. <strong>Repeated-measures ANOVA</strong> accounts for within-subject correlation by partitioning out the individual subject variability:</p>
 
-<p style="text-align:center; font-size:1.05em;"><strong>SS<sub>Total</sub> = SS<sub>Treatment</sub> + SS<sub>Subjects</sub> + SS<sub>Error</sub></strong></p>
+<p class="formula"><strong>SS<sub>Total</sub> = SS<sub>Treatment</sub> + SS<sub>Subjects</sub> + SS<sub>Error</sub></strong></p>
 
 <p>By removing SS<sub>Subjects</sub> from the error term, repeated-measures ANOVA typically achieves <em>dramatically</em> greater statistical power than between-subjects designs, because each subject serves as their own control. The individual differences that would inflate the error term in a between-subjects design (e.g., some patients naturally have higher blood pressure) are cleanly removed, leaving only the treatment-by-subject interaction as the error term (Maxwell &amp; Delaney, 2004).</p>
 
@@ -241,7 +260,7 @@ H₁: At least one population mean differs from the others</p>
 
 <p>Repeated-measures ANOVA introduces an additional assumption beyond normality and independence: <strong>sphericity</strong> — the requirement that the variances of <em>all pairwise differences</em> between conditions are equal. In a design with three conditions (A, B, C), sphericity requires that Var(A − B) = Var(A − C) = Var(B − C). When sphericity is violated (as it often is in practice), the F-test becomes liberal, producing inflated Type I error rates — you reject H₀ too often.</p>
 
-<p><strong>Mauchly's test</strong> (1940) is used to detect violations of sphericity. When the violation is significant, two corrections are available to adjust the degrees of freedom:</p>
+<p><strong>Mauchly's test</strong> (Mauchly, 1940) is used to detect violations of sphericity. When the violation is significant, two corrections are available to adjust the degrees of freedom:</p>
 
 <p><strong>Greenhouse-Geisser ε correction</strong> (Greenhouse &amp; Geisser, 1959): The more conservative correction. Recommended when ε &lt; 0.75, indicating a substantial departure from sphericity. Multiplies the numerator and denominator df by ε, reducing them and making the critical F-value larger.</p>
 
@@ -251,14 +270,30 @@ H₁: At least one population mean differs from the others</p>
 
 <hr>
 
+<h2>🧱 Blocking: The Randomised Complete Block Design (RCBD)</h2>
+
+<p>In a field, plots are never identical: soil depth, stoniness, slope or the previous crop change from one end of the trial to the other. Fisher's answer was <strong>blocking</strong> (local control): group the plots into <em>blocks</em> of similar plots, put <em>every</em> treatment once in each block, and randomise the treatments separately inside each block. This is the <strong>randomised complete block design</strong> (RCBD), the default design of agronomic field trials. With t treatments and b blocks (N = t × b plots), the total variation is partitioned into three parts:</p>
+
+<p class="formula"><strong>SS<sub>Total</sub> = SS<sub>Treatments</sub> + SS<sub>Blocks</sub> + SS<sub>Error</sub></strong></p>
+
+<p>with df = (t − 1) for treatments, (b − 1) for blocks and (t − 1)(b − 1) for the error. SS<sub>Blocks</sub> = t × Σ(block mean − grand mean)² is computed exactly like SS<sub>Treatments</sub>, and the error is what remains. The variation between blocks — which in a completely randomised design (CRD) would have stayed in the error term — is removed, so MS<sub>Error</sub> is smaller and the F-test for treatments is more powerful. The logic is the same as in repeated-measures ANOVA, where each subject is a block. The RCBD assumes that the treatment effects are the same in every block (no block × treatment interaction), which is why it has only one observation per treatment per block. A fully computed example is given in the Algerian section below.</p>
+
+<p><strong>Fixed and random effects.</strong> A factor is <em>fixed</em> when its levels are chosen deliberately and are the only ones of interest (four nitrogen doses, three varieties): conclusions apply to those levels only. It is <em>random</em> when its levels are a sample from a larger population (blocks, farms, years, sites): what is estimated is a variance component, and conclusions extend to the population of levels. In the RCBD with one observation per cell, the F-test for treatments is the same whether blocks are fixed or random; in more complex designs (multi-site trials, split-plots) the choice changes which mean square is used as denominator, and mixed models are then used (Maxwell &amp; Delaney, 2004).</p>
+
+<p><strong>Other field designs.</strong> The <strong>Latin square</strong> blocks in two directions at once (rows and columns, e.g. a slope and an irrigation gradient), with each treatment once in every row and column. The <strong>split-plot</strong> design is used when one factor needs large plots (irrigation, tillage) and another can be applied to small sub-plots (variety, fertiliser): it has two error terms, one for main plots and one for sub-plots, and analysing it as a simple factorial gives wrong F-tests (Gomez &amp; Gomez, 1984).</p>
+
+<hr>
+
 <h2>📐 ANCOVA: Controlling for Confounds</h2>
 
-<p><strong>Analysis of Covariance</strong> (ANCOVA) extends ANOVA by incorporating one or more continuous <strong>covariates</strong> — variables that are not the primary focus of the study but that influence the dependent variable and, if uncontrolled, inflate the error term. By statistically adjusting for these covariates, ANCOVA achieves two critical goals: it removes confounding effects and increases statistical power (Tabachnick &amp; Fidell, 2019).</p>
+<p><strong>Analysis of Covariance</strong> (ANCOVA) extends ANOVA by incorporating one or more continuous <strong>covariates</strong> — variables that are not the primary focus of the study but that influence the dependent variable and, if uncontrolled, inflate the error term. By statistically adjusting for these covariates, ANCOVA achieves two goals: it increases statistical power and, in randomised experiments, corrects for chance imbalances in the covariate (Tabachnick &amp; Fidell, 2019). In <em>non-randomised</em> groups, covariate adjustment does not guarantee the removal of confounding: unmeasured confounders remain, and adjusting for a pre-existing group difference can even give contradictory answers (Lord's paradox; Lord, 1967).</p>
 
 <p>Consider a clinical trial comparing three physical therapy protocols for knee rehabilitation after ACL surgery. Patients' recovery scores after 8 weeks are the dependent variable, and the therapy protocol is the independent variable. However, patients differ in their baseline knee function before therapy begins — some entered the study with better initial mobility than others. Without controlling for this baseline difference, the error term is inflated and real treatment differences may be obscured. ANCOVA removes the variance attributable to baseline function, providing a cleaner and more powerful test of the treatment effect.</p>
 
 <p>The partition of variance in ANCOVA is:</p>
-<p style="text-align:center; font-size:1.05em;"><strong>SS<sub>Total</sub> = SS<sub>Treatment</sub> + SS<sub>Covariate</sub> + SS<sub>Error</sub></strong></p>
+<p class="formula"><strong>SS<sub>Total</sub> = SS<sub>Treatment</sub> + SS<sub>Covariate</sub> + SS<sub>Error</sub></strong></p>
+
+<p>This simple additive partition holds exactly only for sequential (Type I) sums of squares, with the covariate entered first; with the adjusted (Type III) sums of squares that most software prints by default, the components no longer add up exactly to SS<sub>Total</sub>, because the covariate and the treatment are slightly correlated.</p>
 
 <p>ANCOVA requires an additional assumption beyond the standard ANOVA assumptions: <strong>homogeneity of regression slopes</strong> — the relationship between the covariate and the dependent variable must be the same across all groups. If the regression slopes differ significantly across groups, ANCOVA is inappropriate and alternative approaches (such as including the group × covariate interaction in the model) are needed.</p>
 
@@ -275,11 +310,11 @@ H₁: At least one population mean differs from the others</p>
   <tbody>
     <tr><td><strong>1. Independence</strong></td><td>Observations are independent of each other — knowing one observation gives no information about another</td><td>Study design and randomization (no statistical test can fully verify this)</td><td><strong>Most critical assumption.</strong> Violation fundamentally invalidates the F-test. If observations are correlated (e.g., students in the same classroom, repeated measurements on the same subject), use repeated-measures ANOVA, mixed-effects models, or multilevel models instead.</td></tr>
     <tr><td><strong>2. Normality</strong></td><td>The residuals (not the raw data) are normally distributed within each group</td><td>Shapiro-Wilk test (preferred for n &lt; 50); Q-Q plots; skewness and kurtosis values</td><td>ANOVA is remarkably <em>robust</em> to violations of normality when sample sizes are moderate (n ≥ 15–20 per group) and approximately balanced, due to the Central Limit Theorem (Glass et al., 1972). For small samples with strong skewness or heavy tails, use the Kruskal-Wallis H test instead.</td></tr>
-    <tr><td><strong>3. Homoscedasticity</strong></td><td>The variance of residuals is equal across all groups (homogeneity of variance)</td><td>Levene's test (1960) based on deviations from group medians; Brown-Forsythe test (1974)</td><td>When violated, use <strong>Welch's ANOVA</strong> (Welch, 1951), which does not assume equal variances. Heteroscedasticity is <em>especially</em> dangerous when combined with unequal group sizes: when the larger group has the smaller variance, Type I error is inflated; when the larger group has the larger variance, power is reduced (Glass et al., 1972).</td></tr>
+    <tr><td><strong>3. Homoscedasticity</strong></td><td>The variance of residuals is equal across all groups (homogeneity of variance)</td><td>Levene's test (Levene, 1960: ANOVA on the absolute deviations from the group <em>means</em>); Brown-Forsythe test (Brown &amp; Forsythe, 1974: deviations from the group <em>medians</em>, more robust to skewness); residuals-versus-fitted plot</td><td>When violated, use <strong>Welch's ANOVA</strong> (Welch, 1951), which does not assume equal variances. Heteroscedasticity is <em>especially</em> dangerous when combined with unequal group sizes: when the larger group has the smaller variance, the test is liberal (Type I error inflated); when the larger group has the larger variance, it is conservative (power reduced) (Glass et al., 1972).</td></tr>
   </tbody>
 </table>
 
-<blockquote>🧠 <strong>The Robustness Insight:</strong> Glass, Peckham, and Sanders (1972) showed in their landmark review that ANOVA is remarkably robust to violations of normality, especially with balanced designs and moderate sample sizes. The most dangerous scenario is <em>heteroscedasticity combined with unequal sample sizes</em> — this is the one combination that can seriously distort results. The practical implication is clear: always check for equal variances (Levene's test), and when in doubt, use Welch's ANOVA, which is valid whether variances are equal or not (Delacre et al., 2019).</blockquote>
+<blockquote>🧠 <strong>The Robustness Insight:</strong> Glass, Peckham, and Sanders (1972) showed in their review that ANOVA is remarkably robust to violations of normality, especially with balanced designs and moderate sample sizes. The most dangerous scenario is <em>heteroscedasticity combined with unequal sample sizes</em> — this is the one combination that can seriously distort results. The practical implication is clear: always check for equal variances (Levene's test), and when in doubt, use Welch's ANOVA, which is valid whether variances are equal or not (Delacre et al., 2019).</blockquote>
 
 <h3>Diagnostic Workflow: A Step-by-Step Guide</h3>
 
@@ -299,67 +334,67 @@ H₁: At least one population mean differs from the others</p>
 
 <p><strong>1. Maintains Type I error control:</strong> Even with severely unequal variances and unequal sample sizes, Welch's ANOVA keeps the actual Type I error rate close to the nominal α, whereas classical ANOVA can inflate it to 10–15% or more (Delacre et al., 2019).</p>
 
-<p><strong>2. Negligible power loss:</strong> When variances <em>are</em> actually equal, Welch's ANOVA loses almost no statistical power compared to the classical F-test — typically less than 1% (Delacre et al., 2019).</p>
+<p><strong>2. Small power loss:</strong> When variances <em>are</em> actually equal, Welch's ANOVA loses very little statistical power compared to the classical F-test, except with very small groups (Delacre et al., 2019). On our teaching-method data, where the variances are almost equal, Welch's ANOVA gives F(2, 13.92) = 31.60, <em>p</em> &lt; .001, against F(2, 21) = 36.06 for the classical test — the same conclusion.</p>
 
 <p><strong>3. Complete robust pipeline:</strong> When paired with the <strong>Games-Howell post-hoc test</strong> (which also does not assume equal variances), Welch's ANOVA provides a complete analysis pipeline that is valid under a wider range of conditions.</p>
 
-<p>Given these properties, many modern statisticians — including Delacre et al. (2019) in their influential paper in the <em>International Review of Social Psychology</em> — recommend using Welch's ANOVA as the <em>default</em> approach, replacing the classical F-test entirely. The reasoning is compelling: Welch's test is valid whether variances are equal or not, so it provides correct conclusions under strictly more conditions than the classical test, at essentially no cost.</p>
+<p>Given these properties, many modern statisticians — including Delacre et al. (2019) in their influential paper in the <em>International Review of Social Psychology</em> — recommend using Welch's ANOVA as the <em>default</em> approach, replacing the classical F-test entirely. The reasoning is compelling: Welch's test is valid whether variances are equal or not, so it provides correct conclusions under strictly more conditions than the classical test, at little cost. Software defaults differ: in R, <code>oneway.test(y ~ group)</code> performs Welch's ANOVA by default (<code>var.equal = FALSE</code>), whereas <code>aov()</code> fits the classical model; in Python, <code>scipy.stats.f_oneway</code> performs the classical test unless <code>equal_var=False</code> is given; SPSS prints Welch's test when it is ticked under "Options".</p>
 
 <hr>
 
 <h2>📏 Effect Sizes: How Big Is the Difference?</h2>
 
-<p>Statistical significance alone is insufficient for scientific interpretation. A <em>p</em>-value tells you whether an effect <em>exists</em>, but not <em>how large</em> it is. With a large enough sample, even trivially small differences can be statistically significant. Conversely, with small samples, important practical differences may fail to reach significance. <strong>Effect sizes</strong> quantify the magnitude of differences and are essential for scientific interpretation, power analysis, and meta-analysis. The APA Publication Manual (7th ed.) mandates reporting effect sizes alongside significance tests (APA, 2020).</p>
+<p>A <em>p</em>-value says whether an effect is detectable, not <em>how large</em> it is (see the Hypothesis testing and Parametric tests lessons for the general argument). In ANOVA, <strong>effect sizes</strong> are expressed as proportions of variance explained, and the APA Publication Manual asks authors to report them alongside every F-test (American Psychological Association [APA], 2020).</p>
 
 <table>
   <thead>
     <tr><th>Measure</th><th>Formula</th><th>Interpretation and Benchmarks</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>η² (eta squared)</strong></td><td>SS<sub>Effect</sub> / SS<sub>Total</sub></td><td>Proportion of total variance explained by the factor. Simple and intuitive, but positively biased — it systematically overestimates the population effect, especially with small samples. Cohen's (1988) benchmarks: .01 = small, .06 = medium, .14 = large.</td></tr>
-    <tr><td><strong>Partial η²</strong></td><td>SS<sub>Effect</sub> / (SS<sub>Effect</sub> + SS<sub>Error</sub>)</td><td>Proportion of variance explained by a factor <em>after removing variance attributable to other factors</em>. Standard in factorial designs. Important note: SPSS reports partial η² by default and labels it simply "eta squared" — a common source of confusion (Richardson, 2011).</td></tr>
+    <tr><td><strong>η² (eta squared)</strong></td><td>SS<sub>Effect</sub> / SS<sub>Total</sub></td><td>Proportion of total variance explained by the factor. Simple and intuitive, but positively biased — it systematically overestimates the population effect, especially with small samples. Cohen (1988) benchmarks: .01 = small, .06 = medium, .14 = large.</td></tr>
+    <tr><td><strong>Partial η²</strong></td><td>SS<sub>Effect</sub> / (SS<sub>Effect</sub> + SS<sub>Error</sub>)</td><td>Proportion of variance explained by a factor <em>after removing variance attributable to other factors</em>. Standard in factorial designs. In a one-way design it equals η². SPSS (GLM) reports partial η² — labelled "Partial Eta Squared" in current versions, but printed as "eta squared" in older ones, which caused much confusion (Richardson, 2011).</td></tr>
     <tr><td><strong>ω² (omega squared)</strong></td><td>(SS<sub>B</sub> − (k−1) × MS<sub>W</sub>) / (SS<sub>T</sub> + MS<sub>W</sub>)</td><td>Less biased population estimator than η². Recommended for population-level inference and meta-analysis (Lakens, 2013). Can produce negative values when F &lt; 1 (conventionally set to 0, indicating zero effect).</td></tr>
     <tr><td><strong>Cohen's <em>f</em></strong></td><td>√(η² / (1 − η²))</td><td>Used primarily for <em>a priori</em> power analysis with G*Power or similar software. Benchmarks: 0.10 = small, 0.25 = medium, 0.40 = large (Cohen, 1988).</td></tr>
   </tbody>
 </table>
 
-<p>For our teaching methods example: η² = .801 and ω² = .774, both indicating a very large effect. Teaching method explains approximately 77–80% of the variance in exam scores — a remarkably strong finding that would have clear practical implications for curriculum design.</p>
+<p>For our teaching methods example: η² = .774 and ω² = .745, both indicating a very large effect (Cohen's <em>f</em> = √(0.774 / 0.226) = 1.85). Teaching method explains roughly 75% of the variance in exam scores in these hypothetical data; effects this large are rare in real educational research.</p>
 
 <hr>
 
 <h2>⚡ Statistical Power and Sample Size Planning</h2>
 
-<p>Statistical <strong>power</strong> — the probability of correctly rejecting H₀ when it is false — is one of the most neglected aspects of research design. An underpowered study risks failing to detect real effects (Type II error), wasting resources and potentially leading to the erroneous conclusion that a treatment is ineffective. Cohen (1988) recommended a minimum power of .80 (80% chance of detecting a real effect), and many journals now require <em>a priori</em> power analyses as part of the research design.</p>
+<p>Statistical <strong>power</strong> — the probability of rejecting H₀ when it is false — and the conventional target of .80 are explained in the Hypothesis testing lesson. Here we only show how it applies to ANOVA.</p>
 
-<p>For one-way ANOVA, four quantities are interrelated: sample size (N), number of groups (k), effect size (Cohen's <em>f</em>), significance level (α), and power (1 − β). Fixing any four determines the fifth. Using Cohen's (1988) guidelines for a 3-group one-way ANOVA at α = .05 and power = .80:</p>
+<p>For one-way ANOVA, five quantities are interrelated: sample size (N), number of groups (k), effect size (Cohen's <em>f</em>), significance level (α), and power (1 − β). Fixing any four determines the fifth. Using Cohen (1988) guidelines for a 3-group one-way ANOVA at α = .05 and power = .80 (exact noncentral-F calculation, as in G*Power):</p>
 
 <table>
   <thead>
     <tr><th>Expected Effect</th><th>Cohen's <em>f</em></th><th>n per group</th><th>Total N</th></tr>
   </thead>
   <tbody>
-    <tr><td>Small (η² = .01)</td><td>0.10</td><td>322</td><td>966</td></tr>
-    <tr><td>Medium (η² = .06)</td><td>0.25</td><td>52</td><td>156</td></tr>
-    <tr><td>Large (η² = .14)</td><td>0.40</td><td>21</td><td>63</td></tr>
+    <tr><td>Small (η² = .01)</td><td>0.10</td><td>323</td><td>969</td></tr>
+    <tr><td>Medium (η² = .06)</td><td>0.25</td><td>53</td><td>159</td></tr>
+    <tr><td>Large (η² = .14)</td><td>0.40</td><td>22</td><td>66</td></tr>
   </tbody>
 </table>
 
-<p>These numbers are sobering. Detecting a small effect across three groups requires nearly 1,000 subjects — far more than most studies employ. This is why underpowered studies are endemic in fields that routinely use small samples. A landmark analysis by Cohen (1962) found that the median power of studies published in the <em>Journal of Abnormal and Social Psychology</em> was only .48 for detecting medium effects — barely better than a coin flip. Decades later, meta-analyses have confirmed that statistical power remains chronically low in many fields (Maxwell, 2004). Planning sample size <em>before</em> collecting data — using tools like G*Power (Faul et al., 2007) — is not optional; it is an ethical obligation.</p>
+<p>Detecting a small effect across three groups requires nearly 1,000 subjects — far more than most studies employ, which is why low power is common in fields that use small samples (Cohen, 1962; Maxwell, 2004). In field trials the same logic applies to the number of blocks: with 3 or 4 blocks, only large differences between treatments can be detected. Planning sample size <em>before</em> collecting data — with G*Power (Faul et al., 2007) or R's <code>pwr</code> package — should be part of every protocol.</p>
 
 <hr>
 
 <h2>📝 APA Reporting Guidelines</h2>
 
-<p>The American Psychological Association Publication Manual (APA, 2020) requires that ANOVA results include the F-statistic, both degrees of freedom, the exact <em>p</em>-value (or <em>p</em> &lt; .001 for very small values), and at least one effect size measure. Below are model templates for reporting different ANOVA designs:</p>
+<p>The American Psychological Association Publication Manual (American Psychological Association, 2020) requires that ANOVA results include the F-statistic, both degrees of freedom, the exact <em>p</em>-value (or <em>p</em> &lt; .001 for very small values), and at least one effect size measure. Below are model templates for reporting different ANOVA designs:</p>
 
 <h3>One-Way ANOVA</h3>
-<p><em>"A one-way ANOVA revealed a statistically significant effect of teaching method on exam scores, F(2, 21) = 42.24, p &lt; .001, η² = .80. Post-hoc Tukey HSD comparisons indicated that the simulation-based method (M = 85.63, SD = 4.03) produced significantly higher scores than both the flipped classroom (M = 78.00, SD = 3.78, p &lt; .001) and traditional lecture (M = 67.50, SD = 4.90, p &lt; .001). The flipped classroom also significantly outperformed the traditional lecture (p &lt; .001)."</em></p>
+<p><em>"A one-way ANOVA revealed a statistically significant effect of teaching method on exam scores, F(2, 21) = 36.06, p &lt; .001, η² = .77, ω² = .74. Post-hoc Tukey HSD comparisons indicated that the simulation-based method (M = 85.63, SD = 4.14) produced significantly higher scores than both the flipped classroom (M = 78.00, SD = 3.93, p = .005) and traditional lecture (M = 67.50, SD = 4.75, p &lt; .001). The flipped classroom also significantly outperformed the traditional lecture (p &lt; .001)."</em></p>
 
 <h3>Two-Way Factorial ANOVA</h3>
 <p><em>"A 3 × 2 factorial ANOVA revealed a significant main effect of teaching method, F(2, 42) = 38.15, p &lt; .001, partial η² = .65, and a significant main effect of prior experience, F(1, 42) = 12.40, p = .001, partial η² = .23. The method × experience interaction was also significant, F(2, 42) = 4.87, p = .013, partial η² = .19, indicating that the advantage of simulation-based instruction over traditional lecture was greater for students without prior statistics experience."</em></p>
 
 <h3>Welch's ANOVA</h3>
-<p><em>"Because Levene's test indicated unequal variances, F(2, 21) = 5.88, p = .009, Welch's ANOVA was used. The test revealed a significant effect of teaching method on exam scores, Welch's F(2, 13.22) = 39.71, p &lt; .001, est. ω² = .77. Games-Howell post-hoc tests confirmed that all pairwise differences were significant (all ps &lt; .01)."</em></p>
+<p><em>"Welch's ANOVA was used as the default analysis, without a preliminary test of equal variances (Levene's test, reported for information: F(2, 21) = 0.21, p = .81). The test revealed a significant effect of teaching method on exam scores, Welch's F(2, 13.92) = 31.60, p &lt; .001, est. ω² = .72. Games-Howell post-hoc tests showed that all pairwise differences were significant (Traditional–Flipped p &lt; .001, Traditional–Simulation p &lt; .001, Flipped–Simulation p = .005)."</em> (Values computed on the same hypothetical data as the one-way example.)</p>
 
 <h3>Repeated-Measures ANOVA</h3>
 <p><em>"A repeated-measures ANOVA with Greenhouse-Geisser correction (Mauchly's test: χ²(2) = 8.41, p = .015, ε = .72) revealed a significant effect of time on depression scores, F(1.44, 34.56) = 22.18, p &lt; .001, partial η² = .48. Bonferroni-adjusted pairwise comparisons showed significant reductions from baseline to 4 weeks (p = .003) and from baseline to 12 weeks (p &lt; .001), but not from 4 to 12 weeks (p = .112)."</em></p>
@@ -376,6 +411,7 @@ H₁: At least one population mean differs from the others</p>
     <tr><td>One factor, independent groups</td><td><strong>One-way ANOVA</strong></td><td>Comparing 3+ independent groups on one dependent variable (e.g., three teaching methods).</td></tr>
     <tr><td>Two factors, independent groups</td><td><strong>Two-way (factorial) ANOVA</strong></td><td>Two crossed factors (e.g., teaching method × prior experience). Tests two main effects + one interaction.</td></tr>
     <tr><td>Three+ factors, independent groups</td><td><strong>Higher-order factorial ANOVA</strong></td><td>Three or more crossed factors. Tests all main effects, two-way interactions, three-way interactions, etc. Interpretation becomes complex with higher-order interactions.</td></tr>
+    <tr><td>One factor, plots grouped in homogeneous blocks</td><td><strong>RCBD ANOVA</strong> (two-way without interaction)</td><td>Field trials: each treatment once per block (e.g. four nitrogen doses × four blocks). Removes the block-to-block variation from the error term.</td></tr>
     <tr><td>One factor, same subjects</td><td><strong>Repeated-measures ANOVA</strong></td><td>Same subjects measured at 3+ time points or under 3+ conditions. Requires sphericity check.</td></tr>
     <tr><td>Two factors: one between, one within</td><td><strong>Mixed (split-plot) ANOVA</strong></td><td>Groups differ on one factor (between-subjects) and are measured repeatedly on another (within-subjects). Example: treatment group × time.</td></tr>
     <tr><td>One factor + continuous covariate</td><td><strong>ANCOVA</strong></td><td>Controls for a continuous confounding variable (e.g., baseline score). Increases power and reduces bias.</td></tr>
@@ -392,21 +428,84 @@ H₁: At least one population mean differs from the others</p>
 
 <p>ANOVA's versatility is demonstrated by its ubiquitous application across virtually every empirical discipline. Below are illustrative examples of how different fields employ ANOVA designs to answer critical research questions:</p>
 
-<p><strong>Medicine and Clinical Trials:</strong> A multinational Phase III trial compares three dosages of a new antihypertensive drug plus placebo across 400 patients at hospitals in Tokyo, São Paulo, London, and Toronto. One-way ANOVA (or Welch's ANOVA if variances differ across dosage groups) tests whether mean blood pressure reduction differs across the four groups. If the trial also stratifies by sex and age group, a factorial ANOVA reveals whether the drug's efficacy depends on patient demographics — information critical for personalized medicine.</p>
+<p><strong>Medicine and Clinical Trials:</strong> A hypothetical multinational Phase III trial compares three dosages of a new antihypertensive drug plus placebo across 400 patients at hospitals in Tokyo, São Paulo, London, and Toronto. One-way ANOVA (or Welch's ANOVA if variances differ across dosage groups) tests whether mean blood pressure reduction differs across the four groups. If the trial also stratifies by sex and age group, a factorial ANOVA reveals whether the drug's efficacy depends on patient demographics — information critical for personalized medicine.</p>
 
-<p><strong>Psychology and Cognitive Science:</strong> A memory researcher at the University of Toronto measures recall accuracy under three encoding conditions (visual, auditory, kinesthetic) with each participant tested in all three conditions on different days. Repeated-measures ANOVA, with sphericity correction, tests whether encoding modality affects recall while controlling for individual differences in baseline memory ability.</p>
+<p><strong>Psychology and Cognitive Science:</strong> A memory researcher measures recall accuracy under three encoding conditions (visual, auditory, kinesthetic) with each participant tested in all three conditions on different days. Repeated-measures ANOVA, with sphericity correction, tests whether encoding modality affects recall while controlling for individual differences in baseline memory ability.</p>
 
-<p><strong>Agriculture and Food Science:</strong> Agricultural researchers at CIMMYT (International Maize and Wheat Improvement Center) in Mexico test four wheat cultivars across three irrigation regimes in a 4 × 3 factorial design replicated at field stations in India, Kenya, and Australia. The factorial ANOVA reveals not only whether cultivar and irrigation each affect yield, but whether certain cultivars perform disproportionately well under drought conditions — the cultivar × irrigation interaction — information vital for food security in water-stressed regions.</p>
+<p><strong>Agriculture and Food Science:</strong> Wheat breeders test four cultivars across three irrigation regimes in a 4 × 3 factorial design, often laid out as a split-plot (irrigation on main plots, cultivars on sub-plots) and repeated over several sites and years. The ANOVA reveals not only whether cultivar and irrigation each affect yield, but whether certain cultivars perform disproportionately well under drought conditions — the cultivar × irrigation interaction — information vital for food security in water-stressed regions.</p>
 
-<p><strong>Manufacturing and Quality Control:</strong> An engineer at a semiconductor fabrication plant in Dresden tests whether chip defect rates differ across three production shifts (day, evening, night) while controlling for the baseline contamination level of each cleanroom batch. ANCOVA removes the effect of contamination, providing a cleaner test of whether the shift itself — and its associated human factors — contributes to defect rates.</p>
+<p><strong>Manufacturing and Quality Control:</strong> An engineer at a semiconductor fabrication plant tests whether chip defect rates differ across three production shifts (day, evening, night) while controlling for the baseline contamination level of each cleanroom batch. ANCOVA removes the effect of contamination, providing a cleaner test of whether the shift itself — and its associated human factors — contributes to defect rates.</p>
 
 <p><strong>Environmental Science:</strong> Ecologists measuring biodiversity (species richness) across four habitat types (primary forest, secondary forest, plantation, grassland) at 12 sites spanning three continents use one-way ANOVA to test whether habitat type predicts biodiversity. If the same sites are surveyed across wet and dry seasons, a mixed ANOVA with habitat as the between-subjects factor and season as the within-subjects factor captures both spatial and temporal variation.</p>
 
 <hr>
 
+<h2>🇩🇿 Algerian Context</h2>
+
+<p>ANOVA is the everyday tool of variety and fertiliser trials in Algeria — at the stations of the Institut technique des grandes cultures (ITGC) and the Institut national de la recherche agronomique d'Algérie (INRAA), and in Master's and doctoral theses on durum wheat, barley and legumes of the Tell and the Hauts Plateaux. Rainfed plots in the cereal belt are heterogeneous (depth and stoniness of calcareous soils, slope, previous crop), so trials are laid out in randomised complete blocks. Two habits seen in many theses deserve attention: letter groupings produced by Duncan's or Newman-Keuls tests, which do not control the family-wise error rate, and pairwise comparisons of fertiliser <em>doses</em>, for which a response curve is more informative.</p>
+
+<h3>Worked example: nitrogen doses on durum wheat near Sétif (hypothetical data)</h3>
+
+<p>Four nitrogen doses (0, 40, 80 and 120 kg N/ha) are tested on durum wheat in an RCBD with 4 blocks laid out across a slope on the Sétif high plains. Grain yields in quintals per hectare (q/ha):</p>
+
+<table>
+  <thead>
+    <tr><th>Dose (kg N/ha)</th><th>Block I</th><th>Block II</th><th>Block III</th><th>Block IV</th><th>Dose total</th><th>Dose mean</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>0</td><td>20.0</td><td>18.4</td><td>16.2</td><td>17.4</td><td>72.0</td><td>18.00</td></tr>
+    <tr><td>40</td><td>22.3</td><td>25.3</td><td>21.7</td><td>20.7</td><td>90.0</td><td>22.50</td></tr>
+    <tr><td>80</td><td>27.9</td><td>27.0</td><td>21.0</td><td>26.0</td><td>101.9</td><td>25.48</td></tr>
+    <tr><td>120</td><td>26.2</td><td>29.8</td><td>23.6</td><td>26.4</td><td>106.0</td><td>26.50</td></tr>
+    <tr><td>Block total</td><td>96.4</td><td>100.5</td><td>82.5</td><td>90.5</td><td>369.9</td><td>23.12</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Sums of squares</strong> (correction term CF = 369.9² / 16 = 8551.63; ΣY² = 8793.33):</p>
+<p>SS<sub>Total</sub> = 8793.33 − 8551.63 = <strong>241.70</strong><br>
+SS<sub>Doses</sub> = (72.0² + 90.0² + 101.9² + 106.0²) / 4 − CF = 8725.90 − 8551.63 = <strong>174.28</strong><br>
+SS<sub>Blocks</sub> = (96.4² + 100.5² + 82.5² + 90.5²) / 4 − CF = 8597.43 − 8551.63 = <strong>45.80</strong><br>
+SS<sub>Error</sub> = 241.70 − 174.28 − 45.80 = <strong>21.63</strong></p>
+
+<table>
+  <thead>
+    <tr><th>Source</th><th>SS</th><th>df</th><th>MS</th><th>F</th><th><em>p</em></th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Blocks</td><td>45.80</td><td>3</td><td>15.27</td><td>6.35</td><td>.013</td></tr>
+    <tr><td>Nitrogen doses</td><td>174.28</td><td>3</td><td>58.09</td><td>24.18</td><td>&lt; .001</td></tr>
+    <tr><td>Error</td><td>21.63</td><td>9</td><td>2.403</td><td>—</td><td>—</td></tr>
+    <tr><td>Total</td><td>241.70</td><td>15</td><td>—</td><td>—</td><td>—</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Decision.</strong> F<sub>0.05; 3, 9</sub> = 3.86. The dose effect is highly significant (F = 24.18, <em>p</em> = .0001; partial η² = 174.28 / (174.28 + 21.63) = 0.89), and the blocks also differ (F = 6.35, <em>p</em> = .013), so blocking was justified. The coefficient of variation, CV = √2.403 / 23.12 = 6.7 %, is normal for a cereal field trial. Shapiro-Wilk on the 16 residuals: W = 0.930, <em>p</em> = .24.</p>
+
+<p><strong>What blocking gained.</strong> Analysed wrongly as a completely randomised design, the block variation stays in the error: MS<sub>Error</sub> = (45.80 + 21.63) / 12 = 5.62 instead of 2.40, and F falls from 24.18 to 10.34. The relative efficiency of the RCBD, RE = [3 × 15.27 + 4 × 3 × 2.403] / (15 × 2.403) = 2.07, means that a CRD would have needed about twice as many plots for the same precision (Gomez &amp; Gomez, 1984).</p>
+
+<p><strong>Comparisons of doses.</strong> Tukey HSD = q<sub>0.05; 4, 9</sub> × √(MS<sub>E</sub>/b) = 4.415 × √(2.403/4) = <strong>3.42</strong> q/ha; Fisher's LSD = t<sub>0.025; 9</sub> × √(2 MS<sub>E</sub>/b) = 2.262 × 1.096 = <strong>2.48</strong> q/ha.</p>
+
+<table>
+  <thead>
+    <tr><th>Comparison (kg N/ha)</th><th>Difference (q/ha)</th><th>Tukey <em>p</em></th><th>LSD <em>p</em> (unadjusted)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>40 vs 0</td><td>4.50</td><td>.012</td><td>.003</td></tr>
+    <tr><td>80 vs 0</td><td>7.48</td><td>&lt; .001</td><td>&lt; .001</td></tr>
+    <tr><td>120 vs 0</td><td>8.50</td><td>&lt; .001</td><td>&lt; .001</td></tr>
+    <tr><td>80 vs 40</td><td>2.98</td><td>.092</td><td>.024</td></tr>
+    <tr><td>120 vs 40</td><td>4.00</td><td>.023</td><td>.005</td></tr>
+    <tr><td>120 vs 80</td><td>1.03</td><td>.79</td><td>.37</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Interpretation.</strong> With Tukey, the groupings are 120 kg (a), 80 kg (ab), 40 kg (b), 0 kg (c); with the unadjusted LSD, 80 and 40 kg would be declared different (2.98 &gt; 2.48), a decision Tukey does not support with only 4 blocks. Both methods agree that going from 80 to 120 kg N/ha brings no detectable gain (1.0 q/ha, Tukey <em>p</em> = .79): in these hypothetical data the response flattens beyond about 80 kg N/ha. Because nitrogen dose is a <em>quantitative</em> factor, the better next step is to fit a response curve (linear and quadratic contrasts, or a regression of yield on dose) and to look for the economic optimum, rather than to compare doses two by two. In a real trial, the conclusion would also have to be repeated over several years, given the large year-to-year rainfall variation of the high plains.</p>
+
+<hr>
+
 <h2>⚠️ Common Mistakes and How to Avoid Them</h2>
 
-<p><strong>1. Running multiple t-tests instead of ANOVA.</strong> This inflates the family-wise Type I error rate dramatically. With 5 groups, 10 pairwise t-tests at α = .05 yield a 40% chance of at least one false positive. Always use ANOVA first as the omnibus test, then proceed to post-hoc comparisons only if the F-test is significant.</p>
+<p><strong>1. Running multiple t-tests instead of ANOVA.</strong> This inflates the family-wise Type I error rate dramatically. With 5 groups, 10 pairwise t-tests at α = .05 yield about a 40% chance of at least one false positive (1 − 0.95¹⁰ = 0.40, if the tests were independent). Use ANOVA as the omnibus test and a multiple-comparison procedure that controls the FWER (Tukey HSD, Dunnett, Holm) for the pairwise questions.</p>
 
 <p><strong>2. Ignoring the interaction in factorial designs.</strong> If a significant interaction exists, interpreting main effects alone can be misleading or meaningless. Always examine the interaction <em>first</em>. If it is significant, analyze simple effects; if it is not significant, proceed to interpret main effects (Maxwell &amp; Delaney, 2004).</p>
 
@@ -416,9 +515,9 @@ H₁: At least one population mean differs from the others</p>
 
 <p><strong>5. Forgetting to check assumptions before analysis.</strong> Always test normality (Shapiro-Wilk test on residuals) and homoscedasticity (Levene's test) before choosing between classical ANOVA, Welch's ANOVA, or a non-parametric alternative. The diagnostic workflow should be habitual, not an afterthought.</p>
 
-<p><strong>6. Conducting post-hoc tests after a non-significant ANOVA.</strong> Post-hoc multiple comparisons are only justified when the omnibus F-test is significant. A non-significant ANOVA means there is insufficient evidence that any group means differ — running post-hoc tests at this point amounts to data-dredging and invalidates error control.</p>
+<p><strong>6. Believing that every post-hoc test needs a significant F first — or using unprotected LSD, Duncan or SNK.</strong> Tukey HSD, Bonferroni, Holm, Dunnett, Scheffé and Games-Howell control the FWER by themselves and may be applied (and planned) whatever the result of the F-test; gating them on a significant F only makes them more conservative (Hsu, 1996). The "significant F first" rule applies to Fisher's LSD, which has no multiplicity correction of its own, and even protected LSD is safe only with three groups. Duncan's and Newman-Keuls tests do not control the FWER and should be avoided; and when the factor is a quantitative dose, use contrasts or a response curve instead of letter groupings.</p>
 
-<p><strong>7. Confusing η² with partial η².</strong> In factorial designs, η² (proportion of total variance) and partial η² (proportion of variance not explained by other factors) can differ substantially. SPSS reports partial η² by default but may label it ambiguously. Always clarify which measure you are reporting (Richardson, 2011).</p>
+<p><strong>7. Confusing η² with partial η².</strong> In factorial designs, η² (proportion of total variance) and partial η² (proportion of variance not explained by other factors) can differ substantially. SPSS reports partial η² ("Partial Eta Squared"; older versions printed it as "eta squared"). Always state which measure you are reporting (Richardson, 2011).</p>
 
 <p><strong>8. Neglecting power analysis and sample size planning.</strong> Many published studies are severely underpowered, particularly for detecting small-to-medium effects. Conduct an <em>a priori</em> power analysis using G*Power or similar tools before collecting data. An underpowered study that finds "no significant difference" cannot distinguish between "no real effect" and "insufficient evidence" (Cohen, 1988).</p>
 
@@ -428,13 +527,27 @@ H₁: At least one population mean differs from the others</p>
 
 <p>Fisher's Analysis of Variance is, at its core, a framework for thinking about evidence. It asks a deceptively simple question: of all the variability we observe in an experiment, how much is attributable to our deliberate manipulation — the treatment, the intervention, the independent variable — and how much is just noise? When the signal overwhelms the noise, when the F-ratio is large and the p-value is small, we have evidence that our manipulation <em>matters</em>.</p>
 
-<p>From its origins in the wheat fields of Rothamsted to its ubiquitous application in modern clinical trials, psychological experiments, agricultural research, industrial quality control, and ecological surveys, ANOVA remains the most widely used statistical method for comparing group means. Its extensions — factorial designs that reveal interactions, repeated-measures designs that harness within-subject power, ANCOVA that controls for confounds, MANOVA that handles multiple outcomes — form a coherent family of tools that can handle virtually any experimental design. And when its assumptions are violated, robust alternatives like Welch's ANOVA and non-parametric tests like Kruskal-Wallis ensure that valid conclusions are always within reach.</p>
+<p>From its origins in the wheat fields of Rothamsted to its ubiquitous application in modern clinical trials, psychological experiments, agricultural research, industrial quality control, and ecological surveys, ANOVA remains the standard method for comparing group means. Its extensions — block designs that remove field heterogeneity, factorial designs that reveal interactions, repeated-measures designs that harness within-subject power, ANCOVA that adjusts for covariates, MANOVA that handles multiple outcomes — form a coherent family of tools for most experimental designs. And when its assumptions are violated, alternatives like Welch's ANOVA and the Kruskal-Wallis test are available.</p>
 
 <p>But the deepest lesson of ANOVA is not computational — it is philosophical. Fisher understood that the quality of statistical analysis depends entirely on the quality of experimental design. Randomization protects against confounds. Replication provides the error term against which treatment effects are evaluated. Blocking reduces noise and increases power. These principles — conceived in agricultural fields a century ago — remain the bedrock of every well-designed experiment today.</p>
 
-<p>As Fisher himself wrote in <em>The Design of Experiments</em>: "To consult the statistician after an experiment is finished is often merely to ask him to conduct a post-mortem examination. He can perhaps say what the experiment died of." The lesson is clear — ANOVA is not merely a calculation to be performed after data are collected. It is a way of thinking about experiments from their inception, through their design, to their analysis and the interpretation of results. To master ANOVA is to master the logic of experimental science itself.</p>
+<p>Fisher (1938) warned that consulting a statistician only after an experiment is finished amounts to asking for a post-mortem: at best, the statistician can say what the experiment died of. ANOVA is therefore not merely a calculation performed after data are collected: the choice of blocks, replicates and treatments made before sowing determines which analysis is possible and how much it can reveal.</p>
 
 <hr>
+
+<h2>✏️ Self-check</h2>
+
+<details class="self-check"><summary>1. Why not simply run all pairwise t-tests when comparing 5 fertilisers?</summary><p>With 5 groups there are 10 pairs. At α = 0.05 per test, the probability of at least one false positive (family-wise error rate) is about 1 − 0.95¹⁰ = 0.40 if the tests were independent. ANOVA tests all means in one F-test at α, and a procedure such as Tukey HSD then controls the FWER for the pairwise comparisons.</p></details>
+
+<details class="self-check"><summary>2. Three varieties, n = 5 plots each: SS<sub>Between</sub> = 60, SS<sub>Within</sub> = 48. Compute F and η², and decide at α = 0.05 (F<sub>0.05; 2, 12</sub> = 3.89).</summary><p>df<sub>B</sub> = 2, df<sub>W</sub> = 15 − 3 = 12. MS<sub>B</sub> = 60 / 2 = 30; MS<sub>W</sub> = 48 / 12 = 4; F = 30 / 4 = 7.5 &gt; 3.89, so H₀ is rejected (<em>p</em> ≈ .008). η² = 60 / (60 + 48) = 0.56.</p></details>
+
+<details class="self-check"><summary>3. Your analysis gives F not significant (p = .09). May you still run Tukey HSD? And Fisher's LSD?</summary><p>Tukey HSD controls the family-wise error rate by itself, so it may be run (and is valid) whatever the F-test result — it will usually find no significant pair either. Fisher's LSD has no multiplicity correction: it is acceptable only as a "protected" test after a significant F, so here it must not be used.</p></details>
+
+<details class="self-check"><summary>4. In the Sétif nitrogen trial, what would have happened if the 4 blocks had been ignored?</summary><p>The block variation (SS = 45.80) would have stayed in the error: MS<sub>Error</sub> would rise from 2.40 (df 9) to 5.62 (df 12), and F for doses would fall from 24.18 to 10.34. The relative efficiency of 2.07 means that a completely randomised design would need about twice as many plots to reach the same precision.</p></details>
+
+<details class="self-check"><summary>5. Which assumption of ANOVA matters most, and what do Levene's and the Brown-Forsythe tests check?</summary><p>Independence of observations is the most critical: it is ensured by randomisation and cannot be repaired afterwards. Levene's test (ANOVA on absolute deviations from the group means) and the Brown-Forsythe test (deviations from the group medians, more robust) check the homogeneity of variances. If variances differ, especially with unequal group sizes, use Welch's ANOVA with Games-Howell comparisons.</p></details>
+
+<details class="self-check"><summary>6. Why is η² = .774 but ω² = .745 for the teaching-method example?</summary><p>η² is the proportion of variance explained <em>in the sample</em> and is biased upwards, because SS<sub>Between</sub> also contains chance variation. ω² subtracts the part expected by chance, (k − 1) × MS<sub>W</sub>: (1325.08 − 2 × 18.375) / (1710.96 + 18.375) = 0.745. The difference shrinks as the sample size grows.</p></details>
 
 <h2>📚 References</h2>
 
@@ -450,9 +563,13 @@ H₁: At least one population mean differs from the others</p>
 
 <p>Faul, F., Erdfelder, E., Lang, A.-G., &amp; Buchner, A. (2007). G*Power 3: A flexible statistical power analysis program for the social, behavioral, and biomedical sciences. <em>Behavior Research Methods</em>, <em>39</em>(2), 175–191. https://doi.org/10.3758/BF03193146</p>
 
+<p>Fisher, R. A. (1922). On the interpretation of χ² from contingency tables, and the calculation of P. <em>Journal of the Royal Statistical Society</em>, <em>85</em>(1), 87–94.</p>
+
 <p>Fisher, R. A. (1925). <em>Statistical methods for research workers</em>. Oliver and Boyd.</p>
 
 <p>Fisher, R. A. (1935). <em>The design of experiments</em>. Oliver and Boyd.</p>
+
+<p>Fisher, R. A. (1938). Presidential address to the first Indian Statistical Congress. <em>Sankhyā</em>, <em>4</em>(1), 14–17.</p>
 
 <p>Fisher, R. A., &amp; Mackenzie, W. A. (1923). Studies in crop variation. II. The manurial response of different potato varieties. <em>Journal of Agricultural Science</em>, <em>13</em>(3), 311–320. https://doi.org/10.1017/S0021859600003592</p>
 
@@ -460,9 +577,13 @@ H₁: At least one population mean differs from the others</p>
 
 <p>Glass, G. V., Peckham, P. D., &amp; Sanders, J. R. (1972). Consequences of failure to meet assumptions underlying the fixed effects analyses of variance and covariance. <em>Review of Educational Research</em>, <em>42</em>(3), 237–288. https://doi.org/10.3102/00346543042003237</p>
 
+<p>Gomez, K. A., &amp; Gomez, A. A. (1984). <em>Statistical procedures for agricultural research</em> (2nd ed.). Wiley.</p>
+
 <p>Greenhouse, S. W., &amp; Geisser, S. (1959). On methods in the analysis of profile data. <em>Psychometrika</em>, <em>24</em>(2), 95–112. https://doi.org/10.1007/BF02289823</p>
 
 <p>Holm, S. (1979). A simple sequentially rejective multiple test procedure. <em>Scandinavian Journal of Statistics</em>, <em>6</em>(2), 65–70.</p>
+
+<p>Hsu, J. C. (1996). <em>Multiple comparisons: Theory and methods</em>. Chapman &amp; Hall.</p>
 
 <p>Huynh, H., &amp; Feldt, L. S. (1976). Estimation of the Box correction for degrees of freedom from sample data in randomized block and split-plot designs. <em>Journal of Educational Statistics</em>, <em>1</em>(1), 69–82. https://doi.org/10.3102/10769986001001069</p>
 
@@ -480,6 +601,10 @@ H₁: At least one population mean differs from the others</p>
 
 <p>Levene, H. (1960). Robust tests for equality of variances. In I. Olkin (Ed.), <em>Contributions to probability and statistics: Essays in honor of Harold Hotelling</em> (pp. 278–292). Stanford University Press.</p>
 
+<p>Lord, F. M. (1967). A paradox in the interpretation of group comparisons. <em>Psychological Bulletin</em>, <em>68</em>(5), 304–305. https://doi.org/10.1037/h0025105</p>
+
+<p>Mauchly, J. W. (1940). Significance test for sphericity of a normal <em>n</em>-variate distribution. <em>Annals of Mathematical Statistics</em>, <em>11</em>(2), 204–209.</p>
+
 <p>Maxwell, S. E. (2004). The persistence of underpowered studies in psychological research: Causes, consequences, and remedies. <em>Psychological Methods</em>, <em>9</em>(2), 147–163. https://doi.org/10.1037/1082-989X.9.2.147</p>
 
 <p>Maxwell, S. E., &amp; Delaney, H. D. (2004). <em>Designing experiments and analyzing data: A model comparison perspective</em> (2nd ed.). Lawrence Erlbaum Associates.</p>
@@ -495,3 +620,5 @@ H₁: At least one population mean differs from the others</p>
 <p>Tukey, J. W. (1953). <em>The problem of multiple comparisons</em>. Unpublished manuscript, Princeton University.</p>
 
 <p>Welch, B. L. (1951). On the comparison of several mean values: An alternative approach. <em>Biometrika</em>, <em>38</em>(3/4), 330–336. https://doi.org/10.1093/biomet/38.3-4.330</p>
+
+<p>Wishart, J. (1934). Statistics in agricultural research (with discussion). <em>Supplement to the Journal of the Royal Statistical Society</em>, <em>1</em>(1), 26–61.</p>

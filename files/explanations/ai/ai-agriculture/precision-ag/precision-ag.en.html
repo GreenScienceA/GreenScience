@@ -1,26 +1,38 @@
 <h2>📡 Precision Agriculture: When Every Square Meter Gets Its Own Prescription</h2>
 
-<p>For thousands of years, farming operated on a simple but wasteful assumption: <em>treat the whole field the same</em>. A farmer would spread the same amount of fertilizer, apply the same volume of water, and spray the same dose of pesticide across every hectare — even though the soil in the northeast corner might be sandy and nutrient-poor while the southwest is clay-rich and waterlogged. Imagine a doctor prescribing the same medicine at the same dose to every patient in a hospital, regardless of their condition. That is essentially what <strong>uniform field management</strong> does — and it wastes resources, pollutes the environment, and leaves yield potential on the table.</p>
+<p>For thousands of years, farming operated on a simple but wasteful assumption: <em>treat the whole field the same</em>. A farmer would spread the same amount of fertiliser, apply the same volume of water and spray the same dose of pesticide across every hectare — even though the soil in the northeast corner might be sandy and nutrient-poor while the southwest is clay-rich and waterlogged. Imagine a doctor prescribing the same medicine at the same dose to every patient in a hospital, regardless of their condition. That is essentially what <strong>uniform field management</strong> does — and it wastes resources, pollutes the environment and leaves yield potential unused.</p>
 
-<p>Then came the revolution. In the early 1990s, a convergence of technologies — the <strong>Global Positioning System (GPS)</strong>, <strong>geographic information systems (GIS)</strong>, <strong>remote sensing</strong>, and <strong>variable rate technology (VRT)</strong> — made it possible, for the first time in human history, to manage every part of a field according to its specific needs. This approach became known as <strong>precision agriculture (PA)</strong> — defined as a management strategy that uses information technology to collect data from multiple sources and uses it to guide decisions associated with crop production (Robert, 2002). Or, as the landmark <em>Science</em> paper by Gebbers &amp; Adamchuk (2010) put it: precision agriculture is a set of technologies that <em>combines sensors, information systems, enhanced machinery, and informed management to optimize production by accounting for variability</em>.</p>
+<p>Then the tools changed. From the late 1980s and the 1990s, a convergence of technologies — the <strong>Global Positioning System (GPS)</strong>, <strong>geographic information systems (GIS)</strong>, <strong>remote sensing</strong> and <strong>variable rate technology (VRT)</strong> — made it possible to manage each part of a field according to its specific needs. This approach became known as <strong>precision agriculture (PA)</strong>, defined as a management strategy that uses information technology to collect data from multiple sources and uses them to guide decisions associated with crop production (Robert, 2002). Gebbers &amp; Adamchuk (2010), in a review published in <em>Science</em>, describe it as a combination of sensors, information systems, enhanced machinery and informed management that optimises production by accounting for variability within fields.</p>
 
-<blockquote>💡 <strong>The Core Idea:</strong> No two square meters of a field are exactly alike. They differ in soil type, moisture, nutrient status, pest pressure, slope, and microclimate. Precision agriculture replaces the one-size-fits-all approach with <strong>site-specific management</strong> — applying the <em>right input</em>, at the <em>right rate</em>, in the <em>right place</em>, at the <em>right time</em>. The result: higher yields, lower costs, reduced environmental impact, and a more sustainable food system.</blockquote>
+<blockquote>💡 <strong>The Core Idea:</strong> No two square metres of a field are exactly alike. They differ in soil type, moisture, nutrient status, pest pressure, slope and microclimate. Precision agriculture replaces the one-size-fits-all approach with <strong>site-specific management</strong> — applying the <em>right input</em>, at the <em>right rate</em>, in the <em>right place</em>, at the <em>right time</em>. The expected result: higher input efficiency, lower costs where inputs were wasted, reduced environmental impact and a more sustainable food system.</blockquote>
+
+<div class="lesson-objectives">
+<h3>🎯 Learning objectives</h3>
+<p>At the end of this lesson, you will be able to:</p>
+<ul>
+<li>Define precision agriculture and describe its four pillars (positioning, data collection, analysis, precision application).</li>
+<li>Calculate and interpret vegetation indices such as NDVI and explain the main remote-sensing sources (Sentinel-2, drones).</li>
+<li>Explain how management zones are delineated and how variable-rate prescriptions and in-season N sensing work.</li>
+<li>Calculate input savings and the net economic result of a variable-rate prescription, and judge when it pays.</li>
+<li>Evaluate critically the performance claims of AI tools (accuracy, generalisation) in agriculture.</li>
+</ul>
+</div>
 
 <hr>
 
 <h2>📜 A Brief History: From Soil Sampling to Satellite Farms</h2>
 
-<p>The intellectual roots of precision agriculture trace back to the 1920s, when <strong>Linsley &amp; Bauer (1929)</strong> first demonstrated that soil properties vary systematically within individual fields and proposed grid-based soil sampling to guide lime application. But the practical tools to act on this knowledge at scale did not exist until the late 20th century.</p>
+<p>The intellectual roots of precision agriculture go back to the 1920s, when <strong>Linsley &amp; Bauer (1929)</strong>, in an Illinois extension circular, recommended testing soil acidity across a field and mapping it, so that lime could be applied only where it was needed. The practical tools to act on this knowledge at scale did not exist until the late 20th century.</p>
 
 <p>The modern era of PA began in the <strong>1980s–1990s</strong> with three transformative developments:</p>
 
-<p><strong>1. GPS availability (1990s).</strong> When the US Department of Defense opened GPS signals to civilian use, farmers gained the ability to geolocate every data point and every machine pass with sub-meter accuracy. This was the foundational enabler — without knowing <em>where</em> you are, you cannot manage <em>what</em> is there (Pierce &amp; Nowak, 1999).</p>
+<p><strong>1. GPS availability (1983–2000).</strong> The US government opened GPS to civilian use in 1983; the system reached full operational capability in 1995, and the deliberate degradation of civilian signals (Selective Availability) was switched off in 2000, giving stand-alone accuracies of the order of 10 m. Sub-metre accuracy required differential corrections (DGPS), and centimetre accuracy required RTK. Positioning was the foundational enabler — without knowing <em>where</em> you are, you cannot manage <em>what</em> is there (Pierce &amp; Nowak, 1999).</p>
 
-<p><strong>2. Yield monitors (early 1990s).</strong> Combine harvesters equipped with GPS and grain flow sensors could now generate continuous <strong>yield maps</strong> showing exactly how much grain each patch of the field produced. These maps revealed astonishing within-field variability — yield differences of 2–3× between the best and worst zones of a single field were common (Mulla, 2013).</p>
+<p><strong>2. Yield monitors (early 1990s).</strong> Combine harvesters equipped with GPS and grain-flow sensors could now generate continuous <strong>yield maps</strong> showing how much grain each patch of the field produced. These maps revealed large within-field variability — yield differences of 2–3× between the best and worst zones of a single field were common (Mulla, 2013).</p>
 
-<p><strong>3. Variable rate technology (VRT).</strong> Equipment manufacturers developed application systems that could automatically adjust fertilizer, seed, or pesticide rates on-the-go based on prescription maps loaded into the tractor's GPS computer. VRT closed the loop: sense variability → make a map → apply accordingly (Gebbers &amp; Adamchuk, 2010).</p>
+<p><strong>3. Variable rate technology (VRT).</strong> Equipment manufacturers developed application systems that could automatically adjust fertiliser, seed or pesticide rates on the go, based on prescription maps loaded into the tractor's GPS computer. VRT closed the loop: sense variability → make a map → apply accordingly (Gebbers &amp; Adamchuk, 2010).</p>
 
-<p>By the 2000s, <strong>remote sensing</strong> from satellites and aircraft added a powerful new data stream. And in the 2010s–2020s, the explosion of <strong>drones (UAVs)</strong>, <strong>Internet of Things (IoT) sensors</strong>, <strong>machine learning</strong>, and <strong>cloud computing</strong> accelerated PA into what some now call <strong>Agriculture 4.0</strong> or even <strong>Agriculture 5.0</strong> — where artificial intelligence drives autonomous decision-making at the individual plant level.</p>
+<p>By the 2000s, <strong>remote sensing</strong> from satellites and aircraft added a powerful new data stream. In the 2010s–2020s, the spread of <strong>drones (UAVs)</strong>, <strong>Internet of Things (IoT) sensors</strong>, <strong>machine learning</strong> and <strong>cloud computing</strong> moved PA towards what some now call <strong>Agriculture 4.0</strong> or even <strong>Agriculture 5.0</strong> — where artificial intelligence supports decisions down to the level of individual plants.</p>
 
 <hr>
 
@@ -33,32 +45,43 @@
     <tr><th>Pillar</th><th>Question</th><th>Key Technologies</th></tr>
   </thead>
   <tbody>
-    <tr><td>📍 <strong>1. Spatial Positioning</strong></td><td><em>Where exactly am I?</em></td><td>GPS / GNSS (Global Navigation Satellite Systems), RTK correction (centimeter accuracy), auto-steer guidance systems</td></tr>
+    <tr><td>📍 <strong>1. Spatial Positioning</strong></td><td><em>Where exactly am I?</em></td><td>GPS / GNSS (Global Navigation Satellite Systems), RTK correction (centimetre accuracy), auto-steer guidance systems</td></tr>
     <tr><td>📊 <strong>2. Data Collection</strong></td><td><em>What is happening here?</em></td><td>Yield monitors, soil sensors, remote sensing (satellite, drone, aircraft), weather stations, crop scouting, soil sampling</td></tr>
     <tr><td>🧠 <strong>3. Data Analysis &amp; Decision Support</strong></td><td><em>What should I do about it?</em></td><td>GIS mapping, geostatistics (kriging), machine learning, crop simulation models, management zone delineation, decision support systems (DSS)</td></tr>
-    <tr><td>🚜 <strong>4. Precision Application</strong></td><td><em>Apply the right amount, right here</em></td><td>Variable rate technology (VRT) for fertilizer, seed, lime, pesticides; precision irrigation (variable rate drip/pivot); autonomous robots</td></tr>
+    <tr><td>🚜 <strong>4. Precision Application</strong></td><td><em>Apply the right amount, right here</em></td><td>Variable rate technology (VRT) for fertiliser, seed, lime, pesticides; precision irrigation (variable-rate drip/pivot); autonomous robots</td></tr>
   </tbody>
 </table>
 
-<p>Each cycle generates data that improves the next season's decisions — creating a continuous learning loop that gets smarter over time.</p>
+<p>Each cycle generates data that improve the next season's decisions — a continuous learning loop. The required positioning accuracy depends on the task:</p>
+
+<table>
+  <thead>
+    <tr><th>GNSS Mode</th><th>Typical Horizontal Accuracy</th><th>Typical Uses</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Autonomous (stand-alone receiver)</strong></td><td>≈ 3–5 m</td><td>Navigation to sampling points, scouting, yield mapping</td></tr>
+    <tr><td><strong>SBAS corrections (EGNOS in Europe and North Africa, WAAS in North America)</strong></td><td>≈ 1 m</td><td>Fertiliser spreading, spraying with wide booms</td></tr>
+    <tr><td><strong>RTK (real-time kinematic)</strong></td><td>≈ 2 cm</td><td>Auto-steer, controlled traffic, row-crop operations, mechanical weeding</td></tr>
+  </tbody>
+</table>
 
 <hr>
 
 <h2>🛰️ Remote Sensing: Eyes in the Sky</h2>
 
-<p>Remote sensing is the backbone of modern precision agriculture's data collection pillar. It allows monitoring of vast areas at frequencies impossible for ground-based methods.</p>
+<p>Remote sensing is the backbone of modern precision agriculture's data-collection pillar. It allows monitoring of large areas at frequencies impossible for ground-based methods.</p>
 
 <h3>Satellites</h3>
 
-<p>The European Space Agency's <strong>Sentinel-2</strong> constellation (launched 2015–2017) has been transformative for PA. It provides free, open-access multispectral imagery at <strong>10 m resolution</strong> with a <strong>5-day revisit time</strong> across 13 spectral bands — including critical red-edge bands sensitive to chlorophyll content and crop stress (Drusch et al., 2012). Combined with NASA's Landsat program (operating since 1972), farmers now have access to an unprecedented archive of earth observation data.</p>
+<p>The European Space Agency's <strong>Sentinel-2</strong> constellation (Sentinel-2A launched in 2015, Sentinel-2B in 2017) has been transformative for PA. It provides free, open-access multispectral imagery in <strong>13 spectral bands</strong> with a <strong>5-day revisit time</strong> at the equator when both satellites are used. Only four bands (blue, green, red and near-infrared) have a <strong>10 m resolution</strong>; the three <strong>red-edge</strong> bands, sensitive to chlorophyll content and crop stress, as well as the narrow NIR and two short-wave infrared (SWIR) bands, are at <strong>20 m</strong>, and three atmospheric bands are at 60 m (Drusch et al., 2012). Since 2023, Sentinel data are distributed through the <strong>Copernicus Data Space Ecosystem</strong>, which replaced the former Copernicus Open Access Hub. Combined with the US Landsat programme (operating since 1972), farmers now have access to a long, free archive of Earth observation data.</p>
 
 <h3>Vegetation Indices</h3>
 
 <p>The most widely used metric derived from remote sensing is the <strong>Normalized Difference Vegetation Index (NDVI)</strong>:</p>
 
-<p style="text-align:center; font-size:1.15em;"><strong>NDVI = (NIR − Red) / (NIR + Red)</strong></p>
+<p class="formula"><strong>NDVI = (NIR − Red) / (NIR + Red)</strong></p>
 
-<p>Where NIR = near-infrared reflectance, Red = visible red reflectance. Healthy vegetation absorbs red light for photosynthesis and strongly reflects NIR — yielding high NDVI values (0.6–0.9). Stressed, diseased, or sparse vegetation reflects more red and less NIR, yielding lower NDVI (0.2–0.4). NDVI maps generated over a growing season reveal spatial patterns of crop vigor, nutrient deficiency, water stress, and disease outbreaks — all critical inputs for precision management (Mulla, 2013).</p>
+<p>Where NIR = near-infrared reflectance and Red = visible red reflectance. Healthy vegetation absorbs red light for photosynthesis and strongly reflects NIR — yielding high NDVI values (0.6–0.9). Stressed, diseased or sparse vegetation reflects more red and less NIR, yielding lower NDVI (0.2–0.4). NDVI maps produced over a growing season reveal spatial patterns of crop vigour, nutrient deficiency, water stress and disease outbreaks — all key inputs for precision management (Mulla, 2013). For example, a canopy reflecting 50% in the NIR and 8% in the red has NDVI = (0.50 − 0.08) / (0.50 + 0.08) = 0.72.</p>
 
 <p>Other important vegetation indices include:</p>
 
@@ -67,31 +90,39 @@
     <tr><th>Index</th><th>Formula Principle</th><th>Best For</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>NDVI</strong></td><td>(NIR − Red) / (NIR + Red)</td><td>General vegetation vigor, biomass estimation</td></tr>
+    <tr><td><strong>NDVI</strong></td><td>(NIR − Red) / (NIR + Red)</td><td>General vegetation vigour, biomass estimation</td></tr>
     <tr><td><strong>EVI</strong> (Enhanced VI)</td><td>Corrects for atmospheric and soil background effects</td><td>Dense canopy areas where NDVI saturates</td></tr>
-    <tr><td><strong>NDRE</strong> (Normalized Difference Red Edge)</td><td>(NIR − RedEdge) / (NIR + RedEdge)</td><td>Chlorophyll content, nitrogen status — more sensitive than NDVI in mature crops</td></tr>
-    <tr><td><strong>NDWI</strong> (Normalized Difference Water Index)</td><td>Uses SWIR band</td><td>Crop water stress, irrigation scheduling</td></tr>
-    <tr><td><strong>SAVI</strong> (Soil Adjusted VI)</td><td>Adds soil brightness correction factor</td><td>Sparse vegetation / bare soil areas</td></tr>
+    <tr><td><strong>NDRE</strong> (Normalized Difference Red Edge)</td><td>(NIR − RedEdge) / (NIR + RedEdge)</td><td>Chlorophyll content, nitrogen status — more sensitive than NDVI in dense or mature crops</td></tr>
+    <tr><td><strong>NDWI</strong> (Normalized Difference Water Index)</td><td>Uses a SWIR band</td><td>Crop water stress, irrigation scheduling</td></tr>
+    <tr><td><strong>SAVI</strong> (Soil Adjusted VI)</td><td>Adds a soil-brightness correction factor</td><td>Sparse vegetation / bare soil areas</td></tr>
   </tbody>
 </table>
 
 <h3>Drones (UAVs)</h3>
 
-<p>While satellites provide regional coverage, <strong>unmanned aerial vehicles (UAVs)</strong> fill the gap with ultra-high resolution imagery (1–5 cm/pixel) on demand. Equipped with RGB, multispectral, thermal, or even hyperspectral cameras, drones can detect individual diseased plants, map weed patches, assess plant count and height, and generate 3D terrain models through photogrammetry. Their flexibility and low cost have made them the fastest-growing technology in precision agriculture (Tsouros et al., 2019).</p>
+<p>While satellites provide regional coverage, <strong>unmanned aerial vehicles (UAVs)</strong> fill the gap with very high-resolution imagery (1–5 cm/pixel) on demand. Equipped with RGB, multispectral, thermal or even hyperspectral cameras, drones can detect individual diseased plants, map weed patches, assess plant count and height, and generate 3D terrain models through photogrammetry. Their flexibility and falling cost have made them one of the fastest-growing technologies in precision agriculture (Tsouros et al., 2019).</p>
 
 <hr>
 
 <h2>🌱 Variable Rate Technology: The Prescription Map in Action</h2>
 
-<p>If remote sensing is the "diagnosis," then <strong>variable rate technology (VRT)</strong> is the "treatment." VRT enables application equipment to automatically change the rate of an input — fertilizer, seed, lime, pesticides, or water — as it moves across a field, following a <strong>prescription map</strong> loaded into the tractor's GPS guidance system.</p>
+<p>If remote sensing is the "diagnosis", then <strong>variable rate technology (VRT)</strong> is the "treatment". VRT enables application equipment to change automatically the rate of an input — fertiliser, seed, lime, pesticides or water — as it moves across a field, following a <strong>prescription map</strong> loaded into the tractor's guidance system.</p>
 
 <h3>How It Works</h3>
 
-<p><strong>Step 1 — Map variability.</strong> Combine yield maps, soil maps, NDVI images, and soil sensor data to delineate <strong>management zones</strong> — areas within a field that share similar characteristics (soil type, productivity level, nutrient status).</p>
+<p><strong>Step 1 — Map variability.</strong> Combine yield maps, soil maps, NDVI images and soil sensor data to delineate <strong>management zones</strong> — areas within a field that share similar characteristics (soil type, productivity level, nutrient status).</p>
 
-<p><strong>Step 2 — Build a prescription.</strong> For each zone, calculate the optimal input rate using agronomic models, soil test results, and crop requirements. Export this as a geo-referenced prescription map.</p>
+<p><strong>Step 2 — Build a prescription.</strong> For each zone, calculate the optimal input rate using agronomic models, soil test results and crop requirements. Export this as a geo-referenced prescription map.</p>
 
-<p><strong>Step 3 — Apply precisely.</strong> Load the prescription into the VRT controller on the tractor. As the machine crosses zone boundaries, it automatically adjusts rates — spreading more fertilizer where the soil is depleted and less where reserves are adequate.</p>
+<p><strong>Step 3 — Apply precisely.</strong> Load the prescription into the VRT controller on the tractor. As the machine crosses zone boundaries, it automatically adjusts rates — spreading more fertiliser where the soil is depleted and less where reserves are adequate.</p>
+
+<h3>Building Management Zones</h3>
+
+<p>Management zones are usually delineated by <strong>unsupervised clustering</strong> of several data layers: NDVI maps from several dates or years, apparent electrical conductivity of the soil (ECa, measured with sensors such as the EM38, which reflects texture, salinity and water content), yield maps and elevation. The layers are first resampled to a common grid and standardised; then an algorithm such as <strong>k-means</strong> or <strong>fuzzy c-means</strong> groups the cells into 2–5 classes. Software such as Management Zone Analyst uses indices of cluster quality to choose the number of zones (Fridgen et al., 2004). Three practical rules make zones useful: (1) they must be <strong>stable across years</strong> — a zone that is productive in a wet year but not in a dry year should be based on several seasons of data; (2) they must be <strong>large enough</strong> to be managed with the available machinery (spreader or boom width); and (3) they must be <strong>validated on the ground</strong> by soil sampling in each zone.</p>
+
+<h3>In-Season Nitrogen Sensing</h3>
+
+<p>Zones capture the stable part of variability, but the N need of a crop also depends on the weather of the year. <strong>In-season N sensing</strong> addresses this. Active optical sensors such as the GreenSeeker measure NDVI with their own light source, so they work whatever the sunlight. The farmer establishes an <strong>N-rich reference strip</strong> that receives non-limiting N early in the season; comparing the NDVI of the field with that of the strip (the response index or sufficiency index) shows how much the crop is likely to respond to additional N, and an algorithm converts this into a top-dressing rate. Raun et al. (2002) showed that this approach improves nitrogen use efficiency in winter wheat compared with uniform rates.</p>
 
 <h3>Documented Benefits</h3>
 
@@ -100,11 +131,11 @@
     <tr><th>Input</th><th>VRT Benefit</th><th>Evidence</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Nitrogen fertilizer</strong></td><td>Reduce N use by 15–20% with no yield loss; decrease nitrate leaching</td><td>Bongiovanni &amp; Lowenberg-DeBoer (2004); Gebbers &amp; Adamchuk (2010)</td></tr>
-    <tr><td><strong>Seeding</strong></td><td>Adjust plant population to match soil productivity zones; improve stand uniformity</td><td>Bullock et al. (1998)</td></tr>
+    <tr><td><strong>Nitrogen fertiliser</strong></td><td>Reduce N use by 15–20% with no yield loss; decrease nitrate leaching</td><td>Bongiovanni &amp; Lowenberg-DeBoer (2004); Gebbers &amp; Adamchuk (2010)</td></tr>
+    <tr><td><strong>Seeding</strong></td><td>Adjust plant population to soil productivity zones; the economic return is often small and variable</td><td>Bullock et al. (1998)</td></tr>
     <tr><td><strong>Lime</strong></td><td>Apply lime only to acidic zones instead of blanket application; save 30–50% of lime costs</td><td>Pierce &amp; Nowak (1999)</td></tr>
     <tr><td><strong>Pesticides</strong></td><td>Spray only infested zones (site-specific weed management); reduce herbicide use by 40–60%</td><td>Christensen et al. (2009)</td></tr>
-    <tr><td><strong>Irrigation</strong></td><td>Variable rate center pivots apply water by zone; save 15–25% water</td><td>Evans &amp; King (2012)</td></tr>
+    <tr><td><strong>Irrigation</strong></td><td>Variable-rate centre pivots apply water by zone; save 15–25% water</td><td>Evans &amp; King (2012)</td></tr>
   </tbody>
 </table>
 
@@ -112,29 +143,29 @@
 
 <h2>🤖 AI and Machine Learning in Precision Agriculture</h2>
 
-<p>Artificial intelligence has supercharged precision agriculture by automating the analysis of massive, multi-source datasets that would overwhelm human decision-makers. Key AI applications include:</p>
+<p>Artificial intelligence has extended precision agriculture by automating the analysis of large, multi-source datasets that would overwhelm human decision-makers. Machine-learning models learn patterns from examples rather than from explicit rules, which makes them powerful but also dependent on the quality and representativeness of their training data. Key AI applications include:</p>
 
 <h3>1. Crop Disease Detection</h3>
 
-<p><strong>Convolutional Neural Networks (CNNs)</strong> — the same deep learning architecture that powers facial recognition — can now identify crop diseases from smartphone photos or drone imagery with accuracy exceeding 95% in controlled settings. Models trained on datasets like <strong>PlantVillage</strong> (containing 54,000+ labeled images of diseased and healthy leaves) have demonstrated the ability to distinguish dozens of disease-crop combinations (Mohanty et al., 2016). More recently, hybrid CNN-based systems using UAV imagery have achieved 96–97% precision in detecting wheat diseases including stripe rust, powdery mildew, and Fusarium head blight under field conditions.</p>
+<p><strong>Convolutional Neural Networks (CNNs)</strong> — the deep-learning architecture used in image recognition — can identify crop diseases from photographs. Mohanty et al. (2016) trained CNNs on the <strong>PlantVillage</strong> dataset (about 54,000 images of diseased and healthy leaves of 14 crops) and obtained an accuracy of about <strong>99%</strong> on held-out images from the same dataset. However, when the same models were tested on leaf images from other sources, taken in different conditions, accuracy fell to about <strong>31%</strong>. This is a key lesson of AI literacy: a model that performs very well on images similar to its training data may <strong>generalise poorly</strong> to real field conditions (different backgrounds, lighting, growth stages, several diseases on one leaf). Field performance must therefore be tested on independent data from the region where the tool will be used.</p>
 
 <h3>2. Yield Prediction</h3>
 
-<p>Machine learning models (Random Forests, Gradient Boosting, neural networks) trained on combinations of satellite NDVI time series, weather data, soil properties, and management history can now predict crop yields at the field level weeks before harvest — information critical for market planning, insurance, and logistics. Sentinel-2-based yield prediction studies have proliferated since 2019, with AI algorithms outperforming traditional regression approaches by capturing non-linear interactions between environmental variables (Chlingaryan et al., 2018).</p>
+<p>Machine-learning models (Random Forests, Gradient Boosting, neural networks) trained on combinations of satellite NDVI time series, weather data, soil properties and management history can predict crop yields at field level weeks before harvest — information useful for market planning, insurance and logistics. Reviews show that such approaches can capture non-linear interactions between environmental variables better than traditional regressions (Chlingaryan et al., 2018), and that the number of studies — many of them using Sentinel-2 or other satellite time series — has grown rapidly in recent years (van Klompenburg et al., 2020).</p>
 
 <h3>3. Weed Detection and Robotic Weeding</h3>
 
-<p>Computer vision systems mounted on tractors or autonomous robots can distinguish crop plants from weeds in real time, enabling "see-and-spray" systems that apply herbicide only to individual weed plants — reducing herbicide use by up to 90% compared to broadcast spraying. Companies like Blue River Technology (acquired by John Deere) have commercialized this approach at scale.</p>
+<p>Computer-vision systems mounted on tractors or autonomous robots can distinguish crop plants from weeds in real time, enabling "see-and-spray" systems that apply herbicide only to individual weed plants. Companies like Blue River Technology (acquired by John Deere in 2017) have commercialised this approach. Marketing material sometimes claims savings of "up to 90%", but the manufacturer reported an <strong>average herbicide saving of 59%</strong> on more than one million acres in 2024 (Deere &amp; Company, 2024); actual savings depend strongly on weed density, since a field with many weeds still needs much herbicide.</p>
 
 <h3>4. Digital Soil Mapping</h3>
 
-<p>Machine learning algorithms (particularly Random Forest and gradient boosted trees) trained on proximal soil sensor data, satellite imagery, and terrain attributes can generate detailed soil property maps at resolutions far finer than traditional soil surveys — enabling truly site-specific nutrient management (McBratney et al., 2003).</p>
+<p>Machine-learning algorithms (particularly Random Forest and gradient-boosted trees) trained on proximal soil sensor data, satellite imagery and terrain attributes can generate soil property maps at resolutions far finer than traditional soil surveys — enabling site-specific nutrient management (McBratney et al., 2003).</p>
 
 <hr>
 
 <h2>📊 The Precision Agriculture Data Cycle</h2>
 
-<p>PA generates an enormous data ecosystem. The key to success is integrating data from multiple sources into actionable decisions:</p>
+<p>PA generates a large data ecosystem. The key to success is integrating data from multiple sources into actionable decisions:</p>
 
 <table>
   <thead>
@@ -143,8 +174,8 @@
   <tbody>
     <tr><td>🗺️ <strong>Yield maps</strong></td><td>Combine harvester sensors</td><td>3–5 m</td><td>Identify productive vs. problem zones; evaluate management</td></tr>
     <tr><td>🛰️ <strong>NDVI / vegetation maps</strong></td><td>Sentinel-2, drones</td><td>1 cm – 10 m</td><td>Detect stress, disease, nutrient deficiency mid-season</td></tr>
-    <tr><td>🧪 <strong>Soil maps</strong></td><td>Grid sampling, proximal sensors (EM38, gamma)</td><td>10–30 m</td><td>Delineate management zones; guide fertilizer, lime, seed rates</td></tr>
-    <tr><td>🌡️ <strong>Weather data</strong></td><td>On-farm stations, gridded forecasts</td><td>Field-level</td><td>Irrigation scheduling, spray timing, disease risk models</td></tr>
+    <tr><td>🧪 <strong>Soil maps</strong></td><td>Grid sampling, proximal sensors (EM38, gamma)</td><td>10–30 m</td><td>Delineate management zones; guide fertiliser, lime, seed rates</td></tr>
+    <tr><td>🌡️ <strong>Weather data</strong></td><td>On-farm stations, gridded forecasts</td><td>Field level</td><td>Irrigation scheduling, spray timing, disease risk models</td></tr>
     <tr><td>📱 <strong>Scout observations</strong></td><td>Mobile apps (geotagged photos)</td><td>Point</td><td>Ground-truth satellite data; confirm pest/disease presence</td></tr>
     <tr><td>🚜 <strong>As-applied maps</strong></td><td>VRT controller logs</td><td>3–5 m</td><td>Verify actual vs. prescribed rates; quality control</td></tr>
   </tbody>
@@ -154,15 +185,15 @@
 
 <h2>🌾 Worked Example: Precision Wheat Management in the Sétif Highlands</h2>
 
-<p>Consider a 50-hectare durum wheat field in the semi-arid Sétif highlands of Algeria (300–450 mm annual rainfall). The farmer wants to optimize nitrogen fertilizer — his largest variable cost — using precision agriculture principles.</p>
+<p>Consider a 50-hectare durum wheat field in the semi-arid Sétif highlands of Algeria (300–450 mm annual rainfall). The farmer wants to optimise nitrogen fertiliser — his largest variable cost — using precision agriculture principles <em>(hypothetical data and prices, for teaching)</em>.</p>
 
-<p><strong>Step 1: Map baseline variability.</strong> Download free Sentinel-2 NDVI imagery from the Copernicus Open Access Hub at three dates during the growing season (tillering, stem elongation, heading). The NDVI maps reveal a clear spatial pattern: the northern sector consistently shows NDVI 0.65–0.75 (vigorous crop), while the southern slope shows NDVI 0.35–0.45 (stressed crop).</p>
+<p><strong>Step 1: Map baseline variability.</strong> Download free Sentinel-2 imagery from the Copernicus Data Space Ecosystem at three dates of the previous seasons (tillering, stem elongation, heading) and compute NDVI. The maps reveal a stable spatial pattern: the northern sector consistently shows NDVI 0.65–0.75 (vigorous crop), while the southern slope shows NDVI 0.35–0.45 (stressed crop).</p>
 
-<p><strong>Step 2: Ground-truth.</strong> Soil sampling confirms the pattern — the northern sector has deeper, loamy soil with pH 7.5, while the southern slope has shallow, calcareous soil with pH 8.2, severe P and Zn deficiency, and frequent moisture stress.</p>
+<p><strong>Step 2: Ground-truth.</strong> Soil sampling confirms the pattern — the northern sector has deeper, loamy soil with pH 7.5, while the southern slope has shallow, calcareous soil with pH 8.2, P and Zn deficiency, and frequent moisture stress.</p>
 
-<p><strong>Step 3: Delineate management zones.</strong> Using GIS, classify the field into three zones: (A) high-potential north (20 ha), (B) medium-potential central (18 ha), (C) low-potential south (12 ha).</p>
+<p><strong>Step 3: Delineate management zones.</strong> Using GIS and k-means clustering of the NDVI layers, classify the field into three zones: (A) high-potential north (20 ha), (B) medium-potential central (18 ha), (C) low-potential south (12 ha). Under uniform management, yields were about 32, 25 and 13 q/ha respectively.</p>
 
-<p><strong>Step 4: Build nitrogen prescription.</strong></p>
+<p><strong>Step 4: Build the prescription.</strong> N rates follow the realistic yield target of each zone. In zone C, N is not the first limiting factor: according to the Law of the Minimum, adding N there is useless until P, Zn and water are addressed. The prescription therefore adds a P and Zn correction for zone C: triple superphosphate (TSP, 46% P₂O₅) banded at sowing at 100 kg/ha (46 kg P₂O₅/ha), and a foliar spray of zinc sulfate at 0.5% (300 L/ha, i.e. 1.5 kg/ha) at tillering.</p>
 <table>
   <thead>
     <tr><th>Zone</th><th>Yield Target (q/ha)</th><th>N Rate (kg N/ha)</th><th>Previous Uniform Rate</th></tr>
@@ -170,28 +201,46 @@
   <tbody>
     <tr><td>A — High potential</td><td>35</td><td>100</td><td rowspan="3">80 (uniform across all 50 ha)</td></tr>
     <tr><td>B — Medium potential</td><td>25</td><td>70</td></tr>
-    <tr><td>C — Low potential</td><td>15</td><td>40</td></tr>
+    <tr><td>C — Low potential (+ P and Zn)</td><td>15</td><td>40</td></tr>
   </tbody>
 </table>
 
-<p><strong>Step 5: Calculate savings.</strong></p>
+<p><strong>Step 5: Calculate N savings.</strong></p>
 <p>Uniform approach: 80 kg N × 50 ha = <strong>4,000 kg N total</strong></p>
-<p>VRT approach: (100×20) + (70×18) + (40×12) = 2,000 + 1,260 + 480 = <strong>3,740 kg N total</strong></p>
-<p>Saving: <strong>260 kg N (6.5% reduction)</strong> — but more importantly, Zone A now gets the 100 kg it <em>needs</em> to express its full yield potential (gaining ~5 q/ha), while Zone C is no longer wasting 40 kg/ha of N that would leach into groundwater without producing grain. The net economic gain combines <strong>higher yields in the best zones</strong> + <strong>lower input costs in the worst zones</strong> + <strong>reduced environmental impact</strong>.</p>
+<p>VRT approach: (100 × 20) + (70 × 18) + (40 × 12) = 2,000 + 1,260 + 480 = <strong>3,740 kg N total</strong></p>
+<p>Saving: <strong>260 kg N (6.5% reduction)</strong>. Zone A now receives the 100 kg it needs to express its potential, while zone C no longer receives 40 kg/ha of N that its P-, Zn- and water-limited crop cannot use and that would remain exposed to losses.</p>
+
+<p><strong>Step 6: Calculate the economic result.</strong> Assumed prices: urea 6,000 DA per quintal, i.e. 6,000 ÷ 46 = 130 DA per kg N; TSP 8,000 DA per quintal; Zn spray (product and application) 1,500 DA/ha; durum wheat 6,000 DA/q (check the current OAIC purchase price); soil sampling, zoning and VRT service 2,000 DA/ha (the Sentinel-2 imagery itself is free). The yield gains are hypothetical: +3 q/ha in zone A and +2 q/ha in zone C after the P and Zn correction; no change in zone B.</p>
+
+<table>
+  <thead>
+    <tr><th>Item</th><th>Calculation</th><th>Amount (DA)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>N saved</td><td>260 kg × 130.4 DA</td><td>+33,913</td></tr>
+    <tr><td>Extra grain</td><td>(3 q × 20 ha + 2 q × 12 ha) = 84 q × 6,000 DA</td><td>+504,000</td></tr>
+    <tr><td>P correction in zone C</td><td>12 ha × 1 q TSP × 8,000 DA</td><td>−96,000</td></tr>
+    <tr><td>Zn spray in zone C</td><td>12 ha × 1,500 DA</td><td>−18,000</td></tr>
+    <tr><td>Precision service</td><td>50 ha × 2,000 DA</td><td>−100,000</td></tr>
+    <tr><td><strong>Net result</strong></td><td>Sum of the lines above</td><td><strong>+323,913 (≈ 6,480 DA/ha)</strong></td></tr>
+  </tbody>
+</table>
+
+<p><strong>Interpretation:</strong> The N saving alone (33,913 DA) does not pay for the service (100,000 DA): without any yield gain, the farmer would lose about 66,000 DA. The project becomes profitable only if the yield gains materialise; with these prices, the break-even point is a total gain of about 30 q, i.e. only 0.6 q/ha on average. Because the gains are hypothetical, the farmer should first test the prescription on strips (uniform vs. variable rate side by side) and measure the result with a yield monitor or harvest samples before extending it. Note also that the P application is partly an investment that benefits the following seasons.</p>
 
 <hr>
 
 <h2>🌍 Precision Agriculture and Sustainability</h2>
 
-<p>PA is not just about profit — it is a critical pathway toward <strong>sustainable intensification</strong>: producing more food from existing farmland while reducing environmental damage. The sustainability impacts are well-documented:</p>
+<p>PA is not only about profit — it can contribute to <strong>sustainable intensification</strong>: producing more food from existing farmland while reducing environmental damage. The main sustainability impacts are:</p>
 
-<p><strong>Reduced nutrient pollution.</strong> Variable rate N application reduces nitrate leaching to groundwater and nitrous oxide (N₂O) emissions — a potent greenhouse gas — by ensuring nitrogen is applied where crops can use it (Bongiovanni &amp; Lowenberg-DeBoer, 2004).</p>
+<p><strong>Reduced nutrient pollution.</strong> Variable-rate N application reduces nitrate leaching to groundwater and emissions of nitrous oxide (N₂O) — a potent greenhouse gas — by applying nitrogen where crops can use it (Bongiovanni &amp; Lowenberg-DeBoer, 2004).</p>
 
-<p><strong>Water conservation.</strong> Precision irrigation using soil moisture sensors and variable rate pivots can save 15–30% of water while maintaining or increasing yields — critical in water-scarce regions like the Sétif highlands (Evans &amp; King, 2012).</p>
+<p><strong>Water conservation.</strong> Precision irrigation using soil moisture sensors and variable-rate pivots can save 15–25% of water while maintaining or increasing yields — important in water-scarce regions (Evans &amp; King, 2012).</p>
 
-<p><strong>Reduced pesticide use.</strong> Site-specific weed management and AI-powered "see-and-spray" systems can cut herbicide use by 40–90%, reducing chemical load on ecosystems and lowering farmer exposure (Christensen et al., 2009).</p>
+<p><strong>Reduced pesticide use.</strong> Site-specific weed management can cut herbicide use by 40–60% (Christensen et al., 2009), and see-and-spray systems report average savings of the same order, reducing the chemical load on ecosystems and farmer exposure.</p>
 
-<p><strong>Carbon footprint.</strong> By optimizing fossil-fuel-intensive inputs (fertilizer manufacturing, tractor passes), PA reduces the carbon intensity of food production — a growing concern as agriculture accounts for approximately 10–12% of global greenhouse gas emissions.</p>
+<p><strong>Carbon footprint.</strong> By optimising fossil-energy-intensive inputs (fertiliser manufacture, tractor passes), PA reduces the carbon intensity of food production — a growing concern, since agriculture accounts for approximately 10–12% of global anthropogenic greenhouse gas emissions (Smith et al., 2014).</p>
 
 <hr>
 
@@ -202,49 +251,73 @@
     <tr><th>Challenge</th><th>Description</th><th>Potential Solution</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Cost of technology</strong></td><td>GPS receivers, VRT equipment, drones, and sensors require significant upfront investment.</td><td>Cooperative ownership models; government subsidies; smartphone-based entry-level tools.</td></tr>
-    <tr><td><strong>Data management</strong></td><td>Farmers generate gigabytes of spatial data per season but often lack the skills or software to analyze it.</td><td>Cloud-based platforms (e.g., Climate FieldView, Farmshots); farmer training programs.</td></tr>
-    <tr><td><strong>Small farm fragmentation</strong></td><td>In developing countries including Algeria, small and fragmented fields make VRT less economically viable.</td><td>Satellite-based services requiring no on-farm hardware; cooperative data sharing.</td></tr>
+    <tr><td><strong>Cost of technology</strong></td><td>GNSS receivers, VRT equipment, drones and sensors require significant upfront investment.</td><td>Cooperative ownership models; government support; smartphone-based entry-level tools.</td></tr>
+    <tr><td><strong>Data management</strong></td><td>Farmers generate gigabytes of spatial data per season but often lack the skills or software to analyse them.</td><td>Cloud-based platforms (e.g., Climate FieldView); farmer training programmes.</td></tr>
+    <tr><td><strong>Small farm fragmentation</strong></td><td>In many countries, including Algeria, small and fragmented fields make VRT less economically viable.</td><td>Satellite-based services requiring no on-farm hardware; cooperative data sharing.</td></tr>
     <tr><td><strong>Connectivity</strong></td><td>Rural areas often lack reliable internet for cloud computing and real-time data transfer.</td><td>Edge computing; offline-capable mobile apps; expanding rural broadband.</td></tr>
-    <tr><td><strong>Return on investment uncertainty</strong></td><td>Benefits vary by crop, soil, climate, and management — making ROI difficult to predict in advance.</td><td>Demonstration farms; long-term field trials; economic decision support models.</td></tr>
+    <tr><td><strong>Return on investment uncertainty</strong></td><td>Benefits vary by crop, soil, climate and management — making ROI difficult to predict in advance.</td><td>Demonstration farms; long-term field trials; economic decision-support models.</td></tr>
   </tbody>
 </table>
 
-<p>McBratney et al. (2005) identified the development of proper <strong>decision support systems</strong> as the single greatest bottleneck limiting PA adoption — a gap that AI and machine learning are now rapidly filling.</p>
+<p>McBratney et al. (2005) identified the lack of proper <strong>decision support systems</strong> as a major bottleneck limiting PA adoption — a gap that AI and machine learning are now trying to fill.</p>
 
 <hr>
 
 <h2>🔮 The Future: From Precision to Prescriptive Agriculture</h2>
 
-<p>The trajectory is clear: precision agriculture is evolving from <em>reactive</em> (responding to data after the fact) to <em>predictive</em> (forecasting problems before they occur) to <em>prescriptive</em> (autonomously executing optimal management). Key frontiers include:</p>
+<p>Precision agriculture is evolving from <em>reactive</em> (responding to data after the fact) to <em>predictive</em> (forecasting problems before they occur) and then to <em>prescriptive</em> (proposing or executing the optimal management). This evolution depends on better data integration, reliable models and trust between farmers and technology providers. Key frontiers include:</p>
 
-<p><strong>Digital twins.</strong> Complete virtual replicas of individual fields, integrating real-time sensor data, weather forecasts, crop growth models, and economic parameters to simulate and optimize every management decision before it is executed (Basso &amp; Antle, 2020).</p>
+<p><strong>Digital twins.</strong> Virtual replicas of individual fields, integrating real-time sensor data, weather forecasts, crop growth models and economic parameters to simulate and optimise management decisions before they are executed (Basso &amp; Antle, 2020).</p>
 
-<p><strong>Autonomous robots.</strong> Small, lightweight robots that can navigate between crop rows performing ultra-precise tasks — mechanical weeding, targeted spraying, individual plant fertilization, and even single-plant harvesting — all driven by onboard AI.</p>
+<p><strong>Autonomous robots.</strong> Small, lightweight robots that navigate between crop rows performing precise tasks — mechanical weeding, targeted spraying, individual plant fertilisation and even single-plant harvesting — driven by onboard AI.</p>
 
-<p><strong>Plant-level management.</strong> The ultimate vision: managing not just zones or rows, but <em>individual plants</em>. Hyperspectral sensors and computer vision identify the health, nutrient status, and disease state of each plant, and micro-robots apply the exact treatment needed. This is the "per-plant prescription" — the logical endpoint of precision agriculture.</p>
+<p><strong>Plant-level management.</strong> The ultimate vision: managing not just zones or rows, but <em>individual plants</em>. Hyperspectral sensors and computer vision identify the health, nutrient status and disease state of each plant, and micro-robots apply the exact treatment needed. This is the "per-plant prescription" — the logical endpoint of precision agriculture.</p>
+
+<hr>
+
+<h2>🇩🇿 Algerian Context</h2>
+
+<p>Algeria combines conditions that make precision agriculture both useful and challenging. Its <strong>cereal belt</strong> on the Hauts Plateaux (Sétif, Tiaret, Batna…) is rainfed and semi-arid, with strong year-to-year rainfall variability, so that the economically optimal N rate changes from one season to the next — a situation where in-season sensing and zone management can help. In the <strong>Sahara</strong>, cereals and forage crops are grown under centre pivots irrigated from deep aquifers (for example in the regions of El Oued, Ouargla and Adrar); there, variable-rate irrigation and fertigation can save water drawn from largely non-renewable reserves.</p>
+
+<p>Several resources already exist. The free Sentinel-2 and Landsat imagery is accessible through the Copernicus Data Space Ecosystem and similar platforms, and the <strong>Algerian Space Agency (ASAL)</strong> operates Earth-observation satellites of the Alsat series. Technical institutes such as the <strong>ITGC</strong> (Institut technique des grandes cultures) and the universities could use on-farm strip trials to calibrate zone-based or sensor-based N prescriptions for local varieties and rainfall regimes. The main obstacle is structural: farms are often small and fragmented, and few farmers own VRT equipment. Satellite-based advice delivered by smartphone, and services shared through cereal cooperatives (CCLS) or groups of farmers, are therefore the most realistic entry points.</p>
 
 <hr>
 
 <h2>⚠️ Common Misconceptions</h2>
 
-<p><strong>1. "Precision agriculture is only for large farms."</strong> While VRT equipment suits large operations, satellite-based services (free Sentinel-2 imagery, smartphone apps for NDVI analysis) are accessible to any farmer with a phone and internet. The entry point is lower than ever.</p>
+<p><strong>1. "Precision agriculture is only for large farms."</strong> While VRT equipment suits large operations, satellite-based services (free Sentinel-2 imagery, smartphone apps for NDVI analysis) are accessible to any farmer with a phone and internet. Zones can also be managed by hand-spreading or by adjusting a conventional spreader between zones. The entry point is lower than ever.</p>
 
-<p><strong>2. "PA replaces the farmer with technology."</strong> PA augments farmer decision-making — it does not replace agronomic knowledge. The technology identifies <em>what</em> is happening; the farmer (or agronomist) still decides <em>what to do</em> about it. AI supports, not supplants, human judgment.</p>
+<p><strong>2. "PA replaces the farmer with technology."</strong> PA supports farmer decision-making — it does not replace agronomic knowledge. The technology identifies <em>what</em> is happening and <em>where</em>; the farmer (or agronomist) still decides <em>why</em> it happens and <em>what to do</em> about it. AI supports, rather than supplants, human judgement.</p>
 
-<p><strong>3. "More data automatically means better decisions."</strong> Without proper analysis and decision support, data becomes noise. The bottleneck is not data collection but data interpretation — turning terabytes into actionable prescriptions (McBratney et al., 2005).</p>
+<p><strong>3. "More data automatically means better decisions."</strong> Without proper analysis and decision support, data become noise. The bottleneck is not data collection but data interpretation — turning terabytes into actionable prescriptions (McBratney et al., 2005).</p>
 
-<p><strong>4. "PA is too expensive for developing countries."</strong> The cost of entry has plummeted. Satellite imagery is free (Sentinel-2, Landsat). Smartphone NDVI apps cost nothing. Even basic management zone approaches using free tools can improve input efficiency significantly.</p>
+<p><strong>4. "PA is too expensive for developing countries."</strong> The cost of entry has fallen sharply. Satellite imagery is free (Sentinel-2, Landsat), and smartphone NDVI apps are often free. Even basic management-zone approaches using free tools can improve input efficiency — but, as the worked example shows, the economics must be checked case by case.</p>
+
+<p><strong>5. "An AI model with 99% accuracy will work in my field."</strong> Accuracy measured on test images similar to the training set says little about performance under new conditions: the PlantVillage models fell from about 99% to about 31% on images from other sources (Mohanty et al., 2016). Always ask on which data a model was tested.</p>
 
 <hr>
 
 <h2>🧩 Summary: The Right Input, Right Rate, Right Place, Right Time</h2>
 
-<p>Precision agriculture represents one of the most important paradigm shifts in the history of food production. By replacing the centuries-old assumption of field uniformity with data-driven, site-specific management, PA simultaneously increases yields, reduces costs, and protects the environment. Its core technologies — GPS positioning, remote sensing, GIS analysis, variable rate application, and now artificial intelligence — form an integrated system that gets smarter with every season of data.</p>
+<p>Precision agriculture replaces the assumption of field uniformity with data-driven, site-specific management. Its core technologies — GNSS positioning, remote sensing, GIS analysis, management zones, variable-rate application and now artificial intelligence — form an integrated system that improves with every season of data. It can increase input efficiency, reduce costs where inputs were wasted and protect the environment, but its benefits depend on agronomy (the Law of the Minimum still applies), on economics (the service must be paid for) and on the reliability of the models used.</p>
 
-<p>For a durum wheat farmer on the semi-arid Sétif highlands, where every kilogram of nitrogen and every millimeter of water matters, precision agriculture is not a luxury — it is a necessity for survival in an era of climate change, rising input costs, and growing food demand. The question is no longer <em>whether</em> to adopt precision agriculture, but <em>how quickly</em> the tools can be made accessible to the farmers who need them most.</p>
+<p>For a durum wheat farmer on the semi-arid Sétif highlands, where every kilogram of nitrogen and every millimetre of water matters, precision agriculture is a set of tools to be tested and adapted, not a guaranteed solution. The question is less <em>whether</em> to adopt it than <em>which</em> tools pay under local conditions and how they can be made accessible to small farms.</p>
 
-<p>As Gebbers &amp; Adamchuk (2010) concluded in their landmark paper: precision agriculture is not just about technology — it is about <em>using information to make better decisions</em>. And in a world that must feed 10 billion people by 2050 while halving agriculture's environmental footprint, better decisions have never been more urgently needed.</p>
+<p>In short, precision agriculture is above all a way of using information to make better management decisions. With the world population expected to approach 10 billion by 2050, and with agriculture under pressure to reduce its environmental footprint, that capacity is increasingly valuable.</p>
+
+<hr>
+
+<h2>✏️ Self-check</h2>
+
+<details class="self-check"><summary>1. What are the four pillars of precision agriculture, and which question does each answer?</summary><p>Spatial positioning (where am I?), data collection (what is happening here?), data analysis and decision support (what should I do about it?) and precision application (apply the right amount here). Each cycle produces data that improve the next season's decisions.</p></details>
+
+<details class="self-check"><summary>2. Calculate NDVI for a healthy canopy (NIR = 0.50, Red = 0.08) and a stressed canopy (NIR = 0.30, Red = 0.15). Interpret.</summary><p>Healthy: (0.50 − 0.08) / (0.50 + 0.08) = 0.42 / 0.58 = 0.72. Stressed: (0.30 − 0.15) / (0.30 + 0.15) = 0.15 / 0.45 = 0.33. The first value falls in the 0.6–0.9 range of vigorous vegetation, the second in the 0.2–0.4 range of stressed or sparse vegetation.</p></details>
+
+<details class="self-check"><summary>3. Why does a Sentinel-2 NDRE map have a coarser resolution than an NDVI map?</summary><p>NDVI uses the red and NIR bands, which are at 10 m. NDRE uses a red-edge band, and all three Sentinel-2 red-edge bands are at 20 m, so the NDRE map has a 20 m resolution.</p></details>
+
+<details class="self-check"><summary>4. In the worked example, the N saving is 260 kg at 130 DA/kg and the service costs 100,000 DA. Is VRT profitable without any yield gain? What total yield gain is needed to break even if the P and Zn corrections cost 114,000 DA and wheat sells at 6,000 DA/q?</summary><p>N saving = 260 × 130.4 ≈ 33,900 DA, which is less than the 100,000 DA service: without yield gain the farmer loses about 66,000 DA. Break-even gain = (100,000 + 114,000 − 33,913) ÷ 6,000 ≈ 30 q in total, i.e. about 0.6 q/ha over 50 ha.</p></details>
+
+<details class="self-check"><summary>5. A disease-detection app reports 99% accuracy. Which question should you ask before using it on Algerian wheat fields, and why?</summary><p>Ask on which data the accuracy was measured. If it was measured on images similar to the training set (same backgrounds, lighting, crops), performance in the field can be much lower: Mohanty et al. (2016) observed a fall from about 99% to about 31% on images from other sources. The tool should be tested on independent local images of wheat diseases.</p></details>
 
 <hr>
 
@@ -254,15 +327,23 @@
 
 <p>Bongiovanni, R., &amp; Lowenberg-DeBoer, J. (2004). Precision agriculture and sustainability. <em>Precision Agriculture</em>, <em>5</em>(4), 359–387. https://doi.org/10.1023/B:PRAG.0000040806.39604.aa</p>
 
+<p>Bullock, D. G., Bullock, D. S., Nafziger, E. D., Doerge, T. A., Paszkiewicz, S. R., Carter, P. R., &amp; Peterson, T. A. (1998). Does variable rate seeding of corn pay? <em>Agronomy Journal</em>, <em>90</em>(6), 830–836.</p>
+
 <p>Chlingaryan, A., Sukkarieh, S., &amp; Whelan, B. (2018). Machine learning approaches for crop yield prediction and nitrogen status estimation in precision agriculture: A review. <em>Computers and Electronics in Agriculture</em>, <em>151</em>, 61–69. https://doi.org/10.1016/j.compag.2018.05.012</p>
 
 <p>Christensen, S., Søgaard, H. T., Kudsk, P., Nørremark, M., Lund, I., Nadimi, E. S., &amp; Jørgensen, R. (2009). Site-specific weed control technologies. <em>Weed Research</em>, <em>49</em>(3), 233–241. https://doi.org/10.1111/j.1365-3180.2009.00696.x</p>
+
+<p>Deere &amp; Company. (2024, September 18). <em>See &amp; Spray customers see 59% average herbicide savings in 2024</em> [News release]. https://www.deere.com/en/news/all-news/see-spray-herbicide-savings</p>
 
 <p>Drusch, M., Del Bello, U., Carlier, S., Colin, O., Fernandez, V., Gascon, F., ... &amp; Bargellini, P. (2012). Sentinel-2: ESA's optical high-resolution mission for GMES operational services. <em>Remote Sensing of Environment</em>, <em>120</em>, 25–36. https://doi.org/10.1016/j.rse.2011.11.026</p>
 
 <p>Evans, R. G., &amp; King, B. A. (2012). Site-specific sprinkler irrigation in a water-limited future. <em>Transactions of the ASABE</em>, <em>55</em>(2), 493–504. https://doi.org/10.13031/2013.41382</p>
 
+<p>Fridgen, J. J., Kitchen, N. R., Sudduth, K. A., Drummond, S. T., Wiebold, W. J., &amp; Fraisse, C. W. (2004). Management Zone Analyst (MZA): Software for subfield management zone delineation. <em>Agronomy Journal</em>, <em>96</em>(1), 100–108.</p>
+
 <p>Gebbers, R., &amp; Adamchuk, V. I. (2010). Precision agriculture and food security. <em>Science</em>, <em>327</em>(5967), 828–831. https://doi.org/10.1126/science.1183899</p>
+
+<p>Linsley, C. M., &amp; Bauer, F. C. (1929). <em>Test your soil for acidity</em> (Circular 346). University of Illinois Agricultural Experiment Station.</p>
 
 <p>McBratney, A. B., Mendonça Santos, M. L., &amp; Minasny, B. (2003). On digital soil mapping. <em>Geoderma</em>, <em>117</em>(1–2), 3–52. https://doi.org/10.1016/S0016-7061(03)00223-4</p>
 
@@ -274,8 +355,14 @@
 
 <p>Pierce, F. J., &amp; Nowak, P. (1999). Aspects of precision agriculture. <em>Advances in Agronomy</em>, <em>67</em>, 1–85. https://doi.org/10.1016/S0065-2113(08)60513-1</p>
 
+<p>Raun, W. R., Solie, J. B., Johnson, G. V., Stone, M. L., Mullen, R. W., Freeman, K. W., Thomason, W. E., &amp; Lukina, E. V. (2002). Improving nitrogen use efficiency in cereal grain production with optical sensing and variable rate application. <em>Agronomy Journal</em>, <em>94</em>(4), 815–820.</p>
+
 <p>Robert, P. C. (2002). Precision agriculture: A challenge for crop nutrition management. <em>Plant and Soil</em>, <em>247</em>(1), 143–149. https://doi.org/10.1023/A:1021171514148</p>
 
+<p>Smith, P., Bustamante, M., Ahammad, H., Clark, H., Dong, H., Elsiddig, E. A., ... &amp; Tubiello, F. (2014). Agriculture, forestry and other land use (AFOLU). In O. Edenhofer et al. (Eds.), <em>Climate change 2014: Mitigation of climate change. Contribution of Working Group III to the Fifth Assessment Report of the Intergovernmental Panel on Climate Change</em> (pp. 811–922). Cambridge University Press.</p>
+
 <p>Tsouros, D. C., Bibi, S., &amp; Sarigiannidis, P. G. (2019). A review on UAV-based applications for precision agriculture. <em>Information</em>, <em>10</em>(11), 349. https://doi.org/10.3390/info10110349</p>
+
+<p>van Klompenburg, T., Kassahun, A., &amp; Catal, C. (2020). Crop yield prediction using machine learning: A systematic literature review. <em>Computers and Electronics in Agriculture</em>, <em>177</em>, 105709. https://doi.org/10.1016/j.compag.2020.105709</p>
 
 <p>Zhang, N., Wang, M., &amp; Wang, N. (2002). Precision agriculture — A worldwide overview. <em>Computers and Electronics in Agriculture</em>, <em>36</em>(2–3), 113–132. https://doi.org/10.1016/S0168-1699(02)00096-0</p>

@@ -1,10 +1,22 @@
 <h2>📋 Tests non paramétriques : La libération de la statistique du joug de la courbe normale</h2>
 
-<p>En 1956, à l'apogée de l'ère paramétrique — alors que la distribution normale régnait en souveraine incontestée de l'inférence statistique — deux mathématiciens de l'Université de Californie à Berkeley publièrent un article qui allait altérer de manière permanente le paysage de la statistique appliquée. <strong>Joseph Hodges Jr.</strong> et <strong>Erich Lehmann</strong> démontrèrent un théorème si surprenant que les statisticiens établis refusèrent d'abord d'y croire : le test de somme des rangs de Wilcoxon — une méthode simple qui écarte toute information sur les magnitudes réelles des observations pour ne travailler qu'avec leurs rangs ordinaux — <em>ne perd jamais plus de 4,5 % d'efficacité par rapport au test t de Student optimal, même lorsque les hypothèses du test t sont parfaitement satisfaites</em>. Et lorsque ces hypothèses sont violées — lorsque les données sont asymétriques, contaminées par des valeurs aberrantes ou issues de distributions à queues lourdes — le test de rangs peut être non seulement compétitif mais <em>infiniment plus puissant</em> que son rival paramétrique (Hodges &amp; Lehmann, 1956). Ce résultat, que le statisticien <strong>Bradley</strong> (1968) qualifia de « théorème le plus remarquable de la statistique non paramétrique », fit voler en éclats la croyance dominante selon laquelle les méthodes libres de distribution n'étaient que de faibles substituts de l'analyse paramétrique « propre ». Il révéla que l'hypothèse de normalité — loin d'être une source de puissance statistique — constituait souvent une vulnérabilité, et que les méthodes qui <em>refusent</em> de formuler des hypothèses distributionnelles peuvent être plus robustes, plus fiables et fréquemment plus puissantes que celles qui en formulent.</p>
+<p>En 1956, deux mathématiciens de l'université de Californie à Berkeley, <strong>Joseph Hodges Jr.</strong> et <strong>Erich Lehmann</strong>, publièrent un résultat qui changea la façon dont les statisticiens jugent les tests de rangs (Hodges &amp; Lehmann, 1956). On savait déjà que le test de la somme des rangs de Wilcoxon — une méthode simple qui ne travaille que sur les rangs des observations — ne perd qu'environ 4,5 % d'efficacité par rapport au test t de Student lorsque les données sont exactement normales (une efficacité relative asymptotique de 3/π ≈ 0,955 ; Pitman, 1948). Hodges et Lehmann démontrèrent que, pour <em>toute</em> loi continue, cette efficacité ne descend jamais sous 0,864 — une perte d'au plus 13,6 % — alors que, pour des lois à queues lourdes ou des données contaminées par des valeurs aberrantes, elle peut être bien supérieure à celle du test t, sans limite supérieure. Ce résultat remit en cause l'idée que les méthodes non paramétriques n'étaient que de faibles substituts à une « vraie » analyse paramétrique : la normalité n'est pas une force en soi, et des méthodes qui font moins d'hypothèses sur la loi des données peuvent être plus robustes et, dans bien des situations réelles, plus puissantes.</p>
 
 <p>Les tests non paramétriques (également appelés <em>tests libres de distribution</em>) sont des méthodes statistiques qui ne formulent aucune hypothèse sur la forme de la distribution de la population dont les données sont tirées. Là où les tests paramétriques comme le test t et l'ANOVA supposent que les populations suivent une distribution normale avec des variances égales, les tests non paramétriques remplacent les valeurs brutes par leurs <em>rangs</em> — transformant la question de « quelle est la différence entre les moyennes ? » en « quelle est la différence entre les positions ordinales ? ». Cette substitution, d'apparence simple, accomplit quelque chose de profond : elle rend les tests valides pour <em>toute</em> distribution continue, applicables aux données ordinales que les méthodes paramétriques ne peuvent pas traiter, et immunisés contre les distorsions causées par les valeurs aberrantes et l'asymétrie qui affectent les données du monde réel (Lehmann &amp; Romano, 2005).</p>
 
-<blockquote>💡 <strong>L'idée fondamentale :</strong> Les tests paramétriques échangent des hypothèses contre de la puissance — en supposant la normalité, ils extraient le maximum d'information des données <em>lorsque cette hypothèse est vérifiée</em>. Les tests non paramétriques font le marché inverse : en remplaçant les valeurs brutes par des rangs, ils sacrifient une infime quantité d'information (au plus ~4,5 % dans les conditions idéales) en échange d'une <em>validité universelle</em>. Dans un monde où la normalité parfaite est une fiction mathématique plutôt qu'une réalité empirique, ce compromis est massivement favorable. Comme le grand statisticien John Tukey l'a observé : « Le meilleur avantage des tests non paramétriques est que vous n'avez pas à vous soucier de savoir si vos hypothèses sont satisfaites. Le pire inconvénient des tests paramétriques est que vous devez vous en soucier. »</blockquote>
+<blockquote>💡 <strong>L'idée maîtresse :</strong> Les tests paramétriques échangent des hypothèses contre de la puissance — en supposant la normalité, ils tirent le maximum d'information des données <em>lorsque cette hypothèse est vraie</em>. Les tests non paramétriques font le marché inverse : en remplaçant les valeurs par leurs rangs, ils cèdent un peu d'efficacité (environ 4,5 % sous normalité exacte, au plus 13,6 % dans le pire des cas) en échange d'une validité sous des hypothèses beaucoup plus faibles et d'une robustesse aux valeurs aberrantes. Avec de petits échantillons et des données asymétriques, à queues lourdes ou ordinales, ce compromis est généralement favorable ; avec des données normales et des échantillons moyens, les tests classiques restent un peu plus efficaces.</blockquote>
+
+<div class="lesson-objectives">
+<h3>🎯 Objectifs d'apprentissage</h3>
+<p>À la fin de cette leçon, vous serez capable de :</p>
+<ul>
+<li>expliquer pourquoi les tests de rangs sont valides sous des hypothèses faibles et ce que signifie l'efficacité relative asymptotique (ERA) ;</li>
+<li>réaliser à la main les tests de Mann-Whitney, des rangs signés de Wilcoxon, de Kruskal-Wallis et de Friedman, ex æquo compris ;</li>
+<li>choisir et calculer une taille d'effet (r bisérial de rangs, r = Z/√N, η²<sub>H</sub>, W de Kendall, V de Cramér) ;</li>
+<li>appliquer les tests du χ² aux données catégorielles et vérifier leurs conditions ;</li>
+<li>décider quand un test de rangs, un test classique ou un test de type Welch est le bon choix.</li>
+</ul>
+</div>
 
 <hr>
 
@@ -14,11 +26,11 @@
 
 <p>Pour apprécier la révolution que représentent les méthodes non paramétriques, il faut comprendre le monde statistique qu'elles ont bousculé. En 1900, la <strong>distribution normale</strong> — découverte indépendamment par <strong>Abraham de Moivre</strong> (1733), <strong>Pierre-Simon Laplace</strong> (1774) et <strong>Carl Friedrich Gauss</strong> (1809) — avait acquis un statut quasi théologique dans la théorie statistique. Gauss avait montré que la distribution normale émerge naturellement dans la théorie des erreurs ; Laplace avait démontré le Théorème Central Limite établissant que les moyennes d'échantillons convergent vers la normalité indépendamment de la distribution parente ; et <strong>Adolphe Quetelet</strong> (1835) avait étendu la « courbe en cloche » aux populations humaines, proposant le célèbre concept de <em>l'homme moyen</em>. Lorsque <strong>Francis Galton</strong> (1889) publia <em>Natural Inheritance</em>, la distribution normale était si profondément enracinée dans la pensée statistique qu'il la décrivit en termes quasi mystiques, écrivant que la loi de fréquence des erreurs « aurait été personnifiée par les Grecs et déifiée, s'ils l'avaient connue ».</p>
 
-<p>Ce « culte de la distribution normale », comme l'historien <strong>Stephen Stigler</strong> (1986) le caractériserait plus tard, créa un profond angle mort intellectuel. Tout l'appareil de l'inférence classique — le <strong>test t de Student</strong> (1908), l'<strong>analyse de la variance de Fisher</strong> (1925), la corrélation de Pearson — reposait sur l'hypothèse que les données provenaient de populations normales. Lorsque cette hypothèse était satisfaite, ces méthodes étaient prouvablement optimales. Mais que se passait-il lorsqu'elle ne l'était pas ? La question était rarement posée, car le Théorème Central Limite était considéré comme un filet de sécurité universel. Pourtant, comme <strong>Geary</strong> (1947) le démontrerait finalement dans sa critique dévastatrice, le TCL garantit la normalité des <em>moyennes d'échantillons</em>, pas des observations individuelles — et de nombreuses procédures paramétriques courantes sont sensibles non seulement à la distribution des moyennes mais à la distribution des données brutes elles-mêmes.</p>
+<p>Cette dépendance à la loi normale — que l'historien <strong>Stephen Stigler</strong> (1986) fait remonter aux travaux du XIXe siècle sur les erreurs d'observation — créa un angle mort intellectuel. Tout l'appareil de l'inférence classique — le <strong>test t de Student</strong> (1908), l'<strong>analyse de la variance de Fisher</strong> (1925), la corrélation de Pearson — reposait sur l'hypothèse que les données proviennent de populations normales. Lorsque cette hypothèse était satisfaite, ces méthodes étaient optimales. Mais qu'en était-il dans le cas contraire ? La question était rarement posée, car le théorème central limite passait pour un filet de sécurité universel. Pourtant, comme l'a souligné <strong>Geary</strong> (1947), le TCL garantit la normalité approchée des <em>moyennes d'échantillon</em>, non celle des observations individuelles — et certaines procédures paramétriques courantes (tests sur les variances, intervalles de prédiction) sont sensibles à la loi des données brutes elles-mêmes.</p>
 
 <h3>La première vague : Karl Pearson et le test du χ² (1900)</h3>
 
-<p>Le premier test statistique véritablement libre de distribution arriva à l'aube même du XXe siècle, bien que son inventeur ne l'ait pas conçu en ces termes. En 1900, <strong>Karl Pearson</strong> (1857–1936) — le fondateur imposant de la statistique mathématique, éditeur de <em>Biometrika</em> et titulaire de la chaire Galton à l'University College London — publia son article fondateur « On the Criterion That a Given System of Deviations from the Probable... » dans le <em>Philosophical Magazine</em>, introduisant le <strong>test d'ajustement du chi-deux (χ²)</strong> (Pearson, 1900). Ce fut le premier test statistique capable d'évaluer si les fréquences observées dans des catégories correspondaient aux attentes théoriques <em>sans supposer une forme distributionnelle spécifique pour les données sous-jacentes</em>. La motivation de Pearson était entièrement pratique : il voulait tester si des dés étaient équilibrés, si les rapports mendéliens se vérifiaient dans les croisements génétiques, et si les taux de mortalité observés correspondaient aux prédictions actuarielles. Son test n'exigeait que l'indépendance des observations et des effectifs attendus suffisamment grands — des conditions bien plus faibles que la normalité.</p>
+<p>Le premier test véritablement non paramétrique arriva à l'aube même du XXe siècle, bien que son inventeur ne l'ait pas pensé en ces termes. En 1900, <strong>Karl Pearson</strong> (1857–1936) — fondateur de l'école biométrique, plus tard rédacteur en chef de <em>Biometrika</em>, et alors professeur de mathématiques appliquées (chaire Goldsmid) à l'University College de Londres (la chaire Galton d'eugénique ne vint qu'en 1911) — publia dans le <em>Philosophical Magazine</em> son article fondateur « On the Criterion That a Given System of Deviations from the Probable... », introduisant le <strong>test d'ajustement du khi-deux (χ²)</strong> (Pearson, 1900). C'était le premier test capable d'évaluer si des fréquences observées concordaient avec des fréquences théoriques <em>sans supposer de forme particulière pour la loi des données</em>. Pearson l'illustra par des exemples pratiques comme des lancers de dés et les résultats d'une roulette. Son test exigeait seulement l'indépendance des observations et des effectifs théoriques suffisants — des conditions bien plus faibles que la normalité.</p>
 
 <p>Les trois variantes du test χ² — l'<strong>ajustement</strong> (comparaison des fréquences observées à une distribution théorique), le <strong>test d'indépendance</strong> (évaluation de l'association entre deux variables catégorielles dans un tableau de contingence) et le <strong>test d'homogénéité</strong> (comparaison des distributions d'une variable à travers les populations) — devinrent parmi les procédures statistiques les plus utilisées dans toute la science. <strong>Cochran</strong> (1952), dans sa revue faisant autorité, établit les conditions pratiques de validité encore enseignées aujourd'hui : tous les effectifs attendus devraient idéalement dépasser 5, avec au plus 20 % des cellules en dessous de ce seuil.</p>
 
@@ -32,7 +44,7 @@
 
 <p>La véritable révolution de la statistique non paramétrique débuta non pas dans un département universitaire mais dans un <strong>laboratoire de chimie industrielle</strong>. <strong>Frank Wilcoxon</strong> (1892–1965) était chimiste physicien à l'American Cyanamid Company à Stamford, Connecticut. Né dans le comté de Cork en Irlande, élevé aux États-Unis et formé à Rutgers (chimie) puis Cornell (chimie physique), Wilcoxon passa sa carrière à concevoir et analyser des expériences sur les insecticides, les fongicides et les régulateurs de croissance végétale. Son travail quotidien l'obligeait à comparer l'efficacité de formulations chimiques — et il était perpétuellement frustré par les calculs laborieux requis par les tests t, la normalité douteuse de ses petits échantillons de laboratoire et l'influence déformante des valeurs extrêmes occasionnelles causées par la contamination expérimentale ou les dysfonctionnements d'équipement (Noether, 1992).</p>
 
-<p>En 1945, Wilcoxon publia un article de trois pages dans <em>Biometrics Bulletin</em> — l'un des articles les plus courts et les plus conséquents de l'histoire de la statistique — intitulé « Individual Comparisons by Ranking Methods » (Wilcoxon, 1945). Dans cet article d'apparence modeste, il proposa deux tests : le <strong>test de la somme des rangs</strong> pour comparer deux échantillons indépendants et le <strong>test des rangs signés</strong> pour les échantillons appariés. Les deux méthodes remplaçaient les données brutes par des rangs et calculaient les statistiques de test à partir de ces seuls rangs. La motivation de Wilcoxon était entièrement pratique — il voulait des tests computationnellement simples, libres d'hypothèses distributionnelles et résistants aux valeurs aberrantes qui affligeaient ses données de laboratoire. Comme <strong>Noether</strong> (1992) l'écrivit dans son hommage rétrospectif, Wilcoxon « n'aurait jamais pu imaginer que ces deux techniques deviendraient les pierres angulaires d'une branche entièrement nouvelle de la statistique ».</p>
+<p>En 1945, Wilcoxon publia dans le <em>Biometrics Bulletin</em> un article de quatre pages — l'un des plus courts et des plus influents de l'histoire de la statistique — intitulé « Individual Comparisons by Ranking Methods » (Wilcoxon, 1945). Dans cet article modeste, il proposait deux tests : le <strong>test de la somme des rangs</strong> pour comparer deux échantillons indépendants et le <strong>test des rangs signés</strong> pour des échantillons appariés. Les deux méthodes remplaçaient les données par leurs rangs et calculaient la statistique de test à partir de ces seuls rangs. La motivation de Wilcoxon était pratique : il voulait des tests simples à calculer, libres de toute hypothèse de loi et résistants aux valeurs aberrantes de ses données de laboratoire. Dans son introduction à la réédition de l'article, <strong>Noether</strong> (1992) a souligné que ces deux techniques simples devinrent le point de départ de toute une branche de la statistique.</p>
 
 <h3>L'expansion de la révolution (1947–1956)</h3>
 
@@ -46,7 +58,7 @@
 
 <p>La pierre de voûte théorique arriva avec l'article de <strong>Hodges et Lehmann</strong> de 1956 sur l'<strong>efficacité relative asymptotique (ERA)</strong>, qui prouva que les tests de rangs paient un prix étonnamment faible — au plus 4,5 % sous normalité — pour leur liberté vis-à-vis des hypothèses distributionnelles, tout en gagnant des avantages potentiellement infinis lorsque ces hypothèses échouent (Hodges &amp; Lehmann, 1956). Ce seul théorème transforma les méthodes non paramétriques de « solutions de second choix » en procédures légitimement prioritaires.</p>
 
-<blockquote>🧠 <strong>Le don d'un chimiste à la statistique :</strong> Frank Wilcoxon n'était pas statisticien de formation — c'était un chimiste physicien qui avait besoin d'outils pratiques pour analyser des données d'insecticides. Son article de 1945 ne faisait que trois pages, ne contenait aucune preuve formelle, et était motivé uniquement par le désir de simplicité computationnelle. Pourtant, il catalysa un domaine entier. Comme Noether (1992) le rappela : « Rarement un article aussi court a eu un impact aussi profond sur la théorie et la pratique statistiques. » Wilcoxon n'occupa jamais de poste universitaire, ne reçut aucun prix statistique majeur de son vivant et publia la plupart de ses travaux dans des revues de chimie appliquée — pourtant il est désormais reconnu comme l'une des figures les plus influentes de la statistique du XXe siècle.</blockquote>
+<blockquote>🧠 <strong>Le cadeau d'un chimiste à la statistique :</strong> Frank Wilcoxon n'était pas statisticien de formation — c'était un physico-chimiste qui avait besoin d'outils pratiques pour analyser des données d'insecticides et de fongicides dans l'industrie (American Cyanamid Company). Son article de 1945 ne faisait que quatre pages, ne contenait aucune démonstration formelle et visait la simplicité des calculs. Il a pourtant fait naître tout un domaine (Noether, 1992). Après avoir quitté l'industrie, Wilcoxon rejoignit le département de statistique de l'université d'État de Floride (1960–1965), recruté par Ralph Bradley, où il enseigna et poursuivit ses travaux sur les méthodes de rangs ; il est aujourd'hui reconnu comme l'un des fondateurs de la statistique non paramétrique appliquée.</blockquote>
 
 <hr>
 
@@ -66,7 +78,7 @@
 
 <h3>Traitement des ex æquo</h3>
 
-<p>Lorsque deux ou plusieurs observations partagent la même valeur, on leur attribue la <strong>moyenne</strong> (rang moyen) des rangs qu'elles auraient occupés. Par exemple, si les 3e et 4e plus petites valeurs sont égales, toutes deux reçoivent le rang (3 + 4)/2 = 3,5. Les ex æquo réduisent la variation entre les rangs et diminuent par conséquent le pouvoir discriminant des tests de rangs. Lorsque les ex æquo sont nombreux, une <strong>correction de continuité</strong> doit être appliquée à la statistique de test. Pour les tests de Mann-Whitney et de Kruskal-Wallis, la formule de variance corrigée divise par un facteur tenant compte du nombre et de la taille des groupes d'ex æquo (Conover, 1999). En pratique, les ex æquo ne sont rarement problématiques que si les données contiennent un très petit nombre de valeurs distinctes — ce qui est un signal que l'échelle de mesure peut être trop grossière pour l'analyse.</p>
+<p>Lorsque plusieurs observations ont la même valeur, on leur attribue la <strong>moyenne</strong> des rangs qu'elles auraient occupés (rang moyen). Par exemple, si les 3e et 4e plus petites valeurs sont égales, toutes deux reçoivent le rang (3 + 4)/2 = 3,5. Les ex æquo réduisent la variabilité des rangs et donc le pouvoir discriminant des tests de rangs. Lorsqu'ils sont nombreux, il faut appliquer une <strong>correction pour ex æquo</strong> à la variance de la statistique de test — à ne pas confondre avec la <em>correction de continuité</em>, qui compense l'approximation d'une statistique discrète par la loi normale continue. Pour les tests de Mann-Whitney et de Kruskal-Wallis, la variance corrigée tient compte du nombre et de la taille des groupes d'ex æquo (Conover, 1999). En pratique, les ex æquo posent rarement problème, sauf si les données ne comptent que très peu de valeurs distinctes — signe que l'échelle de mesure est peut-être trop grossière pour l'analyse.</p>
 
 <hr>
 
@@ -101,7 +113,7 @@
 
 <p>1. Combiner toutes les <em>N</em> = n₁ + n₂ observations des deux groupes en un seul jeu de données. 2. Classer toutes les observations de la plus petite (rang 1) à la plus grande (rang <em>N</em>). Attribuer aux valeurs ex æquo la moyenne des rangs qu'elles auraient occupés. 3. Calculer R₁ = somme des rangs attribués aux observations du Groupe 1. 4. Calculer la statistique U :</p>
 
-<p style="text-align:center; font-size:1.1em;"><strong>U₁ = n₁ · n₂ + n₁(n₁ + 1)/2 − R₁</strong></p>
+<p class="formula"><strong>U₁ = n₁ · n₂ + n₁(n₁ + 1)/2 − R₁</strong></p>
 
 <p>5. De même, U₂ = n₁ · n₂ − U₁. La statistique de test est U = min(U₁, U₂). 6. Comparer U à la valeur critique de la table de Mann-Whitney (pour les petits échantillons) ou calculer l'approximation normale Z pour les grands échantillons (n₁, n₂ ≥ 20).</p>
 
@@ -113,7 +125,7 @@
 
 <p>Lorsque les deux tailles d'échantillons dépassent environ 20, la distribution de U est bien approximée par la distribution normale :</p>
 
-<p style="text-align:center; font-size:1.1em;"><strong>Z = (U − μ<sub>U</sub>) / σ<sub>U</sub></strong></p>
+<p class="formula"><strong>Z = (U − μ<sub>U</sub>) / σ<sub>U</sub></strong></p>
 
 <p>où μ<sub>U</sub> = n₁n₂/2 et σ<sub>U</sub> = √[n₁n₂(n₁ + n₂ + 1)/12]. En présence d'ex æquo, la formule de variance nécessite un facteur de correction (Conover, 1999).</p>
 
@@ -135,9 +147,9 @@
 
 <p><strong>Étape 2 :</strong> U<sub>A</sub> = 7 × 7 + 7(8)/2 − 72 = 49 + 28 − 72 = <strong>5</strong>. U<sub>B</sub> = 49 − 5 = <strong>44</strong>.</p>
 
-<p><strong>Étape 3 :</strong> U = min(5, 44) = <strong>5</strong>. D'après la table des valeurs critiques de Mann-Whitney (n₁ = n₂ = 7, α = 0,05, bilatéral), U<sub>critique</sub> = 8. Puisque 5 &lt; 8, nous <strong>rejetons H₀</strong> (p = 0,007). Le médicament B produit des scores de douleur post-chirurgicale significativement plus bas que le médicament A.</p>
+<p><strong>Étape 3 :</strong> U = min(5, 44) = <strong>5</strong>. D'après la table des valeurs critiques de Mann-Whitney (n₁ = n₂ = 7, α = 0,05, bilatéral), U<sub>critique</sub> = 8. Puisque 5 &lt; 8, nous <strong>rejetons H₀</strong> (p exacte ≈ 0,011 en ignorant les ex æquo ; approximation normale avec correction pour ex æquo p = 0,012, ou 0,014 avec correction de continuité). Le médicament B donne des scores de douleur postopératoire significativement plus faibles que le médicament A.</p>
 
-<p><strong>Taille de l'effet :</strong> r = Z/√N. En utilisant l'approximation normale : Z = (5 − 24,5)/√(49 × 15/12) = −19,5/7,83 = −2,49. Ainsi r = 2,49/√14 = <strong>0,67</strong>, un effet de grande taille (Cohen, 1988).</p>
+<p><strong>Taille d'effet :</strong> deux indices sont utilisés. La <strong>corrélation bisériale de rangs</strong> r<sub>rb</sub> = 1 − 2U/(n₁n₂) = 1 − 10/49 = <strong>0,80</strong>. L'indice <strong>r = Z/√N</strong> (N = nombre total d'observations) : avec l'approximation normale corrigée pour les ex æquo, Z = (5 − 24,5)/7,76 = −2,51, donc r = 2,51/√14 = <strong>0,67</strong>. Les deux indiquent un effet important (Cohen, 1988).</p>
 
 <hr>
 
@@ -155,7 +167,7 @@
 
 <p>1. Calculer la différence D<sub>i</sub> = X<sub>i</sub> − Y<sub>i</sub> pour chaque paire. 2. Éliminer toutes les paires où D<sub>i</sub> = 0 (ex æquo exacts) et réduire la taille effective de l'échantillon <em>n</em> en conséquence. 3. Classer les <em>valeurs absolues</em> |D<sub>i</sub>| de 1 (la plus petite) à <em>n</em> (la plus grande). Attribuer aux différences absolues ex æquo la moyenne de leurs rangs. 4. Attacher à chaque rang le <em>signe</em> de son D<sub>i</sub> correspondant (positif ou négatif). 5. Calculer W⁺ = somme des rangs signés positifs et W⁻ = somme des rangs signés négatifs. Noter que W⁺ + W⁻ = n(n + 1)/2 toujours. 6. La statistique de test est W = min(W⁺, W⁻). Sous H₀, E(W⁺) = E(W⁻) = n(n + 1)/4.</p>
 
-<p style="text-align:center; font-size:1.1em;"><strong>W = min(W⁺, W⁻)</strong></p>
+<p class="formula"><strong>W = min(W⁺, W⁻)</strong></p>
 
 <h3>Approximation pour grands échantillons</h3>
 
@@ -201,7 +213,7 @@
 
 <p>Classer toutes les <em>N</em> = Σn<sub>j</sub> observations de tous les groupes ensemble de 1 à <em>N</em>. Soit R<sub>j</sub> = somme des rangs dans le groupe <em>j</em>. Alors :</p>
 
-<p style="text-align:center; font-size:1.1em;"><strong>H = [12 / N(N + 1)] × Σ (R<sub>j</sub>² / n<sub>j</sub>) − 3(N + 1)</strong></p>
+<p class="formula"><strong>H = [12 / N(N + 1)] × Σ (R<sub>j</sub>² / n<sub>j</sub>) − 3(N + 1)</strong></p>
 
 <p>Sous H₀ (tous les groupes tirés de la même distribution), <em>H</em> suit approximativement la distribution du chi-deux avec <em>k</em> − 1 degrés de liberté lorsque chaque groupe compte au moins 5 observations. Pour des échantillons plus petits, les distributions de permutation exactes doivent être utilisées.</p>
 
@@ -213,27 +225,27 @@
 
 <p>Lorsque le test de Kruskal-Wallis donne un résultat significatif, il nous dit seulement qu'<em>au moins une paire</em> de groupes diffère — mais pas lesquelles. Le <strong>test de Dunn</strong> (1964) identifie les différences par paires spécifiques en comparant les rangs moyens de toutes les paires possibles tout en contrôlant le taux d'erreur par famille. La statistique de test pour la comparaison des groupes <em>i</em> et <em>j</em> est :</p>
 
-<p style="text-align:center; font-size:1.1em;"><strong>Z<sub>ij</sub> = (R̄<sub>i</sub> − R̄<sub>j</sub>) / √{[N(N + 1)/12] × (1/n<sub>i</sub> + 1/n<sub>j</sub>)}</strong></p>
+<p class="formula"><strong>Z<sub>ij</sub> = (R̄<sub>i</sub> − R̄<sub>j</sub>) / √{[N(N + 1)/12] × (1/n<sub>i</sub> + 1/n<sub>j</sub>)}</strong></p>
 
 <p>Les valeurs p résultantes sont ajustées à l'aide de la <strong>correction de Bonferroni</strong> (multiplier par le nombre de comparaisons) ou de la procédure moins conservatrice de <strong>Benjamini-Hochberg</strong> contrôlant le taux de fausses découvertes (Dunn, 1964).</p>
 
 <h3>📚 Exemple détaillé : Comparaison de trois méthodes d'enseignement sur la performance étudiante</h3>
 
-<p>Un psychologue de l'éducation à l'Université du Cap, en Afrique du Sud, compare trois méthodes pédagogiques — cours magistral traditionnel (n = 8), apprentissage par problèmes (n = 8) et classe inversée (n = 8) — sur la performance aux examens des étudiants. Les scores d'examen sont fortement asymétriques à droite (la plupart des étudiants obtiennent entre 60 et 80, mais quelques individus très performants créent une longue queue). Le test de Shapiro-Wilk rejette la normalité pour deux des trois groupes. Le chercheur applique le test de Kruskal-Wallis.</p>
+<p>Un psychologue de l'éducation compare trois méthodes d'enseignement — cours magistral traditionnel (n = 8), apprentissage par problèmes (n = 8) et classe inversée (n = 8) — sur les résultats d'examen des étudiants (données fictives). Avec seulement huit étudiants par groupe et un ex æquo entre deux notes, le chercheur préfère un test de rangs à l'ANOVA à un facteur et applique le test de Kruskal-Wallis.</p>
 
 <p><strong>Données (scores d'examen) :</strong> Cours magistral : {58, 62, 55, 70, 64, 59, 61, 66}. Apprentissage par problèmes : {72, 68, 75, 80, 71, 69, 77, 73}. Classe inversée : {65, 78, 82, 70, 85, 74, 88, 79}.</p>
 
-<p><strong>Étape 1 :</strong> Classer les 24 observations ensemble. Le score le plus bas (55, Cours magistral) reçoit le rang 1 ; le plus élevé (88, Classe inversée) reçoit le rang 24.</p>
+<p><strong>Étape 1 :</strong> Classer ensemble les 24 observations. La note la plus basse (55, Cours) reçoit le rang 1 et la plus haute (88, Inversée) le rang 24 ; les deux notes de 70 (une en Cours, une en Inversée) se partagent les rangs 11 et 12 et reçoivent chacune 11,5.</p>
 
-<p><strong>Étape 2 :</strong> R<sub>Magistral</sub> = 1 + 3 + 5 + 6 + 7 + 8 + 11 + 14 = 55. R<sub>APP</sub> = 9 + 10 + 13 + 15 + 16 + 18 + 19 + 22 = 122. R<sub>Inversée</sub> = 2 + 4 + 12 + 17 + 20 + 21 + 23 + 24 = 123.</p>
+<p><strong>Étape 2 :</strong> R<sub>L</sub> (Cours) = 1 + 2 + 3 + 4 + 5 + 6 + 8 + 11,5 = 40,5. R<sub>P</sub> (APP) = 9 + 10 + 13 + 14 + 15 + 17 + 18 + 21 = 117. R<sub>F</sub> (Inversée) = 7 + 11,5 + 16 + 19 + 20 + 22 + 23 + 24 = 142,5. Vérification : 40,5 + 117 + 142,5 = 300 = N(N + 1)/2.</p>
 
-<p><strong>Étape 3 :</strong> H = [12/(24 × 25)] × [(55²/8) + (122²/8) + (123²/8)] − 3(25) = 0,02 × [378,1 + 1860,5 + 1890,1] − 75 = 0,02 × 4128,7 − 75 = 82,57 − 75 = <strong>7,57</strong>.</p>
+<p><strong>Étape 3 :</strong> H = [12/(24 × 25)] × [(40,5²/8) + (117²/8) + (142,5²/8)] − 3(25) = 0,02 × [205,03 + 1 711,13 + 2 538,28] − 75 = 0,02 × 4 454,44 − 75 = 89,09 − 75 = <strong>14,09</strong>. La correction pour ex æquo (une seule paire) divise H par C = 1 − (2³ − 2)/(24³ − 24) = 0,9996, ce qui laisse H = <strong>14,09</strong>.</p>
 
-<p><strong>Étape 4 :</strong> Avec df = 3 − 1 = 2 et χ²<sub>0,05 ; 2</sub> = 5,991, puisque H = 7,57 > 5,991, nous <strong>rejetons H₀</strong> (p = 0,023). Au moins une méthode d'enseignement produit des performances d'examen significativement différentes.</p>
+<p><strong>Étape 4 :</strong> Avec ddl = 3 − 1 = 2 et χ²<sub>0,05 ; 2</sub> = 5,991, puisque H = 14,09 &gt; 5,991, nous <strong>rejetons H₀</strong> (p = 0,0009). Au moins une méthode d'enseignement conduit à des résultats significativement différents.</p>
 
-<p><strong>Post-hoc (test de Dunn) :</strong> Les comparaisons par paires révèlent que Magistral vs APP (p = 0,012) et Magistral vs Inversée (p = 0,009) sont significatifs après correction de Bonferroni, tandis que APP vs Inversée ne l'est pas (p = 0,94). Les deux méthodes d'apprentissage actif surpassent le cours magistral traditionnel.</p>
+<p><strong>Post-hoc (test de Dunn) :</strong> Avec des valeurs p ajustées par Bonferroni, Cours vs APP (p = 0,020) et Cours vs Inversée (p = 0,0009) sont significatifs, tandis qu'APP vs Inversée ne l'est pas (p = 1,00). Les deux méthodes actives surpassent le cours magistral.</p>
 
-<p><strong>Taille de l'effet :</strong> η²<sub>H</sub> = (H − k + 1)/(N − k) = (7,57 − 2)/(24 − 3) = 5,57/21 = <strong>0,27</strong>, un effet de grande taille (Cohen, 1988).</p>
+<p><strong>Taille d'effet :</strong> η²<sub>H</sub> = (H − k + 1)/(N − k) = (14,09 − 2)/(24 − 3) = 12,09/21 = <strong>0,58</strong>, un effet important. (L'epsilon carré voisin, ε² = H(N + 1)/(N² − 1) = 0,61, est aussi utilisé.)</p>
 
 <hr>
 
@@ -243,13 +255,13 @@
 
 <p>Le <strong>test de Friedman</strong> est l'alternative non paramétrique à l'ANOVA à mesures répétées. Il teste si <em>k</em> ≥ 3 conditions liées (traitements mesurés sur les mêmes sujets, ou traitements dans un plan en blocs complets randomisés) produisent des réponses systématiquement différentes. Le test classe les observations <em>à l'intérieur de chaque bloc</em> (sujet) séparément, puis analyse si la somme des rangs de chaque traitement s'écarte de la valeur attendue sous l'hypothèse nulle d'absence d'effet traitement (Friedman, 1937).</p>
 
-<p>Note historique charmante : <strong>Milton Friedman</strong> développa ce test en 1937 dans le cadre de sa thèse de doctorat à l'Université Columbia, des années avant de devenir l'économiste le plus célèbre du monde. Le test de Friedman et la « doctrine Friedman » du capitalisme actionnarial sont les produits d'un même esprit — un fait qui ne manque jamais de surprendre statisticiens et économistes.</p>
+<p>Une note historique : <strong>Milton Friedman</strong> publia ce test en 1937, alors qu'il travaillait comme statisticien pour l'administration américaine — quelques années avant sa thèse de doctorat à l'université Columbia (1946, sur les revenus des professions libérales) et sa carrière de l'un des économistes les plus célèbres du siècle (Friedman, 1937).</p>
 
 <h3>La procédure</h3>
 
 <p>Pour <em>b</em> blocs (sujets) et <em>k</em> traitements : 1. À l'intérieur de chaque bloc, classer les <em>k</em> observations de 1 à <em>k</em>. 2. Pour chaque traitement <em>j</em>, calculer R<sub>j</sub> = somme de ses rangs à travers tous les blocs. 3. Calculer la statistique de test :</p>
 
-<p style="text-align:center; font-size:1.1em;"><strong>χ²<sub>r</sub> = [12 / bk(k + 1)] × Σ R<sub>j</sub>² − 3b(k + 1)</strong></p>
+<p class="formula"><strong>χ²<sub>r</sub> = [12 / bk(k + 1)] × Σ R<sub>j</sub>² − 3b(k + 1)</strong></p>
 
 <p>Sous H₀, χ²<sub>r</sub> suit approximativement la distribution du chi-deux avec <em>k</em> − 1 degrés de liberté. Pour les petits échantillons (b &lt; 10 ou k ≤ 4), les tables exactes doivent être consultées (Conover, 1999).</p>
 
@@ -257,9 +269,9 @@
 
 <p>Lorsque le test de Friedman est significatif, le <strong>test de Nemenyi</strong> (1963) compare toutes les paires de traitements. Deux traitements diffèrent significativement si leur différence de rang moyen dépasse la différence critique :</p>
 
-<p style="text-align:center; font-size:1.1em;"><strong>DC = q<sub>α</sub> × √[k(k + 1) / (6b)]</strong></p>
+<p class="formula"><strong>DC = q<sub>α</sub> × √[k(k + 1) / (6b)]</strong></p>
 
-<p>où q<sub>α</sub> est la valeur critique de la distribution de l'étendue studentisée pour <em>k</em> traitements au seuil de signification α. Une procédure post-hoc alternative — le <strong>test de Conover</strong> (1999) — utilise la distribution t et est généralement plus puissante que la méthode de Nemenyi.</p>
+<p>où q<sub>α</sub> = q<sub>α, k, ∞</sub> / √2 est la valeur critique de l'étendue studentisée pour <em>k</em> traitements et un nombre infini de degrés de liberté, divisée par √2 (pour k = 4 et α = 0,05 : q<sub>α</sub> = 3,633/√2 = 2,569) (Demšar, 2006). Une autre procédure post-hoc — le <strong>test de Conover</strong> (1999) — utilise la loi t et est généralement plus puissante que la méthode de Nemenyi.</p>
 
 <h3>🍷 Exemple détaillé : Évaluations de la qualité du vin par des juges experts</h3>
 
@@ -285,7 +297,7 @@
 
 <p><strong>Étape 3 :</strong> χ²<sub>r</sub> = [12/(6 × 4 × 5)] × (11² + 23² + 7² + 19²) − 3 × 6 × 5 = [12/120] × (121 + 529 + 49 + 361) − 90 = 0,1 × 1060 − 90 = 106 − 90 = <strong>16,0</strong>.</p>
 
-<p><strong>Étape 4 :</strong> Avec df = 4 − 1 = 3 et χ²<sub>0,001 ; 3</sub> = 16,266, le résultat est hautement significatif (p ≈ 0,001). Les évaluations des vins diffèrent significativement entre les quatre millésimes. Le test post-hoc de Nemenyi révèle que le Vin B est évalué significativement plus haut que les Vins A et C, et que le Vin D est évalué significativement plus haut que le Vin C.</p>
+<p><strong>Étape 4 :</strong> Avec df = 4 − 1 = 3 et χ²<sub>0,001 ; 3</sub> = 16,266, le résultat est hautement significatif (p ≈ 0,001). Les évaluations des vins diffèrent significativement entre les quatre millésimes. Le test post-hoc de Nemenyi (DC = 2,569 × √[4 × 5 / (6 × 6)] = 1,91) révèle que le Vin B est évalué significativement plus haut que les Vins A et C, et que le Vin D est évalué significativement plus haut que le Vin C.</p>
 
 <hr>
 
@@ -303,13 +315,13 @@
 
 <h3>La formule (les trois variantes)</h3>
 
-<p style="text-align:center; font-size:1.15em;"><strong>χ² = Σ [(O<sub>i</sub> − E<sub>i</sub>)² / E<sub>i</sub>]</strong></p>
+<p class="formula"><strong>χ² = Σ [(O<sub>i</sub> − E<sub>i</sub>)² / E<sub>i</sub>]</strong></p>
 
 <p>où O<sub>i</sub> = fréquence observée et E<sub>i</sub> = fréquence attendue sous l'hypothèse nulle. Pour le test d'indépendance dans un tableau de contingence r × c, la fréquence attendue pour la cellule (<em>i</em>, <em>j</em>) est : E<sub>ij</sub> = (Total ligne<sub>i</sub> × Total colonne<sub>j</sub>) / Total général. Les degrés de liberté sont : Ajustement : df = k − 1 − nombre de paramètres estimés ; Indépendance/Homogénéité : df = (r − 1)(c − 1).</p>
 
 <h3>Conditions de validité</h3>
 
-<p>L'approximation χ² exige : (1) tous les effectifs attendus E<sub>i</sub> ≥ 5 (Cochran, 1952), ou au plus 20 % des cellules en dessous de 5 avec aucune en dessous de 1 ; (2) les observations sont indépendantes (pas de mesures répétées, pas de regroupement). Pour les tableaux 2 × 2 avec de petits effectifs attendus, le <strong>test exact de Fisher</strong> est l'alternative appropriée — il calcule les probabilités exactes en énumérant tous les tableaux 2 × 2 possibles avec les mêmes totaux marginaux. Pour les violations modérées, la <strong>correction de continuité de Yates</strong> fournit une solution intermédiaire : χ²<sub>Yates</sub> = Σ [(|O<sub>i</sub> − E<sub>i</sub>| − 0,5)² / E<sub>i</sub>] (Conover, 1999).</p>
+<p>L'approximation χ² exige : (1) tous les effectifs attendus E<sub>i</sub> ≥ 5 (Cochran, 1954), ou au plus 20 % des cellules en dessous de 5 avec aucune en dessous de 1 ; (2) les observations sont indépendantes (pas de mesures répétées, pas de regroupement). Pour les tableaux 2 × 2 avec de petits effectifs attendus, le <strong>test exact de Fisher</strong> est l'alternative appropriée — il calcule les probabilités exactes en énumérant tous les tableaux 2 × 2 possibles avec les mêmes totaux marginaux. Pour les violations modérées, la <strong>correction de continuité de Yates</strong> fournit une solution intermédiaire : χ²<sub>Yates</sub> = Σ [(|O<sub>i</sub> − E<sub>i</sub>| − 0,5)² / E<sub>i</sub>] (Conover, 1999).</p>
 
 <h3>🌍 Exemple détaillé : Hésitation vaccinale dans trois pays</h3>
 
@@ -339,7 +351,7 @@
 
 <h3>Taille de l'effet : V de Cramér</h3>
 
-<p style="text-align:center; font-size:1.1em;"><strong>V = √(χ² / [N × min(r − 1, c − 1)])</strong></p>
+<p class="formula"><strong>V = √(χ² / [N × min(r − 1, c − 1)])</strong></p>
 
 <p>V = √(15,65 / [600 × min(2, 2)]) = √(15,65/1200) = √0,01304 = <strong>0,114</strong>, indiquant une association faible à modérée (Cohen, 1988). Les seuils de Cohen (1988) pour le V de Cramér dépendent du plus petit entre (r − 1) et (c − 1) : pour min = 2, petit = 0,07, moyen = 0,21, grand = 0,35.</p>
 
@@ -355,7 +367,7 @@
 
 <p>Classer les deux variables séparément de 1 à <em>n</em>. En l'absence d'ex æquo, le ρ<sub>s</sub> de Spearman se réduit à une élégante formule raccourcie :</p>
 
-<p style="text-align:center; font-size:1.15em;"><strong>ρ<sub>s</sub> = 1 − [6 Σ d<sub>i</sub>² / n(n² − 1)]</strong></p>
+<p class="formula"><strong>ρ<sub>s</sub> = 1 − [6 Σ d<sub>i</sub>² / n(n² − 1)]</strong></p>
 
 <p>où d<sub>i</sub> = rang(X<sub>i</sub>) − rang(Y<sub>i</sub>) est la différence entre les deux rangs pour la <em>i</em>-ème observation, et <em>n</em> est le nombre de paires. En présence d'ex æquo, ρ<sub>s</sub> doit être calculé comme la corrélation de Pearson appliquée aux rangs — la formule raccourcie n'est qu'une approximation en présence d'ex æquo.</p>
 
@@ -363,7 +375,7 @@
 
 <p>ρ<sub>s</sub> varie de −1 (association monotone négative parfaite : quand une variable augmente, l'autre diminue toujours) à +1 (association monotone positive parfaite), avec 0 indiquant l'absence de relation monotone. Pour n ≥ 10, la signification peut être testée à l'aide de l'approximation t :</p>
 
-<p style="text-align:center; font-size:1.1em;"><strong>t = ρ<sub>s</sub> × √[(n − 2) / (1 − ρ<sub>s</sub>²)]</strong></p>
+<p class="formula"><strong>t = ρ<sub>s</sub> × √[(n − 2) / (1 − ρ<sub>s</sub>²)]</strong></p>
 
 <p>avec df = n − 2. Pour les échantillons plus petits, les valeurs critiques exactes de ρ<sub>s</sub> doivent être consultées dans les tables (Conover, 1999).</p>
 
@@ -397,7 +409,7 @@
 
 <p><strong>Calcul :</strong> Σd<sub>i</sub>² = 0 + 0 + 1 + 1 + 0 + 0 + 0 + 0 = 2. ρ<sub>s</sub> = 1 − 6(2)/[8(64 − 1)] = 1 − 12/504 = 1 − 0,024 = <strong>0,976</strong>.</p>
 
-<p><strong>Signification :</strong> t = 0,976 × √[6/(1 − 0,952)] = 0,976 × √(6/0,048) = 0,976 × 11,18 = 10,91. Avec df = 6, ce résultat est hautement significatif (p &lt; 0,001). Il existe une association monotone positive très forte entre la couverture corallienne et la diversité des espèces de poissons — à mesure que la santé des coraux s'améliore, la biodiversité ichtyologique augmente substantiellement.</p>
+<p><strong>Signification :</strong> avec n = 8, il faut utiliser les tables exactes du ρ de Spearman (l'approximation t est prévue pour n ≥ 10) : p exacte ≈ 3 × 10⁻⁵. À titre de comparaison, t = 0,976 × √[6/(1 − 0,9526)] = 0,976 × 11,25 = 10,98 avec ddl = 6, également très significatif. Il existe une association monotone positive très forte entre le recouvrement corallien et la diversité des poissons — quand la santé des coraux s'améliore, la biodiversité des poissons augmente nettement.</p>
 
 <hr>
 
@@ -424,6 +436,7 @@
   <tbody>
     <tr><td>Normale (Gaussienne)</td><td>3/π ≈ 0,955</td><td>Wilcoxon ne perd que 4,5 % d'efficacité — négligeable</td></tr>
     <tr><td>Uniforme</td><td>1,0</td><td>Les deux tests sont également efficaces</td></tr>
+    <tr><td>Loi « parabolique » à queues légères (pire cas)</td><td>108/125 = 0,864</td><td>Wilcoxon perd 13,6 % — le minimum de Hodges-Lehmann</td></tr>
     <tr><td>Logistique</td><td>π²/9 ≈ 1,097</td><td>Wilcoxon est 10 % <em>plus</em> efficace</td></tr>
     <tr><td>Double exponentielle (Laplace)</td><td>3/2 = 1,500</td><td>Wilcoxon est 50 % <em>plus</em> efficace</td></tr>
     <tr><td>Cauchy (queues lourdes)</td><td>∞</td><td>Le test t est totalement inutile ; Wilcoxon fonctionne parfaitement</td></tr>
@@ -434,9 +447,9 @@
 
 <h3>Ce que cela signifie en pratique</h3>
 
-<p>Les implications du théorème de Hodges-Lehmann sont profondes. Puisque les données du monde réel ne sont presque jamais parfaitement normales — elles sont asymétriques, à queues lourdes, contaminées par des valeurs aberrantes ou discrétisées par les limitations de mesure — les tests non paramétriques seront fréquemment <em>plus puissants</em> que les tests paramétriques en pratique, pas moins. <strong>Blair et Higgins</strong> (1980) le démontrèrent empiriquement dans une étude Monte Carlo marquante : sous diverses distributions non normales couramment rencontrées dans la recherche comportementale et biologique, le test de Wilcoxon était systématiquement plus puissant que le test t, parfois par des facteurs de 3 à 4. Ils conclurent que « la croyance répandue en la puissance supérieure du test t n'est pas étayée par les données ».</p>
+<p>Ces conséquences sont importantes mais ne doivent pas être exagérées. Les données réelles sont rarement parfaitement normales — elles sont souvent asymétriques, à queues lourdes, contaminées par des valeurs aberrantes ou discrétisées par la mesure — et dans ces situations les tests de rangs sont souvent <em>plus puissants</em> que le test t. Dans une étude de Monte-Carlo sous plusieurs lois non normales, <strong>Blair et Higgins</strong> (1980) ont constaté que le test de Wilcoxon était souvent nettement plus puissant que le test t. Deux réserves demeurent : pour des lois à queues légères, l'ERA est inférieure à 1 (jusqu'à 0,864), et l'ERA est une mesure <em>asymptotique</em> — avec de très petits échantillons, les tests de rangs exacts sont discrets et peuvent être nettement moins puissants (avec n₁ = n₂ = 3, le test de Mann-Whitney ne peut jamais atteindre p &lt; 0,05 en bilatéral).</p>
 
-<blockquote>⚠️ <strong>L'implication pratique :</strong> Le conseil traditionnel de « toujours préférer les tests paramétriques lorsque les hypothèses sont satisfaites » devrait être reconsidéré. Sous normalité parfaite, le coût d'utilisation de Wilcoxon au lieu du test t n'est que de 4,5 % d'efficacité — équivalent à nécessiter 105 observations au lieu de 100. Sous même une légère non-normalité, le bénéfice peut être énorme. Comme Conover (1999) l'argua : « En cas de doute, le test non paramétrique est le choix le plus sûr. »</blockquote>
+<blockquote>⚠️ <strong>L'implication pratique :</strong> Sous normalité parfaite, utiliser Wilcoxon plutôt que le test t ne coûte qu'environ 4,5 % d'efficacité — à peu près 105 observations au lieu de 100 pour la même puissance. Avec des données asymétriques ou à queues lourdes, le gain peut être important. Le risque de première espèce du test t est, lui, assez robuste à la non-normalité pour des échantillons moyens : le choix doit donc reposer sur la forme des données, la taille de l'échantillon et la question posée, non sur une règle toute faite.</blockquote>
 
 <hr>
 
@@ -453,7 +466,7 @@
     <tr><td><strong>Distributions asymétriques</strong></td><td>Hypothèse de normalité violée ; moyennes déformées</td><td>Données de revenus, durée de séjour hospitalier, concentrations de polluants environnementaux</td></tr>
     <tr><td><strong>Valeurs aberrantes présentes</strong></td><td>Les rangs neutralisent les valeurs extrêmes</td><td>Valeurs cliniques de laboratoire avec erreurs d'instrument, prix immobiliers avec parcelles extrêmes</td></tr>
     <tr><td><strong>Petits échantillons (n &lt; 15)</strong></td><td>Impossible de vérifier fiablement la normalité ; distributions exactes de rangs disponibles</td><td>Études pilotes, essais sur maladies rares, relevés d'espèces menacées</td></tr>
-    <tr><td><strong>Variances hétérogènes</strong></td><td>Les tests de rangs sont moins sensibles à l'inégalité des dispersions entre groupes</td><td>Comparaison de résultats de traitements dans des populations à variabilité différente</td></tr>
+    <tr><td><strong>Variances hétérogènes</strong></td><td>Les tests de rangs ne règlent <em>pas</em> l'inégalité des dispersions : à médianes égales mais variances différentes, les tests de Mann-Whitney et de Kruskal-Wallis ont un risque de première espèce gonflé (Fagerland &amp; Sandvik, 2009). Préférez le test t ou l'ANOVA de Welch, ou le test de Brunner-Munzel (Brunner &amp; Munzel, 2000)</td><td>Comparer les effets de traitements dans des populations de variabilité différente</td></tr>
     <tr><td><strong>Données catégorielles</strong></td><td>Seuls le χ² et les tests apparentés s'appliquent aux catégories nominales</td><td>Présence/absence de maladie, préférences de vote, fréquences génotypiques</td></tr>
     <tr><td><strong>Robustesse souhaitée</strong></td><td>Protection contre des formes distributionnelles inconnues</td><td>Données de terrain environnementales, données d'enquête de populations diverses</td></tr>
   </tbody>
@@ -472,10 +485,10 @@
     <tr><th>Test</th><th>Mesure de taille d'effet</th><th>Formule</th><th>Petit / Moyen / Grand</th></tr>
   </thead>
   <tbody>
-    <tr><td>Mann-Whitney U</td><td><em>r</em> (corrélation bisériale de rang)</td><td>r = Z / √N</td><td>0,10 / 0,30 / 0,50</td></tr>
+    <tr><td>Mann-Whitney U</td><td>r<sub>rb</sub> (corrélation bisériale de rangs) ou <em>r</em></td><td>r<sub>rb</sub> = 1 − 2U/(n₁n₂) ; r = Z / √N (N = nombre total d'observations)</td><td>0,10 / 0,30 / 0,50 (pour r)</td></tr>
     <tr><td>Wilcoxon rangs signés</td><td><em>r</em></td><td>r = Z / √N</td><td>0,10 / 0,30 / 0,50</td></tr>
-    <tr><td>Kruskal-Wallis</td><td>η²<sub>H</sub> (epsilon-carré)</td><td>η²<sub>H</sub> = (H − k + 1) / (N − k)</td><td>0,01 / 0,06 / 0,14</td></tr>
-    <tr><td>Friedman</td><td><em>W</em> de Kendall</td><td>W = χ²<sub>r</sub> / [b(k − 1)]</td><td>0,10 / 0,30 / 0,50</td></tr>
+    <tr><td>Kruskal-Wallis</td><td>η²<sub>H</sub> (ou ε²)</td><td>η²<sub>H</sub> = (H − k + 1) / (N − k) ; ε² = H(N + 1) / (N² − 1)</td><td>0,01 / 0,06 / 0,14</td></tr>
+    <tr><td>Friedman</td><td><em>W</em> de Kendall</td><td>W = χ²<sub>r</sub> / [b(k − 1)]</td><td>Pas de repères standard : 0 = aucun accord, 1 = accord complet</td></tr>
     <tr><td>Chi-deux</td><td>V de Cramér</td><td>V = √(χ² / [N × min(r−1, c−1)])</td><td>Dépend du df*</td></tr>
     <tr><td>Corrélation de Spearman</td><td>ρ<sub>s</sub> (le coefficient lui-même)</td><td>—</td><td>0,10 / 0,30 / 0,50</td></tr>
   </tbody>
@@ -493,7 +506,7 @@
 
 <p><strong>Wilcoxon rangs signés :</strong> « Les niveaux d'oxygène dissous ont augmenté significativement après le programme de restauration riveraine, <em>W</em> = 1, <em>n</em> = 10, <em>p</em> = .004, <em>r</em> = .60. »</p>
 
-<p><strong>Kruskal-Wallis :</strong> « La performance aux examens différait significativement selon les méthodes d'enseignement, <em>H</em>(2) = 7,57, <em>p</em> = .023, η²<sub>H</sub> = .27. »</p>
+<p><strong>Kruskal-Wallis :</strong> « Les résultats d'examen différaient significativement selon la méthode d'enseignement, <em>H</em>(2) = 14,09, <em>p</em> &lt; ,001, η²<sub>H</sub> = ,58. »</p>
 
 <p><strong>Friedman :</strong> « Les évaluations de qualité du vin variaient significativement selon les millésimes, χ²<sub>r</sub>(3) = 16,0, <em>p</em> = .001, <em>W</em> = .89. »</p>
 
@@ -503,17 +516,33 @@
 
 <hr>
 
+<h2>🇩🇿 Contexte algérien</h2>
+
+<p>Les travaux d'agronomie et de protection des végétaux en Algérie produisent de nombreuses variables <strong>ordinales</strong> pour lesquelles les tests de rangs sont le choix naturel : notes de sévérité des maladies des céréales (par exemple la septoriose du blé dur sur une échelle 0–9), classes de dégâts des ravageurs, coefficients d'abondance-dominance de Braun-Blanquet dans les relevés phytosociologiques de la steppe et des forêts, classes de structure du sol, ou notes sensorielles des dattes et de l'huile d'olive.</p>
+
+<h3>Exemple résolu : notes de septoriose de trois variétés de blé dur (données fictives)</h3>
+
+<p>Six parcelles de chacune de trois variétés de blé dur (V1, V2, V3) sont notées pour la sévérité de la septoriose sur une échelle 0–9 dans un essai du nord-est du pays. Notes : V1 = {2, 3, 3, 4, 2, 3} ; V2 = {5, 6, 5, 7, 6, 4} ; V3 = {3, 4, 2, 3, 4, 3}.</p>
+
+<p><strong>Rangs</strong> (N = 18, nombreux ex æquo : note 2 → 2 ; 3 → 6,5 ; 4 → 11,5 ; 5 → 14,5 ; 6 → 16,5 ; 7 → 18). Sommes des rangs : R<sub>V1</sub> = 35, R<sub>V2</sub> = 91,5, R<sub>V3</sub> = 44,5 (total 171 = 18 × 19/2 ✔).</p>
+
+<p class="formula">H = [12 / (18 × 19)] × (35²/6 + 91,5²/6 + 44,5²/6) − 3 × 19 = 10,70</p>
+
+<p>La <strong>correction pour ex æquo</strong> n'est pas négligeable ici : C = 1 − Σ(t³ − t)/(N³ − N) = 1 − 306/5 814 = 0,947, donc H<sub>corrigé</sub> = 10,70 / 0,947 = <strong>11,30</strong> &gt; χ²<sub>0,05 ; 2</sub> = 5,99, <em>p</em> = 0,0035. Taille d'effet : η²<sub>H</sub> = (11,30 − 2)/(18 − 3) = 0,62. Test de Dunn avec correction de Bonferroni : V2 diffère de V1 (p = 0,005) et de V3 (p = 0,027) ; V1 et V3 ne diffèrent pas (p = 1,00). La variété V2 est nettement plus sensible. Une ANOVA à un facteur sur de telles notes traiterait l'écart entre 2 et 3 comme égal à celui entre 6 et 7, ce qu'une échelle visuelle de sévérité ne garantit pas.</p>
+
+<hr>
+
 <h2>🚫 Idées fausses courantes sur les tests non paramétriques</h2>
 
 <p>Les méthodes non paramétriques sont entourées d'un réseau d'idées fausses persistantes, dont beaucoup sont perpétuées par des manuels d'introduction qui relèguent ces tests à un bref chapitre subsidiaire. Corriger ces idées fausses est essentiel pour une pratique statistique éclairée :</p>
 
-<p><strong>Idée fausse 1 : « Les tests non paramétriques sont moins puissants. »</strong> Cela n'est vrai <em>que</em> sous normalité parfaite, où la perte de puissance est un trivial 4,5 %. Sous tout écart à la normalité — ce qui décrit virtuellement toutes les données du monde réel — les tests non paramétriques peuvent être égaux ou substantiellement <em>plus puissants</em>. Le théorème de Hodges-Lehmann garantit une ERA minimale de 0,864, sans borne supérieure (Hodges &amp; Lehmann, 1956).</p>
+<p><strong>Idée fausse 1 : « Les tests non paramétriques sont moins puissants. »</strong> Vrai seulement en partie. Sous normalité, la perte est faible (environ 4,5 %), et pour des lois à queues légères elle peut atteindre 13,6 % (ERA minimale de 0,864 selon Hodges-Lehmann) ; avec des données à queues lourdes ou riches en valeurs aberrantes, les tests de rangs peuvent être bien plus puissants. Avec de très petits échantillons, toutefois, les tests de rangs exacts sont discrets et peuvent perdre davantage de puissance (Hodges &amp; Lehmann, 1956).</p>
 
 <p><strong>Idée fausse 2 : « Les tests non paramétriques ne sont que pour les petits échantillons. »</strong> En fait, les tests non paramétriques fonctionnent parfaitement bien avec de grands échantillons — et leurs approximations normales sont excellentes pour n &gt; 20. La confusion provient du fait que les manuels introduisent souvent les méthodes non paramétriques comme des alternatives lorsque les échantillons sont « trop petits pour vérifier la normalité ». Mais de grands échantillons tirés de distributions non normales bénéficient toujours de l'analyse basée sur les rangs.</p>
 
 <p><strong>Idée fausse 3 : « Les tests non paramétriques ne peuvent pas comparer les moyennes. »</strong> Correct, mais potentiellement trompeur. Les tests non paramétriques comparent les médianes (Wilcoxon rangs signés) ou les distributions (Mann-Whitney, Kruskal-Wallis). Pour les distributions symétriques, moyennes et médianes coïncident, donc la distinction est sans objet. Pour les distributions asymétriques, la médiane est généralement une mesure de tendance centrale plus significative que la moyenne — le « revenu médian » est plus informatif que le « revenu moyen » en présence de milliardaires.</p>
 
-<p><strong>Idée fausse 4 : « Si les données paraissent approximativement normales, il faut toujours utiliser les tests paramétriques. »</strong> Cela ignore l'enseignement du théorème de Hodges-Lehmann : le coût d'utilisation d'un test non paramétrique lorsque les données <em>sont</em> normales est minime (4,5 %), tandis que le coût d'utilisation d'un test paramétrique lorsque les données <em>ne sont pas</em> normales peut être énorme (taux d'erreur de type I gonflé, puissance effondrée). L'analyse risque-bénéfice favorise fortement les méthodes non paramétriques comme choix par défaut pour les échantillons de taille petite à modérée (Conover, 1999).</p>
+<p><strong>Idée fausse 4 : « Si les données semblent à peu près normales, utilisez toujours un test paramétrique — sinon, toujours un test de rangs. »</strong> Aucune de ces deux règles n'est juste. Le test t et l'ANOVA sont assez robustes à une non-normalité modérée, surtout avec des plans équilibrés (leur risque de première espèce reste proche de α), et ils restent un peu plus efficaces sous normalité. Les tests de rangs sont préférables pour les données ordinales, pour les petits échantillons asymétriques ou à valeurs aberrantes, et pour les lois à queues lourdes. Le choix doit suivre le type de données, la taille de l'échantillon et l'hypothèse testée (Conover, 1999).</p>
 
 <p><strong>Idée fausse 5 : « Les tests non paramétriques ne font aucune hypothèse. »</strong> Ils font <em>moins</em> d'hypothèses, mais pas zéro. Le test U de Mann-Whitney suppose que les deux distributions ont la même forme (ne différant qu'en localisation) ; le test des rangs signés de Wilcoxon suppose la symétrie des différences ; tous les tests de rangs supposent l'indépendance des observations (sauf lorsque le test est explicitement conçu pour les données dépendantes, comme le test de Friedman) ; et le test χ² exige des effectifs attendus adéquats. Affirmer que les tests non paramétriques sont « sans hypothèse » est une simplification excessive (Lehmann &amp; Romano, 2005).</p>
 
@@ -575,27 +604,45 @@
 
 <hr>
 
+<h2>✏️ Auto-évaluation</h2>
+
+<details class="self-check"><summary>1. Que signifie une efficacité relative asymptotique de 0,955 pour le test de Wilcoxon, et quelle est sa pire valeur ?</summary><p>Sous normalité exacte, le test de Wilcoxon a besoin d'environ 100/0,955 ≈ 105 observations pour égaler la puissance d'un test t à 100 observations. Hodges et Lehmann (1956) ont montré que, pour toute loi continue, l'ERA n'est jamais inférieure à 0,864 (perte d'au plus 13,6 %), alors que pour des lois à queues lourdes elle peut dépasser largement 1.</p></details>
+
+<details class="self-check"><summary>2. Groupe A = {12, 15, 18}, groupe B = {20, 22, 25}. Calculez U pour le test de Mann-Whitney. Le résultat peut-il être significatif à α = 0,05 (bilatéral) ?</summary><p>Toutes les valeurs de A sont inférieures à celles de B : R<sub>A</sub> = 1 + 2 + 3 = 6, U<sub>A</sub> = 3 × 3 + 3 × 4/2 − 6 = 9, U<sub>B</sub> = 0, donc U = 0. Même ce résultat extrême a une p exacte bilatérale de 2/20 = 0,10 : avec n₁ = n₂ = 3, le test ne peut jamais être significatif à 0,05. Les petits échantillons demandent plus d'observations, pas seulement un test de rangs.</p></details>
+
+<details class="self-check"><summary>3. Pourquoi les tests de Mann-Whitney et de Kruskal-Wallis ne remédient-ils pas à l'inégalité des variances ?</summary><p>Ils testent si une loi tend à donner des valeurs plus grandes que l'autre. À médianes égales mais dispersions différentes, leur risque de première espèce est gonflé (Fagerland &amp; Sandvik, 2009). Pour des variances inégales, utilisez le test t ou l'ANOVA de Welch, ou le test de Brunner-Munzel.</p></details>
+
+<details class="self-check"><summary>4. Dans l'exemple de la septoriose, que vaudrait H sans correction pour ex æquo, et pourquoi est-ce important ?</summary><p>H = 10,70 sans correction, 11,30 avec. Les ex æquo réduisent la variance des rangs ; les ignorer rend le test conservateur. Avec des échelles ordinales à peu de catégories, les ex æquo sont fréquents et la correction doit toujours être appliquée.</p></details>
+
+<details class="self-check"><summary>5. Six juges classent quatre produits ; la statistique de Friedman vaut χ²<sub>r</sub> = 16,0. Calculez le W de Kendall.</summary><p>W = χ²<sub>r</sub> / [b(k − 1)] = 16,0 / (6 × 3) = 0,89 : les juges s'accordent fortement sur le classement des produits.</p></details>
+
+<details class="self-check"><summary>6. Quelle différence entre la correction pour ex æquo et la correction de continuité ?</summary><p>La correction pour ex æquo ajuste la variance de la statistique de rangs lorsque plusieurs observations ont la même valeur. La correction de continuité (±0,5) compense l'approximation d'une statistique discrète (U, W, χ² d'un tableau 2 × 2) par une loi continue. Elles corrigent des problèmes différents et peuvent être utilisées ensemble.</p></details>
+
 <h2>📚 Références</h2>
 
 <p>American Psychological Association. (2020). <em>Publication manual of the American Psychological Association</em> (7th ed.). APA.</p>
 
 <p>Blair, R. C., &amp; Higgins, J. J. (1980). A comparison of the power of Wilcoxon's rank-sum statistic to that of Student's t statistic under various nonnormal distributions. <em>Journal of Educational Statistics, 5</em>(4), 309–335. https://doi.org/10.2307/1164905</p>
 
-<p>Bradley, J. V. (1968). <em>Distribution-free statistical tests</em>. Prentice-Hall.</p>
+<p>Brunner, E., &amp; Munzel, U. (2000). The nonparametric Behrens-Fisher problem: Asymptotic theory and a small-sample approximation. <em>Biometrical Journal, 42</em>(1), 17–25.</p>
 
 <p>Brunner, E., Domhof, S., &amp; Langer, F. (2002). <em>Nonparametric analysis of longitudinal data in factorial experiments</em>. Wiley.</p>
 
-<p>Cochran, W. G. (1952). The χ² test of goodness of fit. <em>The Annals of Mathematical Statistics, 23</em>(3), 315–345. https://doi.org/10.1214/aoms/1177729380</p>
+<p>Cochran, W. G. (1954). Some methods for strengthening the common χ² tests. <em>Biometrics, 10</em>(4), 417–451.</p>
 
 <p>Cohen, J. (1988). <em>Statistical power analysis for the behavioral sciences</em> (2nd ed.). Lawrence Erlbaum Associates.</p>
 
 <p>Conover, W. J. (1999). <em>Practical nonparametric statistics</em> (3rd ed.). Wiley.</p>
+
+<p>Demšar, J. (2006). Statistical comparisons of classifiers over multiple data sets. <em>Journal of Machine Learning Research, 7</em>, 1–30.</p>
 
 <p>Dunn, O. J. (1964). Multiple comparisons using rank sums. <em>Technometrics, 6</em>(3), 241–252. https://doi.org/10.1080/00401706.1964.10490181</p>
 
 <p>Efron, B. (1979). Bootstrap methods: Another look at the jackknife. <em>The Annals of Statistics, 7</em>(1), 1–26. https://doi.org/10.1214/aos/1176344552</p>
 
 <p>Efron, B., &amp; Tibshirani, R. J. (1993). <em>An introduction to the bootstrap</em>. Chapman &amp; Hall/CRC.</p>
+
+<p>Fagerland, M. W., &amp; Sandvik, L. (2009). The Wilcoxon–Mann–Whitney test under scrutiny. <em>Statistics in Medicine, 28</em>(10), 1487–1497.</p>
 
 <p>Fisher, R. A. (1935). <em>The design of experiments</em>. Oliver &amp; Boyd.</p>
 
@@ -607,6 +654,8 @@
 
 <p>Hodges, J. L., Jr., &amp; Lehmann, E. L. (1956). The efficiency of some nonparametric competitors of the <em>t</em>-test. <em>The Annals of Mathematical Statistics, 27</em>(2), 324–335. https://doi.org/10.1214/aoms/1177728261</p>
 
+<p>Huber, P. J. (1964). Robust estimation of a location parameter. <em>The Annals of Mathematical Statistics, 35</em>(1), 73–101.</p>
+
 <p>Kendall, M. G. (1938). A new measure of rank correlation. <em>Biometrika, 30</em>(1/2), 81–93. https://doi.org/10.2307/2332226</p>
 
 <p>Kruskal, W. H., &amp; Wallis, W. A. (1952). Use of ranks in one-criterion variance analysis. <em>Journal of the American Statistical Association, 47</em>(260), 583–621. https://doi.org/10.1080/01621459.1952.10483441</p>
@@ -615,11 +664,13 @@
 
 <p>Mann, H. B., &amp; Whitney, D. R. (1947). On a test of whether one of two random variables is stochastically larger than the other. <em>The Annals of Mathematical Statistics, 18</em>(1), 50–60. https://doi.org/10.1214/aoms/1177730491</p>
 
+<p>Nemenyi, P. (1963). <em>Distribution-free multiple comparisons</em> (Doctoral dissertation). Princeton University.</p>
+
 <p>Noether, G. E. (1992). Introduction to Wilcoxon (1945) Individual comparisons by ranking methods. In S. Kotz &amp; N. L. Johnson (Eds.), <em>Breakthroughs in statistics</em> (Vol. II, pp. 196–202). Springer.</p>
 
 <p>Pearson, K. (1900). On the criterion that a given system of deviations from the probable in the case of a correlated system of variables is such that it can be reasonably supposed to have arisen from random sampling. <em>Philosophical Magazine, Series 5, 50</em>(302), 157–175.</p>
 
-<p>Siegel, S., &amp; Castellan, N. J., Jr. (1988). <em>Nonparametric statistics for the behavioral sciences</em> (2nd ed.). McGraw-Hill.</p>
+<p>Pitman, E. J. G. (1948). <em>Lecture notes on nonparametric statistical inference</em>. Columbia University.</p>
 
 <p>Spearman, C. (1904). The proof and measurement of association between two things. <em>The American Journal of Psychology, 15</em>(1), 72–101. https://doi.org/10.2307/1412159</p>
 

@@ -1,10 +1,22 @@
 <h2>📊 Les tests paramétriques : la colonne vertébrale de l'inférence statistique</h2>
 
-<p>Imaginez-vous en 1904, à Dublin, en Irlande. Un jeune chimiste diplômé d'Oxford nommé <strong>William Sealy Gosset</strong> fixe un tableau de chiffres — la teneur en résine molle mesurée sur une poignée d'échantillons de houblon destinés à la brasserie Guinness. Il a besoin de savoir : ce lot de houblon respecte-t-il les normes de qualité ? Le problème ? Il ne dispose que de 5 mesures, et les méthodes statistiques de son époque — construites pour l'astronomie et les données de recensement comptant des centaines ou des milliers d'observations — sont désespérément peu fiables pour des échantillons aussi minuscules. À l'époque, le paradigme dominant supposait que le théorème central limite pouvait être invoqué universellement, mais Gosset perçut intuitivement ce qu'il allait bientôt prouver mathématiquement : <em>avec de petits échantillons, l'incertitude dans l'estimation de l'écart type lui-même doit être prise en compte</em>. Sa lutte avec cette question pratique allait le conduire à inventer le test statistique le plus utilisé dans toute la science : le <strong>test t de Student</strong>, un outil qui transformerait la manière dont chaque discipline scientifique — de la médecine à l'agriculture, de la psychologie à l'ingénierie — tire des conclusions à partir de données limitées (Student, 1908).</p>
+<p>Imaginez-vous en 1904, à Dublin, en Irlande. Un jeune chimiste diplômé d'Oxford nommé <strong>William Sealy Gosset</strong> fixe un tableau de chiffres — la teneur en résine molle mesurée sur une poignée d'échantillons de houblon destinés à la brasserie Guinness. Il a besoin de savoir : ce lot de houblon respecte-t-il les normes de qualité ? Le problème ? Il ne dispose que de 5 mesures, et les méthodes statistiques de son époque — construites pour l'astronomie et les données de recensement comptant des centaines ou des milliers d'observations — sont désespérément peu fiables pour des échantillons aussi minuscules. À l'époque, le paradigme dominant supposait que le théorème central limite pouvait être invoqué universellement, mais Gosset perçut intuitivement ce qu'il allait bientôt prouver mathématiquement : <em>avec de petits échantillons, l'incertitude dans l'estimation de l'écart type lui-même doit être prise en compte</em>. Sa lutte avec cette question pratique allait le conduire à l'un des tests statistiques les plus utilisés en science : le <strong>test t de Student</strong>, employé chaque jour en médecine, en agriculture, en psychologie et en ingénierie pour conclure à partir de données limitées (Student, 1908).</p>
 
-<p>Les tests paramétriques constituent la colonne vertébrale de la statistique inférentielle. Ils doivent leur qualificatif de « paramétriques » au fait qu'ils formulent des <em>hypothèses sur les paramètres</em> de la distribution de la population dont les données sont issues — typiquement que les données suivent une distribution normale de moyenne inconnue μ et de variance inconnue σ² (Lehmann &amp; Romano, 2005). Lorsque ces hypothèses sont raisonnablement satisfaites, les tests paramétriques sont les outils les plus <strong>puissants</strong> disponibles — c'est-à-dire qu'ils possèdent la plus forte probabilité de détecter un effet réel lorsqu'il existe. Dans le langage de la théorie de la décision statistique, ils minimisent la probabilité d'une erreur de type II (ne pas rejeter une hypothèse nulle fausse) pour un niveau donné d'erreur de type I (Sheskin, 2011). Cet avantage en puissance n'est pas anodin : dans les essais cliniques, il peut faire la différence entre détecter un effet thérapeutique salvateur et le manquer entièrement ; en recherche agronomique, il peut faire la différence entre identifier un cultivar supérieur et l'écarter comme statistiquement indiscernable des alternatives.</p>
+<p>Les tests paramétriques constituent la colonne vertébrale de la statistique inférentielle. Ils doivent leur qualificatif de « paramétriques » au fait qu'ils formulent des <em>hypothèses sur les paramètres</em> de la distribution de la population dont les données sont issues — typiquement que les données suivent une distribution normale de moyenne inconnue μ et de variance inconnue σ² (Lehmann &amp; Romano, 2005). Lorsque ces hypothèses sont raisonnablement satisfaites, les tests paramétriques comptent parmi les outils les plus <strong>puissants</strong> — ils ont une forte probabilité de détecter un effet réel lorsqu'il existe. Au sens strict, un test ne minimise l'erreur de type II pour une erreur de type I donnée (test « uniformément le plus puissant ») que dans certaines familles de modèles et d'hypothèses — par exemple le test t unilatéral pour une moyenne normale ; en général, les tests paramétriques sont optimaux ou presque lorsque leur modèle est correct (Lehmann &amp; Romano, 2005 ; Sheskin, 2011). Cet avantage en puissance n'est pas anodin : dans les essais cliniques, il peut faire la différence entre détecter un effet thérapeutique salvateur et le manquer entièrement ; en recherche agronomique, il peut faire la différence entre identifier un cultivar supérieur et l'écarter comme statistiquement indiscernable des alternatives.</p>
 
 <blockquote>💡 <strong>L'idée fondamentale :</strong> Les tests paramétriques utilisent les statistiques d'échantillon (moyennes, variances) pour faire des inférences sur les paramètres de la population sous des hypothèses distributionnelles explicites. Ils échangent des hypothèses contre de la puissance — en supposant quelque chose sur la forme de la distribution des données, ils extraient davantage d'information de chaque observation que les alternatives non paramétriques libres d'hypothèses. Ce compromis constitue la tension philosophique centrale de l'inférence paramétrique : <em>plus vous supposez, plus vous apprenez — mais des hypothèses erronées peuvent vous induire en erreur</em>.</blockquote>
+
+<div class="lesson-objectives">
+<h3>🎯 Objectifs d'apprentissage</h3>
+<p>À la fin de cette leçon, vous serez capable de :</p>
+<ul>
+<li>énoncer les conditions d'application des tests z et t et expliquer quelles violations comptent le plus ;</li>
+<li>choisir entre le test t pour un échantillon, le test t indépendant (Student ou Welch), le test t apparié et le test z pour les proportions ;</li>
+<li>calculer la statistique de test, les degrés de liberté, la valeur critique, l'intervalle de confiance et le d de Cohen pour chaque test ;</li>
+<li>expliquer comment des variances inégales combinées à des effectifs inégaux rendent le test t à variance commune libéral ou conservateur ;</li>
+<li>distinguer la significativité statistique de l'importance pratique (clinique ou agronomique).</li>
+</ul>
+</div>
 
 <hr>
 
@@ -18,23 +30,23 @@
 
 <h3>Gosset et la naissance du test t (1908)</h3>
 
-<p>William Sealy Gosset (1876–1937) fut embauché par la brasserie Guinness à Dublin en 1899, l'un des premiers diplômés d'Oxford recrutés dans le cadre du programme visionnaire de Guinness visant à transformer la brasserie artisanale traditionnelle en une opération industrielle fondée sur la science. Ses responsabilités quotidiennes exigeaient qu'il détermine si les lots d'orge, de houblon et de malt respectaient les spécifications de qualité — mais ses expériences ne produisaient typiquement que 3 à 5 mesures par lot, parfois aussi peu que 4 observations. La théorie statistique existante, qui reposait sur l'approximation normale garantie par le théorème central limite, ne pouvait tout simplement pas être fiable pour des échantillons aussi petits (Student, 1908).</p>
+<p>William Sealy Gosset, qui vécut de 1876 à 1937, fut embauché par la brasserie Guinness à Dublin en 1899, l'un des premiers diplômés d'Oxford recrutés dans le cadre du programme visionnaire de Guinness visant à transformer la brasserie artisanale traditionnelle en une opération industrielle fondée sur la science. Ses responsabilités quotidiennes exigeaient qu'il détermine si les lots d'orge, de houblon et de malt respectaient les spécifications de qualité — mais ses expériences ne produisaient typiquement que 3 à 5 mesures par lot, parfois aussi peu que 4 observations. La théorie statistique existante, qui reposait sur l'approximation normale garantie par le théorème central limite, ne pouvait tout simplement pas être fiable pour des échantillons aussi petits (Student, 1908).</p>
 
-<p>En 1906, Guinness accorda à Gosset un congé d'études au Laboratoire biométrique de Karl Pearson à l'University College London. Là, avec une rigueur empirique infatigable, il attaqua le problème des petits échantillons de front. Il tira des milliers d'échantillons aléatoires de taille 4 à partir d'un jeu de données de 3 000 mesures d'empreintes digitales de criminels, calculant le rapport de la moyenne de l'échantillon à l'écart type de l'échantillon pour chaque tirage. Sa percée était profonde et simple à la fois : quand on estime à la fois la moyenne <em>et</em> l'écart type à partir d'un petit échantillon, le rapport résultant ne suit pas la distribution normale — il suit une nouvelle distribution à queues plus lourdes dont la forme dépend de la taille de l'échantillon (Student, 1908). Plus l'échantillon est petit, plus les queues sont lourdes — reflétant l'incertitude supplémentaire liée à l'estimation de σ avec très peu d'observations.</p>
+<p>En 1906, Guinness accorda à Gosset un congé d'études au Laboratoire biométrique de Karl Pearson à l'University College London. Là, avec une rigueur empirique infatigable, il attaqua le problème des petits échantillons de front. Il répartit au hasard un jeu de données de 3 000 criminels (taille et longueur du doigt) en 750 échantillons aléatoires de taille 4, calculant le rapport de la moyenne de l'échantillon à l'écart type de l'échantillon pour chaque tirage. Sa percée était profonde et simple à la fois : quand on estime à la fois la moyenne <em>et</em> l'écart type à partir d'un petit échantillon, le rapport résultant ne suit pas la distribution normale — il suit une nouvelle distribution à queues plus lourdes dont la forme dépend de la taille de l'échantillon (Student, 1908). Plus l'échantillon est petit, plus les queues sont lourdes — reflétant l'incertitude supplémentaire liée à l'estimation de σ avec très peu d'observations.</p>
 
 <p>Parce que Guinness interdisait strictement à ses employés de publier sous leur vrai nom — une politique conçue pour empêcher les concurrents de savoir que Guinness appliquait des méthodes scientifiques — Gosset publia son article fondateur sous le pseudonyme <strong>« Student »</strong> dans <em>Biometrika</em> en 1908. L'article, modestement intitulé « The Probable Error of a Mean », est aujourd'hui reconnu comme l'une des publications les plus importantes de l'histoire de la statistique. La distribution qu'il découvrit est toujours universellement appelée la <strong>« distribution t de Student »</strong>.</p>
 
 <h3>La formalisation de Fisher et le triomphe de la théorie des petits échantillons (1925)</h3>
 
-<p>La communauté mathématique accueillit initialement l'article de Gosset avec une indifférence polie. Pearson lui-même n'en saisit pas pleinement les implications. Ce n'est que lorsque <strong>Ronald Aylmer Fisher</strong> (1890–1962) — sans doute le plus grand statisticien du XXe siècle — fournit une preuve mathématique rigoureuse de la distribution exacte de la statistique t en 1925 que la méthode obtint une large acceptation. Le livre extrêmement influent de Fisher, <em>Statistical Methods for Research Workers</em> (1925), plaça le test t au centre de la science expérimentale et introduisit le concept de <strong>degrés de liberté</strong> — le paramètre clé qui façonne la distribution t et que Gosset avait identifié empiriquement sans jamais le formaliser complètement. Fisher établit également la convention d'utiliser α = 0,05 comme seuil de significativité, convention qui devint — pour le meilleur ou pour le pire — la norme universelle de la preuve scientifique pour le siècle suivant (Fisher, 1925).</p>
+<p>La communauté mathématique accueillit initialement l'article de Gosset avec une indifférence polie. Pearson lui-même n'en saisit pas pleinement les implications. C'est <strong>Ronald Aylmer Fisher</strong>, l'un des statisticiens les plus influents du XXe siècle, qui donna une dérivation mathématique rigoureuse de la distribution exacte de la statistique t et l'étendit à bien d'autres problèmes. Son livre <em>Statistical Methods for Research Workers</em> (Fisher, 1925) plaça le test t au centre de la science expérimentale et popularisa la notion de <strong>degrés de liberté</strong> — le paramètre qui façonne la distribution t, que Fisher avait introduit quelques années plus tôt. Sa remarque selon laquelle P = 0,05 est une limite commode de significativité devint, pour le meilleur ou pour le pire, une convention quasi universelle.</p>
 
 <p>La relation entre Fisher et Gosset fut l'une des amitiés intellectuelles les plus remarquables de l'histoire des sciences. Malgré la personnalité notoirement combative de Fisher — il mena des querelles publiques amères avec Pearson, Neyman et d'autres — il traita toujours Gosset avec chaleur et respect. Leur correspondance abondante révèle Gosset comme un penseur discret mais pénétrant, qui corrigeait souvent les erreurs de Fisher avec sa douceur caractéristique.</p>
 
 <h3>La généralisation de Welch (1947) : résoudre le problème de Behrens-Fisher</h3>
 
-<p>Le test t original de Student supposait l'égalité des variances dans les deux groupes comparés — une hypothèse souvent violée en pratique. Le problème de la comparaison des moyennes lorsque les variances diffèrent, connu sous le nom de <strong>problème de Behrens-Fisher</strong>, avait résisté à toute solution pendant des décennies. En 1947, <strong>Bernard Lewis Welch</strong> (1911–1989), à l'Université d'Oxford, proposa une solution approximative élégante : utiliser les estimations de variance séparées (plutôt que de les combiner) et approximer les degrés de liberté au moyen de ce qu'on appelle aujourd'hui l'<strong>équation de Welch-Satterthwaite</strong>. Cette généralisation — le test t de Welch — est devenue la recommandation moderne par défaut, comme l'ont démontré de manière décisive Delacre, Lakens et Leys (2017).</p>
+<p>Le test t original de Student supposait l'égalité des variances dans les deux groupes comparés — une hypothèse souvent violée en pratique. Le problème de la comparaison des moyennes lorsque les variances diffèrent, connu sous le nom de <strong>problème de Behrens-Fisher</strong>, avait résisté à toute solution pendant des décennies. En 1947, <strong>Bernard Lewis Welch</strong>, alors à l'University College London (il rejoignit plus tard l'Université de Leeds), proposa une solution approximative : utiliser les estimations de variance séparées (plutôt que de les combiner) et approcher les degrés de liberté par ce qu'on appelle aujourd'hui l'<strong>équation de Welch-Satterthwaite</strong> (Welch, 1947 ; Satterthwaite, 1946). L'usage du test de Welch par défaut n'est devenu la recommandation dominante que récemment (Ruxton, 2006 ; Delacre, Lakens, &amp; Leys, 2017).</p>
 
-<blockquote>🧠 <strong>Fisher sur Gosset :</strong> Après la mort de Gosset en 1937, Fisher écrivit que Gosset avait introduit « une approche fondamentalement nouvelle du problème classique de la théorie des erreurs, dont les conséquences ne sont encore que progressivement appréciées ». Cette appréciation se poursuit plus d'un siècle plus tard — le test t reste la méthode statistique la plus fréquemment utilisée dans toutes les disciplines scientifiques, apparaissant dans environ 58 % des articles empiriques des principales revues de psychologie (Wetzels et al., 2011) avec une dominance comparable en recherche médicale, agronomique et en ingénierie.</blockquote>
+<blockquote>🧠 <strong>Fisher sur Gosset :</strong> Après la mort de Gosset en 1937, Fisher lui consacra une notice nécrologique soulignant l'originalité de l'œuvre de Student et prédisant que son importance ne cesserait de croître (Fisher, 1939). Plus d'un siècle plus tard, le test t reste l'une des méthodes statistiques les plus utilisées : Wetzels et al. (2011), par exemple, ont pu réunir 855 tests t dans les articles de seulement deux revues de psychologie expérimentale.</blockquote>
 
 <hr>
 
@@ -50,13 +62,13 @@
     <tr><td>1</td><td>🔢 <strong>Niveau de mesure</strong></td><td>Les données doivent être à l'échelle d'intervalle ou de rapport (pas ordinale ni nominale). Les opérations arithmétiques sur les données (moyennes, différences) doivent avoir un sens.</td><td>Examiner la nature de la variable ; vérifier que des intervalles égaux sur l'échelle de mesure représentent des différences égales dans la quantité mesurée</td><td>Les moyennes et variances deviennent mathématiquement dépourvues de sens ; les résultats n'ont aucune interprétation valide</td></tr>
     <tr><td>2</td><td>🎲 <strong>Indépendance</strong></td><td>Les observations sont statistiquement indépendantes les unes des autres. La valeur d'une observation ne fournit aucune information sur la valeur de toute autre observation. Pas de regroupement, d'emboîtement ni de mesures répétées, sauf modélisation explicite.</td><td>Examen du plan d'étude (le plus critique) ; test de Durbin-Watson pour l'autocorrélation sérielle ; corrélation intraclasse (ICC) pour les données groupées</td><td><strong>Grave et incorrigible</strong> — taux d'erreur de type I gonflés, souvent dramatiquement (p. ex., α nominal = 0,05 peut correspondre à α réel = 0,15–0,30) ; aucune correction simple post hoc n'existe (Scariano &amp; Davenport, 1987)</td></tr>
     <tr><td>3</td><td>📐 <strong>Normalité</strong></td><td>La population dont l'échantillon est tiré suit une distribution normale (ou l'échantillon est assez grand pour que le théorème central limite assure la normalité approximative de la distribution d'échantillonnage de la moyenne).</td><td>Test de Shapiro-Wilk (le plus puissant pour n &lt; 2000), diagramme Q-Q, inspection de l'histogramme, indices d'asymétrie/aplatissement</td><td><strong>Légère à modérée</strong> pour n modéré (≥ 25–30 par groupe) ; le test t est robuste à la non-normalité sous symétrie (Glass et al., 1972 ; Boneau, 1960). Grave pour petit n avec forte asymétrie.</td></tr>
-    <tr><td>4</td><td>⚖️ <strong>Homogénéité des variances</strong></td><td>Les groupes comparés ont des variances de population égales (ou approximativement égales) — aussi appelée homoscédasticité.</td><td>Test de Levene (1960), test de Brown-Forsythe (utilise les médianes ; plus robuste), test de Bartlett (sensible à la non-normalité), rapport F-max (&lt; 3–4 acceptable)</td><td><strong>Modérée à grave</strong> combinée à des tailles d'échantillon inégales ; avec n égaux, l'effet est minime. En présence d'hétérogénéité, utiliser la correction de Welch (Delacre et al., 2017).</td></tr>
+    <tr><td>4</td><td>⚖️ <strong>Homogénéité des variances</strong></td><td>Les groupes comparés ont des variances de population égales (ou approximativement égales) — aussi appelée homoscédasticité.</td><td>Test de Levene (Levene, 1960 : écarts aux moyennes des groupes), test de Brown-Forsythe (Brown &amp; Forsythe, 1974 : écarts aux médianes ; plus robuste), test de Bartlett (sensible à la non-normalité), test F-max de Hartley (Hartley, 1950)</td><td><strong>Modérée à grave</strong> combinée à des tailles d'échantillon inégales ; avec n égaux, l'effet est minime. En présence d'hétérogénéité, utiliser la correction de Welch (Delacre et al., 2017).</td></tr>
   </tbody>
 </table>
 
 <blockquote>⚠️ <strong>La hiérarchie de robustesse — ce qui compte le plus :</strong> Des décennies de recherche par simulation de Monte Carlo ont établi une hiérarchie claire de vulnérabilité (Glass et al., 1972 ; Lix, Keselman &amp; Keselman, 1996) :
 <br><br><strong>1. Indépendance (la plus critique) :</strong> Sa violation produit les conséquences les plus graves et n'a pas de remède simple. Même des violations légères (ICC = 0,05 dans des données groupées) peuvent doubler le taux réel d'erreur de type I (Scariano &amp; Davenport, 1987).
-<br><strong>2. Homogénéité des variances (critique quand n₁ ≠ n₂) :</strong> Quand l'échantillon le plus grand provient de la population à plus grande variance, le test devient libéral (rejette trop souvent). Quand l'échantillon le plus grand provient de la population à plus petite variance, le test devient conservateur. La correction de Welch résout efficacement ce problème.
+<br><strong>2. Homogénéité des variances (critique quand n₁ ≠ n₂) :</strong> Quand l'échantillon le plus grand provient de la population à plus grande variance, la variance commune est trop grande et le test t de Student devient <strong>conservateur</strong> (rejette trop rarement, perd de la puissance). Quand l'échantillon le plus grand provient de la population à plus petite variance, la variance commune est trop petite et le test devient <strong>libéral</strong> (rejette trop souvent) (Boneau, 1960 ; Glass et al., 1972). Avec des n égaux, l'effet est faible. La correction de Welch résout efficacement ce problème.
 <br><strong>3. Normalité (la moins critique pour le test t) :</strong> Le théorème central limite offre une protection puissante. Pour n ≥ 25–30 par groupe avec des distributions approximativement symétriques, le test t contrôle bien l'erreur de type I même sous des écarts substantiels à la normalité. Cependant, la puissance peut être réduite avec des distributions à queues lourdes (Wilcox, 2017).</blockquote>
 
 <hr>
@@ -67,7 +79,7 @@
 
 <h3>Hypothèses et statistique de test</h3>
 
-<p style="text-align:center; font-size:1.1em;"><strong>z = (x̄ − μ₀) / (σ / √n)</strong></p>
+<p class="formula"><strong>z = (x̄ − μ₀) / (σ / √n)</strong></p>
 
 <p>Sous H₀, cette statistique suit la distribution normale standard N(0, 1) exactement — pas approximativement, mais <em>exactement</em>, quelle que soit la taille de l'échantillon, à condition que la population soit normale. Pour les populations non normales, le TCL garantit que z est approximativement normal standard pour grand n.</p>
 
@@ -104,7 +116,7 @@
 
 <h2>📐 Le test t de Student : le cheval de bataille de la science</h2>
 
-<p>En pratique, nous ne connaissons presque jamais σ. Quand on remplace l'écart type connu de la population par l'écart type de l'échantillon s, la statistique standardisée ne suit plus la distribution normale — elle suit la <strong>distribution t de Student</strong> avec (n − 1) degrés de liberté. Cette distribution a des queues plus lourdes que la normale, reflétant l'incertitude supplémentaire introduite par l'estimation de σ à partir des données. Plus l'échantillon est petit, plus les queues sont lourdes — avec n = 2, la distribution t est en fait une distribution de Cauchy sans moyenne ni variance finies. Quand n augmente, la distribution t converge vers la normale standard — pour n ≥ 30, les deux sont virtuellement indiscernables, et pour n ≥ 120, elles sont pratiquement identiques à trois décimales près (Student, 1908 ; Fisher, 1925).</p>
+<p>En pratique, nous ne connaissons presque jamais σ. Quand on remplace l'écart type connu de la population par l'écart type de l'échantillon s, la statistique standardisée ne suit plus la distribution normale — elle suit la <strong>distribution t de Student</strong> avec (n − 1) degrés de liberté. Cette distribution a des queues plus lourdes que la normale, reflétant l'incertitude supplémentaire introduite par l'estimation de σ à partir des données. Plus l'échantillon est petit, plus les queues sont lourdes — avec n = 2, la distribution t est en fait une distribution de Cauchy sans moyenne ni variance finies. Quand n augmente, la distribution t converge vers la normale standard — pour n ≥ 30 les deux sont proches, et pour n ≥ 120 leurs valeurs critiques diffèrent de moins de 0,02 (t₀,₉₇₅;₁₁₉ = 1,980 contre z = 1,960) (Student, 1908 ; Fisher, 1925).</p>
 
 <p>Le concept de <strong>degrés de liberté</strong> (df) est central pour comprendre la distribution t. De manière informelle, df représente le nombre de pièces d'information indépendantes disponibles pour estimer un paramètre. Quand on calcule un écart type d'échantillon à partir de n observations, on calcule d'abord la moyenne de l'échantillon, qui « consomme » une pièce d'information — laissant n − 1 écarts indépendants par rapport à la moyenne. C'est pourquoi df = n − 1 pour un test t à un échantillon, et df = n₁ + n₂ − 2 pour un test t indépendant à deux échantillons (un degré perdu dans chaque groupe pour estimer chaque moyenne de groupe).</p>
 
@@ -114,9 +126,9 @@
 
 <p><strong>Objectif :</strong> Tester si la moyenne de population μ est égale à une valeur spécifiée μ₀, quand σ est inconnu.</p>
 
-<p style="text-align:center; font-size:1.1em;"><strong>t = (x̄ − μ₀) / (s / √n)</strong> &nbsp; avec df = n − 1</p>
+<p class="formula"><strong>t = (x̄ − μ₀) / (s / √n)</strong> &nbsp; avec df = n − 1</p>
 
-<p><strong>Exemple — Surveillance de la qualité de l'eau à São Paulo :</strong> Un ingénieur environnemental prélève n = 25 échantillons d'eau des affluents du fleuve Tietê et mesure l'oxygène dissous (mg/L). La moyenne est x̄ = 6,2 avec s = 1,4. Les normes environnementales brésiliennes (Résolution CONAMA 357) exigent un minimum de 5,0 mg/L pour les cours d'eau de Classe 2. Ce tronçon de rivière respecte-t-il la norme (c.-à-d. la vraie moyenne est-elle significativement supérieure à 5,0) ?</p>
+<p><strong>Exemple — Surveillance de la qualité de l'eau à São Paulo (données fictives) :</strong> Un ingénieur environnemental prélève n = 25 échantillons d'eau des affluents du fleuve Tietê et mesure l'oxygène dissous (mg/L). La moyenne est x̄ = 6,2 avec s = 1,4. Les normes environnementales brésiliennes (Résolution CONAMA 357) exigent un minimum de 5,0 mg/L pour les cours d'eau de Classe 2. Ce tronçon de rivière respecte-t-il la norme (c.-à-d. la vraie moyenne est-elle significativement supérieure à 5,0) ?</p>
 
 <p>H₀ : μ = 5,0 ; H₁ : μ &gt; 5,0 (unilatéral). t = (6,2 − 5,0) / (1,4/√25) = 1,2 / 0,28 = <strong>4,29</strong>. Avec df = 24 et α = 0,05 (unilatéral), t* = 1,711. Puisque 4,29 &gt;&gt; 1,711, on <strong>rejette H₀</strong> (p &lt; 0,001). L'oxygène dissous est significativement supérieur au minimum réglementaire. d de Cohen = 1,2 / 1,4 = <strong>0,86</strong> (grand effet), indiquant une marge substantielle au-dessus de la norme.</p>
 
@@ -126,29 +138,29 @@
 
 <p><strong>Variances égales supposées (formulation originale de Student) :</strong></p>
 
-<p style="text-align:center; font-size:1.1em;"><strong>t = (x̄₁ − x̄₂) / (s<sub>p</sub> · √(1/n₁ + 1/n₂))</strong></p>
+<p class="formula"><strong>t = (x̄₁ − x̄₂) / (s<sub>p</sub> · √(1/n₁ + 1/n₂))</strong></p>
 
 <p>où s<sub>p</sub> = √[((n₁−1)s₁² + (n₂−1)s₂²) / (n₁ + n₂ − 2)] est l'<strong>écart type combiné</strong> — une moyenne pondérée des deux écarts types d'échantillon, avec des pondérations proportionnelles à leurs degrés de liberté.</p>
 
 <p><strong>Variances inégales (test t de Welch) :</strong></p>
 
-<p style="text-align:center; font-size:1.1em;"><strong>t = (x̄₁ − x̄₂) / √(s₁²/n₁ + s₂²/n₂)</strong></p>
+<p class="formula"><strong>t = (x̄₁ − x̄₂) / √(s₁²/n₁ + s₂²/n₂)</strong></p>
 
 <p>avec les degrés de liberté approximés par l'<strong>équation de Welch-Satterthwaite</strong> :</p>
 
-<p style="text-align:center;"><strong>df = (s₁²/n₁ + s₂²/n₂)² / [(s₁²/n₁)²/(n₁−1) + (s₂²/n₂)²/(n₂−1)]</strong></p>
+<p class="formula"><strong>df = (s₁²/n₁ + s₂²/n₂)² / [(s₁²/n₁)²/(n₁−1) + (s₂²/n₂)²/(n₂−1)]</strong></p>
 
 <p>Cette formule produit typiquement un df non entier, qui est utilisé directement avec la distribution t (les logiciels modernes gèrent cela aisément). Quand les variances sont effectivement égales, le df de Welch est proche de (n₁ + n₂ − 2), et les deux tests donnent des résultats quasi identiques — de sorte que la version de Welch ne perd presque rien quand l'hypothèse classique est satisfaite.</p>
 
-<blockquote>🎯 <strong>Pratique moderne optimale — Welch par défaut :</strong> Dans une étude de simulation de référence, Delacre, Lakens et Leys (2017) ont démontré de manière convaincante que le test t de Welch devrait être utilisé <em>par défaut</em> au lieu du test t de Student pour toutes les comparaisons indépendantes à deux échantillons. Leurs résultats clés : (1) le test de Welch contrôle bien les taux d'erreur de type I que les variances soient égales ou non ; (2) il ne perd que très peu de puissance (typiquement &lt; 1 %) par rapport au test de Student quand les variances sont effectivement égales ; (3) la stratégie traditionnelle du « test préliminaire » — tester d'abord l'égalité des variances avec le test de Levene, puis choisir quel test t utiliser — fonctionne en fait <em>moins bien</em> que simplement toujours utiliser le test de Welch, car le test préliminaire introduit une procédure conditionnelle qui gonfle le taux global d'erreur de type I. Les grands logiciels statistiques (R, JASP, jamovi) ont adopté le test t de Welch comme défaut.</blockquote>
+<blockquote>🎯 <strong>Pratique moderne optimale — Welch par défaut :</strong> Dans une étude de simulation de référence, Delacre, Lakens et Leys (2017) ont démontré de manière convaincante que le test t de Welch devrait être utilisé <em>par défaut</em> au lieu du test t de Student pour toutes les comparaisons indépendantes à deux échantillons. Leurs résultats clés : (1) le test de Welch contrôle bien les taux d'erreur de type I que les variances soient égales ou non ; (2) il ne perd que très peu de puissance (typiquement &lt; 1 %) par rapport au test de Student quand les variances sont effectivement égales ; (3) la stratégie traditionnelle du « test préliminaire » — tester d'abord l'égalité des variances avec le test de Levene, puis choisir quel test t utiliser — fonctionne <em>moins bien</em> que simplement toujours utiliser le test de Welch, car la procédure conditionnelle fausse le taux global d'erreur de type I. Les options par défaut des logiciels diffèrent : <code>t.test()</code> de R utilise Welch par défaut, alors que <code>scipy.stats.ttest_ind</code> de Python utilise le test à variance commune sauf avec <code>equal_var=False</code>, que Stata demande l'option <code>unequal</code> et que SPSS affiche les deux versions (voir la section Logiciels).</blockquote>
 
-<p><strong>Exemple — Essai d'efficacité antibiotique à Nairobi :</strong> Un chercheur clinicien à l'Hôpital national de Kenyatta compare le temps de guérison (en jours) pour des patients atteints de pneumonie bactérienne traités avec deux protocoles antibiotiques différents. Protocole A (azithromycine) : n₁ = 28, x̄₁ = 7,3 jours, s₁ = 2,1. Protocole B (amoxicilline-acide clavulanique) : n₂ = 32, x̄₂ = 8,9 jours, s₂ = 3,4.</p>
+<p><strong>Exemple — Essai d'efficacité antibiotique (données fictives) :</strong> Un chercheur clinicien compare le temps de guérison (en jours) pour des patients atteints de pneumonie bactérienne traités avec deux protocoles antibiotiques différents. Protocole A (azithromycine) : n₁ = 28, x̄₁ = 7,3 jours, s₁ = 2,1. Protocole B (amoxicilline-acide clavulanique) : n₂ = 32, x̄₂ = 8,9 jours, s₂ = 3,4.</p>
 
 <p>Avec le test t de Welch : t = (7,3 − 8,9) / √(2,1²/28 + 3,4²/32) = −1,6 / √(0,1575 + 0,3613) = −1,6 / √0,5188 = −1,6 / 0,720 = <strong>−2,22</strong>.</p>
 
 <p>df de Welch = (0,1575 + 0,3613)² / [(0,1575)²/27 + (0,3613)²/31] = (0,5188)² / [0,000919 + 0,004212] = 0,2692 / 0,005131 ≈ <strong>52,5</strong>.</p>
 
-<p>À α = 0,05 (bilatéral), t* ≈ 2,006 pour df ≈ 52. Puisque |−2,22| &gt; 2,006, on <strong>rejette H₀</strong> (p ≈ 0,031). d de Cohen = 1,6 / √((2,1² + 3,4²)/2) = 1,6 / √(7,99/2) = 1,6 / 1,999 ≈ <strong>0,57</strong> (effet moyen). Le protocole A obtient une guérison significativement plus rapide, avec un avantage cliniquement pertinent d'environ 1,6 jours.</p>
+<p>À α = 0,05 (bilatéral), t* ≈ 2,006 pour df ≈ 52. Puisque |−2,22| &gt; 2,006, on <strong>rejette H₀</strong> (p ≈ 0,031). d de Cohen = 1,6 / √((2,1² + 3,4²)/2) = 1,6 / √7,985 = 1,6 / 2,826 ≈ <strong>0,57</strong> (effet moyen ; IC à 95 % de d ≈ [0,05 ; 1,08]). Le protocole A obtient une guérison significativement plus rapide, avec un avantage cliniquement pertinent d'environ 1,6 jours.</p>
 
 <h3>3. Test t pour échantillons appariés (test t dépendant)</h3>
 
@@ -156,13 +168,13 @@
 
 <p>L'idée clé consiste à calculer le <strong>score de différence</strong> d<sub>i</sub> = x<sub>1i</sub> − x<sub>2i</sub> pour chaque paire, puis à appliquer un test t à un échantillon sur les différences :</p>
 
-<p style="text-align:center; font-size:1.1em;"><strong>t = d̄ / (s<sub>d</sub> / √n)</strong> &nbsp; avec df = n − 1</p>
+<p class="formula"><strong>t = d̄ / (s<sub>d</sub> / √n)</strong> &nbsp; avec df = n − 1</p>
 
 <p>où d̄ est la moyenne des différences, s<sub>d</sub> l'écart type des différences, et n le nombre de paires (pas le nombre total d'observations).</p>
 
-<p><strong>Pourquoi il est plus puissant :</strong> En analysant les différences intra-sujets, le test apparié <em>élimine la variabilité inter-sujets</em> — qui est souvent la plus grande source de variation dans les données biologiques et comportementales. Chaque sujet sert de son propre contrôle, de sorte que le terme d'erreur ne reflète que l'inconstance intra-sujet, typiquement bien plus faible que la variabilité inter-sujets. Le résultat est une augmentation spectaculaire de la puissance statistique. Cohen (1988) nota que les plans appariés peuvent effectivement doubler ou tripler la taille d'échantillon équivalente par rapport aux plans indépendants quand la corrélation entre mesures appariées est élevée (ρ &gt; 0,5).</p>
+<p><strong>Pourquoi il est plus puissant :</strong> En analysant les différences intra-sujets, le test apparié <em>élimine la variabilité inter-sujets</em> — qui est souvent la plus grande source de variation dans les données biologiques et comportementales. Chaque sujet sert de son propre contrôle, de sorte que le terme d'erreur ne reflète que l'inconstance intra-sujet, typiquement bien plus faible que la variabilité inter-sujets. Le gain de puissance peut être important : la variance d'une différence vaut Var(d) = 2σ²(1 − ρ), donc plus la corrélation ρ entre mesures appariées est forte, plus le terme d'erreur est petit (Cohen, 1988). L'exemple algérien ci-dessous montre cet effet dans la logique d'un essai au champ.</p>
 
-<p><strong>Exemple — Programme d'entraînement cognitif à Tokyo :</strong> Un chercheur en neurosciences à l'Université de Tokyo mesure la capacité de mémoire de travail (empan de chiffres) chez n = 15 adultes sains avant et après un programme d'entraînement cognitif de 8 semaines.</p>
+<p><strong>Exemple — Programme d'entraînement cognitif (données fictives) :</strong> Un chercheur en neurosciences mesure la capacité de mémoire de travail (empan de chiffres) chez n = 15 adultes sains avant et après un programme d'entraînement cognitif de 8 semaines.</p>
 
 <table>
   <thead>
@@ -213,17 +225,17 @@
 
 <h2>📏 Taille d'effet : au-delà de la significativité statistique</h2>
 
-<p>Un test t significatif vous indique que l'effet est probablement <em>réel</em> — mais pas s'il est <em>suffisamment grand pour avoir de l'importance</em> en pratique. Une étude avec n = 10 000 peut détecter un effet trivialement petit comme « statistiquement significatif », tandis qu'une étude avec n = 10 pourrait manquer un effet véritablement important. Cette distinction cruciale entre <strong>significativité statistique</strong> et <strong>importance pratique</strong> explique pourquoi les directives de publication modernes exigent universellement des <strong>mesures de taille d'effet</strong> accompagnant les valeurs p (APA, 2020 ; Cumming, 2014). Comme Cohen (1988) l'argumenta de manière mémorable : « Le produit principal d'une investigation de recherche est une ou plusieurs mesures de taille d'effet, pas des valeurs p. »</p>
+<p>Un test t significatif vous indique que l'effet est probablement <em>réel</em> — mais pas s'il est <em>suffisamment grand pour avoir de l'importance</em> en pratique. Une étude avec n = 10 000 peut détecter un effet trivialement petit comme « statistiquement significatif », tandis qu'une étude avec n = 10 pourrait manquer un effet véritablement important. Cette distinction cruciale entre <strong>significativité statistique</strong> et <strong>importance pratique</strong> explique pourquoi les directives de publication modernes exigent universellement des <strong>mesures de taille d'effet</strong> accompagnant les valeurs p (APA, 2020 ; Cumming, 2014). Comme l'écrivait Cohen (1990, p. 1310), le produit principal d'une recherche est une ou plusieurs mesures de taille d'effet, non des valeurs p.</p>
 
 <h3>d de Cohen — l'étalon-or pour les différences de moyennes</h3>
 
 <p>Pour le cas de deux échantillons indépendants :</p>
 
-<p style="text-align:center; font-size:1.1em;"><strong>d = (x̄₁ − x̄₂) / s<sub>combiné</sub></strong></p>
+<p class="formula"><strong>d = (x̄₁ − x̄₂) / s<sub>combiné</sub></strong></p>
 
 <p>Pour le cas apparié (d<sub>z</sub> de Cohen) :</p>
 
-<p style="text-align:center; font-size:1.1em;"><strong>d<sub>z</sub> = d̄ / s<sub>d</sub></strong></p>
+<p class="formula"><strong>d<sub>z</sub> = d̄ / s<sub>d</sub></strong></p>
 
 <table>
   <thead>
@@ -233,12 +245,12 @@
     <tr><td>0,2</td><td>Petit effet</td><td>85 % de chevauchement</td><td>Différence de taille entre filles de 15 et 16 ans ; à peine perceptible sans mesure</td></tr>
     <tr><td>0,5</td><td>Effet moyen</td><td>67 % de chevauchement</td><td>Différence de taille entre filles de 14 et 18 ans ; visible pour l'observateur attentif</td></tr>
     <tr><td>0,8</td><td>Grand effet</td><td>53 % de chevauchement</td><td>Différence de taille entre filles de 13 et 18 ans ; évident à l'observation informelle</td></tr>
-    <tr><td>1,2</td><td>Très grand effet</td><td>40 % de chevauchement</td><td>Différence de taille entre la moyenne des hommes et des femmes ; immédiatement apparent</td></tr>
-    <tr><td>2,0</td><td>Effet énorme</td><td>19 % de chevauchement</td><td>Différence de taille entre enfants de 8 ans et adultes ; impossible à manquer</td></tr>
+    <tr><td>1,2</td><td>Très grand effet</td><td>38 % de chevauchement</td><td>Environ 88 % d'un groupe se situe au-dessus de la moyenne de l'autre (Φ(1,2) = 0,885) ; évident dans la plupart des échantillons</td></tr>
+    <tr><td>2,0</td><td>Effet énorme</td><td>19 % de chevauchement</td><td>À peu près la différence de taille adulte entre hommes et femmes (≈ 13 cm pour un écart-type ≈ 7 cm, d ≈ 1,7–2,0) ; impossible à manquer</td></tr>
   </tbody>
 </table>
 
-<p>Cohen (1988) proposa les repères 0,2 / 0,5 / 0,8 comme guides approximatifs, mais insista à maintes reprises sur le fait que « les termes "petit", "moyen" et "grand" sont relatifs… les uns aux autres et au contexte d'un domaine de recherche particulier ». En oncologie clinique, même d = 0,1 peut représenter une extension significative de la vie ; en psychologie de l'éducation, d = 0,4 représente une amélioration substantielle (à peu près équivalente au passage d'un élève du 50e au 66e percentile) ; en sciences agronomiques, les implications économiques d'une taille d'effet donnée dépendent entièrement de la valeur de la culture et de l'échelle de cultivation.</p>
+<p>(La colonne de chevauchement correspond à 1 − U₁ de Cohen ; les trois premiers repères de taille sont ceux de Cohen.) Cohen (1988) proposa les repères 0,2 / 0,5 / 0,8 comme guides approximatifs et souligna que « petit », « moyen » et « grand » sont relatifs — les uns aux autres, au domaine de recherche et aux méthodes employées — et ne doivent servir qu'à défaut de meilleure base. En oncologie clinique, même d = 0,1 peut représenter une extension significative de la vie ; en psychologie de l'éducation, d = 0,4 représente une amélioration substantielle (à peu près équivalente au passage d'un élève du 50e au 66e percentile) ; en sciences agronomiques, les implications économiques d'une taille d'effet donnée dépendent entièrement de la valeur de la culture et de l'échelle de cultivation.</p>
 
 <h3>La boîte à outils complète des tailles d'effet</h3>
 
@@ -256,7 +268,7 @@
   </tbody>
 </table>
 
-<blockquote>📐 <strong>Les « nouvelles statistiques » — un changement de paradigme :</strong> Cumming (2014) a plaidé avec force pour ce qu'il a appelé « les nouvelles statistiques » — une approche qui met l'accent sur l'estimation (tailles d'effet et intervalles de confiance) plutôt que sur le test d'hypothèse binaire (p &lt; 0,05 vs. p &gt; 0,05). Le Manuel de publication de l'APA (7e éd., 2020) exige désormais : (1) la statistique de test et les degrés de liberté, (2) la valeur p exacte (p. ex., p = ,038 et non p &lt; ,05), (3) une mesure de taille d'effet appropriée avec son intervalle de confiance, et (4) les statistiques descriptives (moyennes, ET, tailles d'échantillon) pour tous les groupes. Un résultat bien rapporté ressemble à ceci : « Le protocole A a obtenu une guérison significativement plus rapide que le protocole B (M = 7,3 vs. 8,9 jours), t(52,5) = −2,22, p = ,031, d = 0,57, IC à 95 % [0,05 ; 1,09]. » Cette seule phrase raconte l'histoire statistique complète.</blockquote>
+<blockquote>📐 <strong>Les « nouvelles statistiques » — un changement de paradigme :</strong> Cumming (2014) a plaidé avec force pour ce qu'il a appelé « les nouvelles statistiques » — une approche qui met l'accent sur l'estimation (tailles d'effet et intervalles de confiance) plutôt que sur le test d'hypothèse binaire (p &lt; 0,05 vs. p &gt; 0,05). Le Manuel de publication de l'APA (7e éd., 2020) exige désormais : (1) la statistique de test et les degrés de liberté, (2) la valeur p exacte (p. ex., p = ,038 et non p &lt; ,05), (3) une mesure de taille d'effet appropriée avec son intervalle de confiance, et (4) les statistiques descriptives (moyennes, ET, tailles d'échantillon) pour tous les groupes. Un résultat bien rapporté ressemble à ceci : « Le protocole A a obtenu une guérison significativement plus rapide que le protocole B (M = 7,3 vs. 8,9 jours), t(52,5) = −2,22, p = ,031, d = 0,57, IC à 95 % [0,05 ; 1,08]. » Cette seule phrase raconte l'histoire statistique complète.</blockquote>
 
 <hr>
 
@@ -266,7 +278,7 @@
 
 <h3>Les quatre piliers de la puissance</h3>
 
-<p>La puissance dépend exactement de quatre quantités, reliées par une équation fondamentale (Cohen, 1988) :</p>
+<p>La puissance dépend des facteurs ci-dessous ; pour un test donné, trois des quantités <strong>taille d'effet, taille d'échantillon, α et puissance</strong> déterminent la quatrième (la variance intervient à travers la taille d'effet standardisée d = Δ/σ) (Cohen, 1988) :</p>
 
 <table>
   <thead>
@@ -283,12 +295,12 @@
 <h3>Formules de taille d'échantillon pour les plans courants</h3>
 
 <p><strong>Test t à un échantillon :</strong></p>
-<p style="text-align:center;"><strong>n = (z<sub>α/2</sub> + z<sub>β</sub>)² / d²</strong></p>
+<p class="formula"><strong>n = (z<sub>α/2</sub> + z<sub>β</sub>)² / d²</strong></p>
 
 <p><strong>Test t indépendant à deux échantillons (groupes égaux) :</strong></p>
-<p style="text-align:center;"><strong>n par groupe = 2(z<sub>α/2</sub> + z<sub>β</sub>)² / d²</strong></p>
+<p class="formula"><strong>n par groupe = 2(z<sub>α/2</sub> + z<sub>β</sub>)² / d²</strong></p>
 
-<p>Pour le scénario le plus courant (α = 0,05 bilatéral, puissance = 0,80), les tailles d'échantillon requises par groupe sont :</p>
+<p>Ces formules fondées sur l'approximation normale sous-estiment légèrement n. Le tableau donne les <strong>valeurs exactes tirées de la loi t non centrale</strong> (telles que calculées par G*Power ou le package R <code>pwr</code>) pour un test t indépendant bilatéral à α = 0,05 ; la formule en z donne un ou deux sujets de moins par groupe (p. ex. 63 au lieu de 64 pour d = 0,5 à 80 % de puissance) :</p>
 
 <table>
   <thead>
@@ -298,11 +310,11 @@
     <tr><td>0,2 (petit)</td><td>394</td><td>527</td><td>651</td></tr>
     <tr><td>0,5 (moyen)</td><td>64</td><td>86</td><td>105</td></tr>
     <tr><td>0,8 (grand)</td><td>26</td><td>34</td><td>42</td></tr>
-    <tr><td>1,0 (très grand)</td><td>17</td><td>23</td><td>28</td></tr>
+    <tr><td>1,0 (très grand)</td><td>17</td><td>23</td><td>27</td></tr>
   </tbody>
 </table>
 
-<blockquote>⚠️ <strong>Le lien avec la crise de réplicabilité :</strong> Une analyse dévastatrice de Button et ses collègues (2013) dans <em>Nature Reviews Neuroscience</em> a révélé que la puissance statistique médiane des études en neurosciences n'était que de <strong>21 %</strong> — ce qui signifie que la plupart des études avaient moins d'une chance sur quatre de détecter les effets qu'elles étaient censées trouver. Ce sous-dimensionnement chronique a été identifié comme un moteur principal de la crise de réplicabilité scientifique : les études sous-puissantes qui atteignent par hasard la significativité rapportent des tailles d'effet gonflées, qui échouent ensuite à se répliquer. La solution est directe : réaliser des <strong>analyses de puissance a priori</strong> avant la collecte de données à l'aide d'outils comme G*Power (Faul et al., 2007), le package R « pwr », ou des calculateurs en ligne dédiés. Ce n'est pas simplement une bonne pratique — de nombreux organismes de financement et comités d'éthique exigent désormais une justification formelle de la puissance.</blockquote>
+<blockquote>⚠️ <strong>Le lien avec la crise de réplicabilité :</strong> Le manque de puissance est l'une des causes de la crise de réplicabilité (Button et al., 2013 ; voir le thème <em>Tests d'hypothèse</em>) : les études sous-puissantes qui atteignent par hasard la significativité rapportent des tailles d'effet gonflées, qui ne se répliquent pas ensuite. Le remède est une <strong>analyse de puissance a priori</strong> avant la collecte, avec G*Power (Faul et al., 2007), le package R « pwr » ou des outils semblables.</blockquote>
 
 <hr>
 
@@ -312,7 +324,7 @@
 
 <h3>Test z à un échantillon pour une proportion</h3>
 
-<p style="text-align:center; font-size:1.1em;"><strong>z = (p̂ − p₀) / √(p₀(1−p₀)/n)</strong></p>
+<p class="formula"><strong>z = (p̂ − p₀) / √(p₀(1−p₀)/n)</strong></p>
 
 <p><strong>Exemple :</strong> Une entreprise semencière revendique un taux de germination de 90 %. Un chercheur agronomique plante n = 200 graines et observe 168 germinations (p̂ = 0,84). Ce taux est-il significativement inférieur au taux revendiqué ?</p>
 
@@ -320,15 +332,15 @@
 
 <h3>Test z à deux échantillons pour comparer des proportions</h3>
 
-<p style="text-align:center; font-size:1.1em;"><strong>z = (p̂₁ − p̂₂) / √(p̄(1−p̄)(1/n₁ + 1/n₂))</strong></p>
+<p class="formula"><strong>z = (p̂₁ − p̂₂) / √(p̄(1−p̄)(1/n₁ + 1/n₂))</strong></p>
 
 <p>où p̄ = (x₁ + x₂)/(n₁ + n₂) est la proportion combinée sous H₀.</p>
 
-<p><strong>Exemple — Efficacité vaccinale en Afrique subsaharienne :</strong> Un essai clinique de Phase III mené au Ghana, au Kenya et au Sénégal compare un nouveau vaccin antipaludique à un placebo. Groupe vaccin : 48/600 ont développé un paludisme symptomatique (p̂₁ = 0,080). Groupe placebo : 112/600 ont développé un paludisme symptomatique (p̂₂ = 0,187).</p>
+<p><strong>Exemple — Efficacité vaccinale (données fictives) :</strong> Un essai clinique compare un nouveau vaccin antipaludique à un placebo. Groupe vaccin : 48/600 ont développé un paludisme symptomatique (p̂₁ = 0,080). Groupe placebo : 112/600 ont développé un paludisme symptomatique (p̂₂ = 0,187).</p>
 
-<p>p̄ = (48 + 112)/(600 + 600) = 160/1200 = 0,1333. z = (0,080 − 0,187) / √(0,1333 × 0,8667 × (1/600 + 1/600)) = −0,107 / √(0,1155 × 0,00333) = −0,107 / √(0,000385) = −0,107 / 0,01962 = <strong>−5,45</strong>.</p>
+<p>p̄ = (48 + 112)/(600 + 600) = 160/1200 = 0,1333. z = (0,080 − 0,187) / √(0,1333 × 0,8667 × (1/600 + 1/600)) = −0,107 / √(0,1155 × 0,00333) = −0,107 / √(0,000385) = −0,107 / 0,01962 = <strong>−5,45</strong> (−5,43 sans arrondis intermédiaires).</p>
 
-<p>Ce résultat est massivement significatif (p &lt; 0,0001). Le vaccin réduit l'incidence du paludisme de (0,187 − 0,080)/0,187 × 100 = <strong>57,2 %</strong> — un effet cliniquement transformateur. L'IC à 95 % pour la différence de proportions : −0,107 ± 1,96 × √(0,080 × 0,920/600 + 0,187 × 0,813/600) = −0,107 ± 0,038 = [−0,145 ; −0,069], confirmant la significativité pratique.</p>
+<p>Ce résultat est massivement significatif (p &lt; 0,0001). Le vaccin réduit l'incidence du paludisme de (0,187 − 0,080)/0,187 × 100 ≈ <strong>57 %</strong> — un effet important. L'IC à 95 % pour la différence de proportions : −0,107 ± 1,96 × √(0,080 × 0,920/600 + 0,187 × 0,813/600) = −0,107 ± 0,038 = [−0,145 ; −0,069], confirmant la significativité pratique.</p>
 
 <hr>
 
@@ -361,7 +373,7 @@
     <tr><td>⚖️ <strong>Test de Levene (1960)</strong></td><td>Effectue une ANOVA sur les déviations absolues par rapport aux moyennes de groupe</td><td>Modérée — meilleur que Bartlett mais encore sensible aux queues lourdes</td><td>Largement disponible ; défaut acceptable</td></tr>
     <tr><td>⚖️ <strong>Test de Brown-Forsythe</strong></td><td>Comme Levene mais utilise les déviations par rapport aux <em>médianes</em> de groupe au lieu des moyennes</td><td>Bonne — recommandé pour les données asymétriques ou avec valeurs aberrantes</td><td>Préféré à Levene dans la pratique générale</td></tr>
     <tr><td>⚖️ <strong>Test de Bartlett</strong></td><td>Basé sur le rapport de vraisemblance sous normalité ; équivalent au test du chi-deux pour l'égalité des variances</td><td>Faible — extrêmement sensible à la non-normalité ; rejette souvent l'égalité des variances à cause de la non-normalité plutôt que de véritables différences de variances</td><td>À éviter sauf si la normalité est confirmée</td></tr>
-    <tr><td>📏 <strong>Rapport F-max (test de Hartley)</strong></td><td>Rapport de la plus grande à la plus petite variance de groupe ; préoccupant si F-max &gt; 3–4</td><td>Heuristique rapide, pas un test formel</td><td>Utile pour un dépistage rapide dans les plans ANOVA</td></tr>
+    <tr><td>📏 <strong>Rapport F-max (test de Hartley)</strong></td><td>Rapport de la plus grande à la plus petite variance de groupe, comparé à des valeurs critiques tabulées (Hartley, 1950) ; en règle pratique, préoccupant si F-max &gt; 3–4</td><td>Faible — suppose la normalité et des n égaux</td><td>Utile pour un dépistage rapide dans les plans ANOVA</td></tr>
   </tbody>
 </table>
 
@@ -384,7 +396,7 @@
   <tbody>
     <tr><td>Non-normalité (légère : légère asymétrie, |asymétrie| &lt; 1)</td><td>Faible — le test t est robuste pour n ≥ 25–30</td><td>Poursuivez avec le test t ; notez l'écart léger</td><td>Non nécessaire</td><td>Glass et al., 1972</td></tr>
     <tr><td>Non-normalité (modérée : asymétrie ou aplatissement nets)</td><td>Modérée — particulièrement problématique pour petit n</td><td>Transformation des données (log, racine carrée, inverse) ou intervalles de confiance bootstrap</td><td>Mann-Whitney U / Wilcoxon des rangs signés</td><td>Wilcox, 2017</td></tr>
-    <tr><td>Non-normalité (grave : bimodale, asymétrie extrême ou valeurs aberrantes lourdes)</td><td>Élevée — les tests paramétriques peuvent donner des résultats trompeurs</td><td>Moyennes tronquées avec test de Yuen ; bootstrap ; tests de permutation</td><td>Mann-Whitney / Wilcoxon / Test de permutation</td><td>Wilcox, 2017</td></tr>
+    <tr><td>Non-normalité (grave : bimodale, asymétrie extrême ou valeurs aberrantes lourdes)</td><td>Élevée — les tests paramétriques peuvent donner des résultats trompeurs</td><td>Moyennes tronquées avec le test de Yuen (1974) ; bootstrap ; tests de permutation</td><td>Mann-Whitney / Wilcoxon / Test de permutation</td><td>Wilcox, 2017</td></tr>
     <tr><td>Inégalité des variances (tout degré)</td><td>Modérée à grave combinée à n inégaux</td><td>Utiliser le test t de Welch (devrait être le défaut quoi qu'il en soit)</td><td>—</td><td>Delacre et al., 2017</td></tr>
     <tr><td>Valeurs aberrantes (quelques valeurs extrêmes)</td><td>Peut gravement gonfler la variance et distordre les moyennes</td><td>Moyennes tronquées et variances winsorisées (test de Yuen) ; M-estimateurs robustes</td><td>Les tests basés sur les rangs sont naturellement résistants aux valeurs aberrantes</td><td>Wilcox, 2017</td></tr>
     <tr><td>Non-indépendance (regroupement, mesures répétées)</td><td><strong>Grave — pas de correction simple</strong></td><td>Utiliser les méthodes appropriées : modèles à effets mixtes (données groupées), ANOVA à mesures répétées ou modélisation multiniveau</td><td>Pas d'alternative non paramétrique simple traitant la non-indépendance</td><td>Scariano &amp; Davenport, 1987</td></tr>
@@ -396,7 +408,7 @@
 
 <h2>🌍 Exemple résolu complet : essai agricole au Pendjab, Inde</h2>
 
-<p>Un phytotechnicien de l'Université agricole du Pendjab à Ludhiana conduit un essai de terrain randomisé comparant l'effet de deux variétés de cultivars de riz sur le rendement en grains (tonnes par hectare) sous le même régime d'irrigation et de fertilisation. Cultivar A (PR-126, variété à cycle court) : n₁ = 22 parcelles ; Cultivar B (Pusa Basmati-1121, variété aromatique) : n₂ = 18 parcelles.</p>
+<p>Un phytotechnicien conduit un essai au champ randomisé comparant le rendement en grains (tonnes par hectare) de deux cultivars de riz sous le même régime d'irrigation et de fertilisation (données fictives). Cultivar A (PR-126, variété à cycle court) : n₁ = 22 parcelles ; Cultivar B (Pusa Basmati-1121, variété aromatique) : n₂ = 18 parcelles. (Un dispositif complètement randomisé à deux groupes est une simplification pédagogique : les vrais essais au champ sont disposés en blocs et analysés par ANOVA — voir le thème <em>ANOVA</em> — ou, avec deux traitements en parcelles jumelées, par un test t apparié, comme dans l'exemple algérien ci-dessous.)</p>
 
 <table>
   <thead>
@@ -435,7 +447,7 @@
 
 <h2>🔬 Second exemple résolu : plan apparié — essai de physiothérapie à Melbourne</h2>
 
-<p>Un chercheur en médecine du sport à l'Université de Melbourne évalue un nouveau protocole de physiothérapie pour des patients souffrant de lombalgie chronique. L'étude utilise un plan croisé : n = 16 patients reçoivent à la fois le protocole standard et le nouveau protocole (séparés par une période de lavage de 4 semaines), et la douleur est mesurée sur une Échelle Visuelle Analogique (EVA) validée de 100 points après chaque traitement.</p>
+<p>Un chercheur en médecine du sport évalue un nouveau protocole de physiothérapie (données fictives) pour des patients souffrant de lombalgie chronique. L'étude utilise un plan croisé : n = 16 patients reçoivent à la fois le protocole standard et le nouveau protocole (séparés par une période de lavage de 4 semaines), et la douleur est mesurée sur une Échelle Visuelle Analogique (EVA) validée de 100 points après chaque traitement.</p>
 
 <table>
   <thead>
@@ -464,17 +476,17 @@
 
 <p><strong>Étape 1 — Hypothèses :</strong> H₀ : μ<sub>d</sub> = 0 (aucune différence entre les protocoles) ; H₁ : μ<sub>d</sub> ≠ 0.</p>
 
-<p><strong>Étape 2 — Normalité des différences :</strong> Shapiro-Wilk sur les différences : W = 0,94, p = 0,31 (normalité non rejetée). Diagramme Q-Q approximativement linéaire.</p>
+<p><strong>Étape 2 — Normalité des différences :</strong> Shapiro-Wilk sur les différences : W = 0,90, p = 0,085 — normalité non rejetée au seuil de 0,05, mais le résultat est limite (les différences se regroupent autour de 4–7 et de 11–14). Avec n = 16, le test t apparié reste raisonnable ; le test des rangs signés de Wilcoxon est une vérification utile.</p>
 
-<p><strong>Étape 3 — Statistique de test :</strong> t = 9,94 / (3,47/√16) = 9,94 / 0,8675 = <strong>11,46</strong>. Avec df = 15.</p>
+<p><strong>Étape 3 — Statistique de test :</strong> t = 9,94 / (3,47/√16) = 9,94 / 0,868 = <strong>11,45</strong>, avec df = 15.</p>
 
-<p><strong>Étape 4 — Décision :</strong> t* (bilatéral, α = 0,05, df = 15) = 2,131. Puisque 11,46 &gt;&gt; 2,131, le résultat est massivement significatif (p &lt; 0,0001).</p>
+<p><strong>Étape 4 — Décision :</strong> t* (bilatéral, α = 0,05, df = 15) = 2,131. Puisque 11,45 &gt;&gt; 2,131, le résultat est hautement significatif (p &lt; 0,0001).</p>
 
-<p><strong>Étape 5 — Taille d'effet :</strong> d<sub>z</sub> de Cohen = 9,94/3,47 = <strong>2,86</strong> — un effet extrêmement grand. Cliniquement, les patients ont rapporté environ 10 points de moins sur l'EVA (sur 100 points) avec le nouveau protocole, ce qui dépasse la Différence Minimale Cliniquement Importante (DMCI) largement acceptée de 9–13 points pour la lombalgie chronique (Ostelo et al., 2008).</p>
+<p><strong>Étape 5 — Taille d'effet et pertinence clinique :</strong> d<sub>z</sub> de Cohen = 9,94/3,47 = <strong>2,86</strong> — très grand en termes standardisés, parce que les différences sont très régulières. Mais la pertinence clinique se juge par rapport à la <strong>différence minimale cliniquement importante (DMCI)</strong> : pour la lombalgie chronique, Ostelo et al. (2008) proposent 15 points sur une EVA de 0 à 100, ou une amélioration de 30 % par rapport à l'état initial. Ici, l'amélioration moyenne est d'environ 10 points (16 % du score standard moyen de 62,6).</p>
 
-<p><strong>Étape 6 — IC à 95 % pour μ<sub>d</sub> :</strong> 9,94 ± 2,131 × 0,8675 = 9,94 ± 1,85 = <strong>[8,09 ; 11,79]</strong> points EVA.</p>
+<p><strong>Étape 6 — IC à 95 % pour μ<sub>d</sub> :</strong> 9,94 ± 2,131 × 0,868 = 9,94 ± 1,85 = <strong>[8,09 ; 11,79]</strong> points EVA — l'intervalle entier se situe <em>sous</em> la DMCI de 15.</p>
 
-<p><strong>Étape 7 — Rapport :</strong> « Le nouveau protocole de physiothérapie a entraîné des scores de douleur significativement inférieurs au protocole standard (M<sub>nouveau</sub> = 52,1 vs. M<sub>standard</sub> = 62,0, d̄ = 9,94), t(15) = 11,46, p &lt; ,001, d<sub>z</sub> = 2,86, IC à 95 % pour la différence de moyennes [8,09 ; 11,79]. L'amélioration dépasse la DMCI établie de 9–13 points, confirmant à la fois la significativité statistique et clinique. »</p>
+<p><strong>Étape 7 — Rapport :</strong> « Le nouveau protocole de physiothérapie a entraîné des scores de douleur significativement inférieurs au protocole standard (M<sub>nouveau</sub> = 52,7 vs. M<sub>standard</sub> = 62,6), t(15) = 11,45, p &lt; ,001, d<sub>z</sub> = 2,86, IC à 95 % pour la différence de moyennes [8,09 ; 11,79]. L'amélioration est statistiquement très nette mais inférieure à la différence minimale cliniquement importante de 15 points (Ostelo et al., 2008). » Un grand effet standardisé et une valeur p minuscule ne prouvent pas à eux seuls l'importance clinique — c'est la leçon centrale de cet exemple.</p>
 
 <hr>
 
@@ -491,13 +503,48 @@
     <tr><td><strong>Puissance (hypothèses violées)</strong></td><td>Peut être substantiellement inférieure aux alternatives non paramétriques</td><td>Peut être supérieure pour des données à queues lourdes, asymétriques ou contaminées</td></tr>
     <tr><td><strong>Exigences de taille d'échantillon</strong></td><td>Fonctionne bien pour n modéré à grand ; nécessite n ≥ 25–30 pour la robustesse à la non-normalité</td><td>Valide pour toute taille d'échantillon ; particulièrement précieux pour très petit n avec données non normales</td></tr>
     <tr><td><strong>Sensibilité aux valeurs aberrantes</strong></td><td>Très sensible — une seule valeur extrême peut déplacer dramatiquement la moyenne et gonfler la variance</td><td>Robuste — les rangs sont naturellement résistants aux valeurs aberrantes</td></tr>
-    <tr><td><strong>Efficacité Relative Asymptotique (ERA)</strong></td><td>Référence (100 %)</td><td>≥ 86,4 % pour toute distribution continue ; ≈ 95,5 % pour données normales (Lehmann, 2006)</td></tr>
+    <tr><td><strong>Efficacité Relative Asymptotique (ERA)</strong></td><td>Référence (100 %)</td><td>≥ 86,4 % pour toute distribution continue (Hodges &amp; Lehmann, 1956) ; ≈ 95,5 % pour données normales (Lehmann, 2006)</td></tr>
     <tr><td><strong>Intervalles de confiance et tailles d'effet</strong></td><td>Naturels, largement compris et faciles à calculer</td><td>Disponibles mais moins intuitifs (estimateur de Hodges-Lehmann ; r bisériel de rang)</td></tr>
     <tr><td><strong>Paires de tests correspondants</strong></td><td>t un échantillon → t apparié → t indépendant → ANOVA à un facteur</td><td>Test du signe → Wilcoxon rangs signés → Mann-Whitney U → Kruskal-Wallis</td></tr>
   </tbody>
 </table>
 
-<blockquote>📊 <strong>L'Efficacité Relative Asymptotique (ERA) — un concept clé :</strong> Le test de somme des rangs de Wilcoxon a une ERA d'au moins 0,864 relativement au test t pour <em>toute</em> distribution continue, et exactement 3/π ≈ 0,955 pour les données normales (Lehmann, 2006). Cela signifie que même sous normalité — le meilleur scénario pour le test t — le test de Wilcoxon ne nécessite qu'environ 5 % d'observations supplémentaires pour atteindre la même puissance. Pour les distributions à queues lourdes (p. ex., double-exponentielle ou Cauchy), le test de Wilcoxon peut être <em>infiniment plus puissant</em> que le test t. Cette propriété remarquable fait du test de Wilcoxon une alternative étonnamment compétitive même quand la normalité est satisfaite, et un choix nettement supérieur quand elle ne l'est pas.</blockquote>
+<blockquote>📊 <strong>L'Efficacité Relative Asymptotique (ERA) — un concept clé :</strong> Le test de somme des rangs de Wilcoxon a une ERA d'au moins 0,864 relativement au test t pour <em>toute</em> distribution continue, et exactement 3/π ≈ 0,955 pour les données normales (Lehmann, 2006). Cela signifie que même sous normalité — le meilleur cas pour le test t — le test de Wilcoxon ne demande qu'environ 5 % d'observations de plus pour la même puissance. Pour des queues plus lourdes, la balance s'inverse : l'ERA vaut 1,5 pour la loi double-exponentielle (Laplace) et n'est pas bornée pour des queues très lourdes de type Cauchy, où le test t s'effondre. L'ERA est une mesure asymptotique (grands échantillons) ; avec de très petits échantillons, les tests de rangs exacts sont discrets et peuvent être moins puissants. Les détails figurent dans le thème <em>Tests non paramétriques</em>.</blockquote>
+
+<hr>
+
+<h2>🇩🇿 Contexte algérien</h2>
+
+<p>Le test t est l'outil quotidien des essais variétaux et de fertilisation en Algérie — dans les stations de l'Institut technique des grandes cultures (ITGC) et de l'Institut national de la recherche agronomique d'Algérie (INRAA), et dans les mémoires de Master et thèses de doctorat sur le blé dur, l'orge ou les légumineuses du Tell et des Hauts Plateaux. Comme les parcelles pluviales sont très hétérogènes (profondeur et pierrosité des sols calcaires, pente, précédent cultural), comparer deux variétés sur des parcelles <em>séparées</em> gaspille une grande partie de l'information. Placer les deux variétés côte à côte dans chaque bloc élimine la variation d'une parcelle à l'autre.</p>
+
+<h3>Exemple corrigé : deux variétés de blé dur dans 8 blocs près de Sétif (données fictives)</h3>
+
+<p>Une nouvelle variété (N) et la variété de référence (R) sont semées côte à côte dans chacun des 8 blocs d'un champ d'essai des hautes plaines sétifiennes. Rendement en grain (q/ha) :</p>
+
+<table>
+  <thead>
+    <tr><th>Bloc</th><th>Référence R</th><th>Nouvelle N</th><th>Différence d = N − R</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>24,1</td><td>26,9</td><td>2,8</td></tr>
+    <tr><td>2</td><td>27,8</td><td>29,5</td><td>1,7</td></tr>
+    <tr><td>3</td><td>22,5</td><td>25,8</td><td>3,3</td></tr>
+    <tr><td>4</td><td>30,2</td><td>31,4</td><td>1,2</td></tr>
+    <tr><td>5</td><td>25,6</td><td>28,7</td><td>3,1</td></tr>
+    <tr><td>6</td><td>28,9</td><td>30,2</td><td>1,3</td></tr>
+    <tr><td>7</td><td>23,4</td><td>25,1</td><td>1,7</td></tr>
+    <tr><td>8</td><td>26,7</td><td>29,6</td><td>2,9</td></tr>
+    <tr><td><strong>Moyenne</strong></td><td>26,15</td><td>28,40</td><td>d̄ = 2,25 (s<sub>d</sub> = 0,859)</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Hypothèses :</strong> H₀ : μ<sub>d</sub> = 0 ; H₁ : μ<sub>d</sub> ≠ 0 (bilatéral, α = 0,05).</p>
+<p><strong>Condition :</strong> Shapiro-Wilk sur les 8 différences : W = 0,86, p = 0,13 — pas d'indice contre la normalité (avec n = 8 le test a peu de puissance : il faut aussi examiner le graphique des différences).</p>
+<p><strong>Statistique de test :</strong> SE = 0,859/√8 = 0,304 ; t = 2,25/0,304 = <strong>7,41</strong>, ddl = 7.</p>
+<p><strong>Valeur critique :</strong> t₀,₀₂₅;₇ = 2,365 ; |7,41| &gt; 2,365 → rejet de H₀ (p = 0,00015).</p>
+<p><strong>Taille d'effet et IC :</strong> d<sub>z</sub> = 2,25/0,859 = 2,62 ; IC à 95 % de μ<sub>d</sub> = 2,25 ± 2,365 × 0,304 = <strong>(1,53 ; 2,97) q/ha</strong>.</p>
+<p><strong>Pourquoi l'appariement compte :</strong> si l'on analysait (à tort) les mêmes 16 valeurs comme deux groupes indépendants, la variation entre blocs (rendements de 22,5 à 31,4 q/ha ; corrélation entre R et N à travers les blocs r = 0,96) resterait dans le terme d'erreur : t = 1,80, ddl = 14, p = 0,093 — non significatif. L'analyse appariée est la bonne parce que le dispositif est apparié. Avec plus de deux variétés, la même idée conduit à l'ANOVA en blocs aléatoires complets (thème <em>ANOVA</em>).</p>
+<p><strong>Lecture agronomique :</strong> le gain d'environ 2,3 q/ha (≈ 9 %) est régulier d'un bloc à l'autre ; savoir s'il justifie l'adoption de la variété dépend du coût de la semence, de la qualité du grain et de sa stabilité sur plusieurs campagnes, qu'une seule année d'essai ne peut montrer.</p>
 
 <hr>
 
@@ -508,12 +555,12 @@
     <tr><th>#</th><th>Idée reçue</th><th>Réalité</th></tr>
   </thead>
   <tbody>
-    <tr><td>1</td><td><strong>« Toujours tester la normalité d'abord, puis décider quel test utiliser »</strong></td><td>Cette procédure conditionnelle gonfle l'erreur de type I. Pour les comparaisons à deux groupes, utilisez le test t de Welch par défaut indépendamment des résultats du test de normalité (Delacre et al., 2017). Pour les petits échantillons clairement non normaux, décidez <em>a priori</em> en vous fondant sur la connaissance du domaine.</td></tr>
+    <tr><td>1</td><td><strong>« Toujours tester la normalité d'abord, puis décider quel test utiliser »</strong></td><td>Choisir le test après un test préliminaire (de normalité ou d'égalité des variances) fausse le taux global d'erreur de type I. Il ne faut pas confondre deux problèmes : les <strong>variances inégales</strong> se traitent en utilisant le test de Welch par défaut (Delacre et al., 2017) — Welch ne corrige <em>pas</em> la non-normalité ; la <strong>non-normalité</strong> avec de petits échantillons se traite en choisissant, <em>a priori</em> et selon la connaissance de la variable, un test de rangs (Mann-Whitney, Wilcoxon), un test robuste (moyennes tronquées de Yuen) ou une méthode de permutation/bootstrap.</td></tr>
     <tr><td>2</td><td><strong>« p &lt; 0,05 signifie que le résultat est important »</strong></td><td>Significativité statistique ≠ importance pratique. Avec un n suffisamment grand, même des effets trivialement petits deviennent significatifs. Interprétez toujours les tailles d'effet aux côtés des valeurs p (Cohen, 1988).</td></tr>
     <tr><td>3</td><td><strong>« p &gt; 0,05 signifie qu'il n'y a pas d'effet »</strong></td><td>Absence de preuve ≠ preuve d'absence. Un résultat non significatif peut refléter une hypothèse nulle vraie, ou simplement une puissance insuffisante. Rapportez les intervalles de confiance pour montrer quelles tailles d'effet restent plausibles (Cumming, 2014).</td></tr>
     <tr><td>4</td><td><strong>« La normalité doit être testée sur les données brutes »</strong></td><td>Le test t requiert en fait la normalité de la <em>distribution d'échantillonnage de la moyenne</em> (ou des différences pour les tests appariés), pas des observations individuelles. Le TCL assure cela pour n modéré quelle que soit la forme de la population.</td></tr>
     <tr><td>5</td><td><strong>« Deux tests t significatifs prouvent une différence significative entre les deux comparaisons »</strong></td><td>Comparer deux valeurs p séparées est invalide. Si le Groupe A diffère significativement du contrôle mais pas le Groupe B, cela ne signifie PAS que A et B diffèrent entre eux. Il faut comparer A vs. B directement (Gelman &amp; Stern, 2006 : « la différence entre "significatif" et "non significatif" n'est pas elle-même statistiquement significative »).</td></tr>
-    <tr><td>6</td><td><strong>« Effectuer des tests t multiples ne pose aucun problème quand on compare plusieurs groupes »</strong></td><td>Les tests multiples gonflent le taux d'erreur familial de type I exponentiellement. Avec k groupes, il y a k(k−1)/2 comparaisons par paires, et la probabilité d'au moins un faux positif est 1 − (1−α)<sup>m</sup>. Pour 5 groupes (10 comparaisons), elle atteint 40 %. Utilisez l'ANOVA avec des corrections post hoc (Bonferroni, Tukey, etc.).</td></tr>
+    <tr><td>6</td><td><strong>« Effectuer des tests t multiples ne pose aucun problème quand on compare plusieurs groupes »</strong></td><td>Les tests multiples gonflent le taux d'erreur familial de type I exponentiellement. Avec k groupes, il y a k(k−1)/2 comparaisons par paires, et la probabilité d'au moins un faux positif est 1 − (1−α)<sup>m</sup>. Pour 5 groupes (10 comparaisons), elle atteint 40 %. Utilisez plutôt l'ANOVA avec des comparaisons multiples appropriées (voir le thème <em>ANOVA</em>).</td></tr>
     <tr><td>7</td><td><strong>« Les tests t apparié et indépendant sont interchangeables »</strong></td><td>Utiliser un test t indépendant sur des données appariées gaspille la corrélation intra-sujet, réduisant dramatiquement la puissance. Inversement, utiliser un test t apparié sur des données indépendantes est invalide et typiquement impossible (car il n'y a pas d'appariement naturel).</td></tr>
     <tr><td>8</td><td><strong>« Les tailles d'effet ne sont nécessaires que pour les résultats significatifs »</strong></td><td>Les tailles d'effet devraient être rapportées pour <em>toutes</em> les analyses, significatives ou non. Pour les résultats non significatifs, la taille d'effet et son IC montrent ce que les données peuvent et ne peuvent pas exclure — essentiel pour interpréter les résultats nuls et pour les futures méta-analyses (APA, 2020).</td></tr>
   </tbody>
@@ -531,14 +578,15 @@
   </thead>
   <tbody>
     <tr><td><strong>R</strong></td><td><code>t.test(x, mu = μ₀)</code></td><td><code>t.test(x, y)</code> (Welch par défaut)</td><td><code>t.test(x, y, paired = TRUE)</code></td><td><code>prop.test(x, n, p = p₀)</code></td></tr>
-    <tr><td><strong>Python (SciPy)</strong></td><td><code>ttest_1samp(x, μ₀)</code></td><td><code>ttest_ind(x, y, equal_var=False)</code></td><td><code>ttest_rel(x, y)</code></td><td><code>proportions_ztest()</code> (statsmodels)</td></tr>
-    <tr><td><strong>SPSS</strong></td><td>Analyser → Comparer les moyennes → Test T pour un échantillon</td><td>Analyser → Comparer les moyennes → Test T pour échantillons indépendants</td><td>Analyser → Comparer les moyennes → Test T pour échantillons appariés</td><td>Analyser → Non paramétrique → Binomial (ou z manuel)</td></tr>
-    <tr><td><strong>JASP / jamovi</strong></td><td>T-Tests → One Sample T-Test</td><td>T-Tests → Independent Samples T-Test (Welch par défaut)</td><td>T-Tests → Paired Samples T-Test</td><td>Frequencies → Binomial Test</td></tr>
-    <tr><td><strong>Excel</strong></td><td><code>=T.TEST(plage, μ₀, queues, type)</code></td><td><code>=T.TEST(plage1, plage2, queues, 3)</code> (type 3 = Welch)</td><td><code>=T.TEST(plage1, plage2, queues, 1)</code></td><td>Formule manuelle ou Utilitaire d'analyse</td></tr>
+    <tr><td><strong>Python (SciPy)</strong></td><td><code>ttest_1samp(x, μ₀)</code></td><td><code>ttest_ind(x, y, equal_var=False)</code> (la valeur par défaut <code>equal_var=True</code> correspond au test à variance commune)</td><td><code>ttest_rel(x, y)</code></td><td><code>proportions_ztest()</code> (statsmodels)</td></tr>
+    <tr><td><strong>Stata</strong></td><td><code>ttest x == μ₀</code></td><td><code>ttest y, by(g) unequal</code> (sans <code>unequal</code> : variance commune)</td><td><code>ttest x1 == x2</code></td><td><code>prtest</code></td></tr>
+    <tr><td><strong>SPSS</strong></td><td>Analyser → Comparer les moyennes → Test T pour un échantillon</td><td>Analyser → Comparer les moyennes → Test T pour échantillons indépendants (lire la ligne « hypothèse de variances inégales »)</td><td>Analyser → Comparer les moyennes → Test T pour échantillons appariés</td><td>Analyser → Non paramétrique → Binomial (ou z manuel)</td></tr>
+    <tr><td><strong>JASP / jamovi</strong></td><td>T-Tests → One Sample T-Test</td><td>T-Tests → Independent Samples T-Test (cocher l'option Welch)</td><td>T-Tests → Paired Samples T-Test</td><td>Frequencies → Binomial Test</td></tr>
+    <tr><td><strong>Excel</strong></td><td>Pas de fonction directe : calculer t avec <code>MOYENNE</code>, <code>ECARTYPE.STANDARD</code>, puis <code>LOI.STUDENT.DROITE</code> ou <code>LOI.STUDENT.BILATERALE</code></td><td><code>=T.TEST(plage1, plage2, queues, 3)</code> (type 3 = Welch ; type 2 = variance commune)</td><td><code>=T.TEST(plage1, plage2, queues, 1)</code></td><td>Formule manuelle ou Utilitaire d'analyse</td></tr>
   </tbody>
 </table>
 
-<blockquote>💻 <strong>Note importante sur R :</strong> Depuis la version R 2.0 (2004), le comportement par défaut de <code>t.test(x, y)</code> est d'effectuer le test t de Welch (var.equal = FALSE). Cela reflète le consensus de la communauté statistique que la version de Welch devrait être la norme. Pour demander explicitement le test de Student à variance combinée, utilisez <code>t.test(x, y, var.equal = TRUE)</code>. Pour l'analyse de puissance, utilisez le package « pwr » : <code>pwr.t.test(d = 0.5, power = 0.80, sig.level = 0.05, type = "two.sample")</code> renvoie la taille d'échantillon requise par groupe.</blockquote>
+<blockquote>💻 <strong>Note importante sur les valeurs par défaut :</strong> Dans R, <code>t.test(x, y)</code> effectue le test t de Welch par défaut (var.equal = FALSE) ; dans SciPy (Python), <code>ttest_ind</code> effectue le test à variance commune sauf si l'on indique <code>equal_var=False</code> — vérifiez toujours quelle version votre logiciel a calculée. Pour demander explicitement le test de Student à variance combinée, utilisez <code>t.test(x, y, var.equal = TRUE)</code>. Pour l'analyse de puissance, utilisez le package « pwr » : <code>pwr.t.test(d = 0.5, power = 0.80, sig.level = 0.05, type = "two.sample")</code> renvoie la taille d'échantillon requise par groupe.</blockquote>
 
 <hr>
 
@@ -564,25 +612,40 @@
 
 <h2>🧩 Synthèse : la puissance et la responsabilité des tests paramétriques</h2>
 
-<p>Les tests paramétriques — le test z, le test t de Student, le test t de Welch et le test z pour les proportions — sont les outils fondamentaux de la comparaison statistique. Nés du besoin pratique de William Sealy Gosset d'évaluer des ingrédients de bière avec des échantillons de 4 ou 5 observations à la brasserie Guinness de Dublin, formalisés par le génie mathématique de Ronald Fisher à la Station expérimentale de Rothamsted, et affinés par la solution de Bernard Welch au problème de Behrens-Fisher à Oxford, ils sont devenus les méthodes les plus largement appliquées à travers la médecine, la psychologie, l'agriculture, l'ingénierie, l'écologie et virtuellement chaque science empirique sur chaque continent. Leur puissance provient de l'exploitation d'hypothèses distributionnelles pour extraire le maximum d'information des données — mais avec cette puissance vient la responsabilité de vérifier ces hypothèses et de rapporter les résultats de manière complète, avec des tailles d'effet et des intervalles de confiance aux côtés des tests de significativité.</p>
+<p>Les tests paramétriques — le test z, le test t de Student, le test t de Welch et le test z pour les proportions — sont les outils fondamentaux de la comparaison statistique. Nés du besoin pratique de William Sealy Gosset d'évaluer des ingrédients de bière avec des échantillons de 4 ou 5 observations à la brasserie Guinness de Dublin, formalisés par Ronald Fisher à la station expérimentale de Rothamsted, et prolongés par la solution approximative de Bernard Welch au problème de Behrens-Fisher à l'University College London, ils sont devenus parmi les méthodes les plus appliquées en médecine, psychologie, agriculture, ingénierie et écologie. Leur puissance provient de l'exploitation d'hypothèses distributionnelles pour extraire le maximum d'information des données — mais avec cette puissance vient la responsabilité de vérifier ces hypothèses et de rapporter les résultats de manière complète, avec des tailles d'effet et des intervalles de confiance aux côtés des tests de significativité.</p>
 
 <p>La boîte à outils du statisticien moderne reconnaît que l'ère de l'adhésion aveugle à « p &lt; 0,05 » touche à sa fin. L'appel de plus de 800 scientifiques dans <em>Nature</em> en 2019 à abandonner la significativité statistique (Amrhein, Greenland &amp; McShane, 2019), la déclaration de l'ASA de 2016 sur les valeurs p (Wasserstein &amp; Lazar, 2016), et la crise de réplicabilité à travers de multiples disciplines convergent vers un message clair : rapportez l'histoire statistique complète — statistiques de test, valeurs p exactes, tailles d'effet, intervalles de confiance, analyses de puissance — et laissez les lecteurs tirer leurs propres conclusions éclairées. Les tests paramétriques restent les outils les plus puissants pour cette tâche quand leurs hypothèses sont satisfaites ; les alternatives non paramétriques sont prêtes quand elles ne le sont pas ; et les méthodes robustes modernes (bootstrap, tests de permutation, moyennes tronquées) occupent un terrain intermédiaire de plus en plus important.</p>
 
-<p>L'arc qui s'étend de la brasserie de Gosset à Dublin jusqu'aux essais cliniques modernes multi-sites couvrant des milliers de patients dans des dizaines de pays est un témoignage de la brillance durable d'une idée simple : que même quelques mesures soigneusement collectées peuvent nous apprendre quelque chose de significatif sur le monde — à condition que nous rendions honnêtement compte de l'incertitude inhérente aux petits échantillons, que nous rapportions nos résultats en toute transparence, et que nous résistions à la tentation de confondre significativité statistique et vérité scientifique.</p>
+<p>De la brasserie de Gosset aux essais multicentriques modernes, l'idée reste la même : quelques mesures soigneusement collectées peuvent nous apprendre quelque chose de significatif, à condition de rendre compte honnêtement de l'incertitude des petits échantillons, de rapporter les résultats en toute transparence et de ne pas confondre significativité statistique et importance pratique.</p>
+
+<h2>✏️ Auto-évaluation</h2>
+
+<details class="self-check"><summary>1. Classez les conditions du test t de la plus critique à la moins critique.</summary><p>L'indépendance (pas de remède simple ; gonfle l'erreur de type I), puis l'homogénéité des variances quand les effectifs sont inégaux, puis la normalité (le test t est assez robuste pour un n modéré et des données à peu près symétriques). L'échelle de mesure doit de toute façon être d'intervalle ou de rapport.</p></details>
+<details class="self-check"><summary>2. Calcul : n = 9 parcelles, x̄ = 4,6 t/ha, s = 0,9 t/ha. Testez H₀ : μ = 4,0 contre H₁ : μ ≠ 4,0 au seuil α = 0,05.</summary><p>SE = 0,9/√9 = 0,30 ; t = (4,6 − 4,0)/0,30 = 2,00 ; ddl = 8 ; valeur critique t₀,₀₂₅;₈ = 2,306. Comme 2,00 &lt; 2,306, on ne rejette pas H₀ (p ≈ 0,081). L'IC à 95 % 4,6 ± 2,306 × 0,30 = (3,91 ; 5,29) contient 4,0.</p></details>
+<details class="self-check"><summary>3. Le groupe 1 a n = 30 et la plus grande variance, le groupe 2 a n = 10 et la plus petite. Le test t de Student à variance commune est-il ici libéral ou conservateur ?</summary><p>Conservateur : la variance commune, dominée par le grand groupe plus variable, surestime l'erreur standard, et le test rejette trop rarement. Avec le grand effectif associé à la petite variance, il serait libéral. Le test de Welch évite le problème.</p></details>
+<details class="self-check"><summary>4. Pourquoi un dispositif apparié est-il en général plus puissant que deux groupes indépendants ?</summary><p>Le test porte sur les différences, dont la variance vaut 2σ²(1 − ρ) ; quand les mesures appariées sont positivement corrélées (même patient, même bloc), la variation entre unités s'annule et le terme d'erreur diminue.</p></details>
+<details class="self-check"><summary>5. Un traitement réduit la douleur de 9,9 points (IC à 95 % 8,1–11,8 ; p &lt; 0,001) ; la DMCI est de 15 points. L'effet est-il cliniquement important ?</summary><p>Ce n'est pas établi : l'effet est statistiquement certain, mais tout l'IC se situe sous la DMCI, de sorte que le patient moyen n'atteint pas une amélioration cliniquement importante.</p></details>
+<details class="self-check"><summary>6. Le test t de Welch protège-t-il contre des données non normales ?</summary><p>Non. Welch ne corrige que l'inégalité des variances. Pour de petits échantillons nettement non normaux, choisir plutôt une méthode de rangs, robuste (moyennes tronquées) ou de permutation/bootstrap.</p></details>
 
 <hr>
 
 <h2>📚 Références</h2>
 
-<p>American Psychological Association. (2020). <em>Publication manual of the American Psychological Association</em> (7th ed.). Author. https://doi.org/10.1037/0000165-000</p>
+<p>American Psychological Association [APA]. (2020). <em>Publication manual of the American Psychological Association</em> (7th ed.). Author. https://doi.org/10.1037/0000165-000</p>
 
 <p>Amrhein, V., Greenland, S., &amp; McShane, B. (2019). Scientists rise up against statistical significance. <em>Nature</em>, <em>567</em>(7748), 305–307. https://doi.org/10.1038/d41586-019-00857-9</p>
 
 <p>Boneau, C. A. (1960). The effects of violations of assumptions underlying the t test. <em>Psychological Bulletin</em>, <em>57</em>(1), 49–64. https://doi.org/10.1037/h0041412</p>
 
+<p>Brown, M. B., &amp; Forsythe, A. B. (1974). Robust tests for the equality of variances. <em>Journal of the American Statistical Association</em>, <em>69</em>(346), 364–367. https://doi.org/10.1080/01621459.1974.10482955</p>
+
+<p>Brunner, E., &amp; Munzel, U. (2000). The nonparametric Behrens-Fisher problem: Asymptotic theory and a small-sample approximation. <em>Biometrical Journal</em>, <em>42</em>(1), 17–25.</p>
+
 <p>Button, K. S., Ioannidis, J. P. A., Mokrysz, C., Nosek, B. A., Flint, J., Robinson, E. S. J., &amp; Munafò, M. R. (2013). Power failure: Why small sample size undermines the reliability of neuroscience. <em>Nature Reviews Neuroscience</em>, <em>14</em>(5), 365–376. https://doi.org/10.1038/nrn3475</p>
 
 <p>Cohen, J. (1988). <em>Statistical power analysis for the behavioral sciences</em> (2nd ed.). Lawrence Erlbaum Associates.</p>
+
+<p>Cohen, J. (1990). Things I have learned (so far). <em>American Psychologist</em>, <em>45</em>(12), 1304–1312. https://doi.org/10.1037/0003-066X.45.12.1304</p>
 
 <p>Cumming, G. (2014). The new statistics: Why and how. <em>Psychological Science</em>, <em>25</em>(1), 7–29. https://doi.org/10.1177/0956797613504966</p>
 
@@ -594,11 +657,17 @@
 
 <p>Fisher, R. A. (1925). <em>Statistical methods for research workers</em>. Oliver and Boyd.</p>
 
+<p>Fisher, R. A. (1939). "Student". <em>Annals of Eugenics</em>, <em>9</em>(1), 1–9.</p>
+
 <p>Gelman, A., &amp; Carlin, J. (2014). Beyond power calculations: Assessing Type S (sign) and Type M (magnitude) errors. <em>Perspectives on Psychological Science</em>, <em>9</em>(6), 641–651. https://doi.org/10.1177/1745691614551642</p>
 
 <p>Gelman, A., &amp; Stern, H. (2006). The difference between "significant" and "not significant" is not itself statistically significant. <em>The American Statistician</em>, <em>60</em>(4), 328–331. https://doi.org/10.1198/000313006X152649</p>
 
 <p>Glass, G. V., Peckham, P. D., &amp; Sanders, J. R. (1972). Consequences of failure to meet assumptions underlying the fixed effects analyses of variance and covariance. <em>Review of Educational Research</em>, <em>42</em>(3), 237–288. https://doi.org/10.3102/00346543042003237</p>
+
+<p>Hartley, H. O. (1950). The maximum F-ratio as a short-cut test for heterogeneity of variance. <em>Biometrika</em>, <em>37</em>(3–4), 308–312.</p>
+
+<p>Hodges, J. L., &amp; Lehmann, E. L. (1956). The efficiency of some nonparametric competitors of the t-test. <em>The Annals of Mathematical Statistics</em>, <em>27</em>(2), 324–335.</p>
 
 <p>Lehmann, E. L. (2006). <em>Nonparametrics: Statistical methods based on ranks</em> (Rev. ed.). Springer.</p>
 
@@ -611,6 +680,10 @@
 <p>Ostelo, R. W. J. G., Deyo, R. A., Stratford, P., Waddell, G., Croft, P., Von Korff, M., ... &amp; de Vet, H. C. (2008). Interpreting change scores for pain and functional status in low back pain: Towards international consensus regarding minimal important change. <em>Spine</em>, <em>33</em>(1), 90–94. https://doi.org/10.1097/BRS.0b013e31815e3a10</p>
 
 <p>Razali, N. M., &amp; Wah, Y. B. (2011). Power comparisons of Shapiro-Wilk, Kolmogorov-Smirnov, Lilliefors and Anderson-Darling tests. <em>Journal of Statistical Modeling and Analytics</em>, <em>2</em>(1), 21–33.</p>
+
+<p>Ruxton, G. D. (2006). The unequal variance t-test is an underused alternative to Student's t-test and the Mann–Whitney U test. <em>Behavioral Ecology</em>, <em>17</em>(4), 688–690. https://doi.org/10.1093/beheco/ark016</p>
+
+<p>Satterthwaite, F. E. (1946). An approximate distribution of estimates of variance components. <em>Biometrics Bulletin</em>, <em>2</em>(6), 110–114.</p>
 
 <p>Scariano, S. M., &amp; Davenport, J. M. (1987). The effects of violations of independence assumptions in the one-way ANOVA. <em>The American Statistician</em>, <em>41</em>(2), 123–129. https://doi.org/10.2307/2684224</p>
 
@@ -627,3 +700,5 @@
 <p>Wetzels, R., Matzke, D., Lee, M. D., Rouder, J. N., Iverson, G. J., &amp; Wagenmakers, E.-J. (2011). Statistical evidence in experimental psychology: An empirical comparison using 855 t tests. <em>Perspectives on Psychological Science</em>, <em>6</em>(3), 291–298. https://doi.org/10.1177/1745691611406923</p>
 
 <p>Wilcox, R. R. (2017). <em>Introduction to robust estimation and hypothesis testing</em> (4th ed.). Academic Press.</p>
+
+<p>Yuen, K. K. (1974). The two-sample trimmed t for unequal population variances. <em>Biometrika</em>, <em>61</em>(1), 165–170.</p>

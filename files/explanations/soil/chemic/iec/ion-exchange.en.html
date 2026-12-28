@@ -1,118 +1,321 @@
-<h2>⚡ Ion Exchange Capacity: The Soil's Hidden Economy</h2>
+<h2>⚡ Ion Exchange: How Soil Colloids Store and Trade Nutrients</h2>
 
-<p>Imagine the soil as a bustling marketplace. Nutrients are the currency, plant roots are the buyers, and <strong>soil colloids</strong> are the banks — tiny particles that hold, release, and trade ions on demand. Without this exchange system, every drop of rain would wash away your soil's nutrients forever. Plants would starve in a mineral desert.</p>
+<p>In the 1840s, the English agriculturist H. S. Thompson poured a solution of ammonium sulfate through a column of soil and analysed what came out at the bottom. The ammonium had disappeared; in its place the liquid contained calcium sulfate. The soil had kept the ammonium and released an equivalent amount of calcium. J. Thomas Way, consulting chemist to the Royal Agricultural Society of England, repeated and extended these experiments and showed that the exchange was rapid, that cations were exchanged in equivalent amounts, and that it was linked to the finest, clay-sized fraction of the soil (Way, 1850). Soil scientists regard this work as the beginning of the study of ion exchange. In the early twentieth century, K. K. Gedroiz in Russia and D. J. Hissink in the Netherlands turned it into the quantitative concept of "exchangeable bases" that is still printed on every soil analysis report.</p>
 
-<p>The key player? <strong>The exchange complex</strong> — a coalition of clay minerals, humic substances, metal oxyhydroxides, and amorphous minerals, all smaller than 2 micrometers. These <strong>colloidal micelles</strong> carry electrical surface charges that let them grab and hold mineral ions from the soil solution — like magnets for nutrients.</p>
+<p>Thompson's observation explains a great deal of everyday agronomy. A soil can hold ammonium, potassium, calcium and magnesium against leaching, yet release them to roots; it resists sudden changes in pH; it can be degraded by sodium from irrigation water or improved by gypsum. All these behaviours come from the same property: soil colloids carry electrical charges that are balanced by ions held at their surfaces, and these ions can be exchanged for others in the soil solution.</p>
 
-<h3>🔄 Sorption & Desorption: The Two-Way Street</h3>
+<blockquote>💡 <strong>The Ion Exchange Principle:</strong> Clay minerals, oxides and humus carry surface charges — mostly negative — that are balanced by an equivalent quantity of ions of opposite charge held electrostatically near the surface. These <strong>exchangeable ions</strong> can be replaced by other ions from the soil solution in a rapid, reversible and stoichiometric (charge-for-charge) reaction. The total quantity of exchangeable cations a soil can hold is its <strong>cation exchange capacity (CEC)</strong>, expressed in cmol<sub>c</sub>/kg (Sposito, 2008; Brady &amp; Weil, 2017).</blockquote>
 
-<p>Colloids carry <strong>negative and/or positive</strong> surface charges, enabling them to attract and temporarily retain free mineral ions. This capture process is called <strong>sorption</strong>, operating through several mechanisms: electrostatic attraction, chemical bonding, surface precipitation, and outer-sphere/inner-sphere adsorption (the dominant one).</p>
+<div class="lesson-objectives">
+<h3>🎯 Learning objectives</h3>
+<p>At the end of this lesson, you will be able to:</p>
+<ul>
+<li>Define CEC, AEC, effective CEC, base saturation, ESP and SAR, with their units.</li>
+<li>Explain the origin of permanent and variable (pH-dependent) charges and the meaning of the point of zero charge.</li>
+<li>Classify cations by their exchange selectivity and use the Gapon equation to relate SAR to ESP.</li>
+<li>Compare the main laboratory methods for measuring CEC and choose one suited to acid, calcareous or saline soils.</li>
+<li>Calculate CEC, base saturation, Al saturation, ESP and a theoretical gypsum requirement from laboratory data.</li>
+</ul>
+</div>
 
-<p>The reverse — releasing ions back into solution — is called <strong>desorption</strong>. Together, sorption and desorption create <strong>ion exchange</strong>: adsorbed ions get replaced by other ions from the soil solution, in both cation and anion forms.</p>
+<hr>
 
-<h2>🔋 1. CEC and AEC: The Two Capacities</h2>
+<h2>🧱 Part I — The Exchange Complex</h2>
 
-<p style="text-align:center; font-size:1.05em; padding:14px; background:rgba(99,102,241,0.06); border-radius:8px;">
-  <strong>CEC</strong> = Total cations a soil can adsorb (Al³⁺, H⁺, Ca²⁺, Mg²⁺, K⁺, Na⁺) → negative charge sites<br>
-  <strong>AEC</strong> = Total anions a soil can retain (Cl⁻, SO₄²⁻, NO₃⁻) → positive charge sites
+<h3>Soil Colloids</h3>
+
+<p>The particles responsible for ion exchange are the <strong>colloids</strong>: clay minerals, Fe, Al and Mn oxides and hydroxides, short-range-order minerals such as allophane, and humified organic matter, all smaller than about 2 µm. Their very large specific surface area (up to several hundred m²/g for smectite and humus) and their surface charge make them the chemically active part of the soil, called collectively the <strong>exchange complex</strong> (in French usage, <em>complexe adsorbant</em>).</p>
+
+<h3>Adsorption, Exchange and Specific Adsorption</h3>
+
+<p>Ions are retained at colloid surfaces in two main ways (Sposito, 2008):</p>
+
+<ul>
+<li><strong>Outer-sphere complexes</strong>: the ion keeps its hydration shell and is held by electrostatic attraction alone, either as an outer-sphere surface complex or in the diffuse layer close to the surface. These ions are <strong>exchangeable</strong>: a neutral salt solution (e.g. 1 M KCl or NH₄OAc) displaces them. Ca²⁺, Mg²⁺, K⁺, Na⁺, NH₄⁺ and, in acid soils, Al³⁺ behave this way on clays and humus.</li>
+<li><strong>Inner-sphere complexes</strong>: the ion loses part of its hydration water and bonds directly (covalently) to surface oxygen atoms. This <strong>specific adsorption</strong> is strong and only slowly reversible; it is not ion exchange in the strict sense. Phosphate, molybdate, arsenate, borate on oxides, and Cu²⁺ or Pb²⁺ on oxides and humus, are held this way.</li>
+</ul>
+
+<p>Ion exchange in the strict sense concerns the first group. The reverse of adsorption is <strong>desorption</strong>.</p>
+
+<h3>CEC and AEC</h3>
+
+<p class="formula">
+  <strong>CEC</strong> = quantity of exchangeable cations held per unit mass of soil (balances the negative charge)<br>
+  <strong>AEC</strong> = quantity of exchangeable anions held per unit mass of soil (balances the positive charge)<br>
+  Unit: cmol<sub>c</sub>/kg (centimoles of charge per kg) = meq/100 g
 </p>
 
-<p>CEC is the <strong>headline property</strong> because: (1) the majority of colloid surface charges are negative, and (2) most essential plant nutrients are cations — calcium, magnesium, potassium, ammonium, plus micronutrients like iron, manganese, zinc, and copper.</p>
+<p>In most soils of temperate and arid regions, negative charge far exceeds positive charge, so CEC is the headline property. It matters for fertility because the main nutrient cations (Ca²⁺, Mg²⁺, K⁺, NH₄⁺) are stored on exchange sites. But many nutrients are <strong>anions</strong> — NO₃⁻, H₂PO₄⁻, SO₄²⁻, borate and molybdate. Nitrate and chloride are scarcely retained in soils with net negative charge and are easily leached; phosphate and molybdate are held mainly by specific adsorption on oxides, not by anion exchange. AEC becomes significant only in highly weathered, oxide-rich soils at low pH.</p>
 
-<blockquote>🌱 <strong>Why CEC matters:</strong> CEC is considered a primary indicator of soil fertility. A high CEC means the soil can hold more nutrients available for plants, resist leaching, and buffer against rapid pH changes.</blockquote>
+<hr>
 
-<h2>⚛️ 2. Where Do the Charges Come From?</h2>
+<h2>⚛️ Part II — Where Do the Charges Come From?</h2>
 
-<p>Soil colloids carry two fundamentally different types of electrical charges:</p>
+<h3>Permanent Charge: Isomorphic Substitution</h3>
 
-<h3>Type 1: Permanent Charges (Negative) — The Built-In Magnets</h3>
-
-<p>These charges are <strong>pH-independent</strong> — they exist regardless of soil conditions. They originate from <strong>isomorphic substitutions</strong> during mineral crystallization: a high-valence cation gets replaced by a lower-valence cation of similar size within the crystal lattice.</p>
+<p>During the formation of clay minerals, a cation of the crystal lattice can be replaced by another of similar size but lower valence. The resulting negative charge is part of the structure and does not depend on pH; it is called <strong>permanent</strong> (or structural) charge.</p>
 
 <table>
   <thead>
-    <tr><th>Position</th><th>Original Ion</th><th>Replaced By</th><th>Charge Created</th></tr>
+    <tr><th>Layer</th><th>Original cation</th><th>Replaced by</th><th>Charge created</th></tr>
   </thead>
   <tbody>
-    <tr><td>Tetrahedral</td><td>Si⁴⁺</td><td>Al³⁺ or Fe³⁺</td><td>−1 per substitution</td></tr>
-    <tr><td>Octahedral</td><td>Al³⁺</td><td>Mg²⁺, Fe²⁺, or Zn²⁺</td><td>−1 per substitution</td></tr>
+    <tr><td>Tetrahedral sheet</td><td>Si⁴⁺</td><td>Al³⁺ (rarely Fe³⁺)</td><td>−1 per substitution</td></tr>
+    <tr><td>Octahedral sheet</td><td>Al³⁺</td><td>Mg²⁺, Fe²⁺</td><td>−1 per substitution</td></tr>
   </tbody>
 </table>
 
-<p>This is dominant in <strong>2:1 phyllosilicates</strong> (smectites, vermiculites, micas) which have high CEC (15–120 cmol<sub>c</sub>/kg), while <strong>1:1 phyllosilicates</strong> (kaolinite, halloysite) show little to no permanent charge.</p>
+<p>Permanent charge dominates in 2:1 clay minerals (smectite, vermiculite, illite). Kaolinite (1:1) has very little isomorphic substitution, and its small CEC comes mainly from broken edges.</p>
 
-<h3>Type 2: Variable Charges (pH-Dependent) — The Shape-Shifters</h3>
+<h3>Variable Charge: Protonation and Deprotonation</h3>
 
-<p>These charges <strong>flip between positive and negative</strong> depending on soil pH. They arise from protonation/deprotonation of surface functional groups (−OH, −COOH, −NH₂) on clay edges, amorphous minerals, Fe/Al oxides, and organic matter.</p>
+<p>On the edges of clay minerals, on oxides and hydroxides and on humus, surface hydroxyl and carboxyl groups gain or lose protons depending on pH. The charge they carry is therefore <strong>variable</strong> (pH-dependent):</p>
 
-<table>
-  <thead>
-    <tr><th>Condition</th><th>Process</th><th>Result</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>🔴 Acidic soil (high H⁺)</td><td>Protonation: −NH₃ + H⁺ → −NH₄⁺</td><td><strong>Positive charges</strong> → AEC increases</td></tr>
-    <tr><td>🔵 Alkaline soil (low H⁺)</td><td>Deprotonation: −COOH → −COO⁻ + H⁺</td><td><strong>Negative charges</strong> → CEC increases</td></tr>
-  </tbody>
-</table>
-
-<p>Variable charges range from 2–270 cmol<sub>c</sub>/kg and are found in humus, 1:1 clay minerals, and hydrated Fe/Al oxides.</p>
-
-<h2>⚖️ 3. Laws of Ion Exchange</h2>
-
-<p>Ion exchange is a <strong>fast, reversible, stoichiometric</strong> process governed by diffusion, with selectivity for certain ions over others.</p>
-
-<h3>Law 1: Equilibrium</h3>
-
-<p>Adsorbed ions on colloids exist in <strong>dynamic equilibrium</strong> with ions in solution. Any disturbance — fertilization, leaching, root absorption — shifts the balance, causing ions to move between solid phase and solution until equilibrium is restored.</p>
-
-<h3>Law 2: Equivalence</h3>
-
-<p>Ions are exchanged based on <strong>charge, not mass</strong>. To replace one Ca²⁺ (charge = +2), you need <strong>two</strong> K⁺ ions (charge = +1 each) to maintain electrical neutrality.</p>
-
-<h3>Law 3: Selective Adsorption</h3>
-
-<p>Not all ions are held equally. Selectivity follows Coulomb's law:</p>
-
-<p>For ions of <strong>same valence</strong>: smaller hydrated radius → stronger binding (gets closer to the exchange site). For ions of <strong>different valence</strong>: higher charge → preferentially adsorbed.</p>
-
-<p style="text-align:center; font-size:1.05em; padding:14px; background:rgba(39,174,96,0.06); border-radius:8px;">
-  <strong>Cation selectivity (lyotropic series):</strong><br>
-  Al³⁺ > H⁺ > Ca²⁺ > Mg²⁺ > K⁺ = NH₄⁺ > Na⁺<br><br>
-  <strong>Anion selectivity:</strong><br>
-  H₂PO₄⁻ > SO₄²⁻ ≫ NO₃⁻ = Cl⁻
+<p class="formula">
+  ≡Fe–OH + H⁺ ⇌ ≡Fe–OH₂⁺ &nbsp;&nbsp;&nbsp;(low pH: positive charge, AEC)<br>
+  ≡Fe–OH ⇌ ≡Fe–O⁻ + H⁺ &nbsp;&nbsp;&nbsp;(high pH: negative charge, CEC)<br>
+  R–COOH ⇌ R–COO⁻ + H⁺ &nbsp;&nbsp;&nbsp;(humus carboxyls, pK<sub>a</sub> ≈ 3–5)<br>
+  R–OH ⇌ R–O⁻ + H⁺ &nbsp;&nbsp;&nbsp;(phenolic groups, at higher pH)
 </p>
 
-<blockquote>💡 <strong>Surprise:</strong> H⁺ is monovalent but behaves like a di- or trivalent ion because of its extremely small size and low hydration — it punches way above its weight class!</blockquote>
-
-<h3>Additional Factors Affecting Exchangeability</h3>
+<p>The same reactions occur on Al–OH groups of gibbsite and on the edges of kaolinite. The pH at which the positive and negative variable charges balance is the <strong>point of zero charge (PZC)</strong>. Below its PZC, a surface carries net positive charge; above it, net negative charge (Sposito, 2008; Essington, 2015).</p>
 
 <table>
   <thead>
-    <tr><th>Factor</th><th>Mechanism</th></tr>
+    <tr><th>Material</th><th>Approximate PZC</th><th>Charge at usual soil pH (5–8)</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Adsorbent nature</strong></td><td>Different clays retain cations differently. K⁺ and NH₄⁺ get trapped in hexagonal cavities of illites/muscovites</td></tr>
-    <tr><td><strong>Anion effect</strong></td><td>Anions can boost CEC by forming new complexes or exchanging with OH⁻ on clay surfaces</td></tr>
-    <tr><td><strong>Retrogradation</strong></td><td>Some ions get "locked in" non-exchangeably — K⁺ and NH₄⁺ in tetrahedral cavities, Mg²⁺ in brucite layers. Strong in illites/vermiculites, absent in kaolinites</td></tr>
-    <tr><td><strong>Hysteresis</strong></td><td>The first ion adsorbed is held most tightly — "first come, strongest served"</td></tr>
+    <tr><td>Silica (quartz, opal)</td><td>≈ 2–3</td><td>Negative</td></tr>
+    <tr><td>Mn oxides (birnessite)</td><td>≈ 2</td><td>Negative</td></tr>
+    <tr><td>Goethite, hematite (Fe oxides)</td><td>≈ 7.5–9</td><td>Positive in acid soils, near zero to slightly negative in alkaline soils</td></tr>
+    <tr><td>Gibbsite (Al hydroxide)</td><td>≈ 8–10</td><td>Positive</td></tr>
+    <tr><td>Humus</td><td>Below pH 3</td><td>Negative, increasingly so as pH rises</td></tr>
   </tbody>
 </table>
 
-<h2>📊 4. Exchange Complex Values: The Soil Report Card</h2>
+<p>The pH dependence of variable charge has a practical consequence: the CEC of a soil rich in humus or oxides is larger when measured at pH 7 than at its own field pH, if that pH is acid. Liming an acid soil therefore increases its CEC.</p>
+
+<h3>CEC of Soil Colloids</h3>
 
 <table>
   <thead>
-    <tr><th>Parameter</th><th>Formula</th><th>What It Tells You</th></tr>
+    <tr><th>Colloid</th><th>Typical CEC (cmol<sub>c</sub>/kg)</th><th>Dominant charge type</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>CEC (T)</strong></td><td>CEC = S + AE</td><td>Maximum cation-holding capacity = total net negative charge</td></tr>
-    <tr><td><strong>Sum of Bases (S)</strong></td><td>S = Ca²⁺ + Mg²⁺ + K⁺ + Na⁺</td><td>Beneficial exchangeable cations (excluding acid cations)</td></tr>
-    <tr><td><strong>Exchange Acidity (AE)</strong></td><td>AE = Al³⁺ + H⁺</td><td>Acid cations occupying exchange sites</td></tr>
-    <tr><td><strong>Base Saturation (V%)</strong></td><td>V = (S / CEC) × 100</td><td>% of CEC held by base cations. >80% = fertile, <50% = acidic</td></tr>
-    <tr><td><strong>ESP</strong></td><td>ESP = (Na⁺ / CEC) × 100</td><td>Sodium risk. >15% = sodic soil → structural degradation</td></tr>
-    <tr><td><strong>SAR</strong></td><td>SAR = Na⁺ / √((Ca²⁺+Mg²⁺)/2)</td><td>Sodization risk from irrigation water</td></tr>
-    <tr><td><strong>AEC</strong></td><td>pH-dependent (variable charges)</td><td>Anion retention capacity — cannot simply sum anions</td></tr>
+    <tr><td>Kaolinite (1:1)</td><td>3–15</td><td>Variable (edges)</td></tr>
+    <tr><td>Unweathered micas (muscovite, biotite)</td><td>&lt; 10</td><td>Permanent, but interlayer K⁺ not exchangeable</td></tr>
+    <tr><td>Illite (fine-grained mica)</td><td>10–40</td><td>Permanent</td></tr>
+    <tr><td>Chlorite</td><td>10–40</td><td>Permanent</td></tr>
+    <tr><td>Smectite (montmorillonite)</td><td>80–120</td><td>Permanent (octahedral)</td></tr>
+    <tr><td>Vermiculite</td><td>120–200</td><td>Permanent (tetrahedral)</td></tr>
+    <tr><td>Fe and Al oxides</td><td>≈ 0–5</td><td>Variable (net positive in acid soils)</td></tr>
+    <tr><td>Humus</td><td>150–300 (at pH 7)</td><td>Variable</td></tr>
   </tbody>
 </table>
 
-<blockquote>🎯 <strong>The bottom line:</strong> Ion exchange capacity is the invisible engine of soil fertility. It determines how well your soil can store nutrients, resist acidification, and feed plants through the growing season. Understanding CEC is understanding the difference between soil that nourishes and soil that merely exists.</blockquote>
+<p>(Usual ranges compiled from Brady &amp; Weil, 2017; Sposito, 2008; Sumner &amp; Miller, 1996.) Because humus has a CEC per kilogram ten to twenty times higher than most clays, a few percent of organic matter can supply a large share of the CEC of a sandy or kaolinitic soil.</p>
+
+<hr>
+
+<h2>⚖️ Part III — The Rules of Cation Exchange</h2>
+
+<h3>1. Reversibility and Equilibrium</h3>
+
+<p>Exchangeable ions are in dynamic equilibrium with the soil solution. A typical exchange reaction is:</p>
+
+<p class="formula">
+  Ca–X₂ + 2 K⁺ ⇌ 2 K–X + Ca²⁺
+</p>
+
+<p>where X⁻ denotes one unit of negative exchange charge. Adding K fertiliser pushes the reaction to the right; uptake of K⁺ by roots or leaching pulls it to the left. Exchange is fast — usually seconds to minutes on accessible surfaces — and is limited mainly by diffusion to and from the sites.</p>
+
+<h3>2. Stoichiometry</h3>
+
+<p>Ions are exchanged charge for charge, not atom for atom: one Ca²⁺ replaces two K⁺ or two Na⁺; one Al³⁺ replaces three Na⁺. This is why CEC and exchangeable cations are expressed in moles of <em>charge</em> (cmol<sub>c</sub>/kg).</p>
+
+<h3>3. Selectivity</h3>
+
+<p>Exchange sites do not hold all cations equally. Two rules explain most of the selectivity on clays and humus:</p>
+<ul>
+<li><strong>Valence</strong>: at similar concentrations, the higher the charge, the stronger the retention (Coulomb attraction is proportional to charge).</li>
+<li><strong>Hydrated size</strong>: among ions of the same charge, the one with the smaller hydrated radius approaches the surface more closely and is held more strongly — K⁺ and NH₄⁺ are preferred over Na⁺.</li>
+</ul>
+
+<p class="formula">
+  <strong>Usual cation selectivity (lyotropic series):</strong> Al³⁺ &gt; H⁺ &gt; Ca²⁺ &gt; Mg²⁺ &gt; K⁺ ≈ NH₄⁺ &gt; Na⁺<br>
+  <strong>Anion retention:</strong> H₂PO₄⁻ (specific adsorption) ≫ SO₄²⁻ &gt; NO₃⁻ ≈ Cl⁻
+</p>
+
+<p>The position of H⁺ is an exception to the valence rule. The proton is not weakly hydrated — in water it exists as the strongly hydrated H₃O⁺ ion. Its high apparent affinity comes from the fact that it forms covalent bonds with surface oxygen atoms (it protonates ≡S–O⁻ and R–COO⁻ groups), which is specific adsorption rather than electrostatic exchange. In addition, H⁺-saturated clays are unstable: protons attack the crystal lattice and release Al³⁺, so that an "H-clay" converts spontaneously into an Al-clay (Bohn et al., 2001; Sposito, 2008).</p>
+
+<p>Selectivity also depends on concentration. When the solution is diluted (for example by rain or irrigation), divalent cations are favoured over monovalent ones; when it is concentrated (evaporation), monovalent cations such as Na⁺ gain ground. This "valence dilution" effect is one reason why sodium hazard rises as irrigation water is concentrated by evaporation in the soil.</p>
+
+<h3>4. Exchange Equations</h3>
+
+<p>Several equations describe the equilibrium between exchangeable and solution cations. For the heterovalent exchange 2 Na–X + Ca²⁺ ⇌ Ca–X₂ + 2 Na⁺:</p>
+
+<table>
+  <thead>
+    <tr><th>Equation</th><th>Expression</th><th>Comment</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Kerr (1928)</strong></td><td>K<sub>K</sub> = (q<sub>Ca</sub> · [Na⁺]²) / (q<sub>Na</sub>² · [Ca²⁺])</td><td>Uses the amounts adsorbed (q) and solution concentrations; constant only for homovalent exchange or narrow ranges</td></tr>
+    <tr><td><strong>Vanselow (1932)</strong></td><td>K<sub>V</sub> = (x<sub>Ca</sub> · a<sub>Na</sub>²) / (x<sub>Na</sub>² · a<sub>Ca</sub>)</td><td>Uses mole fractions (x) on the exchanger and solution activities (a); thermodynamically better founded</td></tr>
+    <tr><td><strong>Gapon (1933)</strong></td><td>Na–X / Ca<sub>½</sub>–X = k<sub>G</sub> · [Na⁺] / √[Ca²⁺]</td><td>Written per unit of charge; simple and accurate enough for Na–Ca(Mg) systems; basis of the SAR</td></tr>
+  </tbody>
+</table>
+
+<p>The Gapon equation is the one used in salinity work. Treating Ca²⁺ and Mg²⁺ together, it becomes:</p>
+
+<p class="formula">
+  ESR = Na<sub>ex</sub> / (CEC − Na<sub>ex</sub>) = k<sub>G</sub> × SAR, &nbsp;&nbsp; with SAR = Na⁺ / √((Ca²⁺ + Mg²⁺)/2) (mmol<sub>c</sub>/L)<br>
+  Richards (1954): ESR = −0.0126 + 0.01475 × SAR &nbsp;&nbsp;→&nbsp;&nbsp; ESP = 100 × ESR / (1 + ESR)
+</p>
+
+<p>The empirical Gapon coefficient (≈ 0.015 (mmol/L)<sup>−½</sup>) was derived by the U.S. Salinity Laboratory from many arid-zone soils (Richards, 1954). The equation also shows the valence dilution effect: if a solution is concentrated four-fold by evaporation, Na⁺ is multiplied by 4 but √(Ca²⁺ + Mg²⁺) only by 2, so the SAR doubles.</p>
+
+<h3>5. Fixation of K⁺ and NH₄⁺</h3>
+
+<p>In illite and vermiculite, K⁺ and NH₄⁺ ions, which have a small hydrated radius and fit the hexagonal cavities of the tetrahedral sheets, can become trapped when the interlayers collapse on drying. These fixed ions are no longer exchangeable and are released only slowly. This process is called <strong>fixation</strong> (in French, <em>rétrogradation</em>). It is important in soils rich in illite and vermiculite, and negligible in kaolinitic soils.</p>
+
+<hr>
+
+<h2>📊 Part IV — The Exchange Complex in a Soil Analysis Report</h2>
+
+<h3>Exchange Parameters</h3>
+
+<table>
+  <thead>
+    <tr><th>Parameter</th><th>Definition</th><th>Units / interpretation</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>CEC at pH 7 (CEC₇, "T")</strong></td><td>Cations retained from a solution buffered at pH 7 (1 M NH₄OAc, Metson method)</td><td>cmol<sub>c</sub>/kg; includes the variable charge that would exist at pH 7</td></tr>
+    <tr><td><strong>Sum of bases (S)</strong></td><td>S = Ca²⁺ + Mg²⁺ + K⁺ + Na⁺ (exchangeable)</td><td>cmol<sub>c</sub>/kg</td></tr>
+    <tr><td><strong>Exchangeable acidity</strong></td><td>Al³⁺ + H⁺ displaced by unbuffered 1 M KCl</td><td>cmol<sub>c</sub>/kg; practically nil above pH ≈ 5.5</td></tr>
+    <tr><td><strong>Effective CEC (ECEC)</strong></td><td>ECEC = S + (Al³⁺ + H⁺)<sub>KCl</sub>, at the soil's own pH</td><td>cmol<sub>c</sub>/kg; the charge actually active in the field</td></tr>
+    <tr><td><strong>Base saturation (V)</strong></td><td>V = 100 × S / CEC₇</td><td>%; ≥ 50% for a mollic epipedon (Soil Survey Staff, 2022)</td></tr>
+    <tr><td><strong>Al saturation</strong></td><td>100 × Al³⁺ / ECEC</td><td>%; high values signal Al toxicity risk</td></tr>
+    <tr><td><strong>ESP</strong></td><td>ESP = 100 × Na<sub>ex</sub> / CEC</td><td>%; &gt; 15% = sodic soil (Richards, 1954)</td></tr>
+    <tr><td><strong>SAR</strong> (of the solution)</td><td>Na⁺ / √((Ca²⁺ + Mg²⁺)/2), concentrations in mmol<sub>c</sub>/L</td><td>(mmol/L)<sup>½</sup>; ≈ 13 corresponds to ESP ≈ 15</td></tr>
+  </tbody>
+</table>
+
+<p>Two distinctions are essential. First, <strong>CEC₇ is not the same as ECEC</strong>. In an acid soil, CEC₇ is larger than ECEC because the buffer raises the pH to 7 and creates extra variable charge; the difference CEC₇ − ECEC is a measure of the pH-dependent charge. Base saturation calculated on CEC₇ is therefore lower than base saturation calculated on ECEC. Soil Taxonomy uses base saturation by NH₄OAc at pH 7 for the mollic epipedon and by the sum of cations at pH 8.2 (35% limit) to separate Alfisols from Ultisols (Soil Survey Staff, 2022). Second, <strong>SAR describes the solution and ESP the exchanger</strong>; the Gapon equation links them.</p>
+
+<h3>Measuring CEC: Main Methods</h3>
+
+<table>
+  <thead>
+    <tr><th>Method</th><th>Principle</th><th>Best suited to</th><th>Limitations</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>1 M NH₄OAc, pH 7</strong> (Metson)</td><td>Saturation with NH₄⁺; displaced cations = exchangeable bases; retained NH₄⁺ = CEC₇</td><td>Neutral soils; the most common reference method</td><td>Dissolves CaCO₃ and gypsum (exchangeable Ca overestimated, V can exceed 100%); overestimates field CEC of acid variable-charge soils</td></tr>
+    <tr><td><strong>1 M NaOAc, pH 8.2</strong> (Bower method)</td><td>Saturation with Na⁺ at pH 8.2, ethanol wash, Na⁺ displaced by NH₄OAc</td><td>Calcareous, gypsiferous and saline soils (Bower et al., 1952; Richards, 1954)</td><td>Ethanol washing must be careful; not suited to acid soils</td></tr>
+    <tr><td><strong>BaCl₂</strong> (unbuffered or compulsive exchange)</td><td>Saturation with Ba²⁺ at or near soil pH and ionic strength</td><td>Acid and variable-charge soils; effective CEC</td><td>Several steps; Ba is toxic waste</td></tr>
+    <tr><td><strong>Cobaltihexammine chloride</strong> [Co(NH₃)₆]³⁺</td><td>Single extraction at soil pH; CEC from the decrease of Co in solution (colorimetry)</td><td>Routine analysis in many French-speaking laboratories; effective CEC</td><td>Dissolves some carbonates in calcareous soils</td></tr>
+    <tr><td><strong>1 M KCl</strong></td><td>Unbuffered neutral salt displaces Al³⁺ and H⁺; titration</td><td>Exchangeable acidity in acid soils (for ECEC and liming)</td><td>Does not measure CEC alone</td></tr>
+    <tr><td><strong>Sum of cations</strong></td><td>S + exchangeable acidity (KCl) or + titratable acidity at pH 8.2 (BaCl₂–TEA)</td><td>ECEC, or CEC at pH 8.2 (Soil Taxonomy)</td><td>Depends on the acidity method chosen</td></tr>
+  </tbody>
+</table>
+
+<p>The CEC of a soil is therefore a <strong>method-dependent</strong> value: the extractant, its pH and its ionic strength must always be reported with the result (Sumner &amp; Miller, 1996).</p>
+
+<hr>
+
+<h2>🧮 Part V — Worked Examples</h2>
+
+<h3>Example 1 — An Acid Forest Soil (El Kala region)</h3>
+
+<p>A surface horizon under cork oak in the El Kala region gives <em>(hypothetical data)</em>: pH<sub>H₂O</sub> = 4.8; CEC₇ (NH₄OAc) = 12.0 cmol<sub>c</sub>/kg; exchangeable Ca²⁺ = 2.4, Mg²⁺ = 0.8, K⁺ = 0.3, Na⁺ = 0.1 cmol<sub>c</sub>/kg; KCl-exchangeable Al³⁺ = 2.2 and H⁺ = 0.4 cmol<sub>c</sub>/kg. Bulk density 1.2 g/cm³.</p>
+
+<p><strong>Step 1 — Sum of bases:</strong> S = 2.4 + 0.8 + 0.3 + 0.1 = <strong>3.6 cmol<sub>c</sub>/kg</strong>.</p>
+<p><strong>Step 2 — Effective CEC:</strong> exchangeable acidity = 2.2 + 0.4 = 2.6; ECEC = 3.6 + 2.6 = <strong>6.2 cmol<sub>c</sub>/kg</strong>.</p>
+<p><strong>Step 3 — Base saturation:</strong> on CEC₇: V = 100 × 3.6/12.0 = <strong>30%</strong>; on ECEC: 100 × 3.6/6.2 = <strong>58%</strong>.</p>
+<p><strong>Step 4 — Al saturation:</strong> 100 × 2.2/6.2 = <strong>35%</strong>.</p>
+<p><strong>Step 5 — pH-dependent charge:</strong> CEC₇ − ECEC = 12.0 − 6.2 = <strong>5.8 cmol<sub>c</sub>/kg</strong>, almost half of CEC₇, supplied mainly by humus.</p>
+<p><strong>Step 6 — Exchangeable K stock in the 0–20 cm layer:</strong> soil mass = 0.20 m × 10,000 m² × 1,200 kg/m³ = 2.4 × 10⁶ kg/ha. K = 0.3 cmol<sub>c</sub>/kg = 3 mmol/kg × 39.1 mg/mmol = 117 mg/kg → 117 × 2.4 = <strong>≈ 282 kg K/ha</strong>.</p>
+
+<p><strong>Interpretation:</strong> The soil is acid and moderately desaturated. Reporting only "V = 30%" would exaggerate the problem as it appears at field pH (58%), but the Al saturation of 35% is high enough to harm Al-sensitive crops. About half of the CEC₇ does not exist at field pH: liming would both neutralise exchangeable Al and create new exchange sites.</p>
+
+<h3>Example 2 — A Sodic Irrigated Soil (lower Chélif)</h3>
+
+<p>A clay soil of an irrigated perimeter of the lower Chélif, measured by the NaOAc pH 8.2 method, gives <em>(hypothetical data)</em>: CEC = 25.0 cmol<sub>c</sub>/kg; exchangeable Na⁺ = 5.0, K⁺ = 0.8, Mg²⁺ = 6.2, Ca²⁺ = 13.0 cmol<sub>c</sub>/kg; ECe = 3.0 dS/m; bulk density 1.4 g/cm³.</p>
+
+<p><strong>Step 1 — Check:</strong> 5.0 + 0.8 + 6.2 + 13.0 = 25.0 cmol<sub>c</sub>/kg = CEC: the complex is fully base-saturated, as expected in an alkaline soil.</p>
+<p><strong>Step 2 — ESP:</strong> 100 × 5.0/25.0 = <strong>20%</strong> &gt; 15, with ECe &lt; 4 dS/m → <strong>sodic soil</strong> (Richards, 1954).</p>
+<p><strong>Step 3 — Theoretical gypsum requirement</strong> to lower ESP from 20% to 10% in the 0–20 cm layer:<br>
+Na to be replaced = (0.20 − 0.10) × 25.0 = 2.5 cmol<sub>c</sub>/kg = 0.025 mol<sub>c</sub>/kg.<br>
+Gypsum CaSO₄·2H₂O: molar mass 172.2 g/mol → 86.1 g per mol<sub>c</sub>; 0.025 × 86.1 = 2.15 g/kg.<br>
+Soil mass = 0.20 × 10,000 × 1,400 = 2.8 × 10⁶ kg/ha → 2.15 × 2.8 = <strong>≈ 6.0 t/ha</strong> of pure gypsum.</p>
+
+<p><strong>Interpretation:</strong> This is a theoretical, stoichiometric amount. In practice it is increased to allow for incomplete exchange efficiency and gypsum purity, and the gypsum must be followed by leaching with drainage so that the displaced Na⁺ (as Na₂SO₄) leaves the root zone.</p>
+
+<h3>Example 3 — Estimating CEC from Clay and Organic Matter</h3>
+
+<p>A calcareous soil of the Sétif High Plains contains 35% clay (mainly illite and smectite, CEC of the clay taken as 50 cmol<sub>c</sub>/kg) and 1.5% organic matter (CEC taken as 200 cmol<sub>c</sub>/kg) <em>(hypothetical data)</em>.</p>
+
+<p class="formula">
+  CEC ≈ 0.35 × 50 + 0.015 × 200 = 17.5 + 3.0 = 20.5 cmol<sub>c</sub>/kg
+</p>
+
+<p>Clay supplies 85% of the CEC and organic matter 15%. In this soil, CaCO₃ keeps the complex saturated with Ca²⁺ (V ≈ 100%). Such estimates are useful to check laboratory results, but the CEC of each clay mixture varies widely.</p>
+
+<hr>
+
+<h2>🇩🇿 Algerian Context: From Ca-Saturated Calcareous Soils to Sodic Plains</h2>
+
+<p>Over most of northern Algeria outside the humid north-east, soils are <strong>calcareous</strong>: the cereal soils of the High Plains (Sétif, Tiaret), the steppe soils and many soils of the Tell plains contain free CaCO₃. Their exchange complex is dominated by Ca²⁺ (and Mg²⁺), the base saturation is practically 100% and exchangeable acidity is nil. In these soils the important figures on a laboratory report are the CEC, which depends on clay content and mineralogy (high in the smectitic Vertisols of the Tell, very low in Saharan sands), and the K⁺ and Na⁺ fractions. Because the standard NH₄OAc method dissolves CaCO₃ and gypsum, exchangeable Ca values above the CEC and V &gt; 100% are a common artefact in reports on these soils; the NaOAc pH 8.2 method of Richards (1954), or calculating Ca by difference, avoids it.</p>
+
+<p><strong>Sodic and saline-sodic soils</strong> occur in irrigated plains of the lower Chélif and the Mina, in the Hodna basin and around the chotts, wherever irrigation water rich in Na⁺ or a shallow saline water table raises the ESP. The diagnosis requires both the ESP (exchanger) and the SAR of the saturation extract (solution); reclamation relies on a calcium source (gypsum, or the dissolution of native CaCO₃ helped by acidifying amendments) and on drainage. Gypsiferous soils, frequent in the steppe and northern Sahara, carry their own calcium source and are less prone to sodification.</p>
+
+<p>The reverse situation is found in the humid north-east — the forests of Kabylie, the Edough massif and the El Kala region — where soils formed on sandstones and acid materials under cork oak are acid and partly desaturated. There, exchangeable Al³⁺, ECEC and Al saturation are the relevant parameters, as in Example 1.</p>
+
+<hr>
+
+<h2>⚠️ Common Misconceptions</h2>
+
+<p><strong>1. "CEC is a fixed property of the soil."</strong> Only the permanent part is fixed. The variable part changes with pH (and ionic strength), so CEC increases after liming an acid soil, and the value obtained depends on the method (pH 7, pH 8.2 or soil pH).</p>
+
+<p><strong>2. "A high CEC means a fertile soil."</strong> CEC measures the capacity to store cations, not what is stored. An acid soil with high CEC can be dominated by Al³⁺; a sodic soil with high CEC can be dominated by Na⁺. Base saturation, Al saturation and ESP are needed to interpret CEC.</p>
+
+<p><strong>3. "H⁺ is held strongly because it is small and weakly hydrated."</strong> The proton is strongly hydrated (H₃O⁺). Its strong retention comes from covalent bonding to surface oxygen atoms (specific adsorption), and H⁺-clays rapidly turn into Al-clays.</p>
+
+<p><strong>4. "All plant nutrients are cations held by CEC."</strong> Nitrate, sulfate, phosphate, borate and molybdate are anions. Nitrate is hardly retained and leaches easily; phosphate is held by specific adsorption on oxides and calcium minerals, not by exchange.</p>
+
+<p><strong>5. "Base saturation above 100% shows a very rich soil."</strong> It is an analytical artefact: in calcareous or gypsiferous soils the extractant dissolves carbonates or gypsum and counts this Ca²⁺ as exchangeable.</p>
+
+<p><strong>6. "SAR and ESP are the same thing."</strong> SAR is calculated from the soil solution or irrigation water; ESP is measured on the exchange complex. They are related through the Gapon equation (SAR ≈ 13 ↔ ESP ≈ 15), but one describes the cause and the other the result.</p>
+
+<hr>
+
+<h2>🧩 Summary: The Soil's Store of Exchangeable Ions</h2>
+
+<p>Ion exchange arises because clay minerals, oxides and humus carry electrical charge. Permanent negative charge from isomorphic substitution dominates in 2:1 clays; variable charge from the protonation and deprotonation of surface groups dominates in kaolinite, oxides and humus, and changes sign at the point of zero charge. The charge is balanced by exchangeable ions that are exchanged rapidly, reversibly and charge for charge, with a selectivity governed by valence, hydrated size and, for H⁺ and many anions, specific adsorption. Exchange equations (Kerr, Vanselow, Gapon) quantify this equilibrium, and the Gapon form underlies the SAR–ESP relationship used in salinity diagnosis.</p>
+
+<p>On a soil report, CEC is meaningful only with its method: CEC₇ by NH₄OAc, effective CEC at soil pH, or CEC by NaOAc at pH 8.2 for calcareous and saline soils. Base saturation, Al saturation and ESP translate the composition of the complex into agronomic diagnoses — liming for acid soils, gypsum and drainage for sodic soils. In Algeria, where Ca-saturated calcareous soils, sodic irrigated plains and acid forest soils coexist, choosing the right method and parameter is the first step towards a correct interpretation.</p>
+
+<hr>
+
+<h2>✏️ Self-check</h2>
+
+<details class="self-check"><summary>1. Why does kaolinite have a much smaller CEC than smectite, and why does its CEC depend on pH?</summary><p>Kaolinite has almost no isomorphic substitution, so it has little permanent charge; its charge comes mainly from hydroxyl groups on broken edges, which deprotonate as pH rises (variable charge). Smectite carries a large permanent charge from octahedral substitution of Al³⁺ by Mg²⁺ and has a large internal surface, giving 80–120 cmol<sub>c</sub>/kg.</p></details>
+<details class="self-check"><summary>2. What is the point of zero charge, and what charge does goethite (PZC ≈ 8) carry in a soil at pH 5?</summary><p>The PZC is the pH at which positive and negative variable charges balance. At pH 5, below its PZC, goethite surfaces are protonated (≡Fe–OH₂⁺) and carry net positive charge, so they contribute to AEC and retain anions such as sulfate.</p></details>
+<details class="self-check"><summary>3. Arrange Na⁺, Ca²⁺, K⁺, Al³⁺ and Mg²⁺ in order of retention on a clay, and explain the order of K⁺ and Na⁺.</summary><p>Al³⁺ &gt; Ca²⁺ &gt; Mg²⁺ &gt; K⁺ &gt; Na⁺. Higher valence means stronger retention. Between the two monovalent ions, K⁺ has the smaller hydrated radius, approaches the surface more closely and is held more strongly than Na⁺.</p></details>
+<details class="self-check"><summary>4. A soil has CEC₇ = 18 cmol<sub>c</sub>/kg, exchangeable Ca = 9.0, Mg = 2.5, K = 0.5, Na = 0.4, and KCl-exchangeable Al + H = 1.6 cmol<sub>c</sub>/kg. Calculate S, ECEC, V (on CEC₇ and on ECEC) and ESP.</summary><p>S = 9.0 + 2.5 + 0.5 + 0.4 = 12.4; ECEC = 12.4 + 1.6 = 14.0 cmol<sub>c</sub>/kg; V(CEC₇) = 100 × 12.4/18 = 68.9%; V(ECEC) = 100 × 12.4/14.0 = 88.6%; ESP = 100 × 0.4/18 = 2.2% (no sodicity problem).</p></details>
+<details class="self-check"><summary>5. Why is the NH₄OAc pH 7 method unsuitable for a calcareous soil from the High Plains, and which method would you use?</summary><p>NH₄OAc dissolves part of the CaCO₃ (and gypsum), so dissolved Ca²⁺ is counted as exchangeable: exchangeable Ca and base saturation are overestimated, often above 100%. The NaOAc pH 8.2 method (Bower et al., 1952; Richards, 1954) limits carbonate dissolution and is the standard for calcareous, gypsiferous and saline soils.</p></details>
+<details class="self-check"><summary>6. Using the Richards (1954) equation, what ESP corresponds to SAR = 20? What happens to the SAR if the soil solution is concentrated two-fold by evaporation?</summary><p>ESR = −0.0126 + 0.01475 × 20 = 0.2824; ESP = 100 × 0.2824/1.2824 = 22.0%. If all concentrations double, Na⁺ doubles but √(Ca²⁺ + Mg²⁺) increases only by √2, so SAR increases by √2: 20 × 1.414 ≈ 28.</p></details>
+
+<h2>📚 References</h2>
+
+<p>Bohn, H. L., McNeal, B. L., &amp; O'Connor, G. A. (2001). <em>Soil chemistry</em> (3rd ed.). Wiley.</p>
+<p>Bower, C. A., Reitemeier, R. F., &amp; Fireman, M. (1952). Exchangeable cation analysis of saline and alkali soils. <em>Soil Science</em>, <em>73</em>(4), 251–261.</p>
+<p>Brady, N. C., &amp; Weil, R. R. (2017). <em>The nature and properties of soils</em> (15th ed.). Pearson.</p>
+<p>Essington, M. E. (2015). <em>Soil and water chemistry: An integrative approach</em> (2nd ed.). CRC Press.</p>
+<p>Gapon, E. N. (1933). On the theory of exchange adsorption in soils. <em>Journal of General Chemistry of the USSR</em>, <em>3</em>, 144–152. (In Russian)</p>
+<p>Kerr, H. W. (1928). The nature of base exchange and soil acidity. <em>Journal of the American Society of Agronomy</em>, <em>20</em>, 309–335.</p>
+<p>Richards, L. A. (Ed.). (1954). <em>Diagnosis and improvement of saline and alkali soils</em> (Agriculture Handbook No. 60). United States Department of Agriculture.</p>
+<p>Soil Survey Staff. (2022). <em>Keys to soil taxonomy</em> (13th ed.). USDA Natural Resources Conservation Service.</p>
+<p>Sposito, G. (2008). <em>The chemistry of soils</em> (2nd ed.). Oxford University Press.</p>
+<p>Sumner, M. E., &amp; Miller, W. P. (1996). Cation exchange capacity and exchange coefficients. In D. L. Sparks (Ed.), <em>Methods of soil analysis: Part 3 — Chemical methods</em> (pp. 1201–1229). Soil Science Society of America.</p>
+<p>Vanselow, A. P. (1932). Equilibria of the base-exchange reactions of bentonites, permutites, soil colloids, and zeolites. <em>Soil Science</em>, <em>33</em>(2), 95–113.</p>
+<p>Way, J. T. (1850). On the power of soils to absorb manure. <em>Journal of the Royal Agricultural Society of England</em>, <em>11</em>, 313–379.</p>

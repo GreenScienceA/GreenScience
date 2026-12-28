@@ -4,18 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Green Science — Free Science Learning Platform</title>
-  <link rel="icon" type="image/svg+xml" href="SS.svg">
+  <link rel="icon" type="image/png" href="files/images/logo/logo-192.png">
+  <link rel="apple-touch-icon" href="files/images/logo/logo-192.png">
   <meta name="theme-color" content="#0a0f0a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="description" content="Free science courses, quizzes, and study materials.">
+  <meta name="description" content="Free science courses, explanations, quizzes and books in English, French and Arabic: soil science, ecology, botany, statistics.">
   <meta property="og:title" content="Green Science — Free Science Learning Platform">
-  <meta property="og:description" content="Free science courses, quizzes, and study materials. Soil science, plant nutrition, climatology.">
+  <meta property="og:description" content="Free science courses, explanations, quizzes and books in English, French and Arabic: soil science, ecology, botany, statistics.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="SS.svg">
+  <meta property="og:url" content="https://greensciencea.github.io/GreenScience/">
+  <link rel="canonical" href="https://greensciencea.github.io/GreenScience/">
+  <meta property="og:image" content="https://greensciencea.github.io/GreenScience/files/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('gs_theme')||'dark')}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Noto+Kufi+Arabic:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -25,7 +32,7 @@
 
   <nav class="nav-bar" role="navigation" aria-label="Main navigation"><div class="nav-inner">
     <a href="index.html" class="nav-brand">
-      <img src="SS.svg" width="30" height="30" alt="logo">
+      <img class="site-logo" src="files/images/logo/logo.png" data-anim="files/images/logo/logo-anim.webp" width="30" height="30" alt="Green Science logo">
       <span data-i18n="siteName">Green Science</span>
     </a>
     <div class="nav-right">
@@ -48,8 +55,8 @@
 
     <div id="announcementSlot"></div>
 
-    <!-- Quick Access Strip with Carousel -->
-    <div id="quickAccessStrip" class="qa-carousel-wrap"></div>
+    <!-- Quick Access Cards -->
+    <div id="quickAccessStrip" class="quick-access-strip"></div>
 
     <div class="section-label"><span data-i18n="modulesLabel">Available Modules</span></div>
 
@@ -57,7 +64,6 @@
     <div id="moduleCatTabs" class="cat-tabs-wrap"></div>
 
     <div class="card-grid" id="grid"></div>
-    <div id="moduleOverflow"></div>
     <div id="viewAllModulesLink" style="display:none"></div>
 
     <!-- Recently Visited -->
@@ -72,6 +78,7 @@
     <!-- ═══ APPS ═══ -->
     <div class="section-label"><span data-i18n="appsLabel">Our Apps</span></div>
     <div id="appsContainer"></div>
+    <div id="viewAllAppsLink" class="view-all-center" style="display:none"></div>
 
     <!-- ═══ SEPARATOR ═══ -->
     <div class="section-divider">
@@ -150,53 +157,55 @@ function filterModules(catId) {
 function render() { renderModuleGrid(activeSuperCat); }
 
 // ── Apps Carousel ──
-const playSvg = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.61 1.814L13.793 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .61-.92zm.96-.752l11.265 6.33L13.112 12l-8.54-8.538zm14.78 8.295L17.1 10.59l-2.72 2.72 2.72 2.72 2.25 1.233c.79.434.79 1.14 0 1.574l-2.25 1.233-2.72-2.72L11.66 14.63 3.61 22.68l14.78-8.295a1.003 1.003 0 0 0 0-1.728l.96-.6z"/></svg>';
 var currentApp = 0;
 
+function homeApps() { return apps.slice(0, APPS_HOME_LIMIT); }
+
 function goToApp(idx) {
-  if (idx < 0) idx = apps.length - 1;
-  if (idx >= apps.length) idx = 0;
+  var list = homeApps();
+  if (idx < 0) idx = list.length - 1;
+  if (idx >= list.length) idx = 0;
   currentApp = idx;
   var track = document.getElementById('appTrack');
-  var offset = currentApp * (100 / apps.length);
+  var offset = currentApp * (100 / list.length);
   var isRTL = document.documentElement.dir === 'rtl';
   if (track) track.style.transform = 'translateX(' + (isRTL ? '' : '-') + offset + '%)';
   document.querySelectorAll('.carousel-dot').forEach(function(d, i) { d.classList.toggle('active', i === currentApp); });
   var counter = document.getElementById('appCounter');
-  if (counter) counter.textContent = (currentApp + 1) + ' / ' + apps.length;
+  if (counter) counter.textContent = (currentApp + 1) + ' / ' + list.length;
 }
 
 function renderApps() {
   var c = document.getElementById('appsContainer');
   if (!c || apps.length === 0) return;
+  var list = homeApps();
   var h = '<div class="carousel">';
-  if (apps.length > 1) {
+  if (list.length > 1) {
     h += '<div class="carousel-nav">';
-    h += '<button class="carousel-arrow" onclick="goToApp(currentApp - 1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>';
-    h += '<span class="carousel-counter" id="appCounter">1 / ' + apps.length + '</span>';
-    h += '<button class="carousel-arrow" onclick="goToApp(currentApp + 1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></button>';
+    h += '<button class="carousel-arrow" onclick="goToApp(currentApp - 1)" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>';
+    h += '<span class="carousel-counter" id="appCounter">1 / ' + list.length + '</span>';
+    h += '<button class="carousel-arrow" onclick="goToApp(currentApp + 1)" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></button>';
     h += '</div>';
   }
-  h += '<div class="carousel-viewport"><div class="carousel-track" id="appTrack" style="width:' + (apps.length * 100) + '%">';
-  apps.forEach(function(app) {
-    h += '<div class="carousel-slide" style="width:' + (100/apps.length) + '%"><div class="app-card">';
-    h += '<div class="app-header"><div class="app-icon">' + app.icon + '</div><div class="app-header-info"><div class="app-name">' + localText(app.name) + '</div><div class="app-desc">' + localText(app.description) + '</div></div></div>';
-    if (app.videoId) h += '<div class="app-video"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/' + app.videoId + '?rel=0&modestbranding=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div>';
-    h += '<div class="app-download-row"><a href="' + (app.storeUrl || '#') + '" target="_blank" rel="noopener" class="store-btn">' + dlSvg + ' ' + tr('download') + '</a></div>';
-    if (app.steps && app.steps.length > 0) {
-      h += '<div class="how-to">';
-      app.steps.forEach(function(s, i) { h += '<div class="how-step"><div class="num">' + (i+1) + '</div><h4>' + localText(s.title) + '</h4><p>' + localText(s.desc) + '</p></div>'; });
-      h += '</div>';
-    }
-    h += '</div></div>';
+  h += '<div class="carousel-viewport"><div class="carousel-track" id="appTrack" style="width:' + (list.length * 100) + '%">';
+  list.forEach(function(app) {
+    h += '<div class="carousel-slide" style="width:' + (100/list.length) + '%">' + buildAppCard(app) + '</div>';
   });
   h += '</div></div>';
-  if (apps.length > 1) {
+  if (list.length > 1) {
     h += '<div class="carousel-dots">';
-    apps.forEach(function(_, i) { h += '<button class="carousel-dot' + (i === 0 ? ' active' : '') + '" onclick="goToApp(' + i + ')"></button>'; });
+    list.forEach(function(_, i) { h += '<button class="carousel-dot' + (i === 0 ? ' active' : '') + '" onclick="goToApp(' + i + ')" aria-label="' + (i+1) + '"></button>'; });
     h += '</div>';
   }
   h += '</div>';
+  // More apps than the homepage limit → "View all apps" button
+  var va = document.getElementById('viewAllAppsLink');
+  if (va) {
+    if (apps.length > APPS_HOME_LIMIT) {
+      va.innerHTML = '<a href="pages/apps.html" class="view-all-btn">' + tr('viewAllApps') + ' (' + apps.length + ') ' + arrowSvg + '</a>';
+      va.style.display = 'block';
+    } else { va.style.display = 'none'; }
+  }
   c.innerHTML = h;
   currentApp = 0;
   var vp = c.querySelector('.carousel-viewport');
@@ -238,7 +247,7 @@ function renderServicesPreview() {
   services.forEach(function(svc) {
     var feats = svc.features[currentLang] || svc.features.en;
     h += '<div class="carousel-slide" style="width:' + (100/services.length) + '%"><div class="svc-slide-card">';
-    h += '<div class="svc-slide-header"><div class="svc-slide-icon" style="background:' + svc.gradient + '">' + svc.icon + '</div><div class="svc-slide-info"><div class="svc-slide-title">' + localText(svc.title) + '</div><div class="svc-preview-badge">' + tr('servicesComingSoon') + '</div></div></div>';
+    h += '<div class="svc-slide-header"><div class="svc-slide-icon" style="background:' + svc.gradient + '">' + svc.icon + '</div><div class="svc-slide-info"><div class="svc-slide-title">' + localText(svc.title) + '</div></div></div>';
     h += '<div class="svc-slide-desc">' + localText(svc.desc) + '</div>';
     h += '<div class="svc-slide-features">'; feats.forEach(function(f){ h += '<span class="service-feature-tag">' + f + '</span>'; }); h += '</div>';
     h += buildSvcActions(svc);

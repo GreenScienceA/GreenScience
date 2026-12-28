@@ -94,7 +94,7 @@ const newsItems = [
       fr: 'Rétention d\'eau, mouvement et caractéristiques d\'humidité du sol.',
       ar: 'احتباس الماء وحركته وخصائص رطوبة التربة.',
     },
-    link: 'http://localhost:8000/pages/topic.html?mod=soil&sub=soil-physics&topic=water',
+    link: 'pages/topic.html?mod=soil&sub=soil-physics&topic=water',
   },
 
 

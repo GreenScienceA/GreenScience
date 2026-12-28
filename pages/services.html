@@ -4,17 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Services — Green Science</title>
-  <link rel="icon" type="image/svg+xml" href="../SS.svg">
+  <link rel="icon" type="image/png" href="../files/images/logo/logo-192.png">
+  <link rel="apple-touch-icon" href="../files/images/logo/logo-192.png">
   <meta name="theme-color" content="#0a0f0a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta property="og:title" content="Services — Green Science">
   <meta property="og:description" content="Professional academic services: presentations, data analysis, tutoring, research assistance, poster design, and custom videos.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="../SS.svg">
+  <meta property="og:image" content="https://greensciencea.github.io/GreenScience/files/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('gs_theme')||'dark')}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Noto+Kufi+Arabic:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
@@ -24,7 +29,7 @@
 
   <nav class="nav-bar" role="navigation" aria-label="Main navigation"><div class="nav-inner">
     <a href="../index.html" class="nav-brand">
-      <img src="../SS.svg" width="30" height="30" alt="logo">
+      <img class="site-logo" src="../files/images/logo/logo.png" data-anim="../files/images/logo/logo-anim.webp" width="30" height="30" alt="Green Science logo">
       <span data-i18n="siteName">Green Science</span>
     </a>
     <div class="nav-right">
@@ -102,7 +107,6 @@ function render() {
   services.forEach(function(svc) {
     var feats = svc.features[currentLang] || svc.features.en;
     h += '<div class="service-card">';
-    h += '<div class="service-badge">' + tr('servicesComingSoon') + '</div>';
     h += '<div class="service-card-header">';
     h += '<div class="service-card-icon" style="background:' + svc.gradient + '">' + svc.icon + '</div>';
     h += '<div class="service-card-title">' + localText(svc.title) + '</div>';
@@ -123,16 +127,18 @@ function render() {
   h += '<div class="services-cta-title">' + tr('servicesCtaTitle') + '</div>';
   h += '<div class="services-cta-desc">' + tr('servicesCtaDesc') + '</div>';
 
-  h += '<div class="contact-form" id="contactForm">';
-  h += '<input class="contact-input" type="text" id="cfName" placeholder="' + tr('contactFormName') + '" />';
-  h += '<input class="contact-input" type="email" id="cfEmail" placeholder="' + tr('contactFormEmail') + '" />';
-  h += '<input class="contact-input full-width" type="text" id="cfSubject" placeholder="' + tr('contactFormSubject') + '" />';
-  h += '<textarea class="contact-textarea full-width" id="cfMsg" placeholder="' + tr('contactFormMsg') + '"></textarea>';
+  h += '<form class="contact-form" id="contactForm" onsubmit="sendForm(event)" novalidate>';
+  h += '<input class="contact-input" type="text" id="cfName" name="name" autocomplete="name" placeholder="' + tr('contactFormName') + ' *" required />';
+  h += '<input class="contact-input" type="email" id="cfEmail" name="email" autocomplete="email" placeholder="' + tr('contactFormEmail') + ' *" required />';
+  h += '<input class="contact-input full-width" type="text" id="cfSubject" name="subject" placeholder="' + tr('contactFormSubject') + '" />';
+  h += '<textarea class="contact-textarea full-width" id="cfMsg" name="message" placeholder="' + tr('contactFormMsg') + ' *" required></textarea>';
+  // Honeypot: hidden field that only spam bots fill
+  h += '<input type="text" name="_honey" id="cfHoney" tabindex="-1" autocomplete="off" style="display:none">';
+  h += '<div id="formActions" class="full-width">';
+  h += '<button type="submit" class="contact-submit" id="cfSubmit">' + sendSvg + ' ' + tr('contactFormSend') + '</button>';
   h += '</div>';
-
-  h += '<div id="formActions">';
-  h += '<button class="contact-submit" onclick="sendForm()">' + sendSvg + ' ' + tr('contactFormSend') + '</button>';
-  h += '</div>';
+  h += '<div id="formStatus" class="contact-status full-width" role="status" aria-live="polite"></div>';
+  h += '</form>';
 
   // Direct contact links
   h += '<div class="services-contact-row">';
@@ -152,44 +158,75 @@ function render() {
   el.innerHTML = h;
 }
 
-function sendForm() {
-  var name = (document.getElementById('cfName').value || '').trim();
-  var email = (document.getElementById('cfEmail').value || '').trim();
-  var subject = (document.getElementById('cfSubject').value || '').trim();
-  var msg = (document.getElementById('cfMsg').value || '').trim();
+// ── Contact form ──
+// Sends through FormSubmit (free, no server needed — works on GitHub Pages).
+// The very first message triggers an activation email to serviceEmail:
+// open it and click "Activate Form" once; after that every message arrives.
+// If the request fails (offline, blocked…), we fall back to the visitor's mail app.
 
-  if (!name || !email || !msg) {
-    // Highlight empty fields
-    ['cfName','cfEmail','cfMsg'].forEach(function(id) {
-      var el = document.getElementById(id);
-      if (el && !el.value.trim()) {
-        el.style.borderColor = '#EF4444';
-        setTimeout(function() { el.style.borderColor = ''; }, 2000);
-      }
-    });
+function setFormStatus(type, msg) {
+  var st = document.getElementById('formStatus');
+  if (!st) return;
+  st.className = 'contact-status full-width ' + type;
+  st.innerHTML = msg;
+}
+
+function mailtoFallback(name, email, subject, msg) {
+  var href = 'mailto:' + serviceEmail +
+    '?subject=' + encodeURIComponent(subject || 'Service Request — Green Science') +
+    '&body=' + encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + msg);
+  window.location.href = href;
+  setFormStatus('warn', tr('contactFormFallback') + ' <a href="mailto:' + serviceEmail + '">' + serviceEmail + '</a>');
+}
+
+function sendForm(e) {
+  if (e) e.preventDefault();
+  if (document.getElementById('cfHoney').value) return; // bot
+  var name = document.getElementById('cfName').value.trim();
+  var email = document.getElementById('cfEmail').value.trim();
+  var subject = document.getElementById('cfSubject').value.trim();
+  var msg = document.getElementById('cfMsg').value.trim();
+
+  var invalid = [];
+  if (!name) invalid.push('cfName');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) invalid.push('cfEmail');
+  if (!msg) invalid.push('cfMsg');
+  ['cfName', 'cfEmail', 'cfMsg'].forEach(function(id) {
+    document.getElementById(id).classList.toggle('invalid', invalid.indexOf(id) !== -1);
+  });
+  if (invalid.length) {
+    setFormStatus('error', tr('contactFormInvalid'));
+    document.getElementById(invalid[0]).focus();
     return;
   }
 
-  // Compose mailto
-  var mailSubject = encodeURIComponent(subject || 'Service Request — Green Science');
-  var body = encodeURIComponent(
-    'Name: ' + name + '\n' +
-    'Email: ' + email + '\n\n' +
-    msg
-  );
-  window.open('mailto:' + serviceEmail + '?subject=' + mailSubject + '&body=' + body);
+  var btn = document.getElementById('cfSubmit');
+  btn.disabled = true;
+  setFormStatus('info', tr('contactFormSending'));
 
-  // Show success
-  var actions = document.getElementById('formActions');
-  if (actions) {
-    actions.innerHTML = '<div class="contact-sent">✓ ' + tr('contactFormSent') + '</div>';
-  }
-
-  // Clear form
-  ['cfName','cfEmail','cfSubject','cfMsg'].forEach(function(id) {
-    var el = document.getElementById(id);
-    if (el) el.value = '';
-  });
+  fetch('https://formsubmit.co/ajax/' + serviceEmail, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({
+      name: name,
+      email: email,
+      _replyto: email,
+      _subject: (subject || 'Service Request') + ' — Green Science',
+      message: msg,
+      _template: 'table'
+    })
+  })
+  .then(function(res) { return res.json(); })
+  .then(function(data) {
+    if (data && (data.success === true || data.success === 'true')) {
+      setFormStatus('success', '✓ ' + tr('contactFormSent'));
+      document.getElementById('contactForm').reset();
+    } else {
+      mailtoFallback(name, email, subject, msg);
+    }
+  })
+  .catch(function() { mailtoFallback(name, email, subject, msg); })
+  .then(function() { btn.disabled = false; });
 }
 
 setLang(initLang());

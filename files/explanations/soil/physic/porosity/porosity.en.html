@@ -2,11 +2,25 @@
 
 <p>In 1856, a French hydraulic engineer named <strong>Henry Darcy</strong> packed vertical columns with sand in the city of Dijon and poured water through them. He measured the flow rate, the water pressure at both ends, and the column dimensions — then derived what we now call <strong>Darcy's Law</strong>, the foundational equation of groundwater hydrology. But here is what Darcy understood instinctively and what generations of soil scientists would spend the next 170 years quantifying: <em>water does not flow through solid particles — it flows through the spaces between them</em>. Those spaces — the pores — are the subject of this explanation (Darcy, 1856; Hillel, 2004).</p>
 
-<p>Soil porosity is not merely a number in a textbook equation. It is the <strong>architectural blueprint of the underground</strong> — the three-dimensional network of voids, channels, fissures, and cavities that determines whether a soil can breathe, drink, drain, support roots, shelter microorganisms, filter pollutants, and store carbon. A soil without adequate porosity is biologically dead — a compacted slab of mineral particles through which neither water nor air nor life can pass. A soil with well-structured porosity is one of the most sophisticated physical systems on the planet — a living, self-organizing, hierarchically structured porous medium that rivals the complexity of the human lung in its capacity to exchange gases and fluids across vast internal surface areas (Hillel, 2004; Jury &amp; Horton, 2004).</p>
+<p>Soil porosity is not merely a number in a textbook equation. It is the <strong>architectural blueprint of the underground</strong> — the three-dimensional network of voids, channels, fissures, and cavities that determines whether a soil can breathe, drink, drain, support roots, shelter microorganisms, filter pollutants, and store carbon. A soil without adequate porosity is a poor habitat — a compacted mass through which water, air and roots move with difficulty. A soil with well-structured porosity is a self-organizing, hierarchically structured porous medium that exchanges gases and water across a very large internal surface (Hillel, 2004; Jury &amp; Horton, 2004).</p>
 
 <p>This explanation takes you from the fundamental definition of porosity through its mathematical formulation, its classification by pore size, its relationship to water retention and aeration, the factors that control it, the methods used to measure it, and its behavior across different soil types — all grounded in the academic literature and illustrated with a worked example from a wheat field in Sétif, Algeria.</p>
 
 <blockquote>💡 <strong>The Porosity Principle:</strong> Soil is not a solid mass — it is a porous medium in which the voids are as important as the particles. The total volume of a soil is shared between the solid matrix and the pore space, and it is the <em>pore space</em> — its total volume, its size distribution, its connectivity, and its geometry — that governs virtually every physical, chemical, and biological process that occurs in the soil profile (Brady &amp; Weil, 2017).</blockquote>
+
+<div class="lesson-objectives">
+<h3>🎯 Learning objectives</h3>
+<p>At the end of this lesson, you will be able to:</p>
+<ul>
+<li>Define total, air-filled and drainable porosity and calculate them from a core sample.</li>
+<li>Classify pores by size (macro-, meso-, micro-, ultramicro-, cryptopores) and by origin (textural, structural, biopores).</li>
+<li>Calculate the matric potential at which a pore of given diameter drains, using the capillary equation d = 4γcosα/|ψ|.</li>
+<li>Explain which pore classes hold plant-available water and which ensure drainage and aeration.</li>
+<li>Diagnose compaction from bulk density and air-filled porosity and propose remedies for Algerian cereal soils.</li>
+</ul>
+</div>
+
+<p><strong>Note on symbols.</strong> This topic writes total porosity <strong>f</strong> and air-filled porosity <strong>f<sub>a</sub></strong>; the <strong>Mass-volume relations</strong> topic writes the same quantities <strong>P</strong> and <strong>F<sub>a</sub></strong> (f ≡ P, f<sub>a</sub> ≡ F<sub>a</sub>). The basic definitions and conversions (Part I) are treated in more detail there.</p>
 
 <hr>
 
@@ -16,13 +30,13 @@
 
 <p><strong>Total porosity</strong> is the fraction of a soil's total volume that is occupied by pore space — the voids between solid particles that are filled with either water or air at any given moment. It is defined as:</p>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(99,102,241,0.07); border-radius:8px;">
+<p class="formula">
   <strong>f = V<sub>p</sub> / V<sub>t</sub> = (V<sub>a</sub> + V<sub>w</sub>) / V<sub>t</sub></strong>
 </p>
 
 <p>Where V<sub>p</sub> is pore volume, V<sub>t</sub> is total soil volume, V<sub>a</sub> is air volume, and V<sub>w</sub> is water volume. Total porosity is dimensionless (m³/m³) and expressed as a decimal fraction (0–1) or percentage (0–100%). It is more commonly calculated from the relationship between bulk density (ρ<sub>b</sub>) and particle density (ρ<sub>s</sub>):</p>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(99,102,241,0.07); border-radius:8px;">
+<p class="formula">
   <strong>f = 1 − (ρ<sub>b</sub> / ρ<sub>s</sub>)</strong>
 </p>
 
@@ -32,7 +46,7 @@
 
 <p>While porosity compares pore volume to total volume, the <strong>void ratio</strong> compares pore volume to solid volume:</p>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(99,102,241,0.07); border-radius:8px;">
+<p class="formula">
   <strong>e = V<sub>p</sub> / V<sub>s</sub> = f / (1 − f)</strong>
 </p>
 
@@ -57,22 +71,24 @@
 
 <p>Total porosity alone tells you how much void space exists, but it tells you nothing about <em>what that space does</em>. A clay soil and a sandy soil can have the same total porosity (say, 50%) yet behave in completely different ways — the clay holds water tenaciously in tiny micropores while the sand drains freely through large macropores. The <strong>size distribution of pores</strong> is as important as their total volume (Hillel, 2004).</p>
 
-<p>The most influential classification systems were proposed by <strong>Brewer (1964)</strong> and refined by <strong>Greenland (1977)</strong>:</p>
+<p>The most widely used size classification derives from <strong>Brewer (1964)</strong> and is the one given in the SSSA glossary (Soil Science Society of America, 2008); it is used in all the soil-physics topics of this site. The matric potential at which each pore class drains follows from the capillary equation d = 4γcosα/|ψ| (Part VIII), i.e. d (µm) ≈ 291/|ψ| (kPa) for water at 20 °C (γ = 0.0728 N/m, α = 0):</p>
 
 <table>
   <thead>
     <tr><th>Pore Class</th><th>Equivalent Diameter</th><th>Brewer (1964) Term</th><th>Function</th><th>Matric Potential to Drain</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Macropores</strong></td><td>&gt; 75 μm</td><td>Macropores</td><td>Rapid gravitational drainage, preferential flow, root penetration, earthworm channels, air exchange</td><td>&gt; −0.5 kPa (drain within hours after rain)</td></tr>
-    <tr><td><strong>Mesopores</strong></td><td>30–75 μm</td><td>Mesopores</td><td>Slow drainage, capillary water storage, plant-available water (the bulk of the « useful reserve »)</td><td>−0.5 to −6 kPa</td></tr>
-    <tr><td><strong>Micropores</strong></td><td>5–30 μm</td><td>Micropores</td><td>Capillary retention, water available to fine roots under moderate suction</td><td>−6 to −80 kPa</td></tr>
-    <tr><td><strong>Ultramicropores</strong></td><td>0.1–5 μm</td><td>Ultramicropores</td><td>Tightly bound water, still partially accessible to microorganisms</td><td>−80 to −3,000 kPa</td></tr>
-    <tr><td><strong>Cryptopores</strong></td><td>&lt; 0.1 μm</td><td>Cryptopores</td><td>Hygroscopic water — essentially unavailable to plants or microbes; held by molecular adsorption on particle surfaces</td><td>&lt; −3,000 kPa (permanent wilting point and beyond)</td></tr>
+    <tr><td><strong>Macropores</strong></td><td>&gt; 75 μm</td><td>Macropores</td><td>Rapid gravitational drainage, preferential flow, root penetration, earthworm channels, air exchange — empty long before field capacity</td><td>&gt; −4 kPa (a 75 µm pore drains at ≈ −3.9 kPa)</td></tr>
+    <tr><td><strong>Mesopores</strong></td><td>30–75 μm</td><td>Mesopores</td><td>Slower drainage in the hours to days after rain; water transmission and aeration. They are drained at field capacity, so they hold little plant-available water</td><td>−4 to −10 kPa</td></tr>
+    <tr><td><strong>Micropores</strong></td><td>5–30 μm</td><td>Micropores</td><td>Capillary storage: still full at field capacity (a 9 µm pore drains at −33 kPa) — the upper part of the plant-available water</td><td>−10 to −60 kPa</td></tr>
+    <tr><td><strong>Ultramicropores</strong></td><td>0.1–5 μm</td><td>Ultramicropores</td><td>Pores above ≈ 0.2 µm hold the lower part of the plant-available water (they drain between −60 and −1,500 kPa); pores of 0.1–0.2 µm are still full at the wilting point (unavailable water). Accessible to bacteria down to ≈ 0.2–1 µm</td><td>−60 to −3,000 kPa (0.2 µm ≈ −1,500 kPa, the wilting point)</td></tr>
+    <tr><td><strong>Cryptopores</strong></td><td>&lt; 0.1 μm</td><td>Cryptopores</td><td>Water unavailable to plants and microbes; held by adsorption on particle surfaces and in clay interlayers</td><td>&lt; −3,000 kPa (well beyond the wilting point)</td></tr>
   </tbody>
 </table>
 
-<blockquote>🧠 <strong>The Clay Paradox:</strong> Clay soils have <em>higher total porosity</em> (50–65%) than sandy soils (35–45%), yet they drain poorly and often become waterlogged. Why? Because clay porosity is dominated by <strong>micropores and cryptopores</strong> that hold water so tightly by capillary and adsorptive forces that gravity cannot drain it. Sandy soils, despite lower total porosity, have <strong>macropores</strong> that drain freely. <em>It is not how much pore space you have, but what size it is, that determines soil behavior</em> (Brady &amp; Weil, 2017).</blockquote>
+<p>In functional terms: <strong>macro- and mesopores</strong> (&gt; 30 µm) ensure drainage and aeration; <strong>micropores and the larger ultramicropores</strong> (≈ 0.2–30 µm) store the plant-available water; <strong>pores below ≈ 0.2 µm</strong> hold water that plants cannot extract.</p>
+
+<blockquote>🧠 <strong>The Clay Paradox:</strong> Clay soils have <em>higher total porosity</em> (50–65%) than sandy soils (35–45%), yet they drain poorly and often become waterlogged. Why? Because clay porosity is dominated by <strong>ultramicropores and cryptopores</strong> that hold water so tightly by capillary and adsorptive forces that gravity cannot drain it. Sandy soils, despite lower total porosity, have <strong>macropores</strong> that drain freely. <em>It is not how much pore space you have, but what size it is, that determines soil behavior</em> (Brady &amp; Weil, 2017).</blockquote>
 
 <h3>Pore Origin Classification</h3>
 
@@ -104,10 +120,10 @@
     <tr><th>Water Status</th><th>Matric Potential</th><th>pF Value</th><th>Pore Size Drained</th><th>Meaning</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Saturation</strong></td><td>0 kPa</td><td>0</td><td>None (all pores filled)</td><td>All pore space occupied by water — no air — anaerobic</td></tr>
-    <tr><td><strong>Field Capacity (FC)</strong></td><td>−10 to −33 kPa</td><td>2.0–2.5</td><td>Macropores drained</td><td>Water held after free drainage ceases (24–48h after saturation). Upper limit of plant-available water</td></tr>
-    <tr><td><strong>Permanent Wilting Point (PWP)</strong></td><td>−1,500 kPa</td><td>4.2</td><td>Meso + micropores drained</td><td>Water held so tightly that plants cannot extract it. Lower limit of plant-available water</td></tr>
-    <tr><td><strong>Air-dry</strong></td><td>−100,000 kPa</td><td>6.0</td><td>Most pores drained</td><td>Only hygroscopic water remains on particle surfaces</td></tr>
+    <tr><td><strong>Saturation</strong></td><td>≈ 0 kPa</td><td>— (pF 0 = −0.1 kPa; at 0 kPa the pF is undefined)</td><td>None (all pores filled)</td><td>All pore space occupied by water — no air — anaerobic</td></tr>
+    <tr><td><strong>Field Capacity (FC)</strong></td><td>−10 to −33 kPa</td><td>2.0–2.5</td><td>Macro- and mesopores drained (all pores &gt; ≈ 30 µm at −10 kPa, &gt; ≈ 9 µm at −33 kPa)</td><td>Water held after free drainage ceases (24–48h after saturation). Upper limit of plant-available water</td></tr>
+    <tr><td><strong>Permanent Wilting Point (PWP)</strong></td><td>−1,500 kPa</td><td>4.2</td><td>All pores &gt; ≈ 0.2 µm drained (macro-, meso-, micropores and most ultramicropores)</td><td>Water held so tightly that plants cannot extract it. Lower limit of plant-available water</td></tr>
+    <tr><td><strong>Air-dry</strong></td><td>−100,000 kPa</td><td>6.0</td><td>Pores &gt; ≈ 3 nm drained; only adsorbed films remain</td><td>Only hygroscopic water remains on particle surfaces</td></tr>
     <tr><td><strong>Oven-dry</strong></td><td>−1,000,000 kPa</td><td>7.0</td><td>All pores drained</td><td>All water removed (105°C for 24h) — reference for dry mass</td></tr>
   </tbody>
 </table>
@@ -116,7 +132,7 @@
 
 <p>The <strong>plant-available water capacity</strong> — the volume of water stored between field capacity and permanent wilting point — is the single most agronomically important property derived from pore size distribution:</p>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(34,197,94,0.07); border-radius:8px;">
+<p class="formula">
   <strong>PAW = θ<sub>FC</sub> − θ<sub>PWP</sub></strong>
 </p>
 
@@ -128,12 +144,13 @@
     <tr><td>Sand</td><td>38–42</td><td>10–15</td><td>4–6</td><td>6–9</td><td>60–90</td></tr>
     <tr><td>Sandy loam</td><td>40–47</td><td>18–25</td><td>8–12</td><td>10–13</td><td>100–130</td></tr>
     <tr><td>Loam</td><td>43–50</td><td>25–32</td><td>10–15</td><td>15–17</td><td>150–170</td></tr>
+    <tr><td>Silt loam</td><td>45–55</td><td>30–38</td><td>10–14</td><td>20–24</td><td>200–240</td></tr>
     <tr><td>Clay loam</td><td>47–55</td><td>30–38</td><td>16–22</td><td>14–16</td><td>140–160</td></tr>
     <tr><td>Clay</td><td>50–65</td><td>35–45</td><td>22–30</td><td>13–15</td><td>130–150</td></tr>
   </tbody>
 </table>
 
-<p>Notice the critical insight: <strong>loam soils</strong> — the ideal agricultural texture — maximize plant-available water because they have an optimal balance of macropores (for drainage and aeration), mesopores (for water storage), and micropores (for fine root access). Pure clays, despite their high total porosity, hold much of their water too tightly for plant extraction (Hillel, 2004; Brady &amp; Weil, 2017).</p>
+<p>Notice the critical insight: <strong>silt loams</strong> store the most plant-available water, followed closely by loams and other medium textures. They contain a large volume of pores between ≈ 0.2 and 30 µm (micropores and the larger ultramicropores), which are still full at field capacity but empty before the wilting point, while their macro- and mesopores provide drainage and aeration. Sands have too few fine pores; pure clays, despite their high total porosity, hold much of their water in pores below 0.2 µm, too tightly for plant extraction (Hillel, 2004; Brady &amp; Weil, 2017). The same ranking is used in the Texture and Soil water topics.</p>
 
 <hr>
 
@@ -141,11 +158,11 @@
 
 <p><strong>Air-filled porosity (f<sub>a</sub>)</strong> — the fraction of total soil volume occupied by air — is the critical variable controlling whether soil organisms (roots, aerobic microbes) can obtain the oxygen they need for respiration:</p>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(239,68,68,0.07); border-radius:8px;">
+<p class="formula">
   <strong>f<sub>a</sub> = f − θ = V<sub>a</sub> / V<sub>t</sub></strong>
 </p>
 
-<blockquote>⚠️ <strong>The 10% Rule:</strong> When air-filled porosity drops below approximately <strong>0.10 (10% of total volume)</strong>, oxygen diffusion into the soil becomes insufficient for aerobic respiration. Roots enter <strong>anaerobiosis</strong> — they switch from aerobic to anaerobic metabolism, which produces ethanol and lactic acid, inhibits nutrient uptake, and rapidly leads to cell death. Most crop species cannot survive prolonged periods with f<sub>a</sub> &lt; 10%. This is the fundamental reason why soil drainage and soil compaction matter for agriculture — both control the balance between water-filled and air-filled porosity (Glinski &amp; Stepniewski, 1985; Hillel, 2004).</blockquote>
+<blockquote>⚠️ <strong>The 10% Rule:</strong> When air-filled porosity drops below approximately <strong>0.10 (10% of total volume)</strong>, oxygen diffusion into the soil becomes insufficient for aerobic respiration. Roots enter <strong>anaerobiosis</strong> — they switch from aerobic to anaerobic metabolism, which produces ethanol and lactic acid, inhibits nutrient uptake, and can lead to the death of root tips. Most crop species cannot survive prolonged periods with f<sub>a</sub> &lt; 10%. This is the fundamental reason why soil drainage and soil compaction matter for agriculture — both control the balance between water-filled and air-filled porosity (Glinski &amp; Stepniewski, 1985; Hillel, 2004).</blockquote>
 
 <p>Soil atmosphere composition differs significantly from atmospheric air due to root and microbial respiration within the pore network:</p>
 
@@ -167,10 +184,10 @@
 
 <h3>A. Effective (or Functional) Porosity</h3>
 
-<p>Not all pore space participates equally in water transmission. <strong>Effective porosity (f<sub>e</sub>)</strong> — also called kinematic or drainable porosity — is the fraction of total porosity through which water actually flows under gravity. It excludes dead-end pores, isolated voids, and water held by capillary forces in micropores. For sandy soils, effective porosity approaches total porosity. For clay soils, effective porosity may be only 1–5% even when total porosity exceeds 50% (Fetter, 2001).</p>
+<p>Not all pore space participates equally in water transmission. <strong>Effective porosity (f<sub>e</sub>)</strong> — also called kinematic or drainable porosity — is the fraction of total porosity through which water actually flows and drains under gravity. It excludes dead-end pores, isolated voids, and the water still held by capillary forces at field capacity. For sandy soils, effective porosity approaches total porosity. For clay soils, effective porosity may be only 1–5% even when total porosity exceeds 50% (Fetter, 2001).</p>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(99,102,241,0.07); border-radius:8px;">
-  <strong>f<sub>e</sub> = f − θ<sub>residual</sub></strong> (where θ<sub>residual</sub> is water held at very low matric potentials)
+<p class="formula">
+  <strong>f<sub>e</sub> ≈ f − θ<sub>FC</sub></strong> (drainable porosity; θ<sub>FC</sub> = water content at field capacity)
 </p>
 
 <table>
@@ -196,7 +213,7 @@
 
 <h2>🌾 Part VI — Worked Example: A Wheat Field in Sétif, Algeria</h2>
 
-<p>Consider a dryland wheat field on the semi-arid High Plateaus of Sétif (elevation ~1,100 m, annual rainfall ~400 mm, calcareous soil on Miocene marl). A soil core is extracted from the Ap horizon (0–25 cm) using a standard 100 cm³ Kopecky ring. Laboratory analysis yields:</p>
+<p>Consider a dryland wheat field on the semi-arid High Plateaus of Sétif (elevation ~1,100 m, annual rainfall ~400 mm, calcareous soil on Miocene marl). A soil core is extracted from the Ap horizon (0–25 cm) using a standard 100 cm³ Kopecky ring. Laboratory analysis yields (hypothetical data):</p>
 
 <table>
   <thead>
@@ -207,6 +224,7 @@
     <tr><td>Oven-dry mass (105°C, 24h)</td><td>162.5 g</td></tr>
     <tr><td>Core volume (V<sub>t</sub>)</td><td>100.0 cm³</td></tr>
     <tr><td>Particle density (ρ<sub>s</sub>)</td><td>2.65 g/cm³ (assumed, calcareous mineral soil)</td></tr>
+    <tr><td>Texture (particle-size analysis)</td><td>Silty clay loam (15% sand, 53% silt, 32% clay)</td></tr>
   </tbody>
 </table>
 
@@ -222,7 +240,7 @@
 
 <p><strong>Step 6 — Degree of Saturation:</strong> S = θ / f = 0.225 / 0.387 = <strong>0.581 (58.1%)</strong></p>
 
-<blockquote>🌾 <strong>Diagnostic Interpretation:</strong> This Sétif soil has a bulk density of 1.625 g/cm³ — above the <strong>1.55 g/cm³ root-growth-limiting threshold</strong> for silty clay loam (Reichert et al., 2003). Total porosity of only 38.7% is low, indicating compaction from repeated cereal monoculture and machinery traffic. Air-filled porosity at 16.2% is above the critical 10% threshold, but barely — after the next significant rainfall, it could drop below 10%, inducing temporary anaerobiosis. The farmer should consider <strong>subsoiling</strong> to break the plow pan, <strong>cover cropping</strong> with deep-rooted legumes (e.g., <em>Vicia faba</em>) to create biopores, and <strong>organic matter addition</strong> (compost or manure at 5–10 t/ha) to improve aggregate stability and rebuild structural porosity. Under Algeria's semi-arid conditions, conservation tillage (no-till or minimum tillage) would additionally preserve soil moisture in the macropore network during the critical spring growth period.</blockquote>
+<blockquote>🌾 <strong>Diagnostic Interpretation:</strong> This Sétif soil has a bulk density of 1.625 g/cm³. For silt loams and silty clay loams, the USDA-NRCS guide considers bulk densities below 1.40 g/cm³ ideal, values around <strong>1.55 g/cm³ as likely to affect root growth</strong> and values above 1.65 g/cm³ as restricting it (USDA-NRCS, 2008): this soil is close to the restrictive range. Total porosity of only 38.7% is low, indicating compaction from repeated cereal monoculture and machinery traffic. Air-filled porosity at 16.2% is about 6 points above the critical 10% threshold: θ would have to rise above 0.387 − 0.10 = 0.287 (S ≈ 0.74) before aeration becomes limiting — which can happen for a few days after heavy rain in a soil with so little pore space. The farmer should consider <strong>subsoiling</strong> to break the plow pan, <strong>cover cropping</strong> with deep-rooted legumes (e.g., <em>Vicia faba</em>) to create biopores, and <strong>organic matter addition</strong> (compost or manure at 5–10 t/ha) to improve aggregate stability and rebuild structural porosity. Under Algeria's semi-arid conditions, conservation tillage (no-till or minimum tillage) would additionally conserve soil moisture (residues reduce evaporation) and keep continuous biopores open for infiltration during the critical spring growth period.</blockquote>
 
 <hr>
 
@@ -237,9 +255,9 @@
   <tbody>
     <tr><td><strong>1. Texture</strong></td><td>Particle size determines packing geometry. Uniform particles (well-sorted) create more pore space than mixed sizes (poorly-sorted), where small particles fill voids between large ones.</td><td>Clay soils: high total f (50–65%) but mostly micropores. Sandy soils: lower total f (35–45%) but dominated by macropores. Loams: intermediate total f with balanced pore size distribution.</td></tr>
     <tr><td><strong>2. Structure</strong></td><td>Aggregation creates inter-aggregate macropores in addition to intra-aggregate micropores — a <strong>bimodal pore system</strong>. Well-structured soils have higher functional porosity than structureless soils of the same texture.</td><td>Granular structure (A horizon): highest porosity. Prismatic/columnar (B horizon): moderate porosity with vertical cracks. Massive (compacted): lowest porosity — loss of inter-aggregate voids.</td></tr>
-    <tr><td><strong>3. Organic matter</strong></td><td>Organic matter promotes aggregation (through polysaccharide and fungal hyphal binding), reduces bulk density (OM density: 1.0–1.4 g/cm³ vs mineral: 2.65 g/cm³), and feeds soil fauna that create biopores.</td><td>Each 1% increase in organic carbon can reduce ρ<sub>b</sub> by 0.05–0.10 g/cm³ and increase total porosity by 2–4% (Rawls et al., 2003).</td></tr>
-    <tr><td><strong>4. Compaction</strong></td><td>External mechanical stress (machinery, livestock, tillage implements) <strong>destroys macropores first</strong> — the largest, most functionally important pores collapse before micropores are affected. Compaction increases ρ<sub>b</sub> and reduces f, f<sub>a</sub>, and hydraulic conductivity.</td><td>Hamza &amp; Anderson (2005) documented that heavy farm machinery (>10 t axle load) can increase ρ<sub>b</sub> from 1.3 to 1.7 g/cm³ within a single pass on wet soil — reducing porosity from 51% to 36% and effectively destroying all macropores in the traffic zone.</td></tr>
-    <tr><td><strong>5. Biological activity</strong></td><td>Earthworms (<em>Lumbricus terrestris</em>) create vertical macropores (2–8 mm) that persist for years. Roots leave channels after decomposition. Termites and ants create complex gallery systems.</td><td>Edwards &amp; Bohlen (1996) showed that earthworm-colonized soils can have 50–100% greater macroporosity than earthworm-free soils of the same texture. A single <em>L. terrestris</em> individual can create 7–9 metres of burrow per year.</td></tr>
+    <tr><td><strong>3. Organic matter</strong></td><td>Organic matter promotes aggregation (through polysaccharide and fungal hyphal binding), reduces bulk density (OM density: 1.0–1.4 g/cm³ vs mineral: 2.65 g/cm³), and feeds soil fauna that create biopores.</td><td>More organic carbon generally means lower ρ<sub>b</sub>, higher porosity and higher water retention; the size of the effect depends on texture and on the initial carbon content (Rawls et al., 2003).</td></tr>
+    <tr><td><strong>4. Compaction</strong></td><td>External mechanical stress (machinery, livestock, tillage implements) <strong>destroys macropores first</strong> — the largest, most functionally important pores collapse before micropores are affected. Compaction increases ρ<sub>b</sub> and reduces f, f<sub>a</sub>, and hydraulic conductivity.</td><td>Under repeated traffic of heavy machinery on wet soil, ρ<sub>b</sub> in the wheel tracks can rise to 1.6–1.7 g/cm³ (Hamza &amp; Anderson, 2005). A rise from 1.3 to 1.7 g/cm³ would reduce porosity from 51% to 36% and remove most macropores in the traffic zone.</td></tr>
+    <tr><td><strong>5. Biological activity</strong></td><td>Earthworms (<em>Lumbricus terrestris</em>) create vertical macropores (2–8 mm) that persist for years. Roots leave channels after decomposition. Termites and ants create complex gallery systems.</td><td>Edwards &amp; Bohlen (1996) review how earthworm burrowing increases macroporosity and infiltration compared with earthworm-free soils of the same texture; deep-burrowing species such as <em>L. terrestris</em> create long-lasting vertical channels.</td></tr>
     <tr><td><strong>6. Depth</strong></td><td>Porosity generally decreases with depth due to: overburden pressure (increasing ρ<sub>b</sub>), lower organic matter content, reduced biological activity, and illuvial accumulation of clay in the B horizon.</td><td>Typical profile: O/A horizon (50–70% porosity) → B horizon (35–50%) → C horizon (30–45%) → bedrock interface.</td></tr>
   </tbody>
 </table>
@@ -265,11 +283,11 @@
 
 <h2>🚜 Part IX — Compaction: The Silent Destroyer of Macropores</h2>
 
-<p>Soil compaction is the <strong>single most widespread form of physical soil degradation worldwide</strong> — affecting an estimated 68 million hectares in Europe alone (Hamza &amp; Anderson, 2005). Its effect on porosity is specific and devastating: compaction preferentially destroys macropores while leaving micropores largely intact.</p>
+<p>Soil compaction is <strong>one of the most widespread forms of physical soil degradation worldwide</strong> — vehicle-induced compaction alone has been estimated at about 68 million hectares worldwide (figure reported by Hamza &amp; Anderson, 2005). Its effect on porosity is specific and devastating: compaction preferentially destroys macropores while leaving micropores largely intact.</p>
 
-<p>Consider what happens when a 15-tonne combine harvester rolls across a wet field: the ground contact pressure (100–400 kPa depending on tire configuration) exceeds the soil's precompression stress, and the soil deforms plastically. The large inter-aggregate pores — the macropores that provide drainage, aeration, and root channels — are the first to collapse because they are the weakest structural elements. The micropores within aggregates, protected by the rigidity of the particle-particle contacts, survive largely intact. The result is a soil with <em>similar total porosity</em> but <strong>radically altered pore size distribution</strong>: the drainage, aeration, and root penetration capacity are destroyed even though total porosity has declined only modestly (Horn et al., 2003).</p>
+<p>Consider what happens when a 15-tonne combine harvester rolls across a wet field: the ground contact pressure (100–400 kPa depending on tire configuration) exceeds the soil's precompression stress, and the soil deforms plastically. The large inter-aggregate pores — the macropores that provide drainage, aeration, and root channels — are the first to collapse because they are the weakest structural elements. The micropores within aggregates, protected by the rigidity of the particle-particle contacts, survive largely intact. The result is a soil with <em>similar total porosity</em> but <strong>radically altered pore size distribution</strong>: the drainage, aeration, and root penetration capacity are destroyed even though total porosity has declined only modestly (Horn et al., 1995).</p>
 
-<p>In the Algerian context, this is a critical issue: the semi-arid cereal zones of the High Plateaus (Sétif, Tiaret, Sidi Bel Abbès) are increasingly mechanized with heavy combine harvesters that operate on soils near field capacity — exactly the moisture content at which compaction damage is maximized.</p>
+<p>In the Algerian context, this is a critical issue: the semi-arid cereal zones of the High Plateaus (Sétif, Tiaret, Sidi Bel Abbès) are increasingly mechanized, and tillage or harvesting on moist soils — close to the moisture content at which soils are most easily compacted — causes lasting damage.</p>
 
 <hr>
 
@@ -290,13 +308,23 @@
 
 <hr>
 
+<h2>🇩🇿 Algerian Context</h2>
+
+<p><strong>Compaction in the cereal belt.</strong> On the High Plateaux (Sétif, Tiaret, Sidi Bel Abbès), clayey calcareous soils are tilled and harvested with heavy machinery, often while they are still moist. The result — high bulk density, low air-filled porosity, plough pans — is the situation of the worked example above. Subsoiling in dry conditions, direct seeding and stubble retention aim to restore macroporosity.</p>
+
+<p><strong>Calcareous and gypsum crusts.</strong> In the steppe and on the Saharan margins, calcic, petrocalcic and gypsic horizons have very low porosity and few continuous pores; they stop roots and water at shallow depth. Breaking them mechanically is costly, so the usual strategy is to work with the shallow soil above (rangeland, adapted species).</p>
+
+<p><strong>Shrink-swell clays and oases.</strong> In the Vertisols of the plains (Chélif, Constantine area), porosity changes with the season: cracks open in summer and act as temporary macropores at the first autumn rains. In oasis soils, which are sandy and often saline, the large pores drain quickly, so irrigation must be frequent and leaching of salts depends on a functioning drainage network.</p>
+
+<hr>
+
 <h2>⚠️ Common Misconceptions</h2>
 
-<p><strong>1. « More porosity = better soil. »</strong> False. A waterlogged clay with 60% porosity is agronomically worse than a well-drained loam at 48%. What matters is the <em>size distribution</em> and <em>connectivity</em> of pores, not just their total volume. A soil needs macropores for drainage and aeration, mesopores for plant-available water storage, and micropores for capillary retention — the <em>balance</em> is everything (Hillel, 2004).</p>
+<p><strong>1. « More porosity = better soil. »</strong> False. A waterlogged clay with 60% porosity is agronomically worse than a well-drained loam at 48%. What matters is the <em>size distribution</em> and <em>connectivity</em> of pores, not just their total volume. A soil needs macro- and mesopores for drainage and aeration, and micropores and larger ultramicropores (≈ 0.2–30 µm) to store plant-available water — the <em>balance</em> is everything (Hillel, 2004).</p>
 
 <p><strong>2. « Sandy soils are more porous than clay soils. »</strong> The opposite is true for total porosity — clays (50–65%) exceed sands (35–45%). But sands have higher <em>macroporosity</em> and <em>effective porosity</em>, which is why they drain better. The confusion arises from conflating total porosity with macroporosity (Brady &amp; Weil, 2017).</p>
 
-<p><strong>3. « Compaction just reduces total porosity. »</strong> The most damaging effect of compaction is not the reduction in total porosity (which may be modest — from 50% to 42%) but the <strong>selective destruction of macropores</strong>. A soil can lose its entire macropore network — and thus its capacity for drainage, aeration, and root penetration — while retaining most of its total porosity in micropores that are functionally useless for these processes (Horn et al., 2003).</p>
+<p><strong>3. « Compaction just reduces total porosity. »</strong> The most damaging effect of compaction is not the reduction in total porosity (which may be modest — from 50% to 42%) but the <strong>selective destruction of macropores</strong>. A soil can lose its entire macropore network — and thus its capacity for drainage, aeration, and root penetration — while retaining most of its total porosity in fine pores that are functionally useless for these processes (Horn et al., 1995).</p>
 
 <p><strong>4. « Porosity is a fixed soil property. »</strong> Only textural porosity is relatively fixed. Structural porosity and biopores change with seasons (wetting-drying, freeze-thaw cycles), management (tillage, compaction, cover cropping), and biological activity (earthworms, root growth). Porosity is dynamic — a living property of a living system (Dexter, 2004).</p>
 
@@ -310,9 +338,16 @@
 
 <p>Soil porosity is not a single number — it is an <strong>architecture</strong>. From Darcy's sand columns in 1856 to modern synchrotron X-ray tomography that images individual pores in three dimensions at micrometer resolution, the science of soil porosity has revealed that the voids between particles are as important as the particles themselves. Total porosity (f = 1 − ρ<sub>b</sub>/ρ<sub>s</sub>) provides the gross quantification, but it is the <strong>pore size distribution</strong> — from macropores (&gt; 75 μm) that drain freely and exchange gases to cryptopores (&lt; 0.1 μm) that hold water by molecular adsorption — that determines every functional property of the soil: drainage, aeration, water retention, plant-available water, root penetration, microbial habitat, solute transport, and carbon storage.</p>
 
-<p>The agricultural implications are direct and urgent: compaction destroys macropores, organic matter builds them, biological activity creates them, and inappropriate tillage disrupts them. In Algeria's semi-arid cereal zones — where every millimetre of stored rainfall determines the difference between a harvestable crop and a failed season — understanding and managing soil porosity is not an academic luxury. It is a survival skill.</p>
+<p>The agricultural implications are direct and urgent: compaction destroys macropores, organic matter builds them, biological activity creates them, and inappropriate tillage disrupts them. In Algeria's semi-arid cereal zones — where every millimetre of stored rainfall determines the difference between a harvestable crop and a failed season — understanding and managing soil porosity is a practical necessity, not an academic luxury.</p>
 
 <hr>
+
+<h2>✏️ Self-check</h2>
+<details class="self-check"><summary>1. A soil has ρ<sub>b</sub> = 1.45 g/cm³ and ρ<sub>s</sub> = 2.65 g/cm³. Compute its total porosity and void ratio.</summary><p>f = 1 − 1.45/2.65 = 0.453 (45.3%); e = f/(1 − f) = 0.453/0.547 = 0.83 (or e = 2.65/1.45 − 1 = 0.83).</p></details>
+<details class="self-check"><summary>2. At what matric potential does a 30 µm pore drain? And a 0.2 µm pore?</summary><p>|ψ| = 4γcosα/d = 4 × 0.0728 / (30×10⁻⁶ m) ≈ 9,700 Pa → ψ ≈ −9.7 kPa (close to field capacity, −10 kPa). For 0.2 µm: |ψ| ≈ 4 × 0.0728 / (0.2×10⁻⁶) ≈ 1.46 MPa → ψ ≈ −1,500 kPa, the wilting point.</p></details>
+<details class="self-check"><summary>3. Which pore classes hold the plant-available water, and why not the mesopores?</summary><p>Micropores (5–30 µm) and ultramicropores larger than ≈ 0.2 µm: they are still full at field capacity but empty before −1,500 kPa. Mesopores (30–75 µm) drain at −4 to −10 kPa, i.e. before or at field capacity, so their water drains away rather than being stored.</p></details>
+<details class="self-check"><summary>4. In the Sétif example (f = 0.387), what volumetric water content makes the air-filled porosity fall to 0.10?</summary><p>f<sub>a</sub> = f − θ = 0.10 ⇒ θ = 0.387 − 0.10 = 0.287, i.e. S = 0.287/0.387 ≈ 0.74. Above this water content aeration becomes limiting.</p></details>
+<details class="self-check"><summary>5. Why can compaction ruin drainage while total porosity falls only slightly?</summary><p>Compaction collapses the largest, weakest pores (macropores between aggregates) first, while the fine pores inside aggregates survive. Total porosity falls modestly, but the pores that drain water, carry air and guide roots are lost.</p></details>
 
 <h2>📚 References</h2>
 
@@ -329,10 +364,11 @@
 <p>Hamza, M. A., &amp; Anderson, W. K. (2005). Soil compaction in cropping systems: A review of the nature, causes and possible solutions. <em>Soil and Tillage Research</em>, <em>82</em>(2), 121–145. https://doi.org/10.1016/j.still.2004.08.009</p>
 <p>Helliwell, J. R., Sturrock, C. J., Grayling, K. M., Tracy, S. R., Flavel, R. J., Young, I. M., ... &amp; Mooney, S. J. (2013). Applications of X-ray computed tomography for examining biophysical interactions and structural development in soil systems: A review. <em>European Journal of Soil Science</em>, <em>64</em>(3), 279–297.</p>
 <p>Hillel, D. (2004). <em>Introduction to environmental soil physics</em>. Academic Press.</p>
-<p>Horn, R., Domżżał, H., Słowińska-Jurkiewicz, A., &amp; van Ouwerkerk, C. (2003). Soil compaction processes and their effects on the structure of arable soils and the environment. <em>Soil and Tillage Research</em>, <em>73</em>(1–2), 29–38.</p>
+<p>Horn, R., Domżał, H., Słowińska-Jurkiewicz, A., &amp; van Ouwerkerk, C. (1995). Soil compaction processes and their effects on the structure of arable soils and the environment. <em>Soil and Tillage Research</em>, <em>35</em>(1–2), 23–36.</p>
 <p>Jarvis, N. J. (2007). A review of non-equilibrium water flow and solute transport in soil macropores: Principles, controlling factors and consequences for water quality. <em>European Journal of Soil Science</em>, <em>58</em>(3), 523–546.</p>
 <p>Jury, W. A., &amp; Horton, R. (2004). <em>Soil physics</em> (6th ed.). John Wiley &amp; Sons.</p>
 <p>Lambe, T. W., &amp; Whitman, R. V. (1969). <em>Soil mechanics</em>. John Wiley &amp; Sons.</p>
 <p>Oades, J. M. (1993). The role of biology in the formation, stabilization and degradation of soil structure. <em>Geoderma</em>, <em>56</em>(1–4), 377–400.</p>
 <p>Rawls, W. J., Pachepsky, Y. A., Ritchie, J. C., Sobecki, T. M., &amp; Bloodworth, H. (2003). Effect of soil organic carbon on soil water retention. <em>Geoderma</em>, <em>116</em>(1–2), 61–76.</p>
-<p>Reichert, J. M., Suzuki, L. E. A. S., Reinert, D. J., Horn, R., &amp; Håkansson, I. (2009). Reference bulk density and critical degree-of-compactness for no-till crop production in subtropical highly weathered soils. <em>Soil and Tillage Research</em>, <em>102</em>(2), 242–254.</p>
+<p>Soil Science Society of America. (2008). <em>Glossary of soil science terms 2008</em>. Soil Science Society of America.</p>
+<p>USDA-NRCS. (2008). <em>Soil quality indicators: Bulk density</em> [Fact sheet]. USDA Natural Resources Conservation Service.</p>

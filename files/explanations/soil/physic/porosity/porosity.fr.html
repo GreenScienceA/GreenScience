@@ -2,11 +2,25 @@
 
 <p>En 1856, un ingénieur hydraulicien français nommé <strong>Henry Darcy</strong> remplit des colonnes verticales de sable dans la ville de Dijon et y versa de l'eau. Il mesura le débit, la pression de l'eau aux deux extrémités et les dimensions de la colonne — puis dériva ce que nous appelons aujourd'hui la <strong>loi de Darcy</strong>, l'équation fondatrice de l'hydrologie des eaux souterraines. Mais voici ce que Darcy comprit intuitivement et que des générations de pédologues passeraient les 170 années suivantes à quantifier : <em>l'eau ne s'écoule pas à travers les particules solides — elle s'écoule à travers les espaces entre elles</em>. Ces espaces — les pores — sont le sujet de cette explication (Darcy, 1856 ; Hillel, 2004).</p>
 
-<p>La porosité du sol n'est pas simplement un nombre dans une équation de manuel. C'est le <strong>plan architectural du monde souterrain</strong> — le réseau tridimensionnel de vides, canaux, fissures et cavités qui détermine si un sol peut respirer, boire, drainer, soutenir les racines, abriter les micro-organismes, filtrer les polluants et stocker le carbone. Un sol sans porosité adéquate est biologiquement mort — une dalle compactée de particules minérales à travers laquelle ni l'eau, ni l'air, ni la vie ne peuvent passer. Un sol avec une porosité bien structurée est l'un des systèmes physiques les plus sophistiqués de la planète — un milieu poreux vivant, auto-organisé, structuré hiérarchiquement, qui rivalise en complexité avec le poumon humain dans sa capacité à échanger des gaz et des fluides à travers de vastes surfaces internes (Hillel, 2004 ; Jury &amp; Horton, 2004).</p>
+<p>La porosité du sol n'est pas simplement un nombre dans une équation de manuel. C'est le <strong>plan architectural du monde souterrain</strong> — le réseau tridimensionnel de vides, canaux, fissures et cavités qui détermine si un sol peut respirer, boire, drainer, soutenir les racines, abriter les micro-organismes, filtrer les polluants et stocker le carbone. Un sol sans porosité adéquate est un habitat pauvre — une masse compactée dans laquelle l'eau, l'air et les racines circulent difficilement. Un sol à porosité bien structurée est un milieu poreux auto-organisé, structuré hiérarchiquement, qui échange gaz et eau à travers une très grande surface interne (Hillel, 2004 ; Jury &amp; Horton, 2004).</p>
 
 <p>Cette explication vous emmène de la définition fondamentale de la porosité à travers sa formulation mathématique, sa classification par taille de pores, sa relation avec la rétention d'eau et l'aération, les facteurs qui la contrôlent, les méthodes utilisées pour la mesurer et son comportement à travers différents types de sols — le tout fondé sur la littérature académique et illustré par un exemple résolu d'un champ de blé à Sétif, en Algérie.</p>
 
 <blockquote>💡 <strong>Le principe de la porosité :</strong> Le sol n'est pas une masse solide — c'est un milieu poreux dans lequel les vides sont aussi importants que les particules. Le volume total d'un sol est partagé entre la matrice solide et l'espace poral, et c'est l'<em>espace poral</em> — son volume total, la distribution de ses tailles, sa connectivité et sa géométrie — qui gouverne virtuellement chaque processus physique, chimique et biologique qui se produit dans le profil du sol (Brady &amp; Weil, 2017).</blockquote>
+
+<div class="lesson-objectives">
+<h3>🎯 Objectifs d'apprentissage</h3>
+<p>À la fin de cette leçon, vous serez capable de :</p>
+<ul>
+<li>Définir la porosité totale, la porosité d'aération et la porosité drainable, et les calculer à partir d'un prélèvement au cylindre.</li>
+<li>Classer les pores par taille (macro-, méso-, micro-, ultramicro-, cryptopores) et par origine (texturale, structurale, biopores).</li>
+<li>Calculer le potentiel matriciel auquel se vide un pore de diamètre donné, avec l'équation capillaire d = 4γcosα/|ψ|.</li>
+<li>Expliquer quelles classes de pores contiennent l'eau disponible et lesquelles assurent drainage et aération.</li>
+<li>Diagnostiquer un compactage à partir de la densité apparente et de la porosité d'aération, et proposer des remèdes pour les sols céréaliers algériens.</li>
+</ul>
+</div>
+
+<p><strong>Note sur les symboles.</strong> Ce thème note la porosité totale <strong>f</strong> et la porosité d'aération <strong>f<sub>a</sub></strong> ; le thème <strong>Relations masse-volume</strong> note les mêmes grandeurs <strong>P</strong> et <strong>F<sub>a</sub></strong> (f ≡ P, f<sub>a</sub> ≡ F<sub>a</sub>). Les définitions et conversions de base (Partie I) y sont traitées plus en détail.</p>
 
 <hr>
 
@@ -16,13 +30,13 @@
 
 <p>La <strong>porosité totale</strong> est la fraction du volume total d'un sol occupée par l'espace poral — les vides entre les particules solides qui sont remplis soit d'eau soit d'air à un instant donné. Elle est définie par :</p>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(99,102,241,0.07); border-radius:8px;">
+<p class="formula">
   <strong>f = V<sub>p</sub> / V<sub>t</sub> = (V<sub>a</sub> + V<sub>w</sub>) / V<sub>t</sub></strong>
 </p>
 
 <p>Où V<sub>p</sub> est le volume poral, V<sub>t</sub> est le volume total du sol, V<sub>a</sub> est le volume d'air et V<sub>w</sub> est le volume d'eau. La porosité totale est sans dimension (m³/m³) et exprimée en fraction décimale (0–1) ou en pourcentage (0–100 %). Elle est plus couramment calculée à partir de la relation entre la densité apparente (ρ<sub>b</sub>) et la densité réelle (ρ<sub>s</sub>) :</p>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(99,102,241,0.07); border-radius:8px;">
+<p class="formula">
   <strong>f = 1 − (ρ<sub>b</sub> / ρ<sub>s</sub>)</strong>
 </p>
 
@@ -32,7 +46,7 @@
 
 <p>Alors que la porosité compare le volume poral au volume total, l'<strong>indice des vides</strong> compare le volume poral au volume des solides :</p>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(99,102,241,0.07); border-radius:8px;">
+<p class="formula">
   <strong>e = V<sub>p</sub> / V<sub>s</sub> = f / (1 − f)</strong>
 </p>
 
@@ -57,22 +71,24 @@
 
 <p>La porosité totale seule indique combien d'espace vide existe, mais ne dit rien sur <em>ce que fait cet espace</em>. Un sol argileux et un sol sableux peuvent avoir la même porosité totale (disons 50 %) mais se comporter de façon complètement différente — l'argile retient l'eau tenacement dans de minuscules micropores tandis que le sable draine librement à travers de grands macropores. La <strong>distribution des tailles de pores</strong> est aussi importante que leur volume total (Hillel, 2004).</p>
 
-<p>Les systèmes de classification les plus influents ont été proposés par <strong>Brewer (1964)</strong> et affinés par <strong>Greenland (1977)</strong> :</p>
+<p>La classification par taille la plus utilisée dérive de <strong>Brewer (1964)</strong> et figure dans le glossaire de la SSSA (Soil Science Society of America, 2008) ; c'est celle qu'emploient tous les thèmes de physique du sol de ce site. Le potentiel matriciel auquel chaque classe se vide découle de l'équation capillaire d = 4γcosα/|ψ| (Partie VIII), soit d (µm) ≈ 291/|ψ| (kPa) pour l'eau à 20 °C (γ = 0,0728 N/m, α = 0) :</p>
 
 <table>
   <thead>
     <tr><th>Classe de pores</th><th>Diamètre équivalent</th><th>Terme de Brewer (1964)</th><th>Fonction</th><th>Potentiel matriciel de drainage</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Macropores</strong></td><td>&gt; 75 μm</td><td>Macropores</td><td>Drainage gravitaire rapide, flux préférentiel, pénétration racinaire, galeries de vers de terre, échanges gazeux</td><td>&gt; −0,5 kPa (drainés en quelques heures après la pluie)</td></tr>
-    <tr><td><strong>Mésopores</strong></td><td>30–75 μm</td><td>Mesopores</td><td>Drainage lent, stockage d'eau capillaire, eau disponible pour les plantes (l'essentiel de la « réserve utile »)</td><td>−0,5 à −6 kPa</td></tr>
-    <tr><td><strong>Micropores</strong></td><td>5–30 μm</td><td>Micropores</td><td>Rétention capillaire, eau accessible aux racines fines sous succion modérée</td><td>−6 à −80 kPa</td></tr>
-    <tr><td><strong>Ultramicropores</strong></td><td>0,1–5 μm</td><td>Ultramicropores</td><td>Eau fortement liée, encore partiellement accessible aux micro-organismes</td><td>−80 à −3 000 kPa</td></tr>
-    <tr><td><strong>Cryptopores</strong></td><td>&lt; 0,1 μm</td><td>Cryptopores</td><td>Eau hygroscopique — essentiellement indisponible pour les plantes ou les microbes ; retenue par adsorption moléculaire sur les surfaces des particules</td><td>&lt; −3 000 kPa (point de flétrissement permanent et au-delà)</td></tr>
+    <tr><td><strong>Macropores</strong></td><td>&gt; 75 μm</td><td>Macropores</td><td>Drainage gravitaire rapide, flux préférentiel, pénétration racinaire, galeries de vers de terre, échanges gazeux — vides bien avant la capacité au champ</td><td>&gt; −4 kPa (un pore de 75 µm se vide à ≈ −3,9 kPa)</td></tr>
+    <tr><td><strong>Mésopores</strong></td><td>30–75 μm</td><td>Mesopores</td><td>Drainage plus lent dans les heures ou jours suivant la pluie ; transmission de l'eau et aération. Ils sont vidés à la capacité au champ et contiennent donc peu d'eau disponible</td><td>−4 à −10 kPa</td></tr>
+    <tr><td><strong>Micropores</strong></td><td>5–30 μm</td><td>Micropores</td><td>Stockage capillaire : encore pleins à la capacité au champ (un pore de 9 µm se vide à −33 kPa) — partie haute de la réserve utile</td><td>−10 à −60 kPa</td></tr>
+    <tr><td><strong>Ultramicropores</strong></td><td>0,1–5 μm</td><td>Ultramicropores</td><td>Les pores de plus de ≈ 0,2 µm contiennent la partie basse de la réserve utile (ils se vident entre −60 et −1 500 kPa) ; les pores de 0,1–0,2 µm sont encore pleins au point de flétrissement (eau non disponible). Accessibles aux bactéries jusqu'à ≈ 0,2–1 µm</td><td>−60 à −3 000 kPa (0,2 µm ≈ −1 500 kPa, le point de flétrissement)</td></tr>
+    <tr><td><strong>Cryptopores</strong></td><td>&lt; 0,1 μm</td><td>Cryptopores</td><td>Eau non disponible pour les plantes et les microbes ; retenue par adsorption sur les surfaces des particules et dans les espaces interfoliaires des argiles</td><td>&lt; −3 000 kPa (bien au-delà du point de flétrissement)</td></tr>
   </tbody>
 </table>
 
-<blockquote>🧠 <strong>Le paradoxe de l'argile :</strong> Les sols argileux ont une <em>porosité totale plus élevée</em> (50–65 %) que les sols sableux (35–45 %), pourtant ils drainent mal et sont souvent engorgés. Pourquoi ? Parce que la porosité de l'argile est dominée par des <strong>micropores et cryptopores</strong> qui retiennent l'eau si fermement par les forces capillaires et d'adsorption que la gravité ne peut la drainer. Les sols sableux, malgré une porosité totale plus faible, possèdent des <strong>macropores</strong> qui drainent librement. <em>Ce n'est pas la quantité d'espace poral que vous avez, mais sa taille, qui détermine le comportement du sol</em> (Brady &amp; Weil, 2017).</blockquote>
+<p>En termes fonctionnels : les <strong>macro- et mésopores</strong> (&gt; 30 µm) assurent drainage et aération ; les <strong>micropores et les plus grands ultramicropores</strong> (≈ 0,2–30 µm) stockent l'eau disponible pour les plantes ; les <strong>pores de moins de ≈ 0,2 µm</strong> retiennent une eau que les plantes ne peuvent pas extraire.</p>
+
+<blockquote>🧠 <strong>Le paradoxe de l'argile :</strong> Les sols argileux ont une <em>porosité totale plus élevée</em> (50–65 %) que les sols sableux (35–45 %), pourtant ils drainent mal et sont souvent engorgés. Pourquoi ? Parce que la porosité de l'argile est dominée par des <strong>ultramicropores et cryptopores</strong> qui retiennent l'eau si fermement par les forces capillaires et d'adsorption que la gravité ne peut la drainer. Les sols sableux, malgré une porosité totale plus faible, possèdent des <strong>macropores</strong> qui drainent librement. <em>Ce n'est pas la quantité d'espace poral que vous avez, mais sa taille, qui détermine le comportement du sol</em> (Brady &amp; Weil, 2017).</blockquote>
 
 <h3>Classification des pores par origine</h3>
 
@@ -104,10 +120,10 @@
     <tr><th>État hydrique</th><th>Potentiel matriciel</th><th>Valeur pF</th><th>Taille de pores drainée</th><th>Signification</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Saturation</strong></td><td>0 kPa</td><td>0</td><td>Aucune (tous les pores remplis)</td><td>Tout l'espace poral occupé par l'eau — pas d'air — anaérobie</td></tr>
-    <tr><td><strong>Capacité au champ (CC)</strong></td><td>−10 à −33 kPa</td><td>2,0–2,5</td><td>Macropores drainés</td><td>Eau retenue après cessation du drainage libre (24–48h après saturation). Limite supérieure de l'eau disponible</td></tr>
-    <tr><td><strong>Point de flétrissement permanent (PFP)</strong></td><td>−1 500 kPa</td><td>4,2</td><td>Méso + micropores drainés</td><td>Eau retenue si fermement que les plantes ne peuvent l'extraire. Limite inférieure de l'eau disponible</td></tr>
-    <tr><td><strong>Sec à l'air</strong></td><td>−100 000 kPa</td><td>6,0</td><td>La plupart des pores drainés</td><td>Seule l'eau hygroscopique reste sur les surfaces des particules</td></tr>
+    <tr><td><strong>Saturation</strong></td><td>≈ 0 kPa</td><td>— (pF 0 = −0,1 kPa ; à 0 kPa le pF n'est pas défini)</td><td>Aucune (tous les pores remplis)</td><td>Tout l'espace poral occupé par l'eau — pas d'air — anaérobie</td></tr>
+    <tr><td><strong>Capacité au champ (CC)</strong></td><td>−10 à −33 kPa</td><td>2,0–2,5</td><td>Macro- et mésopores drainés (tous les pores &gt; ≈ 30 µm à −10 kPa, &gt; ≈ 9 µm à −33 kPa)</td><td>Eau retenue après cessation du drainage libre (24–48h après saturation). Limite supérieure de l'eau disponible</td></tr>
+    <tr><td><strong>Point de flétrissement permanent (PFP)</strong></td><td>−1 500 kPa</td><td>4,2</td><td>Tous les pores &gt; ≈ 0,2 µm drainés (macro-, méso-, micropores et la plupart des ultramicropores)</td><td>Eau retenue si fermement que les plantes ne peuvent l'extraire. Limite inférieure de l'eau disponible</td></tr>
+    <tr><td><strong>Sec à l'air</strong></td><td>−100 000 kPa</td><td>6,0</td><td>Pores &gt; ≈ 3 nm drainés ; seuls subsistent des films adsorbés</td><td>Seule l'eau hygroscopique reste sur les surfaces des particules</td></tr>
     <tr><td><strong>Sec à l'étuve</strong></td><td>−1 000 000 kPa</td><td>7,0</td><td>Tous les pores drainés</td><td>Toute l'eau éliminée (105°C pendant 24h) — référence pour la masse sèche</td></tr>
   </tbody>
 </table>
@@ -116,7 +132,7 @@
 
 <p>La <strong>réserve utile</strong> — le volume d'eau stocké entre la capacité au champ et le point de flétrissement permanent — est la propriété agronomique la plus importante dérivée de la distribution des tailles de pores :</p>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(34,197,94,0.07); border-radius:8px;">
+<p class="formula">
   <strong>RU = θ<sub>CC</sub> − θ<sub>PFP</sub></strong>
 </p>
 
@@ -128,12 +144,13 @@
     <tr><td>Sable</td><td>38–42</td><td>10–15</td><td>4–6</td><td>6–9</td><td>60–90</td></tr>
     <tr><td>Sable limoneux</td><td>40–47</td><td>18–25</td><td>8–12</td><td>10–13</td><td>100–130</td></tr>
     <tr><td>Limon</td><td>43–50</td><td>25–32</td><td>10–15</td><td>15–17</td><td>150–170</td></tr>
+    <tr><td>Limon fin (silt loam)</td><td>45–55</td><td>30–38</td><td>10–14</td><td>20–24</td><td>200–240</td></tr>
     <tr><td>Limon argileux</td><td>47–55</td><td>30–38</td><td>16–22</td><td>14–16</td><td>140–160</td></tr>
     <tr><td>Argile</td><td>50–65</td><td>35–45</td><td>22–30</td><td>13–15</td><td>130–150</td></tr>
   </tbody>
 </table>
 
-<p>Notez l'observation cruciale : les <strong>sols limoneux</strong> — la texture agricole idéale — maximisent l'eau disponible pour les plantes car ils possèdent un équilibre optimal de macropores (pour le drainage et l'aération), de mésopores (pour le stockage d'eau) et de micropores (pour l'accès des racines fines). Les argiles pures, malgré leur porosité totale élevée, retiennent une grande partie de leur eau trop fermement pour l'extraction végétale (Hillel, 2004 ; Brady &amp; Weil, 2017).</p>
+<p>Notez l'observation cruciale : les <strong>limons fins (silt loams)</strong> stockent le plus d'eau disponible, suivis de près par les limons et les autres textures moyennes. Ils contiennent un grand volume de pores entre ≈ 0,2 et 30 µm (micropores et grands ultramicropores), encore pleins à la capacité au champ mais vidés avant le point de flétrissement, tandis que leurs macro- et mésopores assurent drainage et aération. Les sables ont trop peu de pores fins ; les argiles pures, malgré leur porosité totale élevée, retiennent une grande partie de leur eau dans des pores de moins de 0,2 µm, trop fermement pour l'extraction végétale (Hillel, 2004 ; Brady &amp; Weil, 2017). Le même classement est utilisé dans les thèmes Texture et Eau du sol.</p>
 
 <hr>
 
@@ -141,11 +158,11 @@
 
 <p>La <strong>porosité remplie d'air (f<sub>a</sub>)</strong> — la fraction du volume total du sol occupée par l'air — est la variable critique contrôlant si les organismes du sol (racines, microbes aérobies) peuvent obtenir l'oxygène nécessaire à leur respiration :</p>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(239,68,68,0.07); border-radius:8px;">
+<p class="formula">
   <strong>f<sub>a</sub> = f − θ = V<sub>a</sub> / V<sub>t</sub></strong>
 </p>
 
-<blockquote>⚠️ <strong>La règle des 10 % :</strong> Quand la porosité remplie d'air descend en dessous d'environ <strong>0,10 (10 % du volume total)</strong>, la diffusion d'oxygène dans le sol devient insuffisante pour la respiration aérobie. Les racines entrent en <strong>anaérobiose</strong> — elles passent du métabolisme aérobie au métabolisme anaérobie, qui produit de l'éthanol et de l'acide lactique, inhibe l'absorption des nutriments et mène rapidement à la mort cellulaire. La plupart des espèces cultivées ne peuvent survivre à des périodes prolongées avec f<sub>a</sub> &lt; 10 %. C'est la raison fondamentale pour laquelle le drainage et le compactage du sol importent en agriculture — tous deux contrôlent l'équilibre entre la porosité remplie d'eau et celle remplie d'air (Glinski &amp; Stepniewski, 1985 ; Hillel, 2004).</blockquote>
+<blockquote>⚠️ <strong>La règle des 10 % :</strong> Quand la porosité remplie d'air descend en dessous d'environ <strong>0,10 (10 % du volume total)</strong>, la diffusion d'oxygène dans le sol devient insuffisante pour la respiration aérobie. Les racines entrent en <strong>anaérobiose</strong> — elles passent du métabolisme aérobie au métabolisme anaérobie, qui produit de l'éthanol et de l'acide lactique, inhibe l'absorption des nutriments et peut conduire à la mort des apex racinaires. La plupart des espèces cultivées ne peuvent survivre à des périodes prolongées avec f<sub>a</sub> &lt; 10 %. C'est la raison fondamentale pour laquelle le drainage et le compactage du sol importent en agriculture — tous deux contrôlent l'équilibre entre la porosité remplie d'eau et celle remplie d'air (Glinski &amp; Stepniewski, 1985 ; Hillel, 2004).</blockquote>
 
 <p>La composition de l'atmosphère du sol diffère significativement de l'air atmosphérique en raison de la respiration racinaire et microbienne au sein du réseau poral :</p>
 
@@ -167,10 +184,10 @@
 
 <h3>A. Porosité effective (ou fonctionnelle)</h3>
 
-<p>Tout l'espace poral ne participe pas également à la transmission de l'eau. La <strong>porosité effective (f<sub>e</sub>)</strong> — également appelée porosité cinématique ou drainable — est la fraction de la porosité totale à travers laquelle l'eau s'écoule réellement sous l'effet de la gravité. Elle exclut les pores en cul-de-sac, les vides isolés et l'eau retenue par les forces capillaires dans les micropores. Pour les sols sableux, la porosité effective approche la porosité totale. Pour les sols argileux, la porosité effective peut n'être que de 1–5 % même quand la porosité totale dépasse 50 % (Fetter, 2001).</p>
+<p>Tout l'espace poral ne participe pas également à la transmission de l'eau. La <strong>porosité effective (f<sub>e</sub>)</strong> — également appelée porosité cinématique ou drainable — est la fraction de la porosité totale à travers laquelle l'eau s'écoule et se draine réellement sous l'effet de la gravité. Elle exclut les pores en cul-de-sac, les vides isolés et l'eau encore retenue par les forces capillaires à la capacité au champ. Pour les sols sableux, la porosité effective approche la porosité totale. Pour les sols argileux, la porosité effective peut n'être que de 1–5 % même quand la porosité totale dépasse 50 % (Fetter, 2001).</p>
 
-<p style="text-align:center; font-size:1.15em; padding:14px; background:rgba(99,102,241,0.07); border-radius:8px;">
-  <strong>f<sub>e</sub> = f − θ<sub>résiduelle</sub></strong> (où θ<sub>résiduelle</sub> est l'eau retenue à des potentiels matriciels très bas)
+<p class="formula">
+  <strong>f<sub>e</sub> ≈ f − θ<sub>CC</sub></strong> (porosité drainable ; θ<sub>CC</sub> = teneur en eau à la capacité au champ)
 </p>
 
 <table>
@@ -196,7 +213,7 @@
 
 <h2>🌾 Partie VI — Exemple résolu : Un champ de blé à Sétif, Algérie</h2>
 
-<p>Considérons un champ de blé pluvial sur les Hauts Plateaux semi-arides de Sétif (altitude ~1 100 m, pluviométrie annuelle ~400 mm, sol calcaire sur marne miocène). Une carotte de sol est extraite de l'horizon Ap (0–25 cm) à l'aide d'un cylindre Kopecky standard de 100 cm³. L'analyse en laboratoire donne :</p>
+<p>Considérons un champ de blé pluvial sur les Hauts Plateaux semi-arides de Sétif (altitude ~1 100 m, pluviométrie annuelle ~400 mm, sol calcaire sur marne miocène). Une carotte de sol est extraite de l'horizon Ap (0–25 cm) à l'aide d'un cylindre Kopecky standard de 100 cm³. L'analyse en laboratoire donne (données fictives) :</p>
 
 <table>
   <thead>
@@ -207,6 +224,7 @@
     <tr><td>Masse sèche à l'étuve (105°C, 24h)</td><td>162,5 g</td></tr>
     <tr><td>Volume du cylindre (V<sub>t</sub>)</td><td>100,0 cm³</td></tr>
     <tr><td>Densité réelle (ρ<sub>s</sub>)</td><td>2,65 g/cm³ (supposée, sol minéral calcaire)</td></tr>
+    <tr><td>Texture (analyse granulométrique)</td><td>Limon argileux fin (silty clay loam : 15 % sable, 53 % limon, 32 % argile)</td></tr>
   </tbody>
 </table>
 
@@ -222,7 +240,7 @@
 
 <p><strong>Étape 6 — Degré de saturation :</strong> S = θ / f = 0,225 / 0,387 = <strong>0,581 (58,1 %)</strong></p>
 
-<blockquote>🌾 <strong>Interprétation diagnostique :</strong> Ce sol de Sétif a une densité apparente de 1,625 g/cm³ — au-dessus du <strong>seuil de 1,55 g/cm³ limitant la croissance racinaire</strong> pour un limon argilo-silteux (Reichert et al., 2003). La porosité totale de seulement 38,7 % est faible, indiquant un compactage dû à la monoculture céréalière répétée et au passage des machines. La porosité remplie d'air à 16,2 % est au-dessus du seuil critique de 10 %, mais de justesse — après la prochaine pluie significative, elle pourrait descendre sous 10 %, induisant une anaérobiose temporaire. L'agriculteur devrait envisager un <strong>sous-solage</strong> pour briser la semelle de labour, des <strong>cultures de couverture</strong> à enracinement profond avec des légumineuses (ex. <em>Vicia faba</em>) pour créer des biopores, et un <strong>apport de matière organique</strong> (compost ou fumier à 5–10 t/ha) pour améliorer la stabilité des agrégats et reconstruire la porosité structurale. Dans les conditions semi-arides de l'Algérie, le travail du sol conservatoire (semis direct ou travail minimal) préserverait en outre l'humidité du sol dans le réseau macroporal pendant la période critique de croissance printanière.</blockquote>
+<blockquote>🌾 <strong>Interprétation diagnostique :</strong> Ce sol de Sétif a une densité apparente de 1,625 g/cm³. Pour les limons fins et limons argileux fins, le guide de l'USDA-NRCS considère comme idéales les densités apparentes inférieures à 1,40 g/cm³, des valeurs d'environ <strong>1,55 g/cm³ comme susceptibles d'affecter la croissance racinaire</strong> et celles de plus de 1,65 g/cm³ comme la restreignant (USDA-NRCS, 2008) : ce sol est proche de la zone restrictive. La porosité totale de seulement 38,7 % est faible, indiquant un compactage dû à la monoculture céréalière répétée et au passage des machines. La porosité remplie d'air de 16,2 % est environ 6 points au-dessus du seuil critique de 10 % : θ devrait dépasser 0,387 − 0,10 = 0,287 (S ≈ 0,74) pour que l'aération devienne limitante — ce qui peut arriver pendant quelques jours après une forte pluie dans un sol aussi peu poreux. L'agriculteur devrait envisager un <strong>sous-solage</strong> pour briser la semelle de labour, des <strong>cultures de couverture</strong> à enracinement profond avec des légumineuses (ex. <em>Vicia faba</em>) pour créer des biopores, et un <strong>apport de matière organique</strong> (compost ou fumier à 5–10 t/ha) pour améliorer la stabilité des agrégats et reconstruire la porosité structurale. Dans les conditions semi-arides de l'Algérie, le travail du sol conservatoire (semis direct ou travail minimal) conserverait en outre l'humidité du sol (les résidus réduisent l'évaporation) et maintiendrait ouverts des biopores continus favorables à l'infiltration pendant la période critique de croissance printanière.</blockquote>
 
 <hr>
 
@@ -237,9 +255,9 @@
   <tbody>
     <tr><td><strong>1. Texture</strong></td><td>La taille des particules détermine la géométrie d'empilement. Des particules uniformes (bien triées) créent plus d'espace poral que des tailles mélangées (mal triées), où les petites particules comblent les vides entre les grandes.</td><td>Sols argileux : f totale élevée (50–65 %) mais principalement des micropores. Sols sableux : f totale plus faible (35–45 %) mais dominée par les macropores. Limoneux : f totale intermédiaire avec une distribution de tailles équilibrée.</td></tr>
     <tr><td><strong>2. Structure</strong></td><td>L'agrégation crée des macropores inter-agrégats en plus des micropores intra-agrégats — un <strong>système poral bimodal</strong>. Les sols bien structurés ont une porosité fonctionnelle plus élevée que les sols sans structure de même texture.</td><td>Structure grumeleuse (horizon A) : porosité maximale. Prismatique/colonnaire (horizon B) : porosité modérée avec fissures verticales. Massive (compactée) : porosité minimale — perte des vides inter-agrégats.</td></tr>
-    <tr><td><strong>3. Matière organique</strong></td><td>La matière organique favorise l'agrégation (par les polysaccharides et les hyphes fongiques), réduit la densité apparente (densité MO : 1,0–1,4 g/cm³ vs minérale : 2,65 g/cm³), et nourrit la faune du sol qui crée des biopores.</td><td>Chaque augmentation de 1 % de carbone organique peut réduire ρ<sub>b</sub> de 0,05–0,10 g/cm³ et augmenter la porosité totale de 2–4 % (Rawls et al., 2003).</td></tr>
-    <tr><td><strong>4. Compactage</strong></td><td>La contrainte mécanique externe (machines, bétail, outils de travail du sol) <strong>détruit d'abord les macropores</strong> — les pores les plus grands et les plus fonctionnellement importants s'effondrent avant que les micropores ne soient affectés. Le compactage augmente ρ<sub>b</sub> et réduit f, f<sub>a</sub> et la conductivité hydraulique.</td><td>Hamza &amp; Anderson (2005) ont documenté qu'une machinerie agricole lourde (charge par essieu &gt; 10 t) peut augmenter ρ<sub>b</sub> de 1,3 à 1,7 g/cm³ en un seul passage sur sol humide — réduisant la porosité de 51 % à 36 % et détruisant effectivement tous les macropores dans la zone de trafic.</td></tr>
-    <tr><td><strong>5. Activité biologique</strong></td><td>Les vers de terre (<em>Lumbricus terrestris</em>) créent des macropores verticaux (2–8 mm) qui persistent des années. Les racines laissent des canaux après décomposition. Les termites et les fourmis créent des systèmes complexes de galeries.</td><td>Edwards &amp; Bohlen (1996) ont montré que les sols colonisés par les vers de terre peuvent avoir une macroporosité 50–100 % supérieure à celle des sols sans vers de même texture. Un seul individu de <em>L. terrestris</em> peut créer 7–9 mètres de galerie par an.</td></tr>
+    <tr><td><strong>3. Matière organique</strong></td><td>La matière organique favorise l'agrégation (par les polysaccharides et les hyphes fongiques), réduit la densité apparente (densité MO : 1,0–1,4 g/cm³ vs minérale : 2,65 g/cm³), et nourrit la faune du sol qui crée des biopores.</td><td>Plus de carbone organique signifie en général une ρ<sub>b</sub> plus faible, une porosité et une rétention en eau plus élevées ; l'ampleur de l'effet dépend de la texture et de la teneur initiale en carbone (Rawls et al., 2003).</td></tr>
+    <tr><td><strong>4. Compactage</strong></td><td>La contrainte mécanique externe (machines, bétail, outils de travail du sol) <strong>détruit d'abord les macropores</strong> — les pores les plus grands et les plus fonctionnellement importants s'effondrent avant que les micropores ne soient affectés. Le compactage augmente ρ<sub>b</sub> et réduit f, f<sub>a</sub> et la conductivité hydraulique.</td><td>Sous le passage répété d'engins lourds sur sol humide, ρ<sub>b</sub> dans les traces de roues peut atteindre 1,6–1,7 g/cm³ (Hamza &amp; Anderson, 2005). Une hausse de 1,3 à 1,7 g/cm³ réduirait la porosité de 51 % à 36 % et éliminerait la plupart des macropores dans la zone de trafic.</td></tr>
+    <tr><td><strong>5. Activité biologique</strong></td><td>Les vers de terre (<em>Lumbricus terrestris</em>) créent des macropores verticaux (2–8 mm) qui persistent des années. Les racines laissent des canaux après décomposition. Les termites et les fourmis créent des systèmes complexes de galeries.</td><td>Edwards &amp; Bohlen (1996) décrivent comment l'activité fouisseuse des vers de terre augmente la macroporosité et l'infiltration par rapport aux sols sans vers de même texture ; les espèces anéciques comme <em>L. terrestris</em> creusent des galeries verticales durables.</td></tr>
     <tr><td><strong>6. Profondeur</strong></td><td>La porosité diminue généralement avec la profondeur en raison de : la pression de surcharge (augmentation de ρ<sub>b</sub>), la diminution de la matière organique, la réduction de l'activité biologique, et l'accumulation illuviale d'argile dans l'horizon B.</td><td>Profil typique : horizon O/A (porosité 50–70 %) → horizon B (35–50 %) → horizon C (30–45 %) → interface avec la roche mère.</td></tr>
   </tbody>
 </table>
@@ -265,11 +283,11 @@
 
 <h2>🚜 Partie IX — Le compactage : Le destructeur silencieux des macropores</h2>
 
-<p>Le compactage du sol est la <strong>forme de dégradation physique du sol la plus répandue au monde</strong> — affectant environ 68 millions d'hectares rien qu'en Europe (Hamza &amp; Anderson, 2005). Son effet sur la porosité est spécifique et dévastateur : le compactage détruit préférentiellement les macropores tout en laissant les micropores largement intacts.</p>
+<p>Le compactage du sol est <strong>l'une des formes de dégradation physique du sol les plus répandues au monde</strong> — le seul compactage dû aux engins a été estimé à environ 68 millions d'hectares à l'échelle mondiale (chiffre rapporté par Hamza &amp; Anderson, 2005). Son effet sur la porosité est spécifique et dévastateur : le compactage détruit préférentiellement les macropores tout en laissant les micropores largement intacts.</p>
 
-<p>Considérez ce qui se passe lorsqu'une moissonneuse-batteuse de 15 tonnes roule sur un champ humide : la pression de contact au sol (100–400 kPa selon la configuration des pneus) dépasse la contrainte de précompression du sol, et le sol se déforme plastiquement. Les grands pores inter-agrégats — les macropores qui assurent le drainage, l'aération et les passages racinaires — sont les premiers à s'effondrer car ce sont les éléments structuraux les plus faibles. Les micropores au sein des agrégats, protégés par la rigidité des contacts particule-particule, survivent largement intacts. Le résultat est un sol avec une <em>porosité totale similaire</em> mais une <strong>distribution des tailles de pores radicalement altérée</strong> : les capacités de drainage, d'aération et de pénétration racinaire sont détruites même si la porosité totale n'a diminué que modestement (Horn et al., 2003).</p>
+<p>Considérez ce qui se passe lorsqu'une moissonneuse-batteuse de 15 tonnes roule sur un champ humide : la pression de contact au sol (100–400 kPa selon la configuration des pneus) dépasse la contrainte de précompression du sol, et le sol se déforme plastiquement. Les grands pores inter-agrégats — les macropores qui assurent le drainage, l'aération et les passages racinaires — sont les premiers à s'effondrer car ce sont les éléments structuraux les plus faibles. Les micropores au sein des agrégats, protégés par la rigidité des contacts particule-particule, survivent largement intacts. Le résultat est un sol avec une <em>porosité totale similaire</em> mais une <strong>distribution des tailles de pores radicalement altérée</strong> : les capacités de drainage, d'aération et de pénétration racinaire sont détruites même si la porosité totale n'a diminué que modestement (Horn et al., 1995).</p>
 
-<p>Dans le contexte algérien, c'est un problème critique : les zones céréalières semi-arides des Hauts Plateaux (Sétif, Tiaret, Sidi Bel Abbès) sont de plus en plus mécanisées avec des moissonneuses-batteuses lourdes qui opèrent sur des sols proches de la capacité au champ — exactement la teneur en eau à laquelle les dommages de compactage sont maximisés.</p>
+<p>Dans le contexte algérien, c'est un problème critique : les zones céréalières semi-arides des Hauts Plateaux (Sétif, Tiaret, Sidi Bel Abbès) sont de plus en plus mécanisées, et le travail du sol ou la récolte sur des sols humides — proches de la teneur en eau à laquelle les sols se compactent le plus facilement — causent des dommages durables.</p>
 
 <hr>
 
@@ -290,13 +308,23 @@
 
 <hr>
 
+<h2>🇩🇿 Contexte algérien</h2>
+
+<p><strong>Compactage dans la ceinture céréalière.</strong> Sur les Hauts Plateaux (Sétif, Tiaret, Sidi Bel Abbès), les sols calcaires argileux sont travaillés et récoltés avec des engins lourds, souvent encore humides. Le résultat — densité apparente élevée, faible porosité d'aération, semelles de labour — est la situation de l'exemple résolu ci-dessus. Le sous-solage en conditions sèches, le semis direct et le maintien des chaumes visent à restaurer la macroporosité.</p>
+
+<p><strong>Croûtes calcaires et gypseuses.</strong> Dans la steppe et sur les marges sahariennes, les horizons calciques, pétrocalciques et gypseux ont une porosité très faible et peu de pores continus ; ils arrêtent racines et eau à faible profondeur. Les briser mécaniquement coûte cher : la stratégie habituelle est de valoriser le sol superficiel (parcours, espèces adaptées).</p>
+
+<p><strong>Argiles gonflantes et oasis.</strong> Dans les Vertisols des plaines (Chélif, région de Constantine), la porosité change avec la saison : les fentes s'ouvrent en été et servent de macropores temporaires aux premières pluies d'automne. Dans les sols oasiens, sableux et souvent salés, les gros pores se drainent vite : l'irrigation doit être fréquente, et le lessivage des sels dépend d'un réseau de drainage fonctionnel.</p>
+
+<hr>
+
 <h2>⚠️ Idées fausses courantes</h2>
 
-<p><strong>1. « Plus de porosité = meilleur sol. »</strong> Faux. Une argile engorgée d'eau à 60 % de porosité est agronomiquement pire qu'un limon bien drainé à 48 %. Ce qui compte est la <em>distribution des tailles</em> et la <em>connectivité</em> des pores, pas seulement leur volume total. Un sol a besoin de macropores pour le drainage et l'aération, de mésopores pour le stockage d'eau disponible, et de micropores pour la rétention capillaire — l'<em>équilibre</em> est tout (Hillel, 2004).</p>
+<p><strong>1. « Plus de porosité = meilleur sol. »</strong> Faux. Une argile engorgée d'eau à 60 % de porosité est agronomiquement pire qu'un limon bien drainé à 48 %. Ce qui compte est la <em>distribution des tailles</em> et la <em>connectivité</em> des pores, pas seulement leur volume total. Un sol a besoin de macro- et mésopores pour le drainage et l'aération, et de micropores et grands ultramicropores (≈ 0,2–30 µm) pour stocker l'eau disponible — l'<em>équilibre</em> est tout (Hillel, 2004).</p>
 
 <p><strong>2. « Les sols sableux sont plus poreux que les sols argileux. »</strong> C'est l'inverse pour la porosité totale — les argiles (50–65 %) dépassent les sables (35–45 %). Mais les sables ont une <em>macroporosité</em> et une <em>porosité effective</em> plus élevées, ce qui explique leur meilleur drainage. La confusion provient de l'amalgame entre porosité totale et macroporosité (Brady &amp; Weil, 2017).</p>
 
-<p><strong>3. « Le compactage réduit simplement la porosité totale. »</strong> L'effet le plus dommageable du compactage n'est pas la réduction de la porosité totale (qui peut être modeste — de 50 % à 42 %) mais la <strong>destruction sélective des macropores</strong>. Un sol peut perdre l'intégralité de son réseau macroporal — et donc sa capacité de drainage, d'aération et de pénétration racinaire — tout en conservant l'essentiel de sa porosité totale dans des micropores fonctionnellement inutiles pour ces processus (Horn et al., 2003).</p>
+<p><strong>3. « Le compactage réduit simplement la porosité totale. »</strong> L'effet le plus dommageable du compactage n'est pas la réduction de la porosité totale (qui peut être modeste — de 50 % à 42 %) mais la <strong>destruction sélective des macropores</strong>. Un sol peut perdre l'intégralité de son réseau macroporal — et donc sa capacité de drainage, d'aération et de pénétration racinaire — tout en conservant l'essentiel de sa porosité totale dans des pores fins fonctionnellement inutiles pour ces processus (Horn et al., 1995).</p>
 
 <p><strong>4. « La porosité est une propriété fixe du sol. »</strong> Seule la porosité texturale est relativement fixe. La porosité structurale et les biopores changent avec les saisons (cycles humectation-dessiccation, gel-dégel), la gestion (labour, compactage, cultures de couverture) et l'activité biologique (vers de terre, croissance racinaire). La porosité est dynamique — une propriété vivante d'un système vivant (Dexter, 2004).</p>
 
@@ -310,9 +338,16 @@
 
 <p>La porosité du sol n'est pas un simple nombre — c'est une <strong>architecture</strong>. Des colonnes de sable de Darcy en 1856 à la tomographie synchrotron moderne à rayons X qui image les pores individuels en trois dimensions à la résolution micrométrique, la science de la porosité du sol a révélé que les vides entre les particules sont aussi importants que les particules elles-mêmes. La porosité totale (f = 1 − ρ<sub>b</sub>/ρ<sub>s</sub>) fournit la quantification globale, mais c'est la <strong>distribution des tailles de pores</strong> — des macropores (&gt; 75 μm) qui drainent librement et échangent les gaz aux cryptopores (&lt; 0,1 μm) qui retiennent l'eau par adsorption moléculaire — qui détermine chaque propriété fonctionnelle du sol : drainage, aération, rétention d'eau, eau disponible pour les plantes, pénétration racinaire, habitat microbien, transport de solutés et stockage de carbone.</p>
 
-<p>Les implications agricoles sont directes et urgentes : le compactage détruit les macropores, la matière organique les construit, l'activité biologique les crée, et le travail du sol inapproprié les perturbe. Dans les zones céréalières semi-arides de l'Algérie — où chaque millimètre de pluie stockée détermine la différence entre une récolte viable et une saison perdue — comprendre et gérer la porosité du sol n'est pas un luxe académique. C'est une compétence de survie.</p>
+<p>Les implications agricoles sont directes et urgentes : le compactage détruit les macropores, la matière organique les construit, l'activité biologique les crée, et le travail du sol inapproprié les perturbe. Dans les zones céréalières semi-arides de l'Algérie — où chaque millimètre de pluie stockée détermine la différence entre une récolte viable et une saison perdue — comprendre et gérer la porosité du sol est une nécessité pratique, non un luxe académique.</p>
 
 <hr>
+
+<h2>✏️ Auto-évaluation</h2>
+<details class="self-check"><summary>1. Un sol a ρ<sub>b</sub> = 1,45 g/cm³ et ρ<sub>s</sub> = 2,65 g/cm³. Calculez sa porosité totale et son indice des vides.</summary><p>f = 1 − 1,45/2,65 = 0,453 (45,3 %) ; e = f/(1 − f) = 0,453/0,547 = 0,83 (ou e = 2,65/1,45 − 1 = 0,83).</p></details>
+<details class="self-check"><summary>2. À quel potentiel matriciel se vide un pore de 30 µm ? Et un pore de 0,2 µm ?</summary><p>|ψ| = 4γcosα/d = 4 × 0,0728 / (30×10⁻⁶ m) ≈ 9 700 Pa → ψ ≈ −9,7 kPa (proche de la capacité au champ, −10 kPa). Pour 0,2 µm : |ψ| ≈ 4 × 0,0728 / (0,2×10⁻⁶) ≈ 1,46 MPa → ψ ≈ −1 500 kPa, le point de flétrissement.</p></details>
+<details class="self-check"><summary>3. Quelles classes de pores contiennent la réserve utile, et pourquoi pas les mésopores ?</summary><p>Les micropores (5–30 µm) et les ultramicropores de plus de ≈ 0,2 µm : ils sont encore pleins à la capacité au champ mais vides avant −1 500 kPa. Les mésopores (30–75 µm) se vident entre −4 et −10 kPa, c'est-à-dire avant ou à la capacité au champ : leur eau s'écoule au lieu d'être stockée.</p></details>
+<details class="self-check"><summary>4. Dans l'exemple de Sétif (f = 0,387), quelle teneur en eau volumique fait tomber la porosité d'aération à 0,10 ?</summary><p>f<sub>a</sub> = f − θ = 0,10 ⇒ θ = 0,387 − 0,10 = 0,287, soit S = 0,287/0,387 ≈ 0,74. Au-delà, l'aération devient limitante.</p></details>
+<details class="self-check"><summary>5. Pourquoi le compactage peut-il ruiner le drainage alors que la porosité totale baisse peu ?</summary><p>Le compactage écrase d'abord les pores les plus gros et les plus fragiles (macropores entre agrégats), tandis que les pores fins à l'intérieur des agrégats subsistent. La porosité totale baisse peu, mais les pores qui drainent l'eau, transportent l'air et guident les racines disparaissent.</p></details>
 
 <h2>📚 Références</h2>
 
@@ -329,10 +364,11 @@
 <p>Hamza, M. A., &amp; Anderson, W. K. (2005). Soil compaction in cropping systems: A review of the nature, causes and possible solutions. <em>Soil and Tillage Research</em>, <em>82</em>(2), 121–145. https://doi.org/10.1016/j.still.2004.08.009</p>
 <p>Helliwell, J. R., Sturrock, C. J., Grayling, K. M., Tracy, S. R., Flavel, R. J., Young, I. M., ... &amp; Mooney, S. J. (2013). Applications of X-ray computed tomography for examining biophysical interactions and structural development in soil systems: A review. <em>European Journal of Soil Science</em>, <em>64</em>(3), 279–297.</p>
 <p>Hillel, D. (2004). <em>Introduction to environmental soil physics</em>. Academic Press.</p>
-<p>Horn, R., Domżżał, H., Słowińska-Jurkiewicz, A., &amp; van Ouwerkerk, C. (2003). Soil compaction processes and their effects on the structure of arable soils and the environment. <em>Soil and Tillage Research</em>, <em>73</em>(1–2), 29–38.</p>
+<p>Horn, R., Domżał, H., Słowińska-Jurkiewicz, A., &amp; van Ouwerkerk, C. (1995). Soil compaction processes and their effects on the structure of arable soils and the environment. <em>Soil and Tillage Research</em>, <em>35</em>(1–2), 23–36.</p>
 <p>Jarvis, N. J. (2007). A review of non-equilibrium water flow and solute transport in soil macropores: Principles, controlling factors and consequences for water quality. <em>European Journal of Soil Science</em>, <em>58</em>(3), 523–546.</p>
 <p>Jury, W. A., &amp; Horton, R. (2004). <em>Soil physics</em> (6th ed.). John Wiley &amp; Sons.</p>
 <p>Lambe, T. W., &amp; Whitman, R. V. (1969). <em>Soil mechanics</em>. John Wiley &amp; Sons.</p>
 <p>Oades, J. M. (1993). The role of biology in the formation, stabilization and degradation of soil structure. <em>Geoderma</em>, <em>56</em>(1–4), 377–400.</p>
 <p>Rawls, W. J., Pachepsky, Y. A., Ritchie, J. C., Sobecki, T. M., &amp; Bloodworth, H. (2003). Effect of soil organic carbon on soil water retention. <em>Geoderma</em>, <em>116</em>(1–2), 61–76.</p>
-<p>Reichert, J. M., Suzuki, L. E. A. S., Reinert, D. J., Horn, R., &amp; Håkansson, I. (2009). Reference bulk density and critical degree-of-compactness for no-till crop production in subtropical highly weathered soils. <em>Soil and Tillage Research</em>, <em>102</em>(2), 242–254.</p>
+<p>Soil Science Society of America. (2008). <em>Glossary of soil science terms 2008</em>. Soil Science Society of America.</p>
+<p>USDA-NRCS. (2008). <em>Soil quality indicators: Bulk density</em> [Fact sheet]. USDA Natural Resources Conservation Service.</p>

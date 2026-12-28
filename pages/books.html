@@ -4,17 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Books & References — Green Science</title>
-  <link rel="icon" type="image/svg+xml" href="../SS.svg">
+  <link rel="icon" type="image/png" href="../files/images/logo/logo-192.png">
+  <link rel="apple-touch-icon" href="../files/images/logo/logo-192.png">
   <meta name="theme-color" content="#0a0f0a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta property="og:title" content="Books & References — Green Science">
   <meta property="og:description" content="Browse and download all books and references available on Green Science.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="../SS.svg">
+  <meta property="og:image" content="https://greensciencea.github.io/GreenScience/files/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('gs_theme')||'dark')}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Noto+Kufi+Arabic:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
@@ -24,7 +29,7 @@
 
   <nav class="nav-bar" role="navigation" aria-label="Main navigation"><div class="nav-inner">
     <a href="../index.html" class="nav-brand">
-      <img src="../SS.svg" width="30" height="30" alt="logo">
+      <img class="site-logo" src="../files/images/logo/logo.png" data-anim="../files/images/logo/logo-anim.webp" width="30" height="30" alt="Green Science logo">
       <span data-i18n="siteName">Green Science</span>
     </a>
     <div class="nav-right">
@@ -69,7 +74,12 @@ var allBooks = [];
 var activeModFilter = 'all';
 var bookSearch = '';
 var booksPage = 1;
-var BOOKS_PER_PAGE = 6;
+var BOOKS_MIN_PER_PAGE = 6;   // real page size = full rows, computed from screen width
+var booksPerPage = 0;
+
+function currentBooksPerPage() {
+  return gridPerPage(document.getElementById('booksResults'), 'books-full-grid', BOOKS_MIN_PER_PAGE);
+}
 
 function onLangChange() { var s = window.scrollY; render(); requestAnimationFrame(function(){ window.scrollTo(0, s); }); }
 
@@ -153,14 +163,18 @@ function renderResults() {
     return;
   }
 
-  var totalPages = Math.ceil(filtered.length / BOOKS_PER_PAGE);
+  var per = currentBooksPerPage();
+  booksPage = remapPage(booksPage, booksPerPage, per);
+  booksPerPage = per;
+
+  var totalPages = Math.ceil(filtered.length / per);
   if (booksPage > totalPages) booksPage = totalPages;
   if (booksPage < 1) booksPage = 1;
 
-  var start = (booksPage - 1) * BOOKS_PER_PAGE;
-  var pageItems = filtered.slice(start, start + BOOKS_PER_PAGE);
+  var start = (booksPage - 1) * per;
+  var pageItems = filtered.slice(start, start + per);
 
-  var h = '<div class="books-count">' + tr('booksSection') + ' ' + (start + 1) + '–' + Math.min(start + BOOKS_PER_PAGE, filtered.length) + ' ' + tr('pageOf') + ' ' + filtered.length + '</div>';
+  var h = '<div class="books-count">' + tr('booksSection') + ' ' + (start + 1) + '–' + Math.min(start + per, filtered.length) + ' ' + tr('pageOf') + ' ' + filtered.length + '</div>';
   h += '<div class="books-full-grid">';
 
   pageItems.forEach(function(entry) {
@@ -204,6 +218,7 @@ var _debouncedBookSearch = debounce(function() { booksPage = 1; renderResults();
 function onBookSearchInput(val) { bookSearch = val; _debouncedBookSearch(); }
 
 setLang(initLang());
+watchGridResize(currentBooksPerPage, renderResults);
 </script>
 </body>
 </html>

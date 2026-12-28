@@ -4,17 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Green Science — Sub-module</title>
-  <link rel="icon" type="image/svg+xml" href="../SS.svg">
+  <link rel="icon" type="image/png" href="../files/images/logo/logo-192.png">
+  <link rel="apple-touch-icon" href="../files/images/logo/logo-192.png">
   <meta name="theme-color" content="#0a0f0a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta property="og:title" content="Green Science — Sub-module">
   <meta property="og:description" content="Topics, exercises, and resources for this sub-module.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="../SS.svg">
+  <meta property="og:image" content="https://greensciencea.github.io/GreenScience/files/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('gs_theme')||'dark')}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Noto+Kufi+Arabic:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
@@ -24,7 +29,7 @@
 
   <nav class="nav-bar" role="navigation" aria-label="Main navigation"><div class="nav-inner">
     <a href="../index.html" class="nav-brand">
-      <img src="../SS.svg" width="30" height="30" alt="logo">
+      <img class="site-logo" src="../files/images/logo/logo.png" data-anim="../files/images/logo/logo-anim.webp" width="30" height="30" alt="Green Science logo">
       <span data-i18n="siteName">Green Science</span>
     </a>
     <div class="nav-right">
@@ -115,9 +120,9 @@ function render() {
     '<p class="page-desc">' + localText(sub.description) + '</p></div></div>';
 
   // ── Topics grid ──
-  h += '<div class="section-label" style="margin-top:32px"><span>' + tr('topicsLabel') + '</span></div>';
-  h += '<div class="card-grid">';
   if (sub.topics && sub.topics.length > 0) {
+    h += '<div class="section-label" style="margin-top:32px"><span>' + tr('topicsLabel') + '</span></div>';
+    h += '<div class="card-grid">';
     var sorted = sub.topics.slice().sort(function(a, b) { return (a.order || 999) - (b.order || 999); });
     sorted.forEach(topic => {
       const qc = topic.quizzes ? topic.quizzes.length : 0;
@@ -136,10 +141,10 @@ function render() {
           '<div class="card-arrow">' + arrowSvg + '</div>' +
         '</div></a>';
     });
+    h += '</div>';
   } else {
-    h += '<div class="empty-state">' + tr('noContent') + '</div>';
+    h += comingSoonState();
   }
-  h += '</div>';
 
   // ── Shared Course Files (only if has data) ──
   if (hasCF) {
@@ -216,7 +221,8 @@ function render() {
     const wrap = document.getElementById('bkList');
     const grid = document.createElement('div'); grid.className = 'book-grid';
     const sortedBooks = sortByTitle(sub.books);
-    const booksToShow = sortedBooks.length > BOOKS_INLINE_LIMIT ? sortedBooks.slice(0, BOOKS_INLINE_LIMIT) : sortedBooks;
+    const bookLimit = inlineBookLimit(wrap);
+    const booksToShow = sortedBooks.slice(0, bookLimit);
     booksToShow.forEach(bk => {
       const card = document.createElement('div'); card.className = 'book-card';
       const coverHtml = bk.cover
@@ -230,13 +236,13 @@ function render() {
       grid.appendChild(card);
     });
     wrap.appendChild(grid);
-    if (sub.books.length > BOOKS_INLINE_LIMIT) {
+    if (sub.books.length > bookLimit) {
       wrap.insertAdjacentHTML('beforeend', '<div class="books-view-all"><a href="books.html">' + tr('booksViewAll') + ' (' + sub.books.length + ')</a></div>');
     }
   }
 }
 
-if (sub) setLang(initLang());
+if (sub) { setLang(initLang()); watchInlineBooks(sub.books, 'bkList', onLangChange); }
 </script>
 </body>
 </html>

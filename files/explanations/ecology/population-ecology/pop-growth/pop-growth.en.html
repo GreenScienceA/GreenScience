@@ -6,6 +6,18 @@
 
 <blockquote>💡 <strong>The Growth Principle:</strong> Every population has the inherent capacity to grow exponentially. The fact that no population actually does so indefinitely tells us something profound: the environment imposes limits. Understanding the interplay between a population's growth potential and its environmental constraints is the foundation of all population ecology (Gotelli, 2008).</blockquote>
 
+<div class="lesson-objectives">
+<h3>🎯 Learning objectives</h3>
+<p>At the end of this lesson, you will be able to:</p>
+<ul>
+<li>Define r, λ, K and doubling time, and convert between r and λ.</li>
+<li>Calculate population size with the exponential equation N<sub>t</sub> = N<sub>0</sub>e<sup>rt</sup> and the integrated logistic equation.</li>
+<li>Explain the shapes of the J- and S-curves, the inflection point at K/2 and the maximum sustainable yield rK/4.</li>
+<li>Explain how time lags, Allee effects and stochasticity make real populations depart from the simple models.</li>
+<li>Apply these models to real cases, including desert locust outbreaks and steppe rangelands in Algeria.</li>
+</ul>
+</div>
+
 <hr>
 
 <h2>📐 Foundations: The Growth Equation</h2>
@@ -25,10 +37,10 @@
 </table>
 
 <p>The <strong>fundamental population balance equation</strong>:</p>
-<p style="text-align:center; font-size:1.15em;"><strong>N<sub>t+1</sub> = N<sub>t</sub> + B − D + I − E</strong></p>
+<p class="formula"><strong>N<sub>t+1</sub> = N<sub>t</sub> + B − D + I − E</strong></p>
 
 <p>For a <strong>closed population</strong> (no migration), this simplifies to:</p>
-<p style="text-align:center; font-size:1.15em;"><strong>N<sub>t+1</sub> = N<sub>t</sub> + B − D</strong></p>
+<p class="formula"><strong>N<sub>t+1</sub> = N<sub>t</sub> + B − D</strong></p>
 
 <p>If births exceed deaths, the population grows. If deaths exceed births, it declines. If they are equal, the population is <strong>stationary</strong>. This may seem trivially obvious, but its implications are profound. Everything in population growth theory — from Malthus to modern stochastic models — is an elaboration of this deceptively simple equation. The entire discipline of demography, the entire logic of conservation biology, the entire mathematics of epidemiology — all derive from the four terms B, D, I, and E.</p>
 
@@ -40,13 +52,13 @@
 
 <p>In 1798, the Reverend <strong>Thomas Robert Malthus</strong> published <em>An Essay on the Principle of Population</em>, one of the most influential books in the history of science. Malthus observed that human populations tend to increase <em>geometrically</em> (1, 2, 4, 8, 16, 32...) while food production increases only <em>arithmetically</em> (1, 2, 3, 4, 5, 6...). The inevitable consequence, Malthus argued, was that population growth would always outstrip resources, leading to famine, disease, and war — the "positive checks" on population (Malthus, 1798).</p>
 
-<p>Malthus's essay reverberated far beyond economics. <strong>Charles Darwin</strong> read Malthus in 1838 and was profoundly influenced. The struggle for existence that Malthus described among humans, Darwin recognized, applied to all living things — and it became the mechanism of <strong>natural selection</strong>. Alfred Russel Wallace independently reached the same conclusion after reading the same book. Population ecology thus literally gave birth to evolutionary theory. As Darwin himself wrote in his autobiography: "In October 1838... I happened to read for amusement Malthus on Population... and it at once struck me that under these circumstances favourable variations would tend to be preserved, and unfavourable ones to be destroyed."</p>
+<p>Malthus's essay reverberated far beyond economics. <strong>Charles Darwin</strong> read Malthus in London in September 1838 (his notebooks date the reading to the end of that month), two years after returning from the Beagle voyage. The struggle for existence that Malthus described among humans, Darwin recognized, applied to all living things — and it became the mechanism of <strong>natural selection</strong>. Alfred Russel Wallace, who had also read Malthus, independently reached the same conclusion in 1858. Population thinking thus played a central part in the birth of evolutionary theory. Looking back in his autobiography, Darwin recalled that on reading Malthus "it at once struck me that under these circumstances favourable variations would tend to be preserved, and unfavourable ones to be destroyed" (Darwin, 1958).</p>
 
 <h3>The Continuous Model</h3>
 
 <p>When generations overlap — as they do in most mammals, birds, reptiles, and humans — population growth is modeled as a <strong>continuous process</strong>. The rate of change of the population at any instant is:</p>
 
-<p style="text-align:center; font-size:1.15em;"><strong>dN/dt = rN</strong></p>
+<p class="formula"><strong>dN/dt = rN</strong></p>
 
 <p>Where:</p>
 <p><strong>N</strong> = population size at time t</p>
@@ -54,15 +66,15 @@
 <p><strong>dN/dt</strong> = instantaneous rate of population change</p>
 
 <p>The solution, obtained by integrating the differential equation, is the <strong>exponential growth equation</strong>:</p>
-<p style="text-align:center; font-size:1.15em;"><strong>N<sub>t</sub> = N<sub>0</sub> · e<sup>rt</sup></strong></p>
+<p class="formula"><strong>N<sub>t</sub> = N<sub>0</sub> · e<sup>rt</sup></strong></p>
 
 <p>This equation says: if r &gt; 0, the population grows without bound, producing the characteristic <strong>J-shaped curve</strong>. The larger r is, the steeper the curve. The critical insight is that growth is <em>multiplicative</em>, not additive: each individual added to the population contributes to producing even more individuals. Growth feeds on itself. A population of 1,000 with r = 0.1 adds 100 individuals per unit time; but after those 100 are added, the population of 1,100 adds 110 per unit time; and so the additions accelerate.</p>
 
 <h3>The Discrete Model</h3>
 
-<p>When generations do <em>not</em> overlap — as in many insects, annual plants, salmon that reproduce once and die — we use the <strong>geometric growth model</strong>:</p>
+<p>When generations do <em>not</em> overlap — as in annual plants and univoltine insects (one generation per year) — we use the <strong>geometric growth model</strong>:</p>
 
-<p style="text-align:center; font-size:1.15em;"><strong>N<sub>t+1</sub> = λN<sub>t</sub></strong> &nbsp; or equivalently &nbsp; <strong>N<sub>t</sub> = N<sub>0</sub> · λ<sup>t</sup></strong></p>
+<p class="formula"><strong>N<sub>t+1</sub> = λN<sub>t</sub></strong> &nbsp; or equivalently &nbsp; <strong>N<sub>t</sub> = N<sub>0</sub> · λ<sup>t</sup></strong></p>
 
 <p>Where <strong>λ</strong> (lambda) is the <strong>finite rate of increase</strong>, the factor by which the population multiplies each generation: λ = e<sup>r</sup>. If λ &gt; 1, the population grows. If λ &lt; 1, it declines. If λ = 1, it is stable. The relationship between the continuous (r) and discrete (λ) parameters is: r = ln(λ). A population with λ = 2 doubles each generation; λ = 0.5 halves each generation.</p>
 
@@ -75,7 +87,7 @@
     <tr><th>Organism</th><th>r<sub>max</sub> (per year)</th><th>Doubling Time</th><th>Ecological Implication</th></tr>
   </thead>
   <tbody>
-    <tr><td><em>Escherichia coli</em> (bacterium)</td><td>~8,800</td><td>~20 minutes</td><td>One cell could theoretically cover Earth's surface in 2 days</td></tr>
+    <tr><td><em>Escherichia coli</em> (bacterium)</td><td>~18,000 (≈ 50 per day)</td><td>~20 minutes</td><td>About 89 doublings (≈ 30 hours) would in theory give enough cells to cover Earth's surface</td></tr>
     <tr><td>Housefly (<em>Musca domestica</em>)</td><td>~10</td><td>~25 days</td><td>One pair → trillions in one season without mortality</td></tr>
     <tr><td>Norway rat (<em>Rattus norvegicus</em>)</td><td>~5.4</td><td>~47 days</td><td>High reproductive potential; major commensal pest globally</td></tr>
     <tr><td>White-tailed deer (<em>Odocoileus virginianus</em>)</td><td>~0.5</td><td>~1.4 years</td><td>Moderate; populations explode when predators removed (eastern USA)</td></tr>
@@ -85,7 +97,7 @@
   </tbody>
 </table>
 
-<p><strong>Doubling time</strong> = ln(2)/r ≈ 0.693/r. This is the time required for a population growing exponentially to double in size. Notice the astonishing range: from 20 minutes for bacteria to 70 years for condors — a difference of over 18 million-fold — reflecting the vast diversity of life history strategies across the tree of life.</p>
+<p><strong>Doubling time</strong> = ln(2)/r ≈ 0.693/r. This is the time required for a population growing exponentially to double in size. Notice the range: from 20 minutes for bacteria to 70 years for condors — a difference of about 2 million-fold (70 years ≈ 36.8 million minutes; 36.8 × 10⁶ / 20 ≈ 1.8 × 10⁶) — reflecting the vast diversity of life history strategies across the tree of life.</p>
 
 <h3>When Does Exponential Growth Actually Occur?</h3>
 
@@ -93,11 +105,11 @@
 
 <p><strong>Colonization of new habitat:</strong> When a species arrives in an environment with abundant resources and few competitors — rabbits in Australia (1859), European starlings in North America (60 birds released in New York in 1890 grew to over 200 million by 1990), ring-necked pheasants introduced to Protection Island, Washington (8 birds → 1,898 in six years; Einarsen, 1945).</p>
 
-<p><strong>Epidemic initiation:</strong> During the early phase of an epidemic, susceptible hosts are plentiful, and the pathogen population grows exponentially. COVID-19 in Wuhan in January 2020, with a doubling time of approximately 2.5 days, demonstrated exponential growth with terrifying clarity.</p>
+<p><strong>Epidemic initiation:</strong> During the early phase of an epidemic, susceptible hosts are plentiful, and the pathogen population grows exponentially. COVID-19 in Wuhan in January 2020 grew exponentially; early estimates of its doubling time ranged from about 2.3–3.3 days (Sanche et al., 2020) to 7.4 days (Li et al., 2020), depending on the data and methods used.</p>
 
 <p><strong>Laboratory cultures:</strong> Bacteria inoculated into fresh nutrient broth, yeast in grape must, or <em>Paramecium</em> in culture flasks — classic teaching examples where exponential growth is directly observable (Gause, 1934).</p>
 
-<p><strong>Post-catastrophe recovery:</strong> Populations recovering after a bottleneck — northern elephant seals rebounding from ~20 individuals in the 1890s to over 175,000 today grew exponentially during their recovery phase.</p>
+<p><strong>Post-catastrophe recovery:</strong> Populations recovering after a bottleneck — northern elephant seals, reduced by hunting to a few tens or at most a few hundred animals in the 1890s and now numbering well over 100,000, grew nearly exponentially during their recovery phase.</p>
 
 <p>However, exponential growth is always <strong>temporary</strong>. No environment has infinite resources. Something always bends the curve. The question is <em>what</em> bends it and <em>when</em>.</p>
 
@@ -107,18 +119,22 @@
 
 <h3>The Historical Origin: Verhulst (1838)</h3>
 
-<p>In 1838, the Belgian mathematician <strong>Pierre-François Verhulst</strong> read Malthus and realized that exponential growth was unrealistic for any real population over extended periods. He modified the exponential model by adding a <strong>braking term</strong> that progressively slows growth as the population approaches an environmental limit. Verhulst called his model the <em>logistic equation</em> (from the French <em>logistique</em>) and used it to model Belgian, French, and Russian population data with remarkable accuracy (Verhulst, 1838).</p>
+<p>In 1838, the Belgian mathematician <strong>Pierre-François Verhulst</strong> read Malthus and realized that exponential growth was unrealistic for any real population over extended periods. He modified the exponential model by adding a <strong>braking term</strong> that progressively slows growth as the population approaches an environmental limit, and compared it with census data for France, Belgium, Essex and Russia (Verhulst, 1838). Those series were still too short for a real test of the model. The name <em>logistique</em> (logistic) appears only in his later memoir (Verhulst, 1845).</p>
 
 <p>The equation was then largely forgotten for nearly a century. It was independently rediscovered by <strong>Raymond Pearl</strong> and <strong>Lowell Reed</strong> at Johns Hopkins University in 1920, who applied it to US census data. Pearl became an enthusiastic evangelist for the logistic, sometimes overclaiming its universality, but the equation earned its permanent place in ecology through its elegant simplicity and surprising predictive power (Pearl &amp; Reed, 1920).</p>
 
 <h3>The Logistic Equation</h3>
 
-<p style="text-align:center; font-size:1.15em;"><strong>dN/dt = rN · (K − N) / K</strong></p>
-<p style="text-align:center;">or equivalently: <strong>dN/dt = rN (1 − N/K)</strong></p>
+<p class="formula"><strong>dN/dt = rN · (K − N) / K</strong></p>
+<p class="formula">or equivalently: <strong>dN/dt = rN (1 − N/K)</strong></p>
 
 <p>The new term <strong>(1 − N/K)</strong> is the braking factor. It represents the <em>fraction of unused carrying capacity</em> — the proportion of the environment's total capacity that is not yet occupied.</p>
 
-<p><strong>K</strong> = <strong>carrying capacity</strong> — the maximum population size that the environment can sustain indefinitely given available resources (food, water, space, nesting sites). The letter K comes from the German <em>Kapazitätsgrenze</em> (capacity limit), introduced by German ecologists in the early twentieth century.</p>
+<p><strong>K</strong> = <strong>carrying capacity</strong> — the maximum population size that the environment can sustain indefinitely given available resources (food, water, space, nesting sites). (It is often said that the letter K comes from the German <em>Kapazität</em>, "capacity", but this origin is not documented.)</p>
+
+<p>Integrating the logistic differential equation gives population size at any time t, starting from N<sub>0</sub>:</p>
+<p class="formula"><strong>N(t) = K / [1 + ((K − N<sub>0</sub>) / N<sub>0</sub>) · e<sup>−rt</sup>]</strong></p>
+<p>When N<sub>0</sub> is small and t is short, the denominator is dominated by the e<sup>−rt</sup> term and N(t) ≈ N<sub>0</sub>e<sup>rt</sup> (exponential); when t is large, e<sup>−rt</sup> → 0 and N(t) → K.</p>
 
 <h3>How the Logistic Works: Step by Step</h3>
 
@@ -143,7 +159,7 @@
 
 <p>A critically important mathematical property: the population's <strong>absolute growth rate (dN/dt)</strong> is maximized when <strong>N = K/2</strong>. This is the inflection point of the S-curve — the point where the curve transitions from accelerating to decelerating growth. Below K/2, the population is accelerating (d²N/dt² &gt; 0); above K/2, it is decelerating (d²N/dt² &lt; 0).</p>
 
-<p>This result has enormous practical importance. The concept of <strong>Maximum Sustainable Yield (MSY)</strong> in fisheries management is based directly on harvesting the surplus production at K/2, where the population produces the greatest excess that can be sustainably removed. This single mathematical insight has driven global fisheries policy for decades — though its practical application, as we shall see, is fraught with difficulty (Begon et al., 2006).</p>
+<p>This result has enormous practical importance. The concept of <strong>Maximum Sustainable Yield (MSY)</strong> in fisheries management is based directly on harvesting the surplus production at K/2, where the population produces the greatest excess that can be sustainably removed. Substituting N = K/2 into the logistic equation gives the yield: <strong>MSY = r · (K/2) · (1 − 1/2) = rK/4</strong>. This single mathematical insight has driven global fisheries policy for decades — though its practical application, as we shall see, is fraught with difficulty (Begon et al., 2006).</p>
 
 <h3>Laboratory Validation: Gause's Classic Experiments</h3>
 
@@ -165,7 +181,7 @@
     <tr><td><strong>Food supply</strong></td><td>Caloric and nutritional input limits reproduction and survival</td><td>Seed crop determines winter finch carrying capacity across boreal Canada</td></tr>
     <tr><td><strong>Water availability</strong></td><td>Limits metabolic function and habitat suitability</td><td>Saharan oases determine gazelle K in North African hyper-arid regions</td></tr>
     <tr><td><strong>Nesting sites / territory</strong></td><td>Spatial requirements limit breeding pairs</td><td>Cliff faces limit peregrine falcon density across every continent</td></tr>
-    <tr><td><strong>Disease / parasites</strong></td><td>Density-dependent transmission increases mortality at high N</td><td>Myxomatosis initially reduced Australian rabbit K by &gt;90% (Fenner &amp; Fantini, 1999)</td></tr>
+    <tr><td><strong>Disease / parasites</strong></td><td>Density-dependent transmission increases mortality at high N</td><td>Myxomatosis (released in 1950) reduced Australian rabbit numbers by 90–99% in the first epidemics — it acted as a mortality factor holding N far below K rather than lowering K itself (Fenner &amp; Fantini, 1999)</td></tr>
     <tr><td><strong>Predation pressure</strong></td><td>Predators impose density-dependent mortality ceiling</td><td>Wolf reintroduction in 1995 altered elk K in Yellowstone, USA (Ripple &amp; Beschta, 2012)</td></tr>
     <tr><td><strong>Waste accumulation</strong></td><td>Metabolic byproducts become toxic at high density</td><td>Alcohol produced by yeast limits its own population in wine fermentation (~14% ABV)</td></tr>
     <tr><td><strong>Intraspecific competition</strong></td><td>Crowding reduces individual fitness, reproduction</td><td>Flour beetles (<em>Tribolium</em>) cannibalize eggs and pupae at high density (Park, 1948)</td></tr>
@@ -201,17 +217,19 @@
   <tbody>
     <tr><td><strong>rτ &lt; 0.368</strong> (e<sup>−1</sup>)</td><td>Smooth approach to K (no oscillation)</td><td>Population settles gently at carrying capacity</td></tr>
     <tr><td><strong>0.368 &lt; rτ &lt; 1.57</strong> (π/2)</td><td>Damped oscillations</td><td>Overshoots and undershoots but eventually converges on K</td></tr>
-    <tr><td><strong>rτ &gt; 1.57</strong></td><td>Stable limit cycles or chaotic fluctuations</td><td>Population never settles — perpetual boom-and-bust cycles</td></tr>
+    <tr><td><strong>rτ &gt; 1.57</strong></td><td>Stable limit cycles</td><td>Population never settles — perpetual boom-and-bust cycles</td></tr>
   </tbody>
 </table>
 
-<p>The classic example: <strong>Kaibab deer</strong> on the Kaibab Plateau, Arizona, USA. After systematic predator removal (wolves, mountain lions, coyotes) in the early 1900s, the mule deer population erupted from approximately 4,000 to an estimated 100,000 by 1924. The deer massively overshot their carrying capacity, stripped the vegetation to bare soil, and crashed catastrophically — two successive harsh winters killed an estimated 60% of the herd. The population then stabilized well below the original K because the habitat had been severely degraded (Caughley, 1970). The Kaibab case became one of the most taught examples in ecology, demonstrating that removing a natural regulating factor (predation) does not simply raise K — it can trigger boom-bust dynamics that damage the resource base itself.</p>
+<p>These thresholds come from Hutchinson's (1948) delayed (time-lag) logistic, a continuous-time model, which produces limit cycles but not chaos. Chaotic fluctuations appear in the <em>discrete</em> logistic model N<sub>t+1</sub> = N<sub>t</sub> + rN<sub>t</sub>(1 − N<sub>t</sub>/K), where growth with r above about 2.57 becomes chaotic (May, 1976).</p>
 
-<p>A more recent parallel: <strong>St. Matthew Island reindeer</strong> in the Bering Sea, Alaska. In 1944, the US Coast Guard introduced 29 reindeer to an island with abundant lichen and no predators. By 1963, the population had exploded to 6,000. By 1966, it had crashed to 42 starving animals. By the 1980s, the population was extinct. The reindeer had consumed the slow-growing lichen faster than it could regenerate — a textbook overshoot-and-crash driven by the mismatch between the population's doubling time and the resource's recovery time (Klein, 1968).</p>
+<p>The best-documented example is the <strong>St. Matthew Island reindeer</strong> in the Bering Sea, Alaska. In 1944, the US Coast Guard introduced 29 reindeer to an island with abundant lichen and no predators. By 1963, the population had exploded to about 6,000. By 1966, after the severe winter of 1963–64, it had crashed to 42 animals. By the 1980s, the population was extinct. The reindeer had consumed the slow-growing lichen faster than it could regenerate — a textbook overshoot-and-crash driven by the mismatch between the population's doubling time and the resource's recovery time (Klein, 1968). The growth phase of this herd is used in the worked example below.</p>
+
+<p>A more famous but <strong>contested</strong> textbook story is that of the <strong>Kaibab deer</strong> (Arizona, USA). Textbooks long reported that after predator removal in the early 1900s the mule deer herd erupted from about 4,000 to some 100,000 animals by 1924 and then crashed. Caughley (1970) showed that these figures are unreliable — the population estimates of the time were inconsistent guesses — and that the role of predator removal cannot be demonstrated, since livestock reduction and other changes happened at the same time. A later re-analysis of tree-ring and historical evidence concluded that an eruption probably did occur, but that its size and causes remain uncertain (Binkley et al., 2006). The Kaibab case is therefore best used as a lesson in how a weakly documented story can become a textbook "fact".</p>
 
 <h3>The Allee Effect: When Small Is Dangerous</h3>
 
-<p>The logistic model assumes that per capita growth rate is highest when N is smallest (maximum resources per individual). But the American ecologist <strong>Warder Clyde Allee</strong> (1931) demonstrated through decades of experiments that for many species, very low population density actually <em>reduces</em> per capita growth rate — the opposite of what density dependence predicts. This phenomenon, now called the <strong>Allee effect</strong>, occurs because:</p>
+<p>The logistic model assumes that per capita growth rate is highest when N is smallest (maximum resources per individual). But the American ecologist <strong>Warder Clyde Allee</strong> (1931) showed through experiments on animal aggregations that for many species, very low population density actually <em>reduces</em> per capita growth rate — the opposite of what density dependence predicts. This phenomenon, now called the <strong>Allee effect</strong>, occurs because:</p>
 
 <p><strong>Mate-finding difficulty:</strong> At low density, individuals cannot locate mates. This is acute in marine broadcast spawners (sea urchins, abalone) and wide-ranging terrestrial species.</p>
 <p><strong>Cooperative defense collapse:</strong> Meerkats in the Kalahari, musk oxen in the Arctic, and schooling fish all depend on group size for predator defense. Below a critical group size, mortality soars.</p>
@@ -257,6 +275,38 @@
 
 <hr>
 
+<h2>🧮 Worked Example: St. Matthew Island Reindeer</h2>
+
+<p><strong>Data</strong> (Klein, 1968): N<sub>0</sub> = 29 reindeer in 1944; N = 6,000 in 1963, i.e. t = 19 years later.</p>
+
+<p><strong>Step 1 — Intrinsic rate of increase.</strong> From N<sub>t</sub> = N<sub>0</sub>e<sup>rt</sup>:</p>
+<p class="formula">r = ln(N<sub>t</sub>/N<sub>0</sub>) / t = ln(6,000/29) / 19 = ln(206.9) / 19 = 5.332 / 19 ≈ <strong>0.281 yr<sup>−1</sup></strong></p>
+
+<p><strong>Step 2 — Finite rate and doubling time.</strong> λ = e<sup>r</sup> = e<sup>0.281</sup> ≈ <strong>1.32</strong>: the herd grew by about 32% per year. Doubling time = ln 2 / r = 0.693 / 0.281 ≈ <strong>2.5 years</strong> — the herd doubled almost eight times in 19 years (2<sup>7.7</sup> ≈ 207).</p>
+
+<p><strong>Step 3 — Logistic projection.</strong> Suppose (hypothetical value, for teaching only) that the island's lichen could have supported a sustainable carrying capacity K = 5,000 reindeer. With the same r and N<sub>0</sub>, the integrated logistic equation N(t) = K / [1 + ((K − N<sub>0</sub>)/N<sub>0</sub>)e<sup>−rt</sup>], with (K − N<sub>0</sub>)/N<sub>0</sub> = 4,971/29 = 171.4, gives:</p>
+
+<table>
+  <thead>
+    <tr><th>Years after 1944 (t)</th><th>Exponential N<sub>0</sub>e<sup>rt</sup></th><th>Logistic N(t), K = 5,000 (hypothetical)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>5</td><td>118</td><td>116</td></tr>
+    <tr><td>10</td><td>480</td><td>440</td></tr>
+    <tr><td>15</td><td>1,953</td><td>1,410</td></tr>
+    <tr><td>19 (1963)</td><td>6,000</td><td>2,734</td></tr>
+    <tr><td>25</td><td>32,318</td><td>4,333</td></tr>
+  </tbody>
+</table>
+
+<p>The logistic curve reaches K/2 = 2,500 after t = ln[(K − N<sub>0</sub>)/N<sub>0</sub>] / r = ln(171.4)/0.281 ≈ 18.3 years. The real herd, however, followed the <em>exponential</em> column all the way to 6,000: there was no gradual braking. Because lichen regrows very slowly, the damage done to the food supply only showed up later (a time lag), so the herd overshot and crashed instead of levelling off.</p>
+
+<p><strong>Step 4 — Maximum sustainable yield.</strong> If the herd had been managed at N = K/2 = 2,500, the sustainable harvest would have been MSY = rK/4 = 0.281 × 5,000 / 4 ≈ <strong>351 reindeer per year</strong> (with the hypothetical K).</p>
+
+<p><strong>Converting λ and r.</strong> r = ln λ and λ = e<sup>r</sup>. For example, a population that grows by 10% per year has λ = 1.10 and r = ln 1.10 = 0.0953 yr<sup>−1</sup>, so its doubling time is 0.693 / 0.0953 ≈ 7.3 years.</p>
+
+<hr>
+
 <h2>🌍 Human Population Growth: The Ultimate Case Study</h2>
 
 <p>Human population growth is the most consequential ecological phenomenon on Earth. For most of the 300,000-year history of <em>Homo sapiens</em>, population grew imperceptibly slowly — limited by hunter-gatherer carrying capacity. It took all of human history until approximately 1804 to reach the first billion. Then the agricultural and industrial revolutions shattered the old constraints, and growth became explosive:</p>
@@ -277,15 +327,15 @@
   </tbody>
 </table>
 
-<p>The human growth curve from 1800 to 2000 closely resembled exponential growth — a near-perfect J-curve. Since the late 1960s, however, the global growth rate has been declining (from a peak of ~2.1% per year in 1968 to ~0.9% today), suggesting a transition from exponential toward logistic-type growth.</p>
+<p>The human growth curve from 1800 to 2000 closely resembled exponential growth — a near-perfect J-curve. Since the late 1960s, however, the global growth rate has been declining (from a peak of about 2% per year in the 1960s to under 1% per year today), suggesting a transition from exponential toward logistic-type growth.</p>
 
 <h3>The Demographic Transition</h3>
 
 <p>The <strong>demographic transition model</strong>, first described by Warren Thompson (1929) and later formalized by Frank Notestein (1945), explains how human populations shift through four stages: (1) pre-industrial equilibrium with high birth and death rates, (2) early transition with declining death rates but persistent high birth rates (population explosion), (3) late transition with declining birth rates (growth decelerating), and (4) post-industrial equilibrium with low birth and death rates.</p>
 
-<p>Different nations illustrate different stages: <strong>Niger</strong> and <strong>Chad</strong>, with total fertility rates above 6 children per woman, remain in the early explosive phase. <strong>India</strong> and <strong>Brazil</strong> are in late transition, with rapidly falling birth rates. <strong>Japan</strong>, <strong>South Korea</strong>, and much of <strong>Europe</strong> have completed the transition and now face population <em>decline</em> — their λ has dropped below 1. South Korea's total fertility rate fell to 0.72 in 2023, the lowest ever recorded for any nation — far below the replacement rate of 2.1.</p>
+<p>Different nations illustrate different stages: <strong>Niger</strong> and <strong>Chad</strong>, with total fertility rates above 6 children per woman, remain in the early explosive phase. <strong>India</strong> and <strong>Brazil</strong> are in late transition, with rapidly falling birth rates. <strong>Japan</strong>, <strong>South Korea</strong>, and much of <strong>Europe</strong> have completed the transition and now face population <em>decline</em> — their λ has dropped below 1. South Korea's total fertility rate fell to 0.72 in 2023, the lowest in the world — far below the replacement rate of 2.1.</p>
 
-<p>The ecologist's question remains: <em>What is K for humans?</em> Estimates range widely, from 4 billion to 16 billion, depending on assumptions about technology, diet, energy systems, consumption patterns, and environmental sustainability. This enormous range illustrates a fundamental point: for humans, K is not a fixed number but depends on <em>lifestyle, resource allocation, and environmental management</em> (Cohen, 1995). A planet of 10 billion vegetarians has a very different K than a planet of 10 billion people consuming resources at the rate of the average American.</p>
+<p>The ecologist's question remains: <em>What is K for humans?</em> The published estimates compiled by Cohen (1995) range from less than 1 billion to more than 1,000 billion, with many clustering between about 4 and 16 billion, depending on assumptions about technology, diet, energy systems, consumption patterns, and environmental sustainability. This enormous range illustrates a fundamental point: for humans, K is not a fixed number but depends on <em>lifestyle, resource allocation, and environmental management</em>. A planet of 10 billion vegetarians has a very different K than a planet of 10 billion people consuming resources at the rate of the average American.</p>
 
 <hr>
 
@@ -295,19 +345,29 @@
 
 <p>The logistic model predicts maximum population growth rate at N = K/2. This is the theoretical basis for <strong>Maximum Sustainable Yield (MSY)</strong>: if you harvest the surplus production at K/2, the population replaces exactly what you remove, and harvesting can continue indefinitely. MSY has been the cornerstone of global fisheries management since the mid-twentieth century.</p>
 
-<p>In practice, however, MSY is extremely difficult to implement correctly. Estimating K and r accurately for wild fish populations is challenging, and the logistic model's assumptions (constant K, linear density dependence, no age structure) are often violated. The catastrophic collapse of the <strong>Atlantic cod</strong> fishery off Newfoundland, Canada in 1992 — where decades of harvest at presumed MSY levels led to a sudden stock collapse and a moratorium that remains in effect three decades later — demonstrated the dangers of overreliance on simple models for complex biological systems (Hilborn &amp; Walters, 1992). The <strong>Peruvian anchoveta</strong> fishery, once the world's largest, collapsed similarly in 1972 when El Niño-driven environmental change reduced K while harvesting continued at previous rates.</p>
+<p>In practice, however, MSY is extremely difficult to implement correctly. Estimating K and r accurately for wild fish populations is challenging, and the logistic model's assumptions (constant K, linear density dependence, no age structure) are often violated. The catastrophic collapse of the <strong>Atlantic cod</strong> fishery off Newfoundland, Canada in 1992 — where decades of harvest at presumed MSY levels led to a sudden stock collapse and a moratorium that lasted 32 years (Canada reopened a limited commercial northern cod fishery only in 2024) — demonstrated the dangers of overreliance on simple models for complex biological systems (Hilborn &amp; Walters, 1992). The <strong>Peruvian anchoveta</strong> fishery, once the world's largest, collapsed similarly in 1972 when El Niño-driven environmental change reduced K while harvesting continued at previous rates.</p>
 
 <h3>Conservation and the Allee Threshold</h3>
 
-<p>For endangered species, the Allee effect creates an <strong>extinction vortex</strong>: as the population shrinks, per capita growth rate decreases (fewer mates, less cooperative defense, more inbreeding), causing further population decline, which further reduces growth rate — a positive feedback loop accelerating toward extinction. Conservation strategies must therefore maintain populations <em>well above</em> the Allee threshold, not merely prevent decline to zero (Courchamp et al., 1999).</p>
+<p>For endangered species, the Allee effect means that as the population shrinks, per capita growth rate decreases (fewer mates, less cooperative defense), causing further decline — a positive feedback loop. Conservation strategies must therefore maintain populations <em>well above</em> the Allee threshold, not merely prevent decline to zero (Courchamp et al., 1999). The Allee effect is one component of the broader <strong>extinction vortex</strong> described by Gilpin and Soulé (1986), in which several feedbacks reinforce each other in small populations: demographic stochasticity and Allee effects, loss of genetic diversity and inbreeding depression, and greater exposure to environmental stochasticity and catastrophes.</p>
 
-<p>This principle guided the rescue of the <strong>California condor</strong>: when the population reached 22 individuals in 1982, biologists made the controversial decision to capture every remaining wild bird for captive breeding — recognizing that a population of 22 was already functionally below any reasonable Allee threshold and would decline to extinction without intervention. The program succeeded; the population now exceeds 500.</p>
+<p>These ideas guided the rescue of the <strong>California condor</strong>: the population had fallen to 22 individuals in 1982. After heavy losses of wild birds in 1984–85, biologists made the controversial decision in 1985–86 to capture every remaining wild bird for captive breeding; the last wild condor was taken into captivity in April 1987. The program succeeded; the total population now exceeds 500.</p>
 
 <h3>Pest and Invasive Species Control</h3>
 
 <p>Understanding r<sub>max</sub> and K allows prediction of pest population dynamics and informs control strategies. Species with high r (insects, rodents) can recover rapidly from control efforts unless control is sustained — reducing a cockroach population by 90% is meaningless if the survivors, with their high r<sub>max</sub>, can rebuild the population in weeks. Conversely, reducing K (by eliminating food sources, sealing nesting sites, removing water access) is often more effective long-term than reducing N directly, because it lowers the ceiling that the population can reach even after recovery.</p>
 
 <p>Integrated Pest Management (IPM), now the dominant paradigm in agricultural pest control worldwide, is fundamentally an application of population growth theory: combining multiple approaches to reduce both r (biological control, sterile male release) and K (habitat modification, crop rotation) simultaneously (Begon et al., 2006).</p>
+
+<hr>
+
+<h2>🇩🇿 Algerian Context</h2>
+
+<p><strong>Desert locust outbreaks.</strong> The central and southern Algerian Sahara (Hoggar, Tassili n'Ajjer, Adrar and the borders with Mali and Niger) belong to the recession area of the desert locust (<em>Schistocerca gregaria</em>). After good rains, scattered solitary locusts breed in the green vegetation; as numbers rise and individuals crowd together, they change behaviour and appearance (gregarization, triggered by serotonin: Anstey et al., 2009) and form hopper bands and swarms. According to FAO, each new generation (about three months) can be up to 20 times larger than the previous one, so three successive generations can multiply numbers by about 20<sup>3</sup> = 8,000 (FAO, n.d.). In model terms, λ ≤ 20 per generation, i.e. r ≤ ln 20 ≈ 3.0 per generation, or about 3.0 / 0.25 yr ≈ 12 yr<sup>−1</sup> if generations followed one another without a break — of the same order as the housefly's r<sub>max</sub> in the table above. The major upsurges of 1987–89 and 2003–05 spread into Northwest Africa, including Algeria.</p>
+
+<p>Because growth is exponential, Algeria's strategy is <strong>preventive control</strong>: the INPV (Institut national de la protection des végétaux) surveys breeding areas and treats hopper bands early, in coordination with the FAO Commission for Controlling the Desert Locust in the Western Region (CLCPRO, based in Algiers) and the forecasts of FAO's Desert Locust Information Service. Treating a few thousand hectares during the first generation avoids having to treat a far larger area one or two generations later — a direct application of N<sub>t</sub> = N<sub>0</sub>λ<sup>t</sup>.</p>
+
+<p><strong>Steppe rangelands and carrying capacity.</strong> On the Hauts Plateaux, the alfa (<em>Stipa tenacissima</em>) and white wormwood (<em>Artemisia herba-alba</em>) steppes support large sheep flocks. When stocking rates exceed the grazing carrying capacity of the rangeland, the situation resembles St. Matthew Island: the perennial plants are consumed faster than they regrow, plant cover declines, soils are eroded by wind, and K itself falls — one of the drivers of steppe desertification. Management measures promoted by the HCDS (Haut-Commissariat au développement de la steppe), such as resting degraded rangelands (<em>mise en défens</em>) and planting fodder shrubs (<em>Atriplex</em>), aim to restore K and to keep livestock numbers below it.</p>
 
 <hr>
 
@@ -337,28 +397,48 @@
 
 <hr>
 
+<h2>✏️ Self-check</h2>
+
+<details class="self-check"><summary>1. A population has a finite rate of increase λ = 1.25 per year. What are r and the doubling time?</summary><p>r = ln λ = ln 1.25 = 0.223 yr<sup>−1</sup>. Doubling time = ln 2 / r = 0.693 / 0.223 ≈ 3.1 years.</p></details>
+<details class="self-check"><summary>2. N<sub>0</sub> = 200 and r = 0.1 yr<sup>−1</sup>. What is N after 10 years under exponential growth, and under logistic growth with K = 1,000?</summary><p>Exponential: N = 200 · e<sup>0.1 × 10</sup> = 200 · e ≈ 544. Logistic: (K − N<sub>0</sub>)/N<sub>0</sub> = 800/200 = 4, so N = 1,000 / (1 + 4e<sup>−1</sup>) = 1,000 / 2.47 ≈ 405. The brake (1 − N/K) has already slowed growth well below the exponential value.</p></details>
+<details class="self-check"><summary>3. Why is the maximum sustainable yield obtained at N = K/2, and what is MSY for r = 0.4 yr<sup>−1</sup> and K = 10,000?</summary><p>In the logistic model, dN/dt = rN(1 − N/K) is a parabola in N whose maximum lies at N = K/2 (the inflection point of the S-curve). MSY = rK/4 = 0.4 × 10,000 / 4 = 1,000 individuals per year. In practice r and K are uncertain and change over time, which is why fisheries managed at "MSY" have collapsed.</p></details>
+<details class="self-check"><summary>4. Why is the Kaibab deer story contested, and why is St. Matthew Island a better example of overshoot?</summary><p>The Kaibab population figures were inconsistent guesses and predator removal coincided with other changes, so neither the size of the eruption nor its cause can be demonstrated (Caughley, 1970; Binkley et al., 2006). On St. Matthew Island the herd was counted, started from a known number (29) on an island without predators, and its rise to about 6,000 and crash to 42 are documented (Klein, 1968).</p></details>
+<details class="self-check"><summary>5. In Hutchinson's delayed logistic, what happens when rτ &gt; 1.57? Is this chaos?</summary><p>The population does not settle at K but enters stable limit cycles (regular boom-and-bust oscillations). This is not chaos: chaos appears in the discrete logistic model when r exceeds about 2.57 (May, 1976).</p></details>
+<details class="self-check"><summary>6. A desert locust population of 1,000 individuals grows 20-fold per generation. How many locusts after three generations, and why does this justify preventive control?</summary><p>N = 1,000 × 20<sup>3</sup> = 8,000,000. Because growth is geometric, each generation that is not treated multiplies the number of locusts — and the area that must be treated — by up to 20, so early treatment of the first bands is far cheaper and more effective than fighting swarms.</p></details>
+
 <h2>📚 References</h2>
 
 <p>Allee, W. C. (1931). <em>Animal aggregations: A study in general sociology</em>. University of Chicago Press.</p>
+<p>Anstey, M. L., Rogers, S. M., Ott, S. R., Burrows, M., &amp; Simpson, S. J. (2009). Serotonin mediates behavioral gregarization underlying swarm formation in desert locusts. <em>Science</em>, <em>323</em>(5914), 627–630.</p>
 <p>Begon, M., Townsend, C. R., &amp; Harper, J. L. (2006). <em>Ecology: From individuals to ecosystems</em> (4th ed.). Blackwell Publishing.</p>
+<p>Binkley, D., Moore, M. M., Romme, W. H., &amp; Brown, P. M. (2006). Was Aldo Leopold right about the Kaibab deer herd? <em>Ecosystems</em>, <em>9</em>(2), 227–241.</p>
 <p>Boyce, M. S. (1992). Population viability analysis. <em>Annual Review of Ecology and Systematics</em>, <em>23</em>(1), 481–497.</p>
 <p>Caughley, G. (1970). Eruption of ungulate populations, with emphasis on Himalayan thar in New Zealand. <em>Ecology</em>, <em>51</em>(1), 53–72.</p>
 <p>Cohen, J. E. (1995). <em>How many people can the Earth support?</em> W. W. Norton.</p>
 <p>Courchamp, F., Clutton-Brock, T., &amp; Grenfell, B. (1999). Inverse density dependence and the Allee effect. <em>Trends in Ecology &amp; Evolution</em>, <em>14</em>(10), 405–410.</p>
+<p>Darwin, C. (1958). <em>The autobiography of Charles Darwin, 1809–1882</em> (N. Barlow, Ed.). Collins. (Original work published 1887)</p>
+<p>Einarsen, A. S. (1945). Some factors affecting ring-necked pheasant population density. <em>The Murrelet</em>, <em>26</em>(1), 2–9.</p>
+<p>FAO (Food and Agriculture Organization of the United Nations). (n.d.). <em>Desert Locust</em> [Locust Watch web page]. https://www.fao.org/locusts/en/</p>
 <p>Fenner, F., &amp; Fantini, B. (1999). <em>Biological control of vertebrate pests: The history of myxomatosis — an experiment in evolution</em>. CABI Publishing.</p>
 <p>Frankham, R., Ballou, J. D., &amp; Briscoe, D. A. (2010). <em>Introduction to conservation genetics</em> (2nd ed.). Cambridge University Press.</p>
 <p>Gause, G. F. (1934). <em>The struggle for existence</em>. Williams &amp; Wilkins.</p>
+<p>Gilpin, M. E., &amp; Soulé, M. E. (1986). Minimum viable populations: Processes of species extinction. In M. E. Soulé (Ed.), <em>Conservation biology: The science of scarcity and diversity</em> (pp. 19–34). Sinauer Associates.</p>
 <p>Gotelli, N. J. (2008). <em>A primer of ecology</em> (4th ed.). Sinauer Associates.</p>
 <p>Hilborn, R., &amp; Walters, C. J. (1992). <em>Quantitative fisheries stock assessment: Choice, dynamics and uncertainty</em>. Chapman &amp; Hall.</p>
+<p>Hutchinson, G. E. (1948). Circular causal systems in ecology. <em>Annals of the New York Academy of Sciences</em>, <em>50</em>(4), 221–246.</p>
 <p>Hung, C.-M., Shaner, P.-J. L., Zink, R. M., Liu, W.-C., Chu, T.-C., Huang, W.-S., &amp; Li, S.-H. (2014). Drastic population fluctuations explain the rapid extinction of the passenger pigeon. <em>Proceedings of the National Academy of Sciences</em>, <em>111</em>(29), 10636–10641.</p>
 <p>Klein, D. R. (1968). The introduction, increase, and crash of reindeer on St. Matthew Island. <em>Journal of Wildlife Management</em>, <em>32</em>(2), 350–367.</p>
-<p>Lotka, A. J. (1925). <em>Elements of physical biology</em>. Williams &amp; Wilkins.</p>
+<p>Li, Q., Guan, X., Wu, P., Wang, X., Zhou, L., Tong, Y., et al. (2020). Early transmission dynamics in Wuhan, China, of novel coronavirus–infected pneumonia. <em>New England Journal of Medicine</em>, <em>382</em>(13), 1199–1207.</p>
 <p>Malthus, T. R. (1798). <em>An essay on the principle of population</em>. J. Johnson.</p>
+<p>May, R. M. (1976). Simple mathematical models with very complicated dynamics. <em>Nature</em>, <em>261</em>, 459–467.</p>
+<p>Notestein, F. W. (1945). Population — The long view. In T. W. Schultz (Ed.), <em>Food for the world</em> (pp. 36–57). University of Chicago Press.</p>
 <p>Park, T. (1948). Experimental studies of interspecies competition. I. <em>Ecological Monographs</em>, <em>18</em>(2), 265–308.</p>
 <p>Pearl, R., &amp; Reed, L. J. (1920). On the rate of growth of the population of the United States since 1790 and its mathematical representation. <em>Proceedings of the National Academy of Sciences</em>, <em>6</em>(6), 275–288.</p>
 <p>Ripple, W. J., &amp; Beschta, R. L. (2012). Trophic cascades in Yellowstone: The first 15 years after wolf reintroduction. <em>Biological Conservation</em>, <em>145</em>(1), 205–213.</p>
+<p>Sanche, S., Lin, Y. T., Xu, C., Romero-Severson, E., Hengartner, N., &amp; Ke, R. (2020). High contagiousness and rapid spread of severe acute respiratory syndrome coronavirus 2. <em>Emerging Infectious Diseases</em>, <em>26</em>(7), 1470–1477.</p>
 <p>Shaffer, M. L. (1981). Minimum population sizes for species conservation. <em>BioScience</em>, <em>31</em>(2), 131–134.</p>
+<p>Thompson, W. S. (1929). Population. <em>American Journal of Sociology</em>, <em>34</em>(6), 959–975.</p>
 <p>Turchin, P. (2003). <em>Complex population dynamics: A theoretical/empirical synthesis</em>. Princeton University Press.</p>
 <p>van Eeden, L. M., et al. (2020). Impacts of the unprecedented 2019–2020 bushfires on Australian animals. Report for WWF-Australia.</p>
 <p>Verhulst, P.-F. (1838). Notice sur la loi que la population suit dans son accroissement. <em>Correspondance Mathématique et Physique</em>, <em>10</em>, 113–121.</p>
-<p>Volterra, V. (1926). Variazioni e fluttuazioni del numero d'individui in specie animali conviventi. <em>Memorie della R. Accademia Nazionale dei Lincei</em>, <em>2</em>, 31–113.</p>
+<p>Verhulst, P.-F. (1845). Recherches mathématiques sur la loi d'accroissement de la population. <em>Nouveaux Mémoires de l'Académie Royale des Sciences et Belles-Lettres de Bruxelles</em>, <em>18</em>, 1–42.</p>

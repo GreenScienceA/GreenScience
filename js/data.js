@@ -55,7 +55,7 @@ const apps = [
   // └────────────────────────────────────────────┘
   {
     id:       'research-manager',
-    icon:     '<img src="./files/images/icons/OS.ico" width="40" height="40" alt="logo">',
+    icon:     '<img src="./files/images/icons/OS.png" width="40" height="40" alt="logo">',
     name:     { en: 'Research Manager', fr: 'Research Manager', ar: 'Research Manager' },
     description: {
       en: 'A powerful and intuitive Research Manager App designed to streamline your academic workflow.',
@@ -69,7 +69,7 @@ const apps = [
         desc:  { en: 'Extract the app files and open it', fr: 'Extrayez les fichiers de l\'application et ouvrez-la.', ar: 'قم باستخراج ملفات التطبيق وافتحه' } },
       { title: { en: 'Open App',  fr: 'Ouvrir l\'app', ar: 'افتح التطبيق' },
         desc:  { en: 'Easily download and organize articles', fr: 'Téléchargez et organisez facilement des articles', ar: 'قم بتنزيل المقالات وتنظيمها بسهولة' } },
-      { title: { en: 'Star Your Research',    fr: 'Commencez Vos Recherches',      ar: 'ابدأ بحثك' },
+      { title: { en: 'Start Your Research',    fr: 'Commencez Vos Recherches',      ar: 'ابدأ بحثك' },
         desc:  { en: 'Built to simplify research, enhance productivity, and keep your scientific work organized.', fr: 'Conçu pour simplifier la recherche, améliorer la productivité et organiser votre travail scientifique.', ar: 'صُمم لتبسيط البحث وتعزيز الإنتاجية والحفاظ على تنظيم عملك العلمي.' } },
     ],
   },
@@ -137,7 +137,8 @@ const quickAccessCards = [
     badge: { en: 'Applications', fr: 'Applications', ar: 'التطبيقات' },
     countFn: function() { return apps.length; },
     countLabel: 'appsLabel',
-    scrollTo: 'appsContainer',
+    scrollTo: 'appsContainer',                 // few apps → scroll to the homepage carousel
+    hrefFn: function() { return apps.length > APPS_HOME_LIMIT ? 'pages/apps.html' : ''; },  // many → apps page
     illustration: '<svg class="qa-illustration" viewBox="0 0 100 100" fill="none"><rect x="28" y="12" width="38" height="70" rx="8" stroke="rgba(255,255,255,0.4)" stroke-width="2"/><line x1="28" y1="24" x2="66" y2="24" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/><line x1="28" y1="68" x2="66" y2="68" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/><circle cx="47" cy="74" r="3" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/><rect x="34" y="32" width="10" height="10" rx="3" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/><rect x="50" y="32" width="10" height="10" rx="3" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/></svg>',
   },
   
@@ -160,12 +161,14 @@ const quickAccessCards = [
 
 
 // ══════════════════════════════════════════════════════════════════════
-// █  ADMIN CONFIG  (for site analytics)
+// █  HOMEPAGE LIMITS
 // ══════════════════════════════════════════════════════════════════════
+//  Beyond these numbers, the homepage shows a "View all" button
+//  that leads to the dedicated page (modules.html / apps.html).
 
 
-const ADMIN_KEY = 'greenadmin';
-const MODULES_GRID_LIMIT = 10;
+const MODULES_GRID_LIMIT = 12;
+const APPS_HOME_LIMIT    = 3;
 
 
 // ══════════════════════════════════════════════════════════════════════
