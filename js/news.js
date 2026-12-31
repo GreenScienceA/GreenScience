@@ -30,22 +30,6 @@ const newsItems = [
 
   // ── Pinned example ──
   // ── Recent items ──
-  {
-    type:  'video',
-    date:  '2025-12-13',
-    title: {
-      en: 'New Video: Where Does Plant Food Really Come From',
-      fr: 'Nouvelle vidéo : D’où vient réellement la nourriture des plantes',
-      ar: 'من أين يأتي طعام النبات؟',
-    },
-    desc: {
-      en: '',
-      fr: '',
-      ar: '',
-    },
-    link: 'https://www.youtube.com/watch?v=FP_nltHwsCo&t',
-  },
-
 
   // ╔────────────────────────────────────────────────╗
   // │  ADD NEW ITEMS ABOVE — newest first            │
