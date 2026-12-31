@@ -46,22 +46,6 @@ const newsItems = [
     link: 'https://www.youtube.com/watch?v=FP_nltHwsCo&t',
   },
 
-  {
-    type:  'update',
-    date:  '2026-02-17',
-    title: {
-      en: 'New topic: Soil Water Added',
-      fr: 'Nouveau module : Eau du Sol ajouté',
-      ar: 'موضوع جديد: تم إضافة ماء التربة',
-    },
-    desc: {
-      en: 'Water retention, movement, and soil moisture characteristics.',
-      fr: 'Rétention d\'eau, mouvement et caractéristiques d\'humidité du sol.',
-      ar: 'احتباس الماء وحركته وخصائص رطوبة التربة.',
-    },
-    link: 'pages/topic.html?mod=soil&sub=soil-physics&topic=water',
-  },
-
 
   // ╔────────────────────────────────────────────────╗
   // │  ADD NEW ITEMS ABOVE — newest first            │
