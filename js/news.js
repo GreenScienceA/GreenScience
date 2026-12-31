@@ -29,6 +29,25 @@
 const newsItems = [
 
   {
+    id: '65a9fb78',
+    type: 'seminar',
+    date: '2026-12-31',
+    eventDate: '2027-04-28',
+    deadline: '2027-01-30',
+    title: {
+      en: 'International Conference on Sustainability and Innovation',
+      fr: 'Conférence internationale sur la durabilité et l\'innovation',
+      ar: 'المؤتمر الدولي حول الاستدامة والابتكار',
+    },
+    desc: {
+      en: 'Bahrain, Online, 28–29 April 2027',
+      fr: 'Bahrain, Bahreïn, En ligne, 28–29 avril 2027',
+      ar: 'Bahrain، البحرين، عن بعد، 28–29 أبريل 2027',
+    },
+    link: 'https://sustain.ai4university.com/',
+  },
+
+  {
     id: '310e9134',
     type: 'event',
     date: '2026-12-31',
