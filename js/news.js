@@ -29,25 +29,6 @@
 const newsItems = [
 
   // ── Pinned example ──
-  {
-    type:  'seminar',
-    date:  '2026-02-02',
-    pin:   true,
-    eventDate: '2026-05-01',           // ← when the event takes place
-    deadline:  '2026-03-31',           // ← registration deadline
-    title: {
-      en: 'The Eleventh International Scientific Conference on the Valorisation of Bioresources',
-      fr: 'Les Onzièmes Journées Scientifiques Internationales sur la Valorisation des Bioressources',
-      ar: 'الندوة العلمية الدولية الحادية عشرة حول الاستفادة من الموارد الحيوية',
-    },
-    desc: {
-      en: 'Join us for a 3-day intensive workshop on modern soil analysis techniques at the University of Biskra.',
-      fr: 'Rejoignez-nous pour un atelier intensif de 3 jours sur les techniques modernes d\'analyse des sols à l\'Université de Biskra.',
-      ar: 'انضموا إلينا في ورشة عمل مكثفة لمدة 3 أيام حول تقنيات تحليل التربة الحديثة في جامعة بسكرة.',
-    },
-    link: 'https://www.biolival.com.tn/presentation-11es-journees/',
-  },
-
   // ── Recent items ──
   {
     type:  'video',
