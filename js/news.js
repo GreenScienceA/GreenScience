@@ -47,22 +47,6 @@ const newsItems = [
   },
 
   {
-    type:  'app',
-    date:  '2025-05-20',
-    title: {
-      en: 'Green Science Quiz v2.0 Released',
-      fr: 'Green Science Quiz v2.0 disponible',
-      ar: 'إصدار Green Science Quiz v2.0',
-    },
-    desc: {
-      en: 'New version with improved UI, faster imports, and support for image-based questions.',
-      fr: 'Nouvelle version avec une interface améliorée, des importations plus rapides et la prise en charge des questions avec images.',
-      ar: 'إصدار جديد بواجهة محسنة واستيراد أسرع ودعم الأسئلة المصورة.',
-    },
-    link: 'https://www.mediafire.com/file/yoszkbo8ernqq9z/GS_Quiz.apk/file',
-  },
-
-  {
     type:  'update',
     date:  '2026-02-17',
     title: {
